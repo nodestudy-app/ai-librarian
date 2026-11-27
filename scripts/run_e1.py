@@ -6,7 +6,7 @@ kept, so a stopped run resumes; a report written under other providers or anothe
 than mixed into the table.
 
     python scripts/run_e1.py <corpus dir> --out <dir> --embedder <spec> --reranker <spec> --context-model <spec>
-        [--selector lexical] [--segmenter oracle] [--checkpoint <dir>] [--cache PATH] [--n-boot 10000]
+        [--selector lexical] [--segmenter oracle] [--checkpoint <dir>] [--cache PATH] [--passages <dir>] [--n-boot 10000]
 
 The comparisons are the two questions of decision 0011 and they are not mixed. At a fixed budget, B against C
 and F, which send the tokens B sent. At tolerated quality, B against A+, which sends what it sends, so its row is
@@ -44,6 +44,8 @@ def _argv(arm: str, a: argparse.Namespace, report: Path) -> list[str]:
         argv += ["--embedder", a.embedder, "--reranker", a.reranker, "--context-model", a.context_model]
     if a.cache:
         argv += ["--cache", a.cache]
+    if a.passages:
+        argv += ["--passages", str(a.passages / (_report_name(arm)[:-5] + ".jsonl"))]
     return argv
 
 
@@ -164,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--segmenter", default="oracle")
     ap.add_argument("--checkpoint")
     ap.add_argument("--cache")
+    ap.add_argument("--passages", type=Path, help="also write each arm's passages here, for scripts/run_factuality.py")
     ap.add_argument("--seed", type=int, default=20260915)
     ap.add_argument("--n-boot", type=int, default=10_000)
     a = ap.parse_args(argv)
