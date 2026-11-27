@@ -122,7 +122,7 @@ tests/             what a reviewer needs to trust a number; golden/ holds the re
 
 ## Data
 
-The synthetic corpus is the main instrument, because it is the only place where conceptual density is a controlled variable and questions derive from declared facts. Human text enters only through existing public datasets, registered with licence, provenance and loader in [`eval/anchors/`](eval/anchors/README.md): MultiHop-RAG and QASPER for retrieval, QASPER, Wiki-727K, WIKI-50 and Choi for segmentation. None is redistributed here, and no data collected from people is used anywhere ([decision 0003](docs/decisions/0003-so-texto-sintetico-e-datasets-publicos.md)).
+The synthetic corpus is the main instrument, because it is the only place where conceptual density is a controlled variable and questions derive from declared facts. Human text enters only through existing public datasets, registered with licence, provenance and loader in [`eval/anchors/`](eval/anchors/README.md): MultiHop-RAG and QASPER for retrieval, QASPER, Wiki-727K, WIKI-50 and Choi for segmentation. None is redistributed here.
 
 ## Reproducibility
 

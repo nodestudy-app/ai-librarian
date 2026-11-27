@@ -23,7 +23,7 @@ python -m ai_librarian anchors --name qasper --out runs/qasper   # uma âncora d
 | `wiki50` | segmentação | idem, conjunto de teste de 50 artigos | `wiki_50/` | idem |
 | `choi` | segmentação | Choi, NAACL 2000 | `choi/` | excertos do Brown; confira a distribuição antes de redistribuir |
 
-Todos são releases públicas de terceiros, e são o único texto humano que a pesquisa usa (decisão 0003).
+Todos são releases públicas de terceiros.
 
 ## As duas formas que um carregador produz
 
