@@ -71,22 +71,33 @@ def cmd_corpus(a: argparse.Namespace) -> int:
                 "pages": a.pages, "writer": writer.name, "bank_sha256": bank_sha256(bank), "multi_hop_rule": a.multi_hop_rule,
                 "docs": []}
     questions, labels, checked = [], {}, []
-    for i in range(a.n):
+
+    def build(i: int):
         doc_id = f"synth_{a.language}_{a.density}_{a.seed}_{i:03d}"
         density = a.density if a.density != "mixed" else ("dense" if i % 2 == 0 else "shallow")
         sk = generate_skeleton(doc_id=doc_id, seed=a.seed * 1000 + i, language=a.language,
                                density=density, pages=a.pages, bank=bank)
         doc = render_document(sk, writer)
+        if asker is None:
+            return doc_id, density, sk, doc, derive_questions(doc, a.multi_hop_rule), []
+        kept, rows = consistency_filter(doc, asker=asker, answerer=answerer, multi_hop=a.multi_hop_rule)
+        return doc_id, density, sk, doc, kept, rows
+
+    # Documents are independent, so an LLM corpus writes several at once; the results are taken back
+    # in document order, so the files, the questions and the manifest are the same for any --jobs.
+    if a.jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            built = list(pool.map(build, range(a.n)))
+    else:
+        built = [build(i) for i in range(a.n)]
+    for doc_id, density, sk, doc, kept, rows in built:
         (out / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
         (out / "skeletons" / f"{doc_id}.json").write_text(sk.to_json(), encoding="utf-8")
         (out / "units" / f"{doc_id}.json").write_text(
             json.dumps({p.section_id: list(p.sentences) for p in doc.pages}, ensure_ascii=False, indent=0), encoding="utf-8")
         labels[doc.file] = boundary_labels(doc)
-        if asker is None:
-            kept = derive_questions(doc, a.multi_hop_rule)
-        else:
-            kept, rows = consistency_filter(doc, asker=asker, answerer=answerer, multi_hop=a.multi_hop_rule)
-            checked += rows
+        checked += rows
         for q in kept:
             questions.append({"id": q.id, "question": q.text, "expect_file": q.expect_file,
                               "expect_pages": list(q.expect_pages), "page_tolerance": 0,
@@ -460,6 +471,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--filter-effort", help="its reasoning_effort (default: the writer's)")
     c.add_argument("--filter-base-url", help="its endpoint, when it is not the writer's")
     c.add_argument("--filter-key-env", help="its key's environment variable, when it is not the writer's")
+    c.add_argument("--jobs", type=int, default=1, help="--writer llm: documents written at once (the output does not depend on it)")
     c.add_argument("--cache", default="runs/cache/corpus.sqlite3")
     c.add_argument("--no-cache", action="store_true")
     for name, fn in (("arm", cmd_arm),):

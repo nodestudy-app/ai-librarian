@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 from collections import Counter, defaultdict
 from dataclasses import replace
 
@@ -143,6 +144,7 @@ class ChatModel:
         self.name = f"chat:{model}" + (f"@{effort}" if effort else "")
         self.usage: Counter = Counter()
         self.fingerprints: set[str] = set()
+        self._lock = threading.Lock()   # the corpus may write several documents at once
 
     def complete(self, messages: list[dict], *, max_tokens: int) -> str:
         payload = {"model": self.model, "messages": messages, "temperature": 0, self.token_field: max_tokens}
@@ -167,13 +169,16 @@ class ChatModel:
                    "completion_tokens": usage.get("completion_tokens") or 0}
             if self.cache is not None:
                 self.cache.put_json("chat", key, hit)
-            self.usage["calls"] += 1
-            self.usage["prompt_tokens"] += hit["prompt_tokens"]
-            self.usage["completion_tokens"] += hit["completion_tokens"]
+            with self._lock:
+                self.usage["calls"] += 1
+                self.usage["prompt_tokens"] += hit["prompt_tokens"]
+                self.usage["completion_tokens"] += hit["completion_tokens"]
         else:
-            self.usage["cached"] += 1
+            with self._lock:
+                self.usage["cached"] += 1
         if hit.get("fingerprint"):
-            self.fingerprints.add(hit["fingerprint"])
+            with self._lock:
+                self.fingerprints.add(hit["fingerprint"])
         return hit["content"]
 
 

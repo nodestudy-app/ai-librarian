@@ -178,6 +178,19 @@ def test_llm_corpus_writes_the_template_files_plus_the_report_and_replays_from_i
     assert {k: v for k, v in again.items() if k != "manifest.json"} == {k: v for k, v in first.items() if k != "manifest.json"}
 
 
+def test_writing_several_documents_at_once_gives_the_same_corpus(tmp_path, chat_calls):
+    """--jobs only changes how many documents are in flight: the files, the questions and their order
+    are the ones a one-at-a-time run writes."""
+    args = ["corpus", "--n", "4", "--seed", "5", "--pages", "3", "--writer", "llm", "--writer-model", "fake-model", "--no-cache"]
+    assert cli.main(args + ["--out", str(tmp_path / "one")]) == 0
+    assert cli.main(args + ["--out", str(tmp_path / "four"), "--jobs", "4"]) == 0
+    one, four = _files(tmp_path / "one"), _files(tmp_path / "four")
+    manifest_one, manifest_four = json.loads(one.pop("manifest.json")), json.loads(four.pop("manifest.json"))
+    assert one == four
+    assert manifest_one["docs"] == manifest_four["docs"]
+    assert manifest_one["llm"]["usage"] == manifest_four["llm"]["usage"]
+
+
 def test_the_review_packet_shows_every_page_beside_its_facts_and_every_question(tmp_path, chat_calls):
     import importlib.util
     root = Path(__file__).resolve().parents[1]
