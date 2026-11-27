@@ -6,9 +6,9 @@ calibration, evaluation and paired comparison read it, and the number it earns i
 
 Three rules, all enforced and none only written down:
 
-  public and synthetic text only   Nothing a student wrote is ever sent: the callers that reach this scorer
-                                   take a synthetic corpus or a registered public anchor, never a path to
-                                   participant data (decisions 0003 and 0007).
+  public and synthetic text only   Only synthetic text and public datasets are sent: the callers that reach
+                                   this scorer take a synthetic corpus or a registered public anchor
+                                   (decisions 0003 and 0007).
   never a teacher                  The provider's customer agreement (section 2.3 b) forbids using the service
                                    or its output to distil a model or to train one to imitate it, so a Jev
                                    checkpoint cannot label text for S2: `satellite label` refuses it.

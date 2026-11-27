@@ -115,17 +115,14 @@ experiment/results the recorded reports the report's tables are generated from
 eval/instrument/   four original documents and 26 items with a recorded baseline
 eval/anchors/      empty by design: each public dataset is downloaded by whoever runs, under its licence
 paper/             the phase 1 report, its generated tables and figures
-docs/              design notes (decisions/), reading notes, the ethics protocol
-data/human/        empty and locked (see below)
+docs/              design notes (decisions/) and reading notes
 scripts/           report tables, comparisons, factuality, review packets
 tests/             what a reviewer needs to trust a number; golden/ holds the reference system's recorded outputs
 ```
 
-## Data and ethics
+## Data
 
-The synthetic corpus is the main instrument, because it is the only place where conceptual density is a controlled variable and questions derive from declared facts. Human text enters through existing public datasets, registered with licence, provenance and loader in [`eval/anchors/`](eval/anchors/README.md): MultiHop-RAG and QASPER for retrieval, QASPER, Wiki-727K, WIKI-50 and Choi for segmentation. None is redistributed here.
-
-No data from human participants is in this repository. A planned block of real student questions requires ethics committee approval first ([`docs/protocolo-etico.md`](docs/protocolo-etico.md)); until then `data/human/` holds only its README, which a test and the CI check.
+The synthetic corpus is the main instrument, because it is the only place where conceptual density is a controlled variable and questions derive from declared facts. Human text enters only through existing public datasets, registered with licence, provenance and loader in [`eval/anchors/`](eval/anchors/README.md): MultiHop-RAG and QASPER for retrieval, QASPER, Wiki-727K, WIKI-50 and Choi for segmentation. None is redistributed here, and no data collected from people is used anywhere ([decision 0003](docs/decisions/0003-so-texto-sintetico-e-datasets-publicos.md)).
 
 ## Reproducibility
 

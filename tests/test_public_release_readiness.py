@@ -1,5 +1,5 @@
 """What a public research repository has to keep true, checked on every run: no machine paths, no
-credentials, no human data, every dataset with its licence and source, the files a reader expects,
+credentials, every dataset with its licence and source, the files a reader expects,
 and a paper whose citations all resolve."""
 
 import re
