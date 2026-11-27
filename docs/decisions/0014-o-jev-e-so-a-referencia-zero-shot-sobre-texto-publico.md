@@ -14,7 +14,7 @@ O Jev entra como referência zero-shot e como nada mais. Responde à mesma pergu
 
 O Jev nunca é professor. A 0007 previa um professor maior para o S2, e a cláusula 2.3(b) torna isso um descumprimento do acordo: um rótulo do Jev usado para ajustar o Laya é exatamente treinar um modelo com a saída do serviço. `satellite label` recusa um checkpoint do Jev. O S2 desta fase segue sendo a auto-destilação da 0012, e um professor maior, quando houver, é um modelo aberto.
 
-A comparação com o Jev roda só sobre texto sintético e sobre datasets que já são públicos, os únicos que a pesquisa usa (decisão 0003).
+A comparação com o Jev roda só sobre texto sintético e sobre datasets que já são públicos.
 
 ## O que esta decisão não resolve
 

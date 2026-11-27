@@ -29,8 +29,6 @@ Duas perguntas da 0011 ficaram sem resposta, e a fase 1 rodou com o padrão do c
 
 ## O que fica fora da fase 1, e por quê
 
-O bloco de perguntas de estudantes reais que a proposta previa para E3 saiu do desenho (decisão 0003): o texto humano da pesquisa é o dos datasets públicos.
-
 O Jev zero-shot ficou fora do escopo inicial porque pedia uma chave de API e a leitura dos termos do fornecedor; as duas coisas vieram depois, e ele rodou como referência zero-shot sobre texto público, sob a decisão 0014. Ele é a referência fechada da 0007, não uma linha da pergunta principal.
 
 O professor de verdade do S2 fica fora porque depende de um modelo aberto maior (a 0014 tira o Jev desse papel), e as duas formas baratas de alinhá-lo ao objetivo (best-of-N e rótulos alinhados ao texto) são opções, não planos.
