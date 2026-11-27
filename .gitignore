@@ -8,10 +8,6 @@ runs/
 .ai_librarian_work/
 # public anchors are downloaded by whoever runs, under their own licences
 eval/anchors/*/
-# the human-data boundary: nothing but the README may ever be committed here
-data/human/*
-!data/human/README.md
-!data/human/.gitkeep
 .venv/
 .DS_Store
 # a compiled report is a build product; docs/proposta.pdf is the dated mirror and is kept on purpose

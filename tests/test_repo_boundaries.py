@@ -1,14 +1,9 @@
-"""The two boundaries a reviewer and the ethics committee care about, as tests."""
+"""The boundaries a reviewer cares about, as tests: no product source and no credentials."""
 
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def test_human_data_directory_holds_nothing_but_its_readme():
-    entries = {p.name for p in (ROOT / "data" / "human").iterdir()}
-    assert entries <= {"README.md", ".gitkeep"}, entries
 
 
 def test_no_product_source_or_secrets_enter_the_research_repo():

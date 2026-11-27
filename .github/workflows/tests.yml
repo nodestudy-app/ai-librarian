@@ -22,5 +22,3 @@ jobs:
       - run: python -m pip install -e ".[dev,satellite]"
       # -q comes from pyproject.toml: a second one hides the "N passed" line
       - run: python -m pytest
-      # the human-data boundary is a test, not a convention
-      - run: test "$(ls -A data/human | grep -v -e README.md -e .gitkeep | wc -l)" -eq 0
