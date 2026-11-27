@@ -24,7 +24,7 @@ import statistics
 from pathlib import Path
 
 from ai_librarian.cli import _code_commit
-from ai_librarian.eval import paired_bootstrap
+from ai_librarian.eval import document_of, paired_bootstrap
 from ai_librarian.experiment.corpus import load_corpus_documents
 from ai_librarian.experiment.llm_writer import ChatModel, _judge
 from ai_librarian.retrieval.cache import DiskCache
@@ -71,16 +71,22 @@ def fragment(passages: list[dict]) -> str:
     return "\n\n".join(f"## {p.get('file')}, p. {p.get('page')}\n\n{p.get('text') or ''}" for p in passages)
 
 
-def score_arm(chat, items: list[dict], passages: dict[str, list[dict]]) -> list[dict]:
-    rows = []
+def score_arm(chat, items: list[dict], passages: dict[str, list[dict]], workers: int = 1) -> list[dict]:
     for it in items:
-        sent = passages.get(it["id"])
-        if sent is None:
+        if passages.get(it["id"]) is None:
             raise SystemExit(f"no passages for {it['id']}: rerun the arm with --passages")
+
+    def one(it: dict) -> dict:
+        sent = passages[it["id"]]
         answer, verdict = _judge(chat, fragment(sent), it["question"], it["reference"])
-        rows.append({"item_id": it["id"], "kind": it["kind"], "verdict": verdict, "factual": int(verdict == "ACCEPT"),
-                     "sent_words": sum(len((p.get("text") or "").split()) for p in sent), "answer": answer})
-    return rows
+        return {"item_id": it["id"], "kind": it["kind"], "verdict": verdict, "factual": int(verdict == "ACCEPT"),
+                "sent_words": sum(len((p.get("text") or "").split()) for p in sent), "answer": answer}
+
+    if workers <= 1:
+        return [one(it) for it in items]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as pool:       # results come back in item order
+        return list(pool.map(one, items))
 
 
 def compare(rows: dict[str, list[dict]], *, seed: int, n_boot: int, margin: float) -> list[dict]:
@@ -91,9 +97,14 @@ def compare(rows: dict[str, list[dict]], *, seed: int, n_boot: int, margin: floa
         a = {r["item_id"]: r["factual"] for r in rows[left]}
         b = {r["item_id"]: r["factual"] for r in rows[right]}
         ids = [i for i in a if i in b]
-        res = paired_bootstrap([a[i] for i in ids], [b[i] for i in ids], seed=seed, n_boot=n_boot)
-        row = {"a": left, "b": right, "reading": reading, "n": len(ids), "difference": round(res.point, 4),
-               "low": round(res.low, 4), "high": round(res.high, 4)}
+        # documents are the resampling unit (decision 0016); the item-level interval is kept beside it
+        res = paired_bootstrap([a[i] for i in ids], [b[i] for i in ids], seed=seed, n_boot=n_boot,
+                               groups=[document_of(i) for i in ids])
+        by_item = paired_bootstrap([a[i] for i in ids], [b[i] for i in ids], seed=seed, n_boot=n_boot)
+        row = {"a": left, "b": right, "reading": reading, "n": len(ids), "unit": "document",
+               "documents": len({document_of(i) for i in ids}), "difference": round(res.point, 4),
+               "low": round(res.low, 4), "high": round(res.high, 4),
+               "by_item": {"low": round(by_item.low, 4), "high": round(by_item.high, 4)}}
         if right == "A+":
             row["within_margin"] = res.low > -margin
         out.append(row)
@@ -142,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--effort"); p.add_argument("--seed", type=int)
     p.add_argument("--cache", default="runs/cache/factuality.sqlite3"); p.add_argument("--no-cache", action="store_true")
     p.add_argument("--arms", default=",".join(ARMS))
+    p.add_argument("--workers", type=int, default=1, help="questions judged at once (the result does not depend on it)")
     p.add_argument("--margin", type=float, default=0.02)
     p.add_argument("--boot-seed", type=int, default=20260915); p.add_argument("--n-boot", type=int, default=10000)
     a = p.parse_args(argv)
@@ -158,7 +170,7 @@ def run(a: argparse.Namespace, chat) -> int:
         if not path.exists():
             print(f"{arm}: {path} not found, skipped")
             continue
-        rows[arm] = score_arm(chat, items, load_passages(path))
+        rows[arm] = score_arm(chat, items, load_passages(path), workers=getattr(a, "workers", 1))
         # the same sha256 the arm's report records under `passages`, which ties this score to that run
         scored[arm] = hashlib.sha256(path.read_bytes()).hexdigest()
     agg = summary(rows)

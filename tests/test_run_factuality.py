@@ -88,6 +88,23 @@ def test_run_scores_compares_and_writes(corpus, tmp_path):
     assert (tmp_path / "out" / "factuality.md").read_text(encoding="utf-8").startswith("| braço |")
 
 
+def test_judging_in_parallel_gives_the_same_report_and_resamples_documents(corpus, tmp_path):
+    for arm in ("B", "A+"):
+        _arm(corpus, tmp_path, arm)
+    items = run_factuality.load_items(corpus)
+    results = []
+    for workers in (1, 4):
+        chat = FakeChat([i["reference"] for i in items if i["kind"] != "multi_hop"])
+        a = argparse.Namespace(corpus=corpus, passages=tmp_path / "p", out=tmp_path / f"out{workers}", arms="B,A+",
+                               margin=0.02, boot_seed=1, n_boot=50, workers=workers)
+        assert run_factuality.run(a, chat) == 0
+        results.append(json.loads((tmp_path / f"out{workers}" / "factuality.json").read_text(encoding="utf-8")))
+    assert results[0]["aggregates"] == results[1]["aggregates"]
+    assert results[0]["comparisons"] == results[1]["comparisons"]
+    c = results[0]["comparisons"][0]
+    assert c["unit"] == "document" and c["documents"] <= c["n"] and set(c["by_item"]) == {"low", "high"}
+
+
 def test_the_report_names_the_corpus_the_code_and_the_runs_it_scored(corpus, tmp_path):
     """Every report carries seed, n, n_boot, the writer and the fact bank hash (README.md, Reproducibility); this one also carries
     the sha256 of each arm's passages, which the arm's own report records, so the two name the same run."""
