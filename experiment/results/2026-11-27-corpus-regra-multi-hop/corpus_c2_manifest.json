@@ -1,0 +1,418 @@
+{
+ "seed": 20260915,
+ "n": 40,
+ "language": "pt",
+ "density": "mixed",
+ "pages": 4,
+ "writer": "template-1",
+ "bank_sha256": "e089703a992cc09563eb00b3c0c72a91fd8360154ec3c363bd798d2587e7e747",
+ "multi_hop_rule": "unique-topics",
+ "docs": [
+  {
+   "file": "synth_pt_mixed_20260915_000.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_001.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_002.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "expectation",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_003.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_004.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_005.md",
+   "pages": 4,
+   "topics": [
+    "expectation"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_006.md",
+   "pages": 4,
+   "topics": [
+    "estimators",
+    "gas_laws"
+   ],
+   "density": "dense",
+   "sentences": 14
+  },
+  {
+   "file": "synth_pt_mixed_20260915_007.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_008.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 14
+  },
+  {
+   "file": "synth_pt_mixed_20260915_009.md",
+   "pages": 4,
+   "topics": [
+    "expectation"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_010.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_011.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_012.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_013.md",
+   "pages": 4,
+   "topics": [
+    "limiting_reagent"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_014.md",
+   "pages": 4,
+   "topics": [
+    "estimators",
+    "gas_laws"
+   ],
+   "density": "dense",
+   "sentences": 16
+  },
+  {
+   "file": "synth_pt_mixed_20260915_015.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_016.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws"
+   ],
+   "density": "dense",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_017.md",
+   "pages": 4,
+   "topics": [
+    "estimators"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_018.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "limiting_reagent",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_019.md",
+   "pages": 4,
+   "topics": [
+    "expectation"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_020.md",
+   "pages": 4,
+   "topics": [
+    "estimators",
+    "expectation",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_021.md",
+   "pages": 4,
+   "topics": [
+    "limiting_reagent"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_022.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "expectation",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_023.md",
+   "pages": 4,
+   "topics": [
+    "estimators"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_024.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "limiting_reagent",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 14
+  },
+  {
+   "file": "synth_pt_mixed_20260915_025.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_026.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "expectation"
+   ],
+   "density": "dense",
+   "sentences": 18
+  },
+  {
+   "file": "synth_pt_mixed_20260915_027.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_028.md",
+   "pages": 4,
+   "topics": [
+    "estimators",
+    "expectation",
+    "gas_laws",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_029.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_030.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 13
+  },
+  {
+   "file": "synth_pt_mixed_20260915_031.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_032.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "expectation",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 17
+  },
+  {
+   "file": "synth_pt_mixed_20260915_033.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_034.md",
+   "pages": 4,
+   "topics": [
+    "expectation",
+    "gas_laws",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_035.md",
+   "pages": 4,
+   "topics": [
+    "expectation"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_036.md",
+   "pages": 4,
+   "topics": [
+    "estimators",
+    "limiting_reagent",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 14
+  },
+  {
+   "file": "synth_pt_mixed_20260915_037.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  },
+  {
+   "file": "synth_pt_mixed_20260915_038.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "limiting_reagent"
+   ],
+   "density": "dense",
+   "sentences": 15
+  },
+  {
+   "file": "synth_pt_mixed_20260915_039.md",
+   "pages": 4,
+   "topics": [
+    "estimators"
+   ],
+   "density": "shallow",
+   "sentences": 12
+  }
+ ]
+}

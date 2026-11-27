@@ -1,0 +1,386 @@
+"""The LLM writer and the factual consistency filter (decision 0010).
+
+The writer turns one skeleton section into prose in the skeleton's language: every declared fact
+stated, no further proposition added, the section's structure request (a derivation, a table, a
+list) honoured. It returns UNITS: one per prose sentence, one per list item, one per table and one
+per display equation, and the page keeps them as markdown (`synthetic.join_units`). A section whose
+structure is missing is asked once more, and whether it was finally honoured is reported.
+
+The filter is the proposal's (Dados). Each question derived from a declared fact is asked the way a
+student would ask it, answered by the filter model from ONLY its source fragment, and kept only when
+that answer is fully deducible from the fragment and agrees with the fact. Rejections are reported
+per topic, because a topic whose facts keep failing is a bank problem, not a writer problem.
+
+Every call goes to an OpenAI-compatible chat endpoint at temperature 0 and through the disk cache,
+keyed by endpoint, model and the exact request. A rerun with the same cache reproduces the corpus
+byte for byte without the provider; when a provider cannot reproduce itself, the rendered corpus
+and its cache ARE the artefact the paper cites, with the manifest naming seed, bank hash, models,
+prompt hashes and date.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from collections import Counter, defaultdict
+from dataclasses import replace
+
+from ..retrieval.cache import DiskCache, cache_key
+from ..retrieval.providers import ProviderError, _key, _post_json
+from .skeleton import Section
+from .synthetic import DEFAULT_MULTI_HOP_RULE, Document, Question, derive_questions, unit_kind
+
+LANGUAGE = {"pt": "Brazilian Portuguese", "en": "English"}
+
+WRITE_PROMPT = """You are writing one section of a study document in {language}, the kind of text a student reads in a course handout.
+
+Section title: {title}
+Facts this section must state, all of them, each completely and correctly:
+{facts}
+
+Structure: {structure}
+
+Rules:
+1. Write only the body of the section, in {language}: no heading, no title line, no preface, no note to the reader.
+2. State every fact above. Explain and connect them, but state no other proposition about the subject: no further definition, theorem, property, worked example or historical remark. Nothing may contradict a fact.
+3. One sentence per line. Leave a blank line between paragraphs and around a table, a list or a display equation.
+4. Inline mathematics goes between single dollar signs; display mathematics between $$ on lines of their own.
+5. About {words} words."""
+
+# The structure is one of the proposal's three controlled variables, so each request names the one
+# block kind the section carries and rules out the others: a table page that also displays an
+# equation would count as a derivation page too (3 of 17 structured sections did, 2026-09-28).
+STRUCTURE_REQUEST = {
+    "prose": "plain expository prose, with no table, no list and no display equation (formulas stay inline).",
+    "derivation": "a short derivation or worked argument: the steps in prose and at least one display equation, between $$ on lines of their own; no table and no list.",
+    "table": "one markdown table (a header row, the separator row and at least two data rows) that organises what the facts say, with prose around it; no list and no display equation (formulas stay inline).",
+    "list": "one markdown list of '- ' items with the key points, with prose around it; no table and no display equation (formulas stay inline).",
+}
+
+ASK_AGAIN = {
+    "prose": "The section must be plain prose, with no table, no list and no display equation; keep formulas inline. Rewrite it following every rule.",
+    "derivation": "The section must contain a derivation with at least one display equation between $$ on lines of their own, and no table and no list. Rewrite it following every rule.",
+    "table": "The section must contain one markdown table (a header row, the separator row and at least two data rows, each line starting with |) and no list and no display equation; keep formulas inline. Rewrite it following every rule.",
+    "list": "The section must contain one markdown list of at least two '- ' items and no table and no display equation; keep formulas inline. Rewrite it following every rule.",
+}
+
+QUESTION_PROMPT = """A study document in {language} states this fact in its section "{title}":
+{fact}
+
+Write one question a student studying this material would ask, whose complete answer is this fact. Ask it in {language} and in your own words: keep the technical terms a student would know, but do not copy the fact's sentence, and do not bring in a concept the fact does not mention. Reply with the question only."""
+
+MULTI_HOP_PROMPT = """A study document in {language} states these two facts, in two different sections:
+"{title_a}": {fact_a}
+"{title_b}": {fact_b}
+
+Write one question a student would ask whose complete answer needs BOTH facts. If the two facts are about unrelated subjects, ask about both in two parts rather than inventing a link between them. Ask it in {language} and in your own words. Reply with the question only."""
+
+INSUFFICIENT = "INSUFFICIENT"
+
+ANSWER_PROMPT = """Answer the question using only the text below. Do not use anything you know that the text does not say. If the text does not contain everything needed for a complete answer, reply with exactly """ + INSUFFICIENT + """.
+
+<text>
+{fragment}
+</text>
+
+Question: {question}"""
+
+VERDICTS = ("ACCEPT", "NOT_DEDUCIBLE", "INCOMPLETE", "CONTRADICTS")
+
+VERDICT_PROMPT = """You check whether an answer is fully deducible from a text.
+
+<text>
+{fragment}
+</text>
+
+Question: {question}
+Answer: {answer}
+Reference fact: {fact}
+
+Reply with one word:
+ACCEPT if the answer follows entirely from the text (nothing in it goes beyond what the text states or directly implies), answers the question completely, and agrees with the reference fact;
+NOT_DEDUCIBLE if the answer needs anything the text does not state or directly imply;
+INCOMPLETE if it leaves part of the question unanswered;
+CONTRADICTS if the answer or the text disagrees with the reference fact."""
+
+# Caps, not budgets: a model that stops at one fails the call rather than leaving a truncated page.
+# A thinking model's hidden reasoning counts against the cap (gemini-3.8-flash at effort "none"
+# still spent 476 of 500 tokens thinking before a 20-token question, 2026-09-28), so they are wide.
+WRITE_TOKENS, QUESTION_TOKENS, ANSWER_TOKENS, VERDICT_TOKENS = 8000, 2000, 3000, 2000
+
+
+def _sha(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+# The filter's procedure, hashed with its prompts: a change to what it asks of which pages is a new filter.
+FILTER_PROCEDURE = "answer from the expected pages, then from each other page of the topic (answered elsewhere)"
+
+
+def prompts_sha256() -> dict[str, str]:
+    """What the manifest records, so a corpus names the exact instructions that wrote it."""
+    return {"write": _sha(WRITE_PROMPT, STRUCTURE_REQUEST, ASK_AGAIN),
+            "question": _sha(QUESTION_PROMPT, MULTI_HOP_PROMPT),
+            "filter": _sha(ANSWER_PROMPT, VERDICT_PROMPT, FILTER_PROCEDURE)}
+
+
+class ChatModel:
+    """One model behind an OpenAI-compatible chat endpoint (OpenAI's by default; a local vLLM or
+    Ollama server, or a provider's compatibility endpoint, by `base_url`), always at temperature 0.
+    Every answer is cached under the endpoint, the model and the exact request, so a replay never
+    reaches the provider. The key is read from the environment at call time and never stored."""
+
+    def __init__(self, model: str, *, base_url: str | None = None, api_key_env: str = "OPENAI_API_KEY",
+                 token_field: str = "max_completion_tokens", seed: int | None = None, effort: str | None = None,
+                 timeout: float = 120.0, cache: DiskCache | None = None):
+        self.model, self.token_field, self.seed, self.effort = model, token_field, seed, effort
+        self.timeout, self.cache = timeout, cache
+        self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        self.api_key_env = api_key_env
+        # the effort is part of the name: a thinking model at another effort writes another corpus
+        self.name = f"chat:{model}" + (f"@{effort}" if effort else "")
+        self.usage: Counter = Counter()
+        self.fingerprints: set[str] = set()
+
+    def complete(self, messages: list[dict], *, max_tokens: int) -> str:
+        payload = {"model": self.model, "messages": messages, "temperature": 0, self.token_field: max_tokens}
+        if self.seed is not None:
+            payload["seed"] = self.seed
+        if self.effort:
+            payload["reasoning_effort"] = self.effort
+        key = cache_key(self.base_url, payload)
+        hit = self.cache.get_json("chat", key) if self.cache is not None else None
+        if hit is None:
+            out = _post_json(f"{self.base_url}/chat/completions", payload, api_key=_key(self.api_key_env),
+                             timeout=self.timeout)
+            choice = (out.get("choices") or [{}])[0]
+            content = ((choice.get("message") or {}).get("content") or "").strip()
+            if choice.get("finish_reason") == "length":
+                raise ProviderError(f"{self.name} stopped at the {max_tokens}-token cap")
+            if not content:
+                raise ProviderError(f"{self.name} returned no text")
+            usage = out.get("usage") or {}
+            hit = {"content": content, "fingerprint": out.get("system_fingerprint"),
+                   "prompt_tokens": usage.get("prompt_tokens") or 0,
+                   "completion_tokens": usage.get("completion_tokens") or 0}
+            if self.cache is not None:
+                self.cache.put_json("chat", key, hit)
+            self.usage["calls"] += 1
+            self.usage["prompt_tokens"] += hit["prompt_tokens"]
+            self.usage["completion_tokens"] += hit["completion_tokens"]
+        else:
+            self.usage["cached"] += 1
+        if hit.get("fingerprint"):
+            self.fingerprints.add(hit["fingerprint"])
+        return hit["content"]
+
+
+# --- units ----------------------------------------------------------------------------------------
+
+_DROPPED = re.compile(r"^(?:#{1,6}(?:\s|$)|```|[-=*_]{3,}$)")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'“«(]?[A-ZÀ-ÖØ-Þ])")
+_ABBREVIATION = re.compile(r"\b(?:e\.g|i\.e|etc|cf|vs|fig|eq|ex|p\.ex|sr|sra|dr|dra|prof|aprox|obs|n[oº])\.$", re.I)
+
+
+def split_sentences(line: str) -> list[str]:
+    """The safety net under "one sentence per line": a line holding two sentences is cut at a
+    sentence end followed by a capital, never after a common abbreviation."""
+    out: list[str] = []
+    for piece in _SENTENCE_END.split(line.strip()):
+        if out and _ABBREVIATION.search(out[-1]):
+            out[-1] = f"{out[-1]} {piece}"
+        elif piece:
+            out.append(piece)
+    return out
+
+
+def split_units(body: str) -> tuple[list[str], int]:
+    """(units, dropped line count) from a model's markdown. A heading line is dropped, not kept:
+    the product's ingester opens a page at every ATX heading, so one `#` inside a section would
+    shift every page number after it. Code fences and horizontal rules go with it."""
+    lines = [line.strip() for line in body.strip().splitlines()]
+    units: list[str] = []
+    dropped, i = 0, 0
+    while i < len(lines):
+        line = lines[i]
+        if not line:
+            i += 1
+        elif _DROPPED.match(line):
+            dropped += 1
+            i += 1
+        elif line.startswith("|"):
+            start = i
+            while i < len(lines) and lines[i].startswith("|"):
+                i += 1
+            units.append("\n".join(lines[start:i]))
+        elif line.startswith("$$") or line.startswith("\\["):
+            opener, close = ("$$", "$$") if line.startswith("$$") else ("\\[", "\\]")
+            start, i = i, i + 1
+            if not line[len(opener):].endswith(close):       # the equation runs past its first line
+                while i < len(lines) and not lines[i].endswith(close):
+                    i += 1
+                i = min(i + 1, len(lines))
+            units.append("\n".join(x for x in lines[start:i] if x))
+        elif unit_kind(line) == "item":
+            units.append(line)
+            i += 1
+        else:
+            units.extend(split_sentences(line))
+            i += 1
+    return units, dropped
+
+
+def structure_found(units: list[str], structure: str) -> bool:
+    """The requested block is there and no other kind of block is."""
+    kinds = Counter(unit_kind(u) for u in units)
+    blocks = set(kinds) - {"sentence"}
+    tables = [u for u in units if unit_kind(u) == "table"]
+    return {"prose": not blocks,
+            "derivation": blocks == {"equation"},
+            "table": blocks == {"table"} and any(len(t.splitlines()) >= 3 for t in tables),
+            "list": blocks == {"item"} and kinds["item"] >= 2}[structure]
+
+
+# --- the writer -----------------------------------------------------------------------------------
+
+class LLMWriter:
+    """One chat call per section, and one more when the structure request is missing. What each
+    section got is kept in `sections` for the filter report."""
+
+    def __init__(self, chat: ChatModel):
+        self.chat = chat
+        self.name = f"llm:{chat.name.removeprefix('chat:')}#{prompts_sha256()['write'][:12]}"
+        self.sections: dict[str, dict] = {}
+
+    def write_section(self, section: Section, language: str) -> list[str]:
+        facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
+        prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=facts,
+                                     structure=STRUCTURE_REQUEST[section.structure],
+                                     words=80 + 60 * len(section.facts))
+        messages = [{"role": "user", "content": prompt}]
+        body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
+        units, dropped = split_units(body)
+        asks = 1
+        if not structure_found(units, section.structure):
+            messages += [{"role": "assistant", "content": body},
+                         {"role": "user", "content": ASK_AGAIN[section.structure]}]
+            body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
+            units, dropped = split_units(body)
+            asks = 2
+        if not units:
+            raise ProviderError(f"{self.chat.name} wrote nothing usable for {section.id}")
+        self.sections[section.id] = {"topic": section.topic, "structure": section.structure, "asks": asks,
+                                     "honoured": structure_found(units, section.structure),
+                                     "units": len(units), "dropped_lines": dropped}
+        return units
+
+
+# --- the consistency filter -----------------------------------------------------------------------
+
+_LABEL = re.compile(r"^(?:\*\*)?(?:question|pergunta)\s*:\s*(?:\*\*)?\s*", re.I)
+
+
+def _first_line(text: str) -> str:
+    line = next((x.strip() for x in text.strip().splitlines() if x.strip()), "")
+    return _LABEL.sub("", line).strip().strip('"“”').strip()
+
+
+def _first_word(text: str) -> str:
+    m = re.match(r"[A-Za-z_]+", text.strip().lstrip("*`\"'“ "))
+    return m.group(0).upper() if m else ""
+
+
+def _judge(answerer: ChatModel, fragment: str, question: str, reference: str) -> tuple[str, str]:
+    """(answer, verdict) of the answerer reading only `fragment`."""
+    answer = answerer.complete([{"role": "user", "content": ANSWER_PROMPT.format(
+        fragment=fragment, question=question)}], max_tokens=ANSWER_TOKENS).strip()
+    if _first_word(answer) == INSUFFICIENT:
+        return answer, INSUFFICIENT
+    said = _first_word(answerer.complete([{"role": "user", "content": VERDICT_PROMPT.format(
+        fragment=fragment, question=question, answer=answer, fact=reference)}], max_tokens=VERDICT_TOKENS))
+    return answer, said if said in VERDICTS else "UNPARSED"
+
+
+def _fragment(page) -> str:
+    return f"## {page.title}\n\n{page.text}"
+
+
+def consistency_filter(doc: Document, *, asker: ChatModel, answerer: ChatModel,
+                       multi_hop: str = DEFAULT_MULTI_HOP_RULE) -> tuple[list[Question], list[dict]]:
+    """(kept questions, one row per question asked). The ids, kinds, fact ids and expected pages are
+    the template path's (`derive_questions`); the asker writes the question from the declared fact
+    alone, the answerer answers it from the expected pages alone, and the answerer's verdict keeps
+    it only when that answer is fully deducible from those pages and agrees with the fact.
+
+    A kept factual question is then asked of every other page of its topic in the document. One
+    that answers it too makes `expect_pages` short by a page, so the question is dropped as
+    ANSWERED_ELSEWHERE: a partial-pressure derivation that displays the ideal gas law answers the
+    gas-law question two pages before it (the 2026-09-28 test run, once in each language)."""
+    language = LANGUAGE[doc.skeleton.language]
+    facts = {f.id: (s, f) for s in doc.skeleton.sections for f in s.facts}
+    pages = {p.number: p for p in doc.pages}
+    topic_of = {p.number: s.topic for p, s in zip(doc.pages, doc.skeleton.sections, strict=True)}
+    kept: list[Question] = []
+    rows: list[dict] = []
+    for q in derive_questions(doc, multi_hop):
+        pairs = [facts[i] for i in q.fact_id.split("+")]
+        if len(pairs) == 1:
+            (s, f), = pairs
+            prompt = QUESTION_PROMPT.format(language=language, title=s.title, fact=f.text)
+        else:
+            (sa, fa), (sb, fb) = pairs
+            prompt = MULTI_HOP_PROMPT.format(language=language, title_a=sa.title, fact_a=fa.text,
+                                             title_b=sb.title, fact_b=fb.text)
+        question = _first_line(asker.complete([{"role": "user", "content": prompt}], max_tokens=QUESTION_TOKENS))
+        reference = " ".join(f.text for _, f in pairs)
+        answer, verdict, elsewhere = "", "NO_QUESTION", []
+        if question:
+            answer, verdict = _judge(answerer, "\n\n".join(_fragment(pages[n]) for n in q.expect_pages),
+                                     question, reference)
+        if verdict == "ACCEPT" and q.kind == "factual":
+            for n, page in pages.items():
+                if n not in q.expect_pages and topic_of[n] == pairs[0][0].topic:
+                    if _judge(answerer, _fragment(page), question, reference)[1] == "ACCEPT":
+                        elsewhere.append(n)
+            if elsewhere:
+                verdict = "ANSWERED_ELSEWHERE"
+        rows.append({"id": q.id, "kind": q.kind, "topic": "+".join(dict.fromkeys(s.topic for s, _ in pairs)),
+                     "fact_id": q.fact_id, "fact": reference, "pages": list(q.expect_pages),
+                     "question": question, "answer": answer, "verdict": verdict, "accepted": verdict == "ACCEPT",
+                     "answered_elsewhere_by": elsewhere})
+        if verdict == "ACCEPT":
+            kept.append(replace(q, text=question))
+    return kept, rows
+
+
+def _tally(rows: list[dict]) -> dict:
+    verdicts = Counter(r["verdict"] for r in rows)
+    n, accepted = len(rows), verdicts.get("ACCEPT", 0)
+    return {"questions": n, "accepted": accepted, "rejected": n - accepted,
+            "rejection_rate": round((n - accepted) / n, 4) if n else None,
+            "verdicts": dict(sorted(verdicts.items()))}
+
+
+def filter_report(rows: list[dict], *, writer: LLMWriter, asker: ChatModel, answerer: ChatModel) -> dict:
+    """`filter_report.json`. Per topic counts the factual items only: a multi-hop item belongs to
+    two topics, so it is counted under its kind instead of being charged to either."""
+    by_topic: dict[str, list] = defaultdict(list)
+    by_kind: dict[str, list] = defaultdict(list)
+    for r in rows:
+        by_kind[r["kind"]].append(r)
+        if r["kind"] == "factual":
+            by_topic[r["topic"]].append(r)
+    structure: dict[str, Counter] = defaultdict(Counter)
+    for s in writer.sections.values():
+        c = structure[s["structure"]]
+        c["sections"] += 1
+        c["honoured"] += int(s["honoured"])
+        c["asked_twice"] += int(s["asks"] > 1)
+    return {"writer": writer.name, "question_model": asker.name, "filter_model": answerer.name,
+            "prompts_sha256": prompts_sha256(), "overall": _tally(rows),
+            "by_topic": {t: _tally(v) for t, v in sorted(by_topic.items())},
+            "by_kind": {k: _tally(v) for k, v in sorted(by_kind.items())},
+            "structure": {k: dict(v) for k, v in sorted(structure.items())},
+            "sections": writer.sections, "items": rows}

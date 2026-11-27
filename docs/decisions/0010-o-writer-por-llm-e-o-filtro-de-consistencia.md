@@ -1,0 +1,43 @@
+# 0010. O writer por LLM redige a partir do esqueleto, e o filtro de consistência decide que perguntas ficam
+
+Data: 2026-09-28. Nenhum braço é medido em texto deste writer antes da revisão manual da execução de teste pelos dois autores.
+
+## Contexto
+
+A proposta (Dados) gera o corpus a partir de um esqueleto: as seções e os fatos de cada uma são fixados antes, um modelo de linguagem redige o texto, e cada pergunta derivada de um fato só é aceita se o modelo, lendo apenas o fragmento de origem, a responde com uma resposta integralmente dedutível dele. Até aqui só existia o writer template, uma sentença por fato, que deixa o pipeline rodar sem gasto, mas não é o corpus da pesquisa: a pergunta que reescreve o fato divide o vocabulário com a página, que é a sonda mais fraca possível.
+
+## Decisão
+
+**Provedor.** Qualquer endpoint de chat compatível com a API da OpenAI, como o modelo de contexto do braço D. O modelo não tem padrão e é nomeado na execução (`--writer-model`), porque é parte do corpus. Toda chamada vai com temperatura 0, com `reasoning_effort` quando o modelo pensa (o esforço entra no nome do writer, porque o mesmo modelo com outro esforço escreve outro corpus) e com `seed` quando o provedor honra um. A chave é lida do ambiente na hora da chamada e nunca é gravada.
+
+**Reprodução.** Toda chamada passa por um cache em disco, chaveado pelo endpoint, pelo modelo e pela requisição exata, e a mesma execução com o mesmo cache reproduz os mesmos bytes sem tocar o provedor (`tests/test_llm_writer.py`). Um provedor hospedado não garante determinismo nem com temperatura 0, então o corpus que sustenta um número no paper é o corpus renderizado, com o seu cache e o `manifest.json` (seed, sha256 do banco de fatos, modelos, esforço, hashes dos prompts, data, fingerprints do sistema e uso), e o paper cita esse artefato, não a regeneração.
+
+**Writer.** Uma chamada por seção. O prompt exige todos os fatos da seção e proíbe qualquer outra proposição sobre o assunto, porque uma proposição a mais numa página pode responder a pergunta de outra página e deixar errado o `expect_pages` que o esqueleto declara. A estrutura pedida vira uma tabela, uma lista ou uma equação em destaque em markdown, e só ela, porque a estrutura é uma das três variáveis controladas da proposta e uma página de tabela que também destaca uma equação contaria como página de derivação (na primeira execução de teste, sem essa exclusão, 3 das 17 seções estruturadas de cada língua fizeram isso). O código confere a estrutura; a seção que não a traz é pedida uma segunda vez, e o relatório diz se ela foi atendida no fim. A unidade de segmentação passa a ser a sentença, o item de lista, a tabela inteira ou a equação inteira, e a página guarda os blocos como markdown; as páginas do writer template não mudam um byte. Linhas de título que o modelo escreva são descartadas, porque o ingestor abre uma página em todo título ATX e uma delas deslocaria a numeração das páginas seguintes.
+
+**Perguntas e filtro.** Os ids, os tipos, os fatos e as páginas esperadas são os do caminho template (`derive_questions`). O modelo do writer escreve cada pergunta a partir do fato declarado, sem ver a página, com as palavras de um estudante e sem trazer conceito que o fato não menciona. O modelo do filtro responde lendo só as páginas esperadas, ou diz `INSUFFICIENT`, e depois julga a própria resposta contra o texto e o fato de referência: `ACCEPT`, `NOT_DEDUCIBLE`, `INCOMPLETE` ou `CONTRADICTS`. Uma pergunta factual aceita é feita de novo a cada outra página do mesmo tópico no documento, e a que outra página também responde sai como `ANSWERED_ELSEWHERE`, porque o `expect_pages` dela estaria curto de uma página e o braço que trouxesse a outra seria contado como erro. Só `ACCEPT` fica em `questions.jsonl`. O modelo do filtro pode ser de outra família que o do writer, e na execução de teste é, porque um modelo que avalia texto escrito por ele mesmo tende a favorecê-lo (Panickssery et al., 2024, arXiv:2404.13076). O `filter_report.json` traz a taxa de rejeição por tópico (só os itens factuais; um multi-hop pertence a dois tópicos e é contado pelo tipo), os veredictos, se cada estrutura foi atendida e cada item com pergunta, resposta e veredicto, que é o material da revisão manual.
+
+## A execução de teste
+
+Em 2026-09-28, cinco documentos em cada língua, seed 20260915, quatro páginas, densidade mista. O writer foi o `gemini-3.8-flash` com esforço `none`, pelo endpoint compatível do Google, e o filtro o `qwen3.8-flash` com esforço `none`, pelo Alibaba Model Studio. Esses foram os provedores com chave válida no dia. Com o esforço padrão, o Gemini gastou o teto de 4000 tokens pensando e cortou a página no meio, por isso o esforço `none`. É a escolha da execução de teste, não a do corpus: os modelos do corpus principal se decidem depois da revisão manual.
+
+O writer atendeu a estrutura pedida nas 20 seções de cada língua na primeira chamada (7 tabelas, 6 derivações, 4 listas, 3 de prosa), sem nenhuma linha de título a descartar, com 7 a 16 unidades por seção. Das 52 perguntas de cada língua (43 factuais, 9 multi-hop), o filtro manteve 35. As 9 multi-hop passaram nas duas línguas. Em pt, 17 factuais saíram como `ANSWERED_ELSEWHERE`: 16 porque o esqueleto declara o mesmo fato em duas páginas do documento raso (corrigido depois, no gerador de esqueletos) e uma porque uma derivação de pressão parcial exibe a lei dos gases ideais e responde a pergunta da página dela. Em en, 16 saíram pelo fato declarado duas vezes e uma como `INCOMPLETE`, a resposta que disse que variáveis independentes têm covariância zero e omitiu que a recíproca não vale.
+
+Duas regras desta decisão vieram das execuções anteriores do mesmo teste. Sem a exclusão de blocos, 3 das 17 seções estruturadas de cada língua misturaram tabela ou lista com equação em destaque. Sem a proibição de conceito novo na pergunta, o writer trocou "completude de R" por "espaço métrico completo" em quatro perguntas em pt, e o filtro, corretamente, as rejeitou como `INSUFFICIENT`.
+
+Uma rejeição só diz algo se o filtro rejeita quando deve, então `scripts/llm_filter_control.py` refez cada pergunta factual mantida com uma página que não é a esperada. Com uma página de outro tópico, o filtro aceitou 0 de 26 em cada língua; com uma página do mesmo tópico, de outro documento, cuja seção não declara o fato, aceitou 0 de 17. Uma execução completa, sem cache, gasta cerca de 15 mil tokens do writer e 60 mil do filtro por língua. A execução, os dois controles e a página de revisão estão em `experiment/llm_test_2026-09-28/`, e se regeneram assim (as chamadas vêm do cache, que fica fora do git):
+
+```bash
+python -m ai_librarian corpus --out <dir>/pt --n 5 --language pt --writer llm --writer-model gemini-3.8-flash \
+    --llm-effort none --llm-base-url https://generativelanguage.googleapis.com/v1beta/openai --llm-key-env GOOGLE_API_KEY \
+    --llm-token-field max_tokens --filter-model qwen3.8-flash --filter-base-url <endpoint do Model Studio> \
+    --filter-key-env <VARIÁVEL> --cache <cache>
+python scripts/llm_filter_control.py <dir>/pt --mode same-topic --filter-model qwen3.8-flash --filter-effort none \
+    --filter-base-url <endpoint do Model Studio> --filter-key-env <VARIÁVEL> --token-field max_tokens --cache <cache>
+python scripts/llm_review_packet.py <dir>/pt > <dir>/pt/REVIEW.md
+```
+
+O que a amostra ainda não mostra é fidelidade fina: `CONTRADICTS` não apareceu nenhuma vez, e um fato dito com um detalhe errado passaria pelos dois controles. Isso é o que a revisão manual confere, lendo cada página ao lado dos fatos declarados.
+
+## O que fica de fora
+
+O filtro confere as outras páginas do tópico no mesmo documento, não nos outros documentos. Com seis tópicos de quatro fatos no banco embutido, o mesmo fato aparece em mais de um documento, e a pergunta dele fica ambígua no nível do arquivo; o corpus principal pede um banco maior (`--bank`), e o fato repetido dentro do documento foi corrigido depois, no gerador de esqueletos. Nos documentos densos o multi-hop junta duas seções vizinhas de tópicos sem relação; o prompt pede então uma pergunta em duas partes, em vez de uma ligação inventada entre os fatos (na primeira tentativa, sem essa instrução, o writer produziu perguntas forçadas que o filtro rejeitou), e o item mede se a recuperação traz as duas páginas, não uma síntese. O modelo do filtro ainda não é o gerador do experimento, porque o gerador não está fixado; quando estiver, o filtro roda de novo com ele, e as chamadas do writer vêm do cache. Os esqueletos em pt levam títulos de seção em inglês, que o writer recebe e a página mostra; a correção entrou depois, no gerador de esqueletos, antes do corpus principal.

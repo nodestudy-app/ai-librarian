@@ -1,0 +1,18 @@
+id = "F"
+name = "Controle da unidade"
+path = "fixed_unit"
+budget_from = "B"
+description = """
+Chunking fixo (o tamanho e a sobreposição de A) sob a mesma primeira etapa, o mesmo seletor e o mesmo
+orçamento de tokens de B (decisão 0007). B contra F difere só na unidade de recuperação: se F empata com
+B, a topificação offline não comprou nada acima da seleção online. Roda depois de B no mesmo corpus, com
+o mesmo `--selector`; no instrumento, que não tem B, recebe `top_k` 5.
+"""
+
+[retrieval]
+hybrid = true
+advanced = false
+rerank = false
+contextual = false
+chunk_size = 2000
+chunk_overlap = 300

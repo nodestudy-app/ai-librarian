@@ -1,0 +1,20 @@
+id = "A+"
+name = "Baseline com reorganização em tempo de busca"
+path = "pipeline"
+top_k = 5
+description = """
+O mesmo que A, mais auto-merge de irmãos da mesma página, janela de sentença e rerank por
+cross-encoder. O estado da prática. Separar A de A+ é o que atribui um ganho a reorganizar o que
+já foi recuperado, em vez de a recuperar melhor.
+O cross-encoder é escolhido na execução e gravado no relatório: `cohere:rerank-v3.5` é o do produto
+(precisa de COHERE_API_KEY), `ce:<modelo>` é um cross-encoder de pesos abertos. Os dois não são o
+mesmo braço; o relatório é o que os distingue.
+"""
+
+[retrieval]
+hybrid = true
+advanced = true
+rerank = true
+contextual = false
+chunk_size = 2000
+chunk_overlap = 300

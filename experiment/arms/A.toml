@@ -1,0 +1,18 @@
+id = "A"
+name = "Baseline sem reorganização"
+path = "pipeline"
+top_k = 5
+description = """
+Chunking fixo com sobreposição + busca híbrida densa-lexical. A cadeia mínima: recuperar por
+similaridade e entregar. Nenhum pós-processamento em tempo de busca, nenhuma inteligência offline.
+É o caminho de recuperação do sistema de produção de referência, reimplementado neste repositório (decisão 0009); os valores
+que não aparecem abaixo são os padrões de `RetrievalConfig`, os do produto no commit de referência.
+"""
+
+[retrieval]
+hybrid = true
+advanced = false
+rerank = false
+contextual = false
+chunk_size = 2000
+chunk_overlap = 300

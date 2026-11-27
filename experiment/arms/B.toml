@@ -1,0 +1,15 @@
+id = "B"
+name = "AI-Librarian"
+path = "librarian"
+top_k = 5
+segmenter = "oracle"
+description = """
+Ingestão offline: o satélite (`laya-multilingual`, decisão 0007) segmenta o corpus em micro-documentos
+autocontidos por tópico, uma decisão tipada por fronteira de sentença, e o catálogo guarda de cada um
+o tema e um resumo extrativo. Na consulta, o piso lexical do catálogo traz candidatos e o satélite
+decide, um a um, quais respondem à dúvida, até o orçamento de tokens.
+`segmenter` escolhe o sinal de treino do satélite: "oracle" (o teto, fatiamento pelo esqueleto), "s0"
+(sem ajuste), "s1" (supervisão exata do esqueleto), "s2" (destilação de um professor), "s3" (fronteiras
+de cabeçalho em texto humano). O oracle roda sem nada; s0 a s3 rodam com `--checkpoint <diretório>` de
+`satellite fit`, e o relatório repete o manifesto de treino.
+"""

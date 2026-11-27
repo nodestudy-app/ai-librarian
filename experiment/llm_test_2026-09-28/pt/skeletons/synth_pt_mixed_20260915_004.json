@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_004",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915004,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_004:s00",
+   "topic": "gas_laws",
+   "title": "Gas laws",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_004:s00:f0",
+     "topic": "gas_laws",
+     "text": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_004:s00:f1",
+     "topic": "gas_laws",
+     "text": "Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s01",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_004:s01:f0",
+     "topic": "cauchy_sequences",
+     "text": "Toda sequência convergente em R é de Cauchy."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_004:s01:f1",
+     "topic": "cauchy_sequences",
+     "text": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s02",
+   "topic": "gas_laws",
+   "title": "Gas laws",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_004:s02:f0",
+     "topic": "gas_laws",
+     "text": "A temperatura na equação dos gases ideais é sempre absoluta, em kelvin."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_004:s02:f1",
+     "topic": "gas_laws",
+     "text": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_004:s03:f0",
+     "topic": "expectation",
+     "text": "A variância é a esperança do quadrado do desvio em relação à média."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_004:s03:f1",
+     "topic": "expectation",
+     "text": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_004:s03:f2",
+     "topic": "expectation",
+     "text": "Variáveis independentes têm covariância zero, mas covariância zero não implica independência."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

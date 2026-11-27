@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_000",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915000,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_000:s00",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_000:s00:f0",
+     "topic": "expectation",
+     "text": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_000:s00:f1",
+     "topic": "expectation",
+     "text": "Variáveis independentes têm covariância zero, mas covariância zero não implica independência."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01",
+   "topic": "gas_laws",
+   "title": "Gas laws",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_000:s01:f0",
+     "topic": "gas_laws",
+     "text": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_000:s01:f1",
+     "topic": "gas_laws",
+     "text": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02",
+   "topic": "supremum",
+   "title": "Supremum",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_000:s02:f0",
+     "topic": "supremum",
+     "text": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_000:s02:f1",
+     "topic": "supremum",
+     "text": "O supremo de A é a menor das cotas superiores de A."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_000:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_000:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_000:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

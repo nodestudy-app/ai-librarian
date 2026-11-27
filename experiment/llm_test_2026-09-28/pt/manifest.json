@@ -1,0 +1,116 @@
+{
+ "seed": 20260915,
+ "n": 5,
+ "language": "pt",
+ "density": "mixed",
+ "pages": 4,
+ "writer": "llm:gemini-3.8-flash@none#2706cbf73814",
+ "bank_sha256": "8274e20ec263e21964566a146240219cd5c5ab76bb47e6a8016f39d3df6b9360",
+ "docs": [
+  {
+   "file": "synth_pt_mixed_20260915_000.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 41
+  },
+  {
+   "file": "synth_pt_mixed_20260915_001.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences"
+   ],
+   "density": "shallow",
+   "sentences": 34
+  },
+  {
+   "file": "synth_pt_mixed_20260915_002.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "estimators",
+    "expectation",
+    "supremum"
+   ],
+   "density": "dense",
+   "sentences": 44
+  },
+  {
+   "file": "synth_pt_mixed_20260915_003.md",
+   "pages": 4,
+   "topics": [
+    "gas_laws"
+   ],
+   "density": "shallow",
+   "sentences": 40
+  },
+  {
+   "file": "synth_pt_mixed_20260915_004.md",
+   "pages": 4,
+   "topics": [
+    "cauchy_sequences",
+    "expectation",
+    "gas_laws"
+   ],
+   "density": "dense",
+   "sentences": 34
+  }
+ ],
+ "llm": {
+  "writer_model": "gemini-3.8-flash",
+  "writer_effort": "none",
+  "filter_model": "qwen3.8-flash",
+  "filter_effort": "none",
+  "endpoints": [
+   "https://generativelanguage.googleapis.com/v1beta/openai",
+   "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+  ],
+  "temperature": 0,
+  "seed": null,
+  "prompts_sha256": {
+   "write": "2706cbf7381481b59196ae107cd762075da18c59fea500601f083d2858784860",
+   "question": "36ff3fe4be079ae2da9964ba536b2dca0dba7f006d8f34f3651912cb40e8d54c",
+   "filter": "5ee319084758d0d7756cc206e922e90c0ca991b436d242f46bc5f94604b1a3ac"
+  },
+  "date": "2026-09-28",
+  "system_fingerprints": [],
+  "usage": {
+   "writer": {
+    "cached": 56,
+    "calls": 16,
+    "completion_tokens": 302,
+    "prompt_tokens": 1689
+   },
+   "filter": {
+    "cached": 66,
+    "calls": 107,
+    "completion_tokens": 2042,
+    "prompt_tokens": 51029
+   }
+  },
+  "cache": {
+   "path": "runs/cache/llm-test-pt.sqlite3",
+   "hits": {
+    "chat": 122
+   },
+   "misses": {
+    "chat": 123
+   }
+  },
+  "filter": {
+   "questions": 52,
+   "accepted": 35,
+   "rejected": 17,
+   "rejection_rate": 0.3269,
+   "verdicts": {
+    "ACCEPT": 35,
+    "ANSWERED_ELSEWHERE": 17
+   }
+  }
+ }
+}

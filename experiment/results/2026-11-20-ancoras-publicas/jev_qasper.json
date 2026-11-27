@@ -1,0 +1,103 @@
+{
+ "segmenter": "s0",
+ "reference": "headings of qasper",
+ "anchor": "qasper",
+ "window_unit": "paragraph",
+ "heading_level": null,
+ "reading": null,
+ "n_docs": 40,
+ "n_candidate_boundaries": 1728,
+ "threshold": 0.8302,
+ "temperature": 1.5837,
+ "pk": 0.4319,
+ "pk_pooled": 0.4262,
+ "window_diff": 0.4319,
+ "precision": 0.0,
+ "recall": 0.0,
+ "f1": 0.0,
+ "true_boundaries": 479,
+ "predicted_boundaries": 0,
+ "auroc": 0.6388,
+ "calibration": {
+  "ece": 0.0289,
+  "ece_uncalibrated": 0.088,
+  "nll": 0.5693,
+  "nll_uncalibrated": 0.594,
+  "brier": 0.192
+ },
+ "by_density": {},
+ "never_split": {
+  "pk": 0.4319,
+  "pk_pooled": 0.4262,
+  "window_diff": 0.4319,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "true_boundaries": 479,
+  "predicted_boundaries": 0
+ },
+ "random_floor": {
+  "pk": 0.5,
+  "window_diff": 0.5411,
+  "precision": 0.2725,
+  "recall": 0.2724,
+  "f1": 0.2723,
+  "pk_pooled": 0.5075,
+  "boundary_rate": 0.2772,
+  "draws": 10,
+  "seed": 20260915
+ },
+ "corpus": "qasper",
+ "sample": {
+  "split": null,
+  "articles_available": 1168,
+  "articles_scored": 40,
+  "seed": 20260915,
+  "release": {}
+ },
+ "manifest": {
+  "signal": "s0",
+  "backbone": "typesafe:jev-latest",
+  "revision": "jev-1.14.0",
+  "question": "noul_same_en",
+  "window_size": 2,
+  "seed": 20260915,
+  "data": {
+   "dev": {
+    "source": "oracle labels",
+    "corpus": "dev",
+    "seed": 202,
+    "n": 40,
+    "writer": "template-1",
+    "language": "pt",
+    "density": "mixed",
+    "pages": 4
+   },
+   "dev_windows": 509,
+   "dev_boundaries": 60
+  },
+  "hyper": {
+   "scorer": "Jev zero-shot (closed reference); no training, only the temperature and the threshold are fitted",
+   "requested_model": "jev-latest",
+   "served_by": [
+    "jev-1.14.0"
+   ]
+  },
+  "compute": {
+   "device": "api",
+   "wall_seconds": 12.2
+  },
+  "threshold": 0.8302,
+  "temperature": 1.5837,
+  "calibration": {
+   "dev_ece_uncalibrated": 0.2782,
+   "dev_ece": 0.3092,
+   "dev_nll_uncalibrated": 0.567,
+   "dev_nll": 0.5313,
+   "dev_auroc": 0.952
+  },
+  "trained_weights": null,
+  "created": "2026-11-20"
+ },
+ "scores_omitted": "the provider's terms restrict redistributing its output; the aggregates and the paired comparisons are kept"
+}

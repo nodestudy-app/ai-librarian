@@ -1,0 +1,8 @@
+{
+ "questions": 285,
+ "multi_hop": 58,
+ "with_competing_page": 33,
+ "rate": 0.569,
+ "topic_pairs_asked_twice_in_a_document": 11,
+ "factual": 227
+}

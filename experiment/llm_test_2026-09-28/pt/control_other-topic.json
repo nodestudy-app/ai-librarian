@@ -1,0 +1,252 @@
+{
+ "corpus": "runs/llm-test/pt",
+ "mode": "other-topic",
+ "filter_model": "chat:qwen3.8-flash@none",
+ "questions": 26,
+ "accepted_on_another_page": 0,
+ "rate": 0.0,
+ "verdicts": {
+  "INSUFFICIENT": 26
+ },
+ "usage": {
+  "calls": 26,
+  "completion_tokens": 78,
+  "prompt_tokens": 9591
+ },
+ "items": [
+  {
+   "id": "synth_pt_mixed_20260915_000:s00:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_000#2",
+   "wrong_topic": "gas_laws",
+   "question": "Como é definida a esperança matemática no caso de variáveis aleatórias discretas?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s00:f1:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_000#2",
+   "wrong_topic": "gas_laws",
+   "question": "Qual é a relação mútua entre a independência de variáveis e a covariância nula?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01:f0:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "Qual é a relação matemática da lei dos gases ideais entre pressão, volume, temperatura e quantidade de matéria?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "Como se define a pressão parcial exercida por um componente gasoso dentro de uma mistura gasosa?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02:f0:q",
+   "topic": "supremum",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "O que define uma cota superior de um conjunto?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02:f1:q",
+   "topic": "supremum",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "Como se define o supremo de um conjunto A em relação às suas cotas superiores?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "É verdade que toda sequência de Cauchy de números racionais tem limite dentro do próprio conjunto dos racionais, ou há algum contraexemplo?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "O que acontece com as sequências de Cauchy nos números reais e qual a relação disso com a completude desse conjunto?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f2:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "Qual é a definição de uma sequência de Cauchy?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s00:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_002#2",
+   "wrong_topic": "expectation",
+   "question": "É verdade que toda sequência de Cauchy de números racionais tem limite dentro do próprio conjunto dos racionais, ou há algum contraexemplo?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s00:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_002#2",
+   "wrong_topic": "expectation",
+   "question": "Qual é a definição de uma sequência de Cauchy?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Como é definida a esperança matemática no caso de variáveis aleatórias discretas?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01:f1:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Como a variância pode ser definida em termos de esperança?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f0:q",
+   "topic": "supremum",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "O que estabelece o axioma da completude a respeito de conjuntos de números reais que possuem limitante superior e não são vazios?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f1:q",
+   "topic": "supremum",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Como se define o supremo de um conjunto A em relação às suas cotas superiores?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f2:q",
+   "topic": "supremum",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "O que define uma cota superior de um conjunto?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s03:f0:q",
+   "topic": "estimators",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Qual é a relação de viés existente entre a média da amostra e a média da população?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s03:f1:q",
+   "topic": "estimators",
+   "wrong_page": "synth_pt_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "O que caracteriza um estimador como consistente em relação ao tamanho da amostra?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s00:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_pt_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Sob quais condições de pressão e temperatura um gás real deixa de agir como um gás ideal?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s01:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "Qual é a relação entre sequências convergentes e sequências de Cauchy nos números reais?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s01:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_pt_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "O que acontece com as sequências de Cauchy nos números reais e qual a relação disso com a completude desse conjunto?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s02:f0:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_pt_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Qual é a unidade e a escala de medida que devem ser utilizadas para a temperatura na equação dos gases ideais?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s02:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_pt_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Como se define a pressão parcial exercida por um componente gasoso dentro de uma mistura gasosa?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "Como a variância pode ser definida em termos de esperança?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f1:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "Como é definida a esperança matemática no caso de variáveis aleatórias discretas?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f2:q",
+   "topic": "expectation",
+   "wrong_page": "synth_pt_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "Qual é a relação mútua entre a independência de variáveis e a covariância nula?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  }
+ ]
+}

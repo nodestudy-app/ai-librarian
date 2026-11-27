@@ -1,0 +1,1100 @@
+{
+ "writer": "llm:gemini-3.8-flash@none#2706cbf73814",
+ "question_model": "chat:gemini-3.8-flash@none",
+ "filter_model": "chat:qwen3.8-flash@none",
+ "prompts_sha256": {
+  "write": "2706cbf7381481b59196ae107cd762075da18c59fea500601f083d2858784860",
+  "question": "36ff3fe4be079ae2da9964ba536b2dca0dba7f006d8f34f3651912cb40e8d54c",
+  "filter": "5ee319084758d0d7756cc206e922e90c0ca991b436d242f46bc5f94604b1a3ac"
+ },
+ "overall": {
+  "questions": 52,
+  "accepted": 35,
+  "rejected": 17,
+  "rejection_rate": 0.3269,
+  "verdicts": {
+   "ACCEPT": 35,
+   "ANSWERED_ELSEWHERE": 16,
+   "INCOMPLETE": 1
+  }
+ },
+ "by_topic": {
+  "cauchy_sequences": {
+   "questions": 15,
+   "accepted": 7,
+   "rejected": 8,
+   "rejection_rate": 0.5333,
+   "verdicts": {
+    "ACCEPT": 7,
+    "ANSWERED_ELSEWHERE": 8
+   }
+  },
+  "estimators": {
+   "questions": 2,
+   "accepted": 2,
+   "rejected": 0,
+   "rejection_rate": 0.0,
+   "verdicts": {
+    "ACCEPT": 2
+   }
+  },
+  "expectation": {
+   "questions": 7,
+   "accepted": 6,
+   "rejected": 1,
+   "rejection_rate": 0.1429,
+   "verdicts": {
+    "ACCEPT": 6,
+    "INCOMPLETE": 1
+   }
+  },
+  "gas_laws": {
+   "questions": 14,
+   "accepted": 6,
+   "rejected": 8,
+   "rejection_rate": 0.5714,
+   "verdicts": {
+    "ACCEPT": 6,
+    "ANSWERED_ELSEWHERE": 8
+   }
+  },
+  "supremum": {
+   "questions": 5,
+   "accepted": 5,
+   "rejected": 0,
+   "rejection_rate": 0.0,
+   "verdicts": {
+    "ACCEPT": 5
+   }
+  }
+ },
+ "by_kind": {
+  "factual": {
+   "questions": 43,
+   "accepted": 26,
+   "rejected": 17,
+   "rejection_rate": 0.3953,
+   "verdicts": {
+    "ACCEPT": 26,
+    "ANSWERED_ELSEWHERE": 16,
+    "INCOMPLETE": 1
+   }
+  },
+  "multi_hop": {
+   "questions": 9,
+   "accepted": 9,
+   "rejected": 0,
+   "rejection_rate": 0.0,
+   "verdicts": {
+    "ACCEPT": 9
+   }
+  }
+ },
+ "structure": {
+  "derivation": {
+   "sections": 6,
+   "honoured": 6,
+   "asked_twice": 0
+  },
+  "list": {
+   "sections": 4,
+   "honoured": 4,
+   "asked_twice": 0
+  },
+  "prose": {
+   "sections": 3,
+   "honoured": 3,
+   "asked_twice": 0
+  },
+  "table": {
+   "sections": 7,
+   "honoured": 7,
+   "asked_twice": 0
+  }
+ },
+ "sections": {
+  "synth_en_mixed_20260915_000:s00": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s01": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 9,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s02": {
+   "topic": "supremum",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 14,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s02": {
+   "topic": "cauchy_sequences",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 10,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 10,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 9,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s01": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s02": {
+   "topic": "supremum",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s03": {
+   "topic": "estimators",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 10,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s00": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s01": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 8,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s02": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 10,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s03": {
+   "topic": "gas_laws",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s00": {
+   "topic": "gas_laws",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 8,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s02": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s03": {
+   "topic": "expectation",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  }
+ },
+ "items": [
+  {
+   "id": "synth_en_mixed_20260915_000:s00:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    1
+   ],
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s00:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f1",
+   "fact": "Independent variables have zero covariance, but zero covariance does not imply independence.",
+   "pages": [
+    1
+   ],
+   "question": "What is the relationship between independent variables and zero covariance?",
+   "answer": "Independent variables have zero covariance.",
+   "verdict": "INCOMPLETE",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    2
+   ],
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "$PV = nRT$",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f1",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    2
+   ],
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f0",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    3
+   ],
+   "question": "What is the definition of an upper bound of a set?",
+   "answer": "An upper bound of a set $A$ is a number greater than or equal to every element of $A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f1",
+   "fact": "The supremum of A is the least of the upper bounds of A.",
+   "pages": [
+    3
+   ],
+   "question": "What is the supremum of A?",
+   "answer": "The supremum of $A$ is the least of the upper bounds of $A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    4
+   ],
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "No, not all Cauchy sequences of rational numbers converge within the rationals. An example is the sequence of truncated decimal approximations to $\\sqrt{2}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f1",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    4
+   ],
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "In $\\mathbb{R}$, every Cauchy sequence converges. This property is equivalent to the completeness of $\\mathbb{R}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f2:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f2",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    4
+   ],
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "A sequence $(x_n)$ is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart. Symbolically, this requires that for every $\\varepsilon > 0$, there exists an integer $N$ such that:\n\n$$\nm, n > N \\implies |x_m - x_n| < \\varepsilon\n$$",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s00+synth_en_mixed_20260915_000:s01:q",
+   "kind": "multi_hop",
+   "topic": "expectation+gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f0+synth_en_mixed_20260915_000:s01:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities. The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "How is the expected value of a discrete random variable calculated in probability, and what formula connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities. The ideal gas law relates pressure, volume, amount of substance and temperature through $PV = nRT$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01+synth_en_mixed_20260915_000:s02:q",
+   "kind": "multi_hop",
+   "topic": "gas_laws+supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f0+synth_en_mixed_20260915_000:s02:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT. An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "What is the equation for the ideal gas law that connects pressure, volume, amount of substance, and temperature, and mathematically, what is an upper bound of a set A?",
+   "answer": "The equation for the ideal gas law is $PV = nRT$. An upper bound of a set $A$ is a number greater than or equal to every element of $A$, which can be expressed mathematically as $x \\le M$ for all $x \\in A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02+synth_en_mixed_20260915_000:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f0+synth_en_mixed_20260915_000:s03:f0",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A. In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "How is an upper bound of a set defined, and why are the rational numbers considered incomplete in terms of Cauchy sequences?",
+   "answer": "Based on the text provided:\n\n**Definition of an Upper Bound:**\nAn upper bound of a set $A$ is defined as a number greater than or equal to every element of $A$. Mathematically, a real number $M$ serves as an upper bound of the set $A$ precisely when the inequality $x \\le M$ holds for all members of the set ($x \\in A$).\n\n**Incompleteness of Rational Numbers regarding Cauchy Sequences:**\nThe rational numbers are considered incomplete because there exist Cauchy sequences within $\\mathbb{Q}$ that do not converge in $\\mathbb{Q}$. The text illustrates this with the sequence of truncated decimal approximations to $\\sqrt{2}$. While each term in this sequence is rational and the terms cluster together (satisfying the condition that for any $\\varepsilon > 0$, there exists an index $N$ such that $|x_m - x_n| < \\varepsilon$ for $m, n > N$), the values approach $\\sqrt{2}$. Since $\\sqrt{2}$ is not a rational number, the sequence cannot converge to any rational number.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s00:f0",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    1
+   ],
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "A sequence $(a_n)$ is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart. Formally, this means that for every $\\varepsilon > 0$, there exists an index $N$ such that for all integers $m, n > N$, the terms satisfy:\n\n$$\n|a_m - a_n| < \\varepsilon\n$$",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    4
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s00:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s00:f1",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    1
+   ],
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "No, not all Cauchy sequences of rational numbers converge within the rationals. An example is the sequence of truncated decimal expansions of the square root of 2 (beginning with $a_1 = 1.4$, $a_2 = 1.41$, and $a_3 = 1.414$), which is a Cauchy sequence in $\\mathbb{Q}$ but fails to converge in $\\mathbb{Q}$ because the square root of 2 is not a rational number.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s01:f0",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    2
+   ],
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "Based on the text provided, in $\\mathbb{R}$, every Cauchy sequence converges. This convergence of all Cauchy sequences is equivalent to the completeness of $\\mathbb{R}$.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    4
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s01:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s01:f1",
+   "fact": "Every convergent sequence in R is Cauchy.",
+   "pages": [
+    2
+   ],
+   "question": "Are all real sequences that converge Cauchy?",
+   "answer": "Yes. According to the text, \"Every convergent sequence in $\\mathbb{R}$ is Cauchy.\"",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s02:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s02:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    3
+   ],
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "No, not all Cauchy sequences of rational numbers converge within the rationals. An example is the decimal approximations of the square root of $2$.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s02:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s02:f1",
+   "fact": "Every convergent sequence in R is Cauchy.",
+   "pages": [
+    3
+   ],
+   "question": "Are all real sequences that converge Cauchy?",
+   "answer": "Yes. According to the text, \"Every convergent sequence in $\\mathbb{R}$ is Cauchy.\"",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s03:f0",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    4
+   ],
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "In $\\mathbb{R}$, every Cauchy sequence converges. This behavior is fundamentally intertwined with the foundational structure of the real continuum, and specifically, the statement that every Cauchy sequence converges in $\\mathbb{R}$ is equivalent to the completeness of $\\mathbb{R}$.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s03:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s03:f1",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    4
+   ],
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    1
+   ],
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "No, not all Cauchy sequences of rational numbers converge within the rationals. An example is the decimal approximations of the square root of 2.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f1",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    1
+   ],
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart. In symbols, a sequence $(x_n)$ is Cauchy when, for every $\\epsilon > 0$, there exists an integer $N$ such that any two terms $x_n$ and $x_m$ satisfy $|x_n - x_m| < \\epsilon$ whenever $n, m > N$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    2
+   ],
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f1",
+   "fact": "The variance is the expectation of the squared deviation from the mean.",
+   "pages": [
+    2
+   ],
+   "question": "How is variance defined in terms of expected value?",
+   "answer": "Variance is defined as the expectation of the squared deviation from the mean.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f0",
+   "fact": "The completeness axiom states that every non-empty set bounded above has a supremum in R.",
+   "pages": [
+    3
+   ],
+   "question": "What does the completeness axiom assert about any non-empty subset of the real numbers that has an upper bound?",
+   "answer": "The completeness axiom asserts that every non-empty set bounded above has a supremum in $\\mathbb{R}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f1",
+   "fact": "The supremum of A is the least of the upper bounds of A.",
+   "pages": [
+    3
+   ],
+   "question": "What is the supremum of A?",
+   "answer": "The supremum of $A$ is the least of the upper bounds of $A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f2:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f2",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    3
+   ],
+   "question": "What is the definition of an upper bound of a set?",
+   "answer": "An upper bound of a set $A$ is a number greater than or equal to every element of $A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f0:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s03:f0",
+   "fact": "The sample mean is an unbiased estimator of the population mean.",
+   "pages": [
+    4
+   ],
+   "question": "Which estimator of the population mean has no bias when calculated from a sample?",
+   "answer": "The sample mean",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f1:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s03:f1",
+   "fact": "Consistency means the estimator converges in probability to the parameter as n grows.",
+   "pages": [
+    4
+   ],
+   "question": "What does consistency mean for an estimator as the sample size n increases?",
+   "answer": "Consistency means the estimator converges in probability to the parameter as n grows.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00+synth_en_mixed_20260915_002:s01:q",
+   "kind": "multi_hop",
+   "topic": "cauchy_sequences+expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f0+synth_en_mixed_20260915_002:s01:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2. The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "How is the expectation of a discrete random variable calculated, and what is an example of a Cauchy sequence of rational numbers that does not converge within the rationals?",
+   "answer": "Based on the text provided:\n\nThe expectation of a discrete random variable is calculated as **the sum of its values weighted by their probabilities**.\n\nAn example of a Cauchy sequence of rational numbers that does not converge within the rationals is **the decimal approximations of the square root of 2** (specifically, the sequence of truncated decimal values).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01+synth_en_mixed_20260915_002:s02:q",
+   "kind": "multi_hop",
+   "topic": "expectation+supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f0+synth_en_mixed_20260915_002:s02:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities. The completeness axiom states that every non-empty set bounded above has a supremum in R.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "How is the expectation of a discrete random variable defined, and what does the completeness axiom state about non-empty sets bounded above in $\\mathbb{R}$?",
+   "answer": "The expectation of a discrete random variable is defined as the sum of its values weighted by their probabilities. The completeness axiom states that every non-empty set bounded above has a supremum in $\\mathbb{R}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02+synth_en_mixed_20260915_002:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f0+synth_en_mixed_20260915_002:s03:f0",
+   "fact": "The completeness axiom states that every non-empty set bounded above has a supremum in R. The sample mean is an unbiased estimator of the population mean.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "According to the study document, what condition does the completeness axiom place on a non-empty set of real numbers, and what property makes the sample mean an estimator of the population mean?",
+   "answer": "According to the text, the completeness axiom states that every non-empty set bounded above has a supremum in $\\mathbb{R}$. The property that makes the sample mean an estimator of the population mean is that its expected value equals the true population parameter ($\\mu$), which means it is an unbiased estimator.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s00:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "The ideal gas law relates pressure, volume, amount of substance and temperature through $PV = nRT$.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    4
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s00:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s00:f1",
+   "fact": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "pages": [
+    1
+   ],
+   "question": "Under what conditions do real gases fail to follow ideal behaviour?",
+   "answer": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s00:f2:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s00:f2",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    1
+   ],
+   "question": "What scale and unit must be used for temperature in the ideal gas equation?",
+   "answer": "The temperature in the ideal gas equation must be absolute, in kelvin.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    4
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s01:f0",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    2
+   ],
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s02:f0",
+   "fact": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "pages": [
+    3
+   ],
+   "question": "Under what conditions do real gases fail to follow ideal behaviour?",
+   "answer": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s02:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s02:f1",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    3
+   ],
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s03:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s03:f0",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    4
+   ],
+   "question": "What scale and unit must be used for temperature in the ideal gas equation?",
+   "answer": "The temperature in the ideal gas equation must be absolute, in kelvin.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s03:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s03:f1",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    4
+   ],
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "PV = nRT",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s00:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "$PV = nRT$",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s00:f1",
+   "fact": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "pages": [
+    1
+   ],
+   "question": "Under what conditions do real gases fail to follow ideal behaviour?",
+   "answer": "Real gases fail to follow ideal behaviour at high pressure and low temperature.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_004:s01:f0",
+   "fact": "Every convergent sequence in R is Cauchy.",
+   "pages": [
+    2
+   ],
+   "question": "Are all real sequences that converge Cauchy?",
+   "answer": "Yes. According to the text, \"Every convergent sequence in $\\mathbb{R}$ is Cauchy.\"",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_004:s01:f1",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    2
+   ],
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "Based on the text provided, in $\\mathbb{R}$ every Cauchy sequence converges. This fact is equivalent to the completeness of $\\mathbb{R}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s02:f0",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    3
+   ],
+   "question": "What scale and unit must be used for temperature in the ideal gas equation?",
+   "answer": "The temperature must be absolute, in kelvin.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s02:f1",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    3
+   ],
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f0",
+   "fact": "The variance is the expectation of the squared deviation from the mean.",
+   "pages": [
+    4
+   ],
+   "question": "How is variance defined in terms of expected value?",
+   "answer": "Variance is defined as the expectation of the squared deviation from the mean.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f1",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    4
+   ],
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "The expectation of a discrete random variable is determined as the sum of its values weighted by their probabilities.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f2:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f2",
+   "fact": "Independent variables have zero covariance, but zero covariance does not imply independence.",
+   "pages": [
+    4
+   ],
+   "question": "What is the relationship between independent variables and zero covariance?",
+   "answer": "Independent variables have zero covariance, but zero covariance does not imply independence.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00+synth_en_mixed_20260915_004:s01:q",
+   "kind": "multi_hop",
+   "topic": "gas_laws+cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_004:s00:f0+synth_en_mixed_20260915_004:s01:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT. Every convergent sequence in R is Cauchy.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "What formula describes the relationship between pressure, volume, temperature, and amount of substance according to the ideal gas law, and what property regarding Cauchy sequences is shared by every convergent sequence of real numbers?",
+   "answer": "According to the text, the ideal gas law relates pressure, volume, amount of substance and temperature through $PV = nRT$. Additionally, every convergent sequence in $\\mathbb{R}$ is Cauchy.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01+synth_en_mixed_20260915_004:s02:q",
+   "kind": "multi_hop",
+   "topic": "cauchy_sequences+gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s01:f0+synth_en_mixed_20260915_004:s02:f0",
+   "fact": "Every convergent sequence in R is Cauchy. The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "What property does every convergent sequence of real numbers have, and what scale must temperature be measured in when using the ideal gas equation?",
+   "answer": "Every convergent sequence of real numbers is Cauchy, and the temperature in the ideal gas equation must be measured on an absolute scale, in kelvin.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02+synth_en_mixed_20260915_004:s03:q",
+   "kind": "multi_hop",
+   "topic": "gas_laws+expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s02:f0+synth_en_mixed_20260915_004:s03:f0",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin. The variance is the expectation of the squared deviation from the mean.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "What unit and scale of temperature must be used in the ideal gas equation, and how is variance defined in terms of expectation?",
+   "answer": "Based on the text provided:\n\n1.  **Temperature Unit and Scale:** The temperature in the ideal gas equation must be **absolute** and measured in **kelvin**.\n2.  **Variance Definition:** Variance is defined as the **expectation of the squared deviation from the mean**.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  }
+ ]
+}

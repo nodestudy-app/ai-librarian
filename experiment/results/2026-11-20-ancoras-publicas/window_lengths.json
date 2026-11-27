@@ -1,0 +1,37 @@
+{
+ "question": "noul_same_en",
+ "max_len": 1024,
+ "header_tokens": 50,
+ "anchors": {
+  "wiki50": {
+   "documents": 50,
+   "windows": 2726,
+   "room_tokens": 973,
+   "overflow": 0,
+   "right_side_lost": 0,
+   "overflow_rate": 0.0,
+   "median_tokens": 111.0,
+   "p90_tokens": 162
+  },
+  "choi": {
+   "documents": 40,
+   "windows": 3032,
+   "room_tokens": 973,
+   "overflow": 0,
+   "right_side_lost": 0,
+   "overflow_rate": 0.0,
+   "median_tokens": 116.0,
+   "p90_tokens": 168
+  },
+  "qasper": {
+   "documents": 40,
+   "windows": 1728,
+   "room_tokens": 973,
+   "overflow": 13,
+   "right_side_lost": 0,
+   "overflow_rate": 0.0075,
+   "median_tokens": 380.5,
+   "p90_tokens": 659
+  }
+ }
+}

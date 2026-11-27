@@ -1,0 +1,117 @@
+{
+ "segmenter": "s0",
+ "reference": "headings of wiki50",
+ "anchor": "wiki50",
+ "window_unit": "sentence",
+ "heading_level": 2,
+ "reading": {
+  "max_level": 2,
+  "drop_preface": true,
+  "drop_special_lines": true
+ },
+ "n_docs": 50,
+ "n_candidate_boundaries": 2726,
+ "threshold": 0.8302,
+ "temperature": 1.5837,
+ "pk": 0.3166,
+ "pk_pooled": 0.303,
+ "window_diff": 0.3197,
+ "precision": 0.3333,
+ "recall": 0.0157,
+ "f1": 0.0301,
+ "true_boundaries": 127,
+ "predicted_boundaries": 6,
+ "auroc": 0.7262,
+ "calibration": {
+  "ece": 0.2475,
+  "ece_uncalibrated": 0.1742,
+  "nll": 0.393,
+  "nll_uncalibrated": 0.3265,
+  "brier": 0.1141
+ },
+ "by_density": {},
+ "never_split": {
+  "pk": 0.3163,
+  "pk_pooled": 0.3038,
+  "window_diff": 0.3163,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "true_boundaries": 127,
+  "predicted_boundaries": 0
+ },
+ "random_floor": {
+  "pk": 0.4419,
+  "window_diff": 0.4593,
+  "precision": 0.0502,
+  "recall": 0.0504,
+  "f1": 0.0502,
+  "pk_pooled": 0.5074,
+  "boundary_rate": 0.0466,
+  "draws": 10,
+  "seed": 20260915
+ },
+ "corpus": "wiki50",
+ "sample": {
+  "split": null,
+  "articles_available": 50,
+  "articles_scored": 50,
+  "seed": null,
+  "release": {
+   "source": "wiki_test_50.tar.bz2 (same folder)",
+   "source_sha256": "9a39de23dc3dfa5522819d485c82cb4454483543616c938da480d8de42ce8a2c",
+   "rule": "all 50 articles, `data/<id>` unpacked as `wiki_50/<id>`",
+   "articles_in_release": {
+    "all": 50
+   },
+   "articles_kept": {
+    "all": 50
+   }
+  }
+ },
+ "manifest": {
+  "signal": "s0",
+  "backbone": "typesafe:jev-latest",
+  "revision": "jev-1.14.0",
+  "question": "noul_same_en",
+  "window_size": 2,
+  "seed": 20260915,
+  "data": {
+   "dev": {
+    "source": "oracle labels",
+    "corpus": "dev",
+    "seed": 202,
+    "n": 40,
+    "writer": "template-1",
+    "language": "pt",
+    "density": "mixed",
+    "pages": 4
+   },
+   "dev_windows": 509,
+   "dev_boundaries": 60
+  },
+  "hyper": {
+   "scorer": "Jev zero-shot (closed reference); no training, only the temperature and the threshold are fitted",
+   "requested_model": "jev-latest",
+   "served_by": [
+    "jev-1.14.0"
+   ]
+  },
+  "compute": {
+   "device": "api",
+   "wall_seconds": 12.2
+  },
+  "threshold": 0.8302,
+  "temperature": 1.5837,
+  "calibration": {
+   "dev_ece_uncalibrated": 0.2782,
+   "dev_ece": 0.3092,
+   "dev_nll_uncalibrated": 0.567,
+   "dev_nll": 0.5313,
+   "dev_auroc": 0.952
+  },
+  "trained_weights": null,
+  "created": "2026-11-20"
+ },
+ "scores_omitted": "the provider's terms restrict redistributing its output; the aggregates and the paired comparisons are kept"
+}

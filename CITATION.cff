@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the synthetic corpus, please cite the report below."
+type: software
+title: "AI-Librarian: what training signal a small model needs to segment text by topic for RAG"
+authors:
+  - family-names: Carvalho
+    given-names: Henrique Borges
+  - family-names: Farias
+    given-names: Kauan Kevem S
+repository-code: "https://github.com/nodestudy-app/ai-librarian"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-11-27
+preferred-citation:
+  type: report
+  title: "AI-Librarian: que sinal de treino um modelo pequeno precisa para segmentar texto por tópico em RAG. Relatório da fase 1"
+  authors:
+    - family-names: Carvalho
+      given-names: Henrique Borges
+    - family-names: Farias
+      given-names: Kauan Kevem S
+  institution:
+    name: "Fundação Getulio Vargas (FGV)"
+  year: 2026
+  month: 11

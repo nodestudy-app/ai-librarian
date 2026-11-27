@@ -1,0 +1,252 @@
+{
+ "corpus": "runs/llm-test/en",
+ "mode": "other-topic",
+ "filter_model": "chat:qwen3.8-flash@none",
+ "questions": 26,
+ "accepted_on_another_page": 0,
+ "rate": 0.0,
+ "verdicts": {
+  "INSUFFICIENT": 26
+ },
+ "usage": {
+  "calls": 26,
+  "completion_tokens": 78,
+  "prompt_tokens": 8694
+ },
+ "items": [
+  {
+   "id": "synth_en_mixed_20260915_000:s00:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_000#2",
+   "wrong_topic": "gas_laws",
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f0:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f0:q",
+   "topic": "supremum",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "What is the definition of an upper bound of a set?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f1:q",
+   "topic": "supremum",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "What is the supremum of A?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f2:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_000#1",
+   "wrong_topic": "expectation",
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_002#2",
+   "wrong_topic": "expectation",
+   "question": "Do all Cauchy sequences of rational numbers converge within the rationals, and what is an example?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_002#2",
+   "wrong_topic": "expectation",
+   "question": "What condition must a sequence satisfy in order to be considered Cauchy?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f1:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "How is variance defined in terms of expected value?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f0:q",
+   "topic": "supremum",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What does the completeness axiom assert about any non-empty subset of the real numbers that has an upper bound?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f1:q",
+   "topic": "supremum",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What is the supremum of A?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f2:q",
+   "topic": "supremum",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What is the definition of an upper bound of a set?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f0:q",
+   "topic": "estimators",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Which estimator of the population mean has no bias when calculated from a sample?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f1:q",
+   "topic": "estimators",
+   "wrong_page": "synth_en_mixed_20260915_002#1",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What does consistency mean for an estimator as the sample size n increases?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f0:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What equation connects pressure, volume, temperature, and the amount of substance in the ideal gas law?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "Under what conditions do real gases fail to follow ideal behaviour?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f0:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "Are all real sequences that converge Cauchy?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f1:q",
+   "topic": "cauchy_sequences",
+   "wrong_page": "synth_en_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "What can be said about the convergence of Cauchy sequences in R, and how does this relate to the completeness of R?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f0:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "What scale and unit must be used for temperature in the ideal gas equation?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f1:q",
+   "topic": "gas_laws",
+   "wrong_page": "synth_en_mixed_20260915_004#2",
+   "wrong_topic": "cauchy_sequences",
+   "question": "How is the partial pressure of an individual gas within a mixture defined in terms of its volume and temperature?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f0:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "How is variance defined in terms of expected value?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f1:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "How is the expectation of a discrete random variable determined from its values and their probabilities?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f2:q",
+   "topic": "expectation",
+   "wrong_page": "synth_en_mixed_20260915_004#1",
+   "wrong_topic": "gas_laws",
+   "question": "What is the relationship between independent variables and zero covariance?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT"
+  }
+ ]
+}

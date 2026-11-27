@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-librarian-research"
+version = "0.1.0"
+description = "AI-Librarian: synthetic corpus, oracle segmentation, a production-grade RAG retrieval pipeline, retrieval and segmentation metrics, and bootstrap analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Henrique Borges Carvalho"}, {name = "Kauan Kevem S Farias"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+# open-weight embedders and cross-encoders for the pipeline arms; the hosted providers need nothing
+open = ["sentence-transformers>=3"]
+# the satellite: fitting and scoring the laya-multilingual checkpoint. The rest of the
+# package stays standard-library only.
+satellite = ["torch>=2.4", "transformers>=5.0", "safetensors", "huggingface_hub"]
+
+[project.scripts]
+ai-librarian = "ai_librarian.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ai_librarian*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -rs"
+
+# What `ruff check` enforces: the errors that change behaviour (pyflakes' unused names and undefined
+# names, syntax errors, ambiguous one-letter names, bugbear's traps). Style is left to the file's own
+# conventions on purpose; B905 (zip without strict) is checked by hand where a length mismatch is a bug.
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["F", "E9", "E741", "B"]
+ignore = ["B905"]

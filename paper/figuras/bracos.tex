@@ -1,0 +1,44 @@
+% Os braços de E1 pelas quatro etapas em que podem diferir; em cinza, o que difere de B.
+% Desenho, sem número de resultado: só os parâmetros que a seção 3.1 já declara.
+\begin{tikzpicture}[
+  font=\fontsize{7}{8.2}\selectfont,   % 7 pt fixo: o \scriptsize do relatório, também nos slides
+  semhifen/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cel/.style={semhifen, draw=gray!55, rounded corners=1.5pt, minimum height=1.05cm, text width=2.35cm, align=center, inner sep=2pt},
+  dif/.style={cel, fill=black!11, draw=black!60},
+  arm/.style={semhifen, text width=2.75cm, align=left, inner sep=1pt},
+  hd/.style={semhifen, font=\fontsize{7}{8.2}\selectfont\bfseries, text width=2.35cm, align=center},
+  seta/.style={-{Stealth[length=3pt]}, gray!80}]
+  \node[hd] at (2.75,0.15) {unidade de recuperação};
+  \node[hd] at (5.55,0.15) {primeiro estágio};
+  \node[hd] at (8.35,0.15) {seleção};
+  \node[hd] at (11.15,0.15) {orçamento de tokens};
+  % B
+  \node[arm] at (0,-0.95) {\textbf{B}: AI-Librarian};
+  \node[cel] (b1) at (2.75,-0.95) {micro-documentos por tópico (oracle ou S0 a S3)};
+  \node[cel] (b2) at (5.55,-0.95) {piso lexical do catálogo, 20 candidatos};
+  \node[cel] (b3) at (8.35,-0.95) {seletor: lexical ou o satélite};
+  \node[cel] (b4) at (11.15,-0.95) {o que B envia};
+  % F
+  \node[arm] at (0,-2.3) {\textbf{F}: controle da unidade\\ B $-$ F: só a unidade};
+  \node[dif] (f1) at (2.75,-2.3) {chunk fixo de 2000 caracteres, 300 de sobreposição};
+  \node[cel] (f2) at (5.55,-2.3) {o mesmo piso lexical};
+  \node[cel] (f3) at (8.35,-2.3) {o mesmo seletor};
+  \node[cel] (f4) at (11.15,-2.3) {o de B};
+  % C
+  \node[arm] at (0,-3.65) {\textbf{C}: controle de orçamento\\ B $-$ C: o sistema inteiro};
+  \node[dif] (c1) at (2.75,-3.65) {chunk fixo};
+  \node[dif] (c2) at (5.55,-3.65) {busca híbrida densa-lexical};
+  \node[dif] (c3) at (8.35,-3.65) {nenhuma: a ordem da busca};
+  \node[cel] (c4) at (11.15,-3.65) {o de B (o maior $k$ que cabe)};
+  % A, A+, D
+  \node[arm] at (0,-5.0) {\textbf{A, A+, D}: o produto\\ B $-$ A+: qualidade tolerada};
+  \node[dif] (a1) at (2.75,-5.0) {chunk fixo (D: uma linha de contexto por trecho)};
+  \node[dif] (a2) at (5.55,-5.0) {busca híbrida (A+: rerank, auto-merge e janela)};
+  \node[dif] (a3) at (8.35,-5.0) {nenhuma: a ordem da busca};
+  \node[dif] (a4) at (11.15,-5.0) {o próprio \texttt{top\_k}};
+  \foreach \r in {b,f,c,a} {
+    \draw[seta] (\r1) -- (\r2);
+    \draw[seta] (\r2) -- (\r3);
+    \draw[seta] (\r3) -- (\r4);
+  }
+\end{tikzpicture}

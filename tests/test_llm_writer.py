@@ -1,0 +1,269 @@
+"""The LLM writer and the consistency filter (decision 0010), with the HTTP call replaced: the page
+keeps a table, a list or an equation whole, a missing structure is asked for once more, the filter
+keeps only questions the source fragment answers, and the corpus command writes the template
+path's files plus `filter_report.json` and replays from its cache without the provider."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from ai_librarian import cli
+from ai_librarian.experiment import TOPIC_BANK, generate_skeleton, render_document
+from ai_librarian.experiment import llm_writer
+from ai_librarian.experiment.llm_writer import (ChatModel, LLMWriter, consistency_filter, filter_report,
+                                                split_units, structure_found)
+from ai_librarian.experiment.skeleton import bank_sha256
+from ai_librarian.retrieval.providers import ProviderError
+
+_BLOCK = {"one markdown table": "| caso | valor |\n|---|---|\n| a | 1 |\n| b | 2 |",
+          "one markdown list": "- primeiro ponto\n- segundo ponto",
+          "a short derivation": "$$\nE[aX + bY] = aE[X] + bE[Y]\n$$"}
+
+
+def _provider(calls: list, *, reject_title: str | None = None, withhold_first: bool = False):
+    """An OpenAI-shaped chat endpoint. The writer gets the facts back one per line, plus the block
+    its structure asked for (only on the second ask when `withhold_first`); a question names its
+    facts; an answer exists only when every fact of the question is in the fragment, and never for a
+    fragment holding `reject_title`'s page; every verdict is ACCEPT."""
+    def fake(url, payload, **_):
+        calls.append(payload)
+        first, last = payload["messages"][0]["content"], payload["messages"][-1]["content"]
+        if first.startswith("You are writing one section"):
+            content = "\n".join(re.findall(r"^\d+\. (.+)$", first, re.M))
+            structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
+            block = next((b for k, b in _BLOCK.items() if structure.startswith(k)), None)
+            if block and (len(payload["messages"]) > 1 or not withhold_first):
+                content += "\n\n" + block
+        elif "Write one question" in last:
+            facts = [re.sub(r'^"[^"]*": ', "", line) for line in last.split("\n\n")[0].splitlines()[1:]]
+            content = "Pergunta: como se explica " + " || ".join(facts) + "?"
+        elif last.startswith("Answer the question using only"):
+            fragment = last.split("<text>\n", 1)[1].split("\n</text>", 1)[0]
+            asked = last.rsplit("Question: ", 1)[1].removeprefix("como se explica ").removesuffix("?").split(" || ")
+            known = all(f in fragment for f in asked) and not (reject_title and f"## {reject_title}\n" in fragment)
+            content = "A resposta está no texto." if known else "INSUFFICIENT"
+        else:
+            content = "ACCEPT"
+        return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 7, "completion_tokens": 3}, "system_fingerprint": "fp_test"}
+    return fake
+
+
+@pytest.fixture
+def chat_calls(monkeypatch):
+    calls: list = []
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", _provider(calls))
+    return calls
+
+
+def test_blocks_stay_whole_headings_are_dropped_and_template_pages_are_unchanged():
+    units, dropped = split_units("## Título\nUma frase. Outra frase.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n"
+                                 "- um\n- dois\n\n$$\nx = 1\n$$\n---\nFim, e.g. aqui.")
+    assert units == ["Uma frase.", "Outra frase.", "| a | b |\n|---|---|\n| 1 | 2 |", "- um", "- dois",
+                     "$$\nx = 1\n$$", "Fim, e.g. aqui."]
+    assert dropped == 2
+    # the structure is a controlled variable: a page holding every kind of block holds none of them
+    assert not any(structure_found(units, s) for s in ("prose", "table", "list", "derivation"))
+    for structure, block in (("table", units[2]), ("list", units[3:5]), ("derivation", units[5])):
+        only = ["Uma frase.", *([block] if isinstance(block, str) else block), "Fim."]
+        assert structure_found(only, structure) and not structure_found(only, "prose")
+    doc = render_document(generate_skeleton(doc_id="t", seed=3, pages=6))
+    assert all(p.text == " ".join(p.sentences) for p in doc.pages)
+
+
+def test_a_missing_structure_is_asked_for_once_more(monkeypatch):
+    calls: list = []
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", _provider(calls, withhold_first=True))
+    sk = generate_skeleton(doc_id="s", seed=11, pages=8)
+    writer = LLMWriter(ChatModel("fake-model"))
+    doc = render_document(sk, writer)
+    for section in sk.sections:
+        got = writer.sections[section.id]
+        assert got["honoured"] and got["asks"] == (1 if section.structure == "prose" else 2)
+    asked = [(p, s) for p, s in zip(doc.pages, sk.sections) if s.structure != "prose"]
+    assert asked, "the seed should ask for some structure"
+    for page, section in asked:
+        block = next(b for k, b in _BLOCK.items() if llm_writer.STRUCTURE_REQUEST[section.structure].startswith(k))
+        assert f"\n\n{block}" in page.text
+    assert all(c["temperature"] == 0 and "seed" not in c for c in calls)
+
+
+def test_the_filter_keeps_only_questions_the_fragment_answers(monkeypatch):
+    sk = generate_skeleton(doc_id="f", seed=4, density="dense", pages=6)
+    rejected = sk.sections[0]
+    calls: list = []
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", _provider(calls, reject_title=rejected.title))
+    chat = ChatModel("fake-model")
+    writer = LLMWriter(chat)
+    doc = render_document(sk, writer)
+    kept, rows = consistency_filter(doc, asker=chat, answerer=chat)
+    pages_of_rejected = {p.number for p, s in zip(doc.pages, sk.sections) if s.topic == rejected.topic}
+    assert kept and all(not set(q.expect_pages) & pages_of_rejected for q in kept)
+    assert all(q.text.startswith("como se explica ") for q in kept)
+    assert {r["verdict"] for r in rows if set(r["pages"]) & pages_of_rejected} == {"INSUFFICIENT"}
+    # the first answer to each question saw its own pages and nothing else of the document
+    answers = iter(c["messages"][0]["content"] for c in calls if c["messages"][0]["content"].startswith("Answer the question"))
+    for row in rows:
+        prompt = next(answers)
+        shown = {p.number for p in doc.pages if f"## {p.title}\n\n{p.text}" in prompt}
+        assert shown >= set(row["pages"]) and len(re.findall(r"^## ", prompt, re.M)) == len(row["pages"])
+        if row["kind"] == "factual" and row["verdict"] in ("ACCEPT", "ANSWERED_ELSEWHERE"):
+            # then one answer from each other page of its topic, one page at a time
+            for p, s in zip(doc.pages, sk.sections):
+                if s.topic == row["topic"] and p.number not in row["pages"]:
+                    other = next(answers)
+                    assert f"## {p.title}\n\n{p.text}" in other and len(re.findall(r"^## ", other, re.M)) == 1
+    report = filter_report(rows, writer=writer, asker=chat, answerer=chat)
+    assert report["by_topic"][rejected.topic]["rejection_rate"] == 1.0
+    assert report["overall"]["accepted"] == len(kept)
+
+
+class _LeakyWriter:
+    """Each section's facts one per unit; the last page also states the first page's first fact."""
+    name = "leaky"
+
+    def __init__(self, skeleton):
+        self.leak, self.last = skeleton.sections[0].facts[0].text, skeleton.sections[-1].id
+
+    def write_section(self, section, language):
+        return [f.text for f in section.facts] + ([self.leak] if section.id == self.last else [])
+
+
+def test_a_question_another_page_of_its_topic_also_answers_is_dropped(chat_calls):
+    sk = generate_skeleton(doc_id="e", seed=2, density="shallow", pages=4)
+    doc = render_document(sk, _LeakyWriter(sk))
+    chat = ChatModel("fake-model")
+    kept, rows = consistency_filter(doc, asker=chat, answerer=chat)
+    for row in (r for r in rows if r["kind"] == "factual"):
+        also = sorted(p.number for p in doc.pages if p.number not in row["pages"] and row["fact"] in p.text)
+        assert row["answered_elsewhere_by"] == also
+        assert row["verdict"] == ("ANSWERED_ELSEWHERE" if also else "ACCEPT")
+    leaked = next(r for r in rows if r["fact_id"] == sk.sections[0].facts[0].id)
+    assert leaked["verdict"] == "ANSWERED_ELSEWHERE" and 4 in leaked["answered_elsewhere_by"]
+    assert leaked["id"] not in {q.id for q in kept}
+
+
+def _files(root: Path) -> dict[str, bytes]:
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def test_llm_corpus_writes_the_template_files_plus_the_report_and_replays_from_its_cache(tmp_path, chat_calls, monkeypatch):
+    args = ["corpus", "--n", "2", "--seed", "5", "--pages", "3"]
+    llm = ["--writer", "llm", "--writer-model", "fake-model", "--cache", str(tmp_path / "c.sqlite3")]
+    assert cli.main(args + ["--out", str(tmp_path / "tpl")]) == 0
+    assert cli.main(args + ["--out", str(tmp_path / "llm")] + llm) == 0
+    tpl, first = _files(tmp_path / "tpl"), _files(tmp_path / "llm")
+    assert set(first) == set(tpl) | {"filter_report.json"}
+    manifest = json.loads(first["manifest.json"])
+    assert manifest["bank_sha256"] == json.loads(tpl["manifest.json"])["bank_sha256"] == bank_sha256(TOPIC_BANK)
+    assert manifest["writer"].startswith("llm:fake-model#") and manifest["llm"]["writer_model"] == "fake-model"
+    assert manifest["llm"]["filter_model"] == "fake-model" and manifest["llm"]["date"]
+    assert manifest["llm"]["system_fingerprints"] == ["fp_test"] and manifest["llm"]["usage"]["writer"]["calls"] == len(chat_calls)
+    assert first["skeletons/synth_pt_mixed_5_000.json"] == tpl["skeletons/synth_pt_mixed_5_000.json"]
+    ids ={json.loads(line)["id"] for line in first["questions.jsonl"].decode().splitlines()}
+    assert ids <= {json.loads(line)["id"] for line in tpl["questions.jsonl"].decode().splitlines()}
+
+    def unreachable(*_a, **_k):
+        raise AssertionError("a replay must not reach the provider")
+    monkeypatch.setattr(llm_writer, "_post_json", unreachable)
+    assert cli.main(args + ["--out", str(tmp_path / "again")] + llm) == 0
+    again = _files(tmp_path / "again")
+    assert {k: v for k, v in again.items() if k != "manifest.json"} == {k: v for k, v in first.items() if k != "manifest.json"}
+
+
+def test_the_review_packet_shows_every_page_beside_its_facts_and_every_question(tmp_path, chat_calls):
+    import importlib.util
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("llm_review_packet", root / "scripts" / "llm_review_packet.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    out = tmp_path / "c"
+    assert cli.main(["corpus", "--out", str(out), "--n", "2", "--pages", "3", "--writer", "llm",
+                     "--writer-model", "fake-model", "--no-cache"]) == 0
+    text = module.packet(out)
+    report = json.loads((out / "filter_report.json").read_text(encoding="utf-8"))
+    assert text.count("\n### Página ") == 2 * 3 and text.count("Fatos declarados:") == 2 * 3
+    assert all(item["question"] in text for item in report["items"])
+
+
+def test_the_llm_writer_needs_a_named_model_and_a_key_from_the_environment(tmp_path, monkeypatch, capsys):
+    base = ["corpus", "--out", str(tmp_path / "x"), "--n", "1", "--pages", "2", "--writer", "llm", "--no-cache"]
+    assert cli.main(base) == 2 and "--writer-model" in capsys.readouterr().err
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert cli.main(base + ["--writer-model", "some-model"]) == 4
+    assert "OPENAI_API_KEY is not set" in capsys.readouterr().err
+
+
+def test_a_truncated_or_empty_answer_fails_instead_of_writing_half_a_page(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", lambda *a, **k: {"choices": [
+        {"message": {"content": "Uma frase cortada no"}, "finish_reason": "length"}]})
+    with pytest.raises(ProviderError, match="token cap"):
+        ChatModel("m").complete([{"role": "user", "content": "x"}], max_tokens=10)
+    monkeypatch.setattr(llm_writer, "_post_json", lambda *a, **k: {"choices": [{"message": {"content": " "}}]})
+    with pytest.raises(ProviderError, match="no text"):
+        ChatModel("m").complete([{"role": "user", "content": "x"}], max_tokens=10)
+
+
+def test_a_thinking_models_effort_is_sent_and_named(chat_calls):
+    chat = ChatModel("thinker", effort="none")
+    chat.complete([{"role": "user", "content": "x"}], max_tokens=10)
+    assert chat_calls[-1]["reasoning_effort"] == "none" and chat.name == "chat:thinker@none"
+    assert LLMWriter(chat).name.startswith("llm:thinker@none#")
+    ChatModel("plain").complete([{"role": "user", "content": "x"}], max_tokens=10)
+    assert "reasoning_effort" not in chat_calls[-1]
+
+
+def test_the_bank_hash_ignores_formatting_and_follows_every_fact():
+    reordered = dict(reversed(list(TOPIC_BANK.items())))
+    assert bank_sha256(reordered) == bank_sha256(TOPIC_BANK)
+    changed = json.loads(json.dumps(TOPIC_BANK))
+    changed["supremum"]["pt"][0] += " "
+    assert bank_sha256(changed) != bank_sha256(TOPIC_BANK)
+
+
+# --- arm B must read the text the corpus run wrote, not a template re-render ------------------------------
+
+def _llm_corpus(tmp_path):
+    out = tmp_path / "llm"
+    assert cli.main(["corpus", "--out", str(out), "--n", "2", "--seed", "5", "--pages", "3", "--writer", "llm",
+                     "--writer-model", "fake-model", "--no-cache"]) == 0
+    return out
+
+
+def test_the_documents_arm_b_indexes_are_the_text_the_llm_run_wrote(tmp_path, chat_calls):
+    from ai_librarian.experiment import TemplateWriter, render_document
+    out = _llm_corpus(tmp_path)
+    docs = cli._corpus_docs(out)
+    assert len(docs) == 2 and all(d.writer.startswith("llm:fake-model#") for d in docs)
+    assert all(d.markdown() == (out / "docs" / d.file).read_text(encoding="utf-8") for d in docs)
+    # not vacuous: re-rendering the same skeletons with the template gives different pages
+    assert any(render_document(d.skeleton, TemplateWriter()).markdown() != d.markdown() for d in docs)
+
+
+def test_a_template_corpus_replays_the_same_bytes_with_or_without_its_units(tmp_path):
+    import shutil
+    out = tmp_path / "tpl"
+    assert cli.main(["corpus", "--out", str(out), "--n", "3", "--seed", "5", "--pages", "3"]) == 0
+    with_units = [d.markdown() for d in cli._corpus_docs(out)]
+    assert with_units == [(out / "docs" / f"{d.skeleton.doc_id}.md").read_text(encoding="utf-8")
+                          for d in cli._corpus_docs(out)]
+    shutil.rmtree(out / "units")                       # a corpus generated before `units/` existed
+    assert [d.markdown() for d in cli._corpus_docs(out)] == with_units
+
+
+def test_an_llm_corpus_without_units_is_refused_instead_of_re_rendered_with_the_template(tmp_path, chat_calls, capsys):
+    import shutil
+    out = _llm_corpus(tmp_path)
+    shutil.rmtree(out / "units")
+    with pytest.raises(ValueError, match="cannot be re-rendered"):
+        cli._corpus_docs(out)
+    assert cli.main(["arm", "--arm", "B", "--corpus", str(out), "--report", str(tmp_path / "b.json")]) == 2
+    assert "generate it again" in capsys.readouterr().err

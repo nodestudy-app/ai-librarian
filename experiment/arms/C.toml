@@ -1,0 +1,17 @@
+id = "C"
+name = "Controle de orçamento"
+path = "pipeline"
+budget_from = "B"
+description = """
+Chunking fixo sem reorganização (a configuração de A), com top_k ajustado por consulta para igualar
+os tokens que B enviou ao gerador (`experiment.budget.match_budget`). Isola a ESTRUTURA da unidade
+de recuperação da mera COMPRESSÃO de contexto: se C empata com B, o ganho de B era só mandar menos.
+"""
+
+[retrieval]
+hybrid = true
+advanced = false
+rerank = false
+contextual = false
+chunk_size = 2000
+chunk_overlap = 300

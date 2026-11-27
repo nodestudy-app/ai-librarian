@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_en_mixed_20260915_000",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915000,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_000:s00",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_000:s00:f0",
+     "topic": "expectation",
+     "text": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities."
+    },
+    {
+     "id": "synth_en_mixed_20260915_000:s00:f1",
+     "topic": "expectation",
+     "text": "Independent variables have zero covariance, but zero covariance does not imply independence."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01",
+   "topic": "gas_laws",
+   "title": "Gas laws",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_000:s01:f0",
+     "topic": "gas_laws",
+     "text": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT."
+    },
+    {
+     "id": "synth_en_mixed_20260915_000:s01:f1",
+     "topic": "gas_laws",
+     "text": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02",
+   "topic": "supremum",
+   "title": "Supremum",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_000:s02:f0",
+     "topic": "supremum",
+     "text": "An upper bound of a set A is a number greater than or equal to every element of A."
+    },
+    {
+     "id": "synth_en_mixed_20260915_000:s02:f1",
+     "topic": "supremum",
+     "text": "The supremum of A is the least of the upper bounds of A."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_000:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2."
+    },
+    {
+     "id": "synth_en_mixed_20260915_000:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "In R every Cauchy sequence converges; this is equivalent to the completeness of R."
+    },
+    {
+     "id": "synth_en_mixed_20260915_000:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

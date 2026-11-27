@@ -1,0 +1,24 @@
+id = "D"
+name = "Contextual embeddings"
+path = "pipeline"
+top_k = 5
+description = """
+Chunking fixo em que cada trecho recebe, na ingestão, uma linha de contexto escrita por um modelo
+que o situa no seu documento (Contextual Retrieval, Anthropic 2024). O contexto entra no embedding
+e no BM25 e nunca é servido. Gasta inteligência offline sem mudar a unidade de recuperação: o
+concorrente que responde se a inteligência offline compra mais quando REESTRUTURA (B) ou quando só
+ANOTA o corte fixo (D).
+O modelo de contexto não tem padrão: é nomeado na execução e gravado no relatório com o hash do
+prompt (`providers.CONTEXT_PROMPT`), e os contextos gerados ficam no cache publicado com o número.
+Medido no instrumento de 26 itens pelo harness do produto em 2026-09-16 (sem rerank): page_mrr
+0,873 em k=5 e 0,769 em k=1 contra 0,853 / 0,846 da base. Um empate dentro de n=26; o corpus
+sintético é onde isto se decide.
+"""
+
+[retrieval]
+hybrid = true
+advanced = false
+rerank = false
+contextual = true
+chunk_size = 2000
+chunk_overlap = 300

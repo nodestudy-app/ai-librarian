@@ -1,0 +1,23 @@
+% Os quatro sinais de treino sob o mesmo satélite, e onde cada um é medido.
+% Desenho, sem número de resultado: só o que a seção 3.2 já declara.
+\begin{tikzpicture}[
+  font=\fontsize{7}{8.2}\selectfont,   % 7 pt fixo: o \scriptsize do relatório, também nos slides
+  semhifen/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={semhifen, draw=gray!60, rounded corners=1.5pt, align=center, inner sep=3pt, text width=#1},
+  box/.default=3.15cm,
+  seta/.style={-{Stealth[length=3pt]}, gray!80}]
+  \node[box] (s0) at (0, 1.8) {\textbf{S0}: nenhum ajuste, o modelo como vem (o piso)};
+  \node[box] (s1) at (0, 0.6) {\textbf{S1}: as fronteiras exatas do esqueleto sintético};
+  \node[box] (s2) at (0,-0.6) {\textbf{S2}: os rótulos de S0 sobre texto sem rótulo (auto-destilação)};
+  \node[box] (s3) at (0,-1.8) {\textbf{S3}: os títulos de seção humanos do Wiki-727K, de 8 a 64 artigos};
+  \node[box=3.5cm, minimum height=2.25cm, fill=black!6, draw=black!60] (m) at (4.65,0.15)
+    {\textbf{laya-multilingual}\\ 322M de parâmetros, pesos abertos\\[3pt] LoRA e uma cabeça de decisão: a mesma pergunta, a mesma cabeça e a mesma perda sob os quatro};
+  \node[box=3.4cm] (e1) at (9.35, 1.35) {\textbf{E1}: o catálogo de micro-documentos do braço B};
+  \node[box=3.4cm] (e2) at (9.35, 0.05) {\textbf{E2}: as fronteiras do oracle em 40 documentos sintéticos};
+  \node[box=3.4cm] (e3) at (9.35,-1.25) {\textbf{E3}: texto escrito por pessoas: WIKI-50, Choi e QASPER};
+  \node[box=3.5cm, dashed] (jev) at (4.65,-2.05) {\textbf{Jev} zero-shot: referência fechada, só em texto público, nunca professor};
+  \foreach \s in {s0,s1,s2,s3} \draw[seta] (\s.east) -- (m.west);
+  \foreach \e in {e1,e2,e3} \draw[seta] (m.east) -- (\e.west);
+  \draw[seta, dashed] (jev.east) to[out=0, in=180] ([yshift=-5pt]e3.west);
+  \draw[seta, dashed] (jev.east) to[out=0, in=180] ([yshift=-5pt]e2.west);
+\end{tikzpicture}

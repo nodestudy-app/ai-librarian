@@ -1,0 +1,116 @@
+{
+ "segmenter": "s0",
+ "reference": "oracle (skeleton)",
+ "window_unit": "sentence",
+ "heading_level": null,
+ "reading": null,
+ "n_docs": 40,
+ "n_candidate_boundaries": 507,
+ "threshold": 0.8302,
+ "temperature": 1.5837,
+ "pk": 0.1084,
+ "pk_pooled": 0.1473,
+ "window_diff": 0.1575,
+ "precision": 0.6377,
+ "recall": 0.7333,
+ "f1": 0.6822,
+ "true_boundaries": 60,
+ "predicted_boundaries": 69,
+ "auroc": 0.9584,
+ "calibration": {
+  "ece": 0.3278,
+  "ece_uncalibrated": 0.2991,
+  "nll": 0.5568,
+  "nll_uncalibrated": 0.6034,
+  "brier": 0.1848
+ },
+ "by_density": {
+  "dense": {
+   "pk": 0.2168,
+   "pk_pooled": 0.2135,
+   "window_diff": 0.315,
+   "precision": 0.6377,
+   "recall": 0.7333,
+   "f1": 0.6822,
+   "true_boundaries": 60,
+   "predicted_boundaries": 69
+  },
+  "shallow": {
+   "pk": 0.0,
+   "pk_pooled": 0.0,
+   "window_diff": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "true_boundaries": 0,
+   "predicted_boundaries": 0
+  }
+ },
+ "never_split": {
+  "pk": 0.228,
+  "pk_pooled": 0.3101,
+  "window_diff": 0.228,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "true_boundaries": 60,
+  "predicted_boundaries": 0
+ },
+ "random_floor": {
+  "pk": 0.5263,
+  "window_diff": 0.5293,
+  "precision": 0.1038,
+  "recall": 0.1067,
+  "f1": 0.105,
+  "pk_pooled": 0.5091,
+  "boundary_rate": 0.1183,
+  "draws": 10,
+  "seed": 20260915
+ },
+ "corpus": "c1",
+ "manifest": {
+  "signal": "s0",
+  "backbone": "typesafe:jev-latest",
+  "revision": "jev-1.14.0",
+  "question": "noul_same_en",
+  "window_size": 2,
+  "seed": 20260915,
+  "data": {
+   "dev": {
+    "source": "oracle labels",
+    "corpus": "dev",
+    "seed": 202,
+    "n": 40,
+    "writer": "template-1",
+    "language": "pt",
+    "density": "mixed",
+    "pages": 4
+   },
+   "dev_windows": 509,
+   "dev_boundaries": 60
+  },
+  "hyper": {
+   "scorer": "Jev zero-shot (closed reference); no training, only the temperature and the threshold are fitted",
+   "requested_model": "jev-latest",
+   "served_by": [
+    "jev-1.14.0"
+   ]
+  },
+  "compute": {
+   "device": "api",
+   "wall_seconds": 12.2
+  },
+  "threshold": 0.8302,
+  "temperature": 1.5837,
+  "calibration": {
+   "dev_ece_uncalibrated": 0.2782,
+   "dev_ece": 0.3092,
+   "dev_nll_uncalibrated": 0.567,
+   "dev_nll": 0.5313,
+   "dev_auroc": 0.952
+  },
+  "trained_weights": null,
+  "created": "2026-11-20"
+ },
+ "scores_omitted": "the provider's terms restrict redistributing its output; the aggregates and the paired comparisons are kept"
+}

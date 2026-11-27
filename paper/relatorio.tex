@@ -1,0 +1,627 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+% neurips_2026.sty ja carrega natbib e define a fonte (Times).
+% NAO carregar lmodern/times/mathptmx aqui: sobrescreveria a fonte do template.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}   % hifenizacao em portugues
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}            % as figuras de metodo (figuras/) e a curva de S3 (tabelas/e3_curva_figura.tex)
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage{hyperref}        % hyperref sempre por ultimo
+\hypersetup{hidelinks}
+
+% O neurips_2026.sty fixa o titulo do resumo em ingles ("Abstract"); o texto esta em portugues.
+\renewenvironment{abstract}%
+{%
+  \vskip 0.075in%
+  \centerline%
+  {\large\bf Resumo}%
+  \vspace{0.5ex}%
+  \begin{quote}%
+}
+{%
+  \par%
+  \end{quote}%
+  \vskip 1ex%
+}
+
+\title{AI-Librarian: que sinal de treino um modelo pequeno precisa para segmentar texto por tópico em RAG\\[0.4em]
+  {\large\mdseries Relatório da fase 1: o instrumento, a primeira medição com modelos e o que ela ainda não mostra}}
+
+\author{%
+  Henrique Borges Carvalho \\
+  Fundação Getulio Vargas \\
+  \And
+  Kauan Kevem S Farias \\
+  Fundação Getulio Vargas \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Sistemas de geração aumentada por recuperação (RAG) cortam cada documento em trechos de tamanho fixo antes de
+  saber o que alguém vai perguntar. Investigamos se um modelo pequeno (o \texttt{laya-multilingual}, 322M de
+  parâmetros, pesos abertos), que decide por sentença se um tópico novo começa, produz uma unidade de recuperação
+  melhor, e que sinal de treino ele precisa para isso: a segmentação exata de um esqueleto sintético (S1), um
+  professor (S2) ou os títulos de seção escritos por humanos (S3). Este relatório entrega o instrumento inteiro e a
+  primeira medição com modelos reais, num corpus sintético de 40 documentos: um caminho de recuperação preso por
+  teste às saídas do produto, métricas que separam a página do trecho que a contém, e comparações pareadas por
+  bootstrap com a semente fixada, sobre documentos. Os resultados são pequenos e dizem pouco sobre texto humano. A
+  recuperação é lida pelo fato que o trecho carrega, não pela página de onde a pergunta saiu (decisão 0016). Com o piso lexical
+  como seletor, a unidade por tópico põe o fato antes da página a igual orçamento ($+0{,}18$ em \texttt{fact\_rr}) e depois do
+  chunk fixo com busca híbrida ($-0{,}17$); com o satélite sem ajuste como seletor ela passa a superar os dois ($+0{,}13$ e
+  $+0{,}10$, e o mesmo sentido nos outros dois corpora), e é a seleção que move mais o número ($+0{,}27$). Medida só pela entrega do fato,
+  sem a posição, a unidade empata com o chunk fixo ou o supera em 14 de 15 comparações.
+  S1 satura (AUROC 0,9999) e S2 auto-destilado ordena melhor as fronteiras sem segmentar melhor. Em três conjuntos
+  públicos escritos por pessoas, o satélite aberto fica perto do acaso (AUROC de 0,48 a 0,66): S3 treinado em 8 ou
+  16 artigos da Wikipédia não supera S1 e perde no Choi, e com 64 supera S1 de modo detectável nos três ($+0{,}03$ a
+  $+0{,}08$); o Jev, um modelo fechado sem
+  ajuste, chega a 0,64 a 0,93. Não medimos factualidade nem o corpus por modelo de linguagem, e o relatório diz por quê.
+\end{abstract}
+
+\section{Introdução}
+\label{sec:intro}
+
+Um tutor sobre material de estudante recupera trechos antes de responder, e a unidade de recuperação costuma ser uma
+decisão de engenharia: cortes de tamanho fixo com sobreposição. As correções conhecidas (busca híbrida
+densa-lexical, janela de sentença, auto-merge e rerank por cross-encoder) agem em tempo de busca e não mudam essa
+unidade. Perguntamos duas coisas. A de sistema é quanto da qualidade de um RAG se preserva, a igual orçamento de
+tokens entregues ao gerador, quando a unidade é produzida \emph{offline} por um modelo pequeno que fatia o corpus em
+micro-documentos por tópico (Figura~\ref{fig:bracos}). A de aprendizado, a que a pesquisa investiga, é \emph{que sinal de treino} esse modelo
+precisa para decidir a fronteira de um tópico, e se o que aprende em texto sintético, onde o rótulo é exato e
+gratuito, viaja para texto sem marcação estrutural.
+
+O trabalho foi planejado em fases, e este relatório cobre a primeira. O que entregamos é o instrumento e uma
+primeira medição, e é preciso ser direto sobre o que ela vale: o corpus é sintético e de 40 documentos, as páginas
+têm em média 243 caracteres, e a pergunta de aprendizado, que só se responde em texto que o treino não viu, não foi
+respondida. A contribuição desta fase é ter o aparato em que essa resposta será medida, e ter descoberto, antes de
+gastar com ela, quatro coisas sobre o próprio instrumento: que o corte fixo do produto nunca corta neste corpus, que o
+rótulo exato de S1 é aprendível demais, que a métrica de página do produto trata mal um trecho de várias páginas e
+que nenhuma métrica de página serve a um corpus em que o mesmo fato aparece em vários documentos. A última veio de
+uma auditoria do código que produz os números, que trocou a métrica principal e refez toda a recuperação deste
+relatório (decisão 0016). As seções seguintes mostram como.
+
+\section{Trabalhos relacionados}
+\label{sec:related}
+
+A motivação vem de \citet{liu2024lost}, que mostram geradores degradando quando o fato relevante fica no meio de um
+contexto longo. Outras frentes atacam o problema por outro lado: resumos recursivos \citep{sarthi2024raptor},
+compressão de prompt \citep{jiang2023llmlingua} e um modelo menor a serviço do gerador \citep{wang2024speculative}.
+A recuperação densa vem de \citet{karpukhin2020dpr}, e \citet{es2024ragas} automatizam a medição de factualidade.
+
+O vizinho mais próximo é o CrossFormer \citep{ni2025crossformer}, que usa um segmentador aprendido como divisor de
+trechos de RAG e o compara com divisores por regra, com um número fixo de trechos recuperados. Segmentar por tópico
+para recuperar já tem, portanto, antecedente, e não é a alegação deste trabalho. Esse desenho fixa o número de
+trechos e não os tokens entregues, usa só recuperação densa e um único sinal de treino. A segmentação como
+aprendizado supervisionado vem de \citet{koshorek2018segmentation}, que usam os títulos de seção da Wikipédia como
+rótulo de fronteira em 727 mil documentos e avaliam com $P_k$; é a referência do nosso sinal S3. A destilação de
+um professor \citep{hinton2015distilling} sustenta S2, e o Choi \citep{choi2000segmentation} é o piso histórico das
+âncoras de segmentação.
+
+O satélite é o \texttt{laya-multilingual} \citep{laya2026}, um modelo aberto que responde a perguntas tipadas
+(aqui, sim ou não com probabilidade) numa única passada, construído sobre o mmBERT \citep{marone2025mmbert}. A referência
+fechada é o Jev \citep{jev2026}, do mesmo tipo e com a mesma interface, que só se acessa por API.
+
+\section{Método}
+\label{sec:method}
+
+\subsection{Os braços}
+
+Comparamos seis sistemas com o mesmo gerador em vista (Figura~\ref{fig:bracos}). O braço \textbf{A} é o que o produto serve (chunking fixo de
+2000 caracteres com 300 de sobreposição e busca híbrida densa-lexical), \textbf{A+} liga o pós-processamento e o
+rerank (auto-merge, janela de sentença e cross-encoder) e \textbf{D} anota cada trecho com uma linha de contexto na
+ingestão. O braço \textbf{B}, o AI-Librarian, fatia o corpus em micro-documentos por tópico e guarda um catálogo;
+na consulta, o piso lexical do catálogo traz candidatos e um \emph{seletor} escolhe quais entram. O braço
+\textbf{C} é o controle de orçamento: chunking fixo com tantos trechos quanto cabem nos tokens que B enviou. O
+braço \textbf{F} é o controle da unidade, e foi criado durante o trabalho: chunking fixo sob a mesma primeira
+etapa, o mesmo seletor e o mesmo orçamento de B. Só B contra F difere na unidade de recuperação; B contra C
+compara sistemas inteiros. C e F nunca excedem o orçamento de B por regra (o maior $k$ cujos trechos cabem), e
+enviam de 3\% a 15\% menos tokens que ele nas execuções deste relatório: de 3\% a 9\% sob o oracle e S1, de 4\% a 6\% com o seletor do
+satélite e de 10\% a 15\% sob S0 e S2, cujos micro-documentos são menores.
+
+\begin{figure}[t]
+  \centering
+  \input{figuras/bracos}
+  \caption{Os braços de E1 pelas quatro etapas em que podem diferir. Em cinza, o que difere de B: F troca só a
+  unidade, e por isso B menos F mede a unidade; C troca também o primeiro estágio e a seleção, com o mesmo orçamento,
+  e B menos C compara sistemas inteiros; A, A+ e D são o caminho do produto, cada um com o próprio \texttt{top\_k}.}
+  \label{fig:bracos}
+\end{figure}
+
+\subsection{O satélite e os quatro sinais}
+
+O mesmo modelo, o \texttt{laya-multilingual} na revisão \texttt{55cf4c4e}, fica sob todos os sinais (Figura~\ref{fig:sinais}), com a mesma
+pergunta, a mesma cabeça e a mesma perda, para que a comparação meça o sinal e não o modelo. S0 é o modelo sem
+ajuste (piso); S1 ajusta nas fronteiras exatas do esqueleto sintético; S2 ajusta nos rótulos de um professor
+sobre texto sem rótulo; S3 ajusta nos títulos de seção humanos do Wiki-727K. O ajuste é LoRA mais uma cabeça de
+decisão. A pergunta, a época, a temperatura e o limiar são escolhidos num corpus de desenvolvimento, e tudo o que
+se reporta é medido em outro. Nesta fase rodamos os quatro, S3 numa curva de dados de 8, 16, 32 e 64 artigos do Wiki-727K (uma execução por tamanho,
+os menores contidos nos maiores), e não nos 128 que a decisão 0012 descreve.
+
+\begin{figure}[t]
+  \centering
+  \input{figuras/sinais}
+  \caption{Os quatro sinais de treino sob o mesmo satélite e onde cada medição o lê. S1 e S3 são as duas fontes de
+  rótulo que a pergunta de aprendizado opõe: o esqueleto sintético, exato e gratuito, e os títulos que pessoas
+  escreveram. O Jev, tracejado, só responde sem ajuste e nunca rotula dado de treino.}
+  \label{fig:sinais}
+\end{figure}
+
+O Jev entra só como referência fechada e zero-shot: responde à mesma pergunta de S0 sobre as mesmas janelas, e só a
+temperatura e o limiar são ajustados no corpus de desenvolvimento, como em todo sinal. Duas regras valem para ele, e o
+código as impõe (decisão 0014). Só texto sintético e público lhe chega, nenhum de estudante. E ele nunca é professor: o
+acordo do fornecedor proíbe usar o serviço ou sua saída para treinar um modelo que o imite, de modo que S2 não pode ter o
+Jev como professor, e os escores dele por janela não são publicados, só os agregados e as comparações. A versão que
+respondeu (\texttt{jev-1.14.0}) é gravada, porque \texttt{jev-latest} é um alias que se move.
+
+\subsection{O corpus e o oracle}
+
+O corpus é gerado de um esqueleto: uma árvore de seções, cada uma com um tópico e uma lista de fatos declarados a
+priori, de que se derivam o texto e as perguntas. Com o escritor \emph{template}, que não usa modelo de linguagem e
+escreve uma sentença por fato, o corpus sai byte a byte igual para a mesma semente. A segmentação ideal é conhecida por construção, o
+\emph{oracle}, e dá o rótulo de S1 e o teto das fronteiras. Nos documentos densos há uma fronteira onde o tópico
+muda, e nos rasos, de um tópico só, nenhuma: cortar um documento raso é errar.
+
+\subsection{As métricas}
+
+A métrica principal de recuperação é \texttt{fact\_rr}: o inverso da posição do primeiro trecho cujo texto carrega
+a frase de um fato declarado da pergunta, venha do documento que vier (decisão 0016 do registro de decisões do
+repositório). O escritor \emph{template} escreve cada fato como uma frase, palavra por palavra, e tira os fatos de
+um banco comum, de modo que a mesma frase aparece em 2 a 13 outros documentos (mediana 11) e 95 das 227 páginas
+esperadas são idênticas byte a byte a uma página de outro documento. Uma cópia do fato em outro documento responde à
+pergunta do mesmo jeito, e uma métrica de página a conta como erro. Para as perguntas \emph{multi-hop}, que declaram
+dois fatos, \texttt{fact\_set\_rr} é o inverso da posição do trecho que completa os dois, e \texttt{fact\_set\_coverage}
+a fração deles que chega. A comparação é de texto, sem diferença de caixa nem de espaços, e só vale para o escritor
+\emph{template}: um modelo de linguagem parafraseia, e o mesmo teste leria como erro o que é acerto.
+
+As métricas de página continuam gravadas, e \texttt{contained\_rr} vai impressa ao lado. A do produto,
+\texttt{page\_rr}, lê só a primeira página de um trecho, o que serve ao harness do produto, que tem um trecho por
+página, e engana nos braços que enviam trechos de várias páginas (A+ funde irmãos, B envia micro-documentos). Por
+isso acrescentamos \texttt{contained\_rr}, o inverso da posição do primeiro trecho que \emph{contém} uma página
+esperada, lendo todas as suas páginas (decisão 0013). Ela tem o defeito oposto ao de \texttt{page\_rr}: dá crédito a
+qualquer trecho que carregue a página, e sob S0 e S2, que cortam demais, um fragmento da página sem o fato ganhava o
+crédito (12 itens sob S0 e 14 sob S2 nas execuções de 2026-11-20). Como um trecho maior contém mais páginas e carrega
+mais fatos, as duas leituras só comparam braços com os tokens enviados ao lado. Na segmentação reportamos AUROC, F1
+de fronteira, $P_k$ agregado (a soma das janelas erradas sobre a soma das janelas, com o de nunca dividir ao lado) e
+a calibração (ECE), sempre dizendo a unidade da janela, porque um $P_k$ nosso não se compara a um F1 publicado.
+
+\subsection{Estatística}
+
+Toda diferença de recuperação é um bootstrap pareado, com 10 mil reamostragens e semente 20260915, que reamostra documentos:
+cada reamostra sorteia tantos documentos quanto há, com reposição, e faz a média das diferenças de todas as perguntas deles
+(decisão 0016), porque as perguntas de um documento se movem juntas; o intervalo por pergunta fica gravado ao lado. Entre sinais,
+o bootstrap é sobre os 40 documentos, com 2 mil reamostragens. Dizemos que uma diferença é detectável quando o intervalo de 95\% exclui
+zero, e nada além disso. Os intervalos são só sobre os itens e os documentos de cada corpus (três corpora, de duas sementes), e
+não sobre a escolha do gerador.
+
+\subsection{Decisões de desenho e o porquê}
+
+O pipeline de recuperação dos braços A, A+, C e D é uma reimplementação neste repositório do caminho que o produto
+serve, e não uma chamada ao produto: o repositório é separado do de produção, e entra o \emph{método}, não o
+código. A ligação é um teste de paridade que exige que o pipeline reproduza cada chunk e cada lista ranqueada que
+o código do produto gerou, com modelos substituídos por equivalentes sem modelo. A proposta previa como satélite
+um modelo de linguagem pequeno, instruído a escrever tema e resumo de cada micro-documento; adotamos um modelo de
+decisão aberto, porque a fronteira de tópico é uma decisão binária por sentença, e porque a seleção barata em tempo
+de consulta já existe (o rerank por cross-encoder está em A+), de modo que a pergunta que sobra é o sinal de treino.
+O custo é que o modelo não gera texto, e portanto não escreve resumos. A comparação a orçamento fixo e a de qualidade tolerada são lidas separadamente: B, C e F recebem os mesmos
+tokens por construção, e A, A+ e D enviam o que o seu \texttt{top\_k} dá, de modo que seus tokens são uma medida e não
+um controle.
+
+\section{Experimentos e resultados}
+\label{sec:results}
+
+Tudo abaixo roda no corpus \emph{template} de 40 documentos em português (semente 20260915, densidade mista, 285
+itens, 227 de uma página e 58 \emph{multi-hop}), com o embedder
+\texttt{paraphrase-multilingual-MiniLM-L12-v2} e o reranker \texttt{mmarco-mMiniLMv2-L12-H384-v1} nos braços do
+produto, ambos de pesos abertos e fixados por revisão. Cada número vem de um relatório gravado no repositório, com
+o comando que o regenera (\texttt{experiment/results/}), e as tabelas são geradas por \texttt{scripts/report\_tables.py}.
+
+\subsection{E1: os seis braços sob o oracle}
+
+\begin{table}[t]
+  \caption{E1 sob o oracle, seletor lexical em B e F. \texttt{fact\_mrr} é a métrica principal; os tokens
+  enviados vêm ao lado porque um trecho maior carrega mais fatos.}
+  \label{tab:e1}
+  \centering\footnotesize
+  \input{tabelas/e1_bracos}
+\end{table}
+
+\begin{table}[t]
+  \caption{Comparações pareadas de E1 ($n$ itens, com os documentos entre parênteses). Em negrito, o intervalo exclui zero.}
+  \label{tab:e1cmp}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e1_comparacoes}}
+\end{table}
+
+A Tabela~\ref{tab:e1} mostra B abaixo de A, A+, C e D em \texttt{fact\_mrr}, e acima só de F. A orçamento fixo, B menos C vale
+$-0{,}1726$ ($[-0{,}2308;\,-0{,}1124]$) em \texttt{fact\_rr} e B menos F vale $+0{,}1799$ ($[+0{,}1208;\,+0{,}2450]$)
+(Tabela~\ref{tab:e1cmp}). As duas diferenças respondem a perguntas diferentes: C recupera pela busca híbrida densa e B pelo
+piso lexical do catálogo, então B menos C mistura a unidade com o primeiro estágio; B menos F compara só a unidade. Entre F e C só
+o primeiro estágio muda, e a distância entre eles (0,5172 contra 0,8697) é o que o piso lexical custa neste corpus, de modo que é ele,
+mais que a unidade, que põe B abaixo de C. Na leitura de página, \texttt{contained\_rr}, o sentido é o mesmo e a unidade deixa de
+ser detectável: B menos C vale $-0{,}0889$ e B menos F $+0{,}0294$, este com intervalo $[-0{,}0090;\,+0{,}0721]$. Dois limites valem
+para toda a tabela. Os níveis absolutos de A, A+, C e D são altos (0,87 a 0,92 em \texttt{fact\_mrr}) porque uma cópia do fato em
+outro documento deixou de contar como erro (decisão 0016). E o chunk fixo é aqui a
+própria página: o corte de 2000 caracteres nunca corta, porque as 160 páginas têm 243 caracteres em média (máximo
+468) e A, C, D e F indexam 160 chunks, um por página. B contra F é, portanto, a unidade topificada contra a página, e
+não contra um corte que quebra raciocínios.
+
+As 58 perguntas \emph{multi-hop} do corpus pedem cautela nas métricas de página. Cada uma cita dois tópicos e espera as duas
+páginas vizinhas de que saiu, mas quando o documento traz um dos tópicos em outra página, essa página também responde, e o
+recuperador que a devolve é pontuado como erro por elas. Isso vale para 33 das 58, e 11 pares de tópicos são perguntados duas vezes no mesmo
+documento, lidos nas duas ordens (\texttt{multi\_hop\_labels.json}, de \texttt{scripts/multi\_hop\_labels.py}). As 227
+perguntas factuais não têm o problema, porque cada fato é sorteado uma vez por documento. Corrigimos o gerador: a regra
+\texttt{unique-topics}, agora o padrão do comando \texttt{corpus}, só pergunta quando os dois tópicos não aparecem em
+outra página, e a regra antiga continua em \texttt{--multi-hop-rule adjacent}, que regenera o primeiro corpus byte a
+byte. O segundo corpus tem os mesmos 40 documentos e as mesmas 227 perguntas factuais, e 25 perguntas \emph{multi-hop}
+sem página concorrente, de modo que nada do satélite muda. A Tabela~\ref{tab:e1regra} compara os dois e a
+Tabela~\ref{tab:e1regracmp} traz as comparações pareadas no segundo. As duas conclusões da seção resistem: B menos C vale
+$-0{,}2423$ ($-0{,}1726$ no primeiro) e B menos F vale $+0{,}1673$ ($+0{,}1799$), com o intervalo de
+\texttt{fact\_rr} fora de zero nos dois; em \texttt{contained\_rr} B menos F ($+0{,}0224$) continua indetectável. D fica à frente
+de C nos dois corpora (0,9035 contra 0,8697 e 0,9587 contra 0,9354 em \texttt{fact\_mrr}), sem comparação pareada para ela e
+com D fora do orçamento de B. Nas 25 \emph{multi-hop} do segundo corpus o \texttt{fact\_rr} de B (0,7333) fica bem acima do de
+C (0,3486) e do de A (0,3780), e acima do de A+ (0,6300); B menos C em \texttt{fact\_set\_rr} vale $+0{,}0503$
+($[+0{,}0042;\,+0{,}0981]$, em 9 documentos) e A+ completa o conjunto melhor que B ($-0{,}1267$).
+
+\begin{table}[t]
+  \caption{\texttt{fact\_mrr} de E1 nos dois corpora, por tipo de pergunta. No primeiro, 33 das 58 perguntas
+  \emph{multi-hop} têm uma página concorrente; no segundo, nenhuma das 25. Os tokens são os do segundo.}
+  \label{tab:e1regra}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e1_regra}}
+\end{table}
+
+\begin{table}[t]
+  \caption{As comparações pareadas de E1 no segundo corpus ($n=252$ itens em 40 documentos; $n=25$ em 9 nas métricas de conjunto). Em
+  negrito, o intervalo exclui zero.}
+  \label{tab:e1regracmp}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e1_regra_comparacoes}}
+\end{table}
+
+\subsection{E1 com o satélite como seletor}
+
+O seletor é a decisão em tempo de consulta que a proposta atribui ao modelo: o piso lexical traz 20 candidatos e o
+\texttt{laya-multilingual} sem ajuste (S0, a pergunta \texttt{noul\_answers\_en}) decide quais respondem, até o
+orçamento. Rodamos B sob o oracle com ele, F sob o mesmo seletor e C no orçamento que esse B enviou.
+
+\begin{table}[t]
+  \caption{B, F e C com o satélite como seletor, e as comparações pareadas ($n=285$).}
+  \label{tab:sel}
+  \centering\footnotesize
+  \input{tabelas/e1_seletor}
+\end{table}
+
+Trocar o seletor lexical pelo do satélite sobe B de 0,6971 para 0,9702 em \texttt{fact\_mrr}, $+0{,}2731$
+($[+0{,}2183;\,+0{,}3244]$), e é a maior alteração da rodada (Tabela~\ref{tab:sel}); vem com mais tokens, 550 contra 367, porque o seletor
+admite mais candidatos, e por isso o ganho não se lê sozinho. A orçamento igual e com o mesmo seletor, B supera F em $+0{,}1266$
+($[+0{,}1000;\,+0{,}1525]$) e supera C, que tem o primeiro estágio híbrido, em $+0{,}0985$ ($[+0{,}0639;\,+0{,}1292]$), onde sob o
+seletor lexical ficava $0{,}17$ abaixo. O sentido se repete nos outros dois corpora ($+0{,}0439$ e $+0{,}0549$ contra C). Na
+leitura de página a diferença some: B menos F em \texttt{contained\_rr} vale $+0{,}0134$ e B menos C $-0{,}0333$, ambos com intervalo que
+inclui zero. Nas \emph{multi-hop}, B completa o conjunto de fatos melhor que F e que C ($+0{,}0846$ e $+0{,}1126$ em
+\texttt{fact\_set\_rr}, 58 perguntas, 33 delas com página concorrente). O \texttt{fact\_mrr} de B com este seletor fica acima
+do de A+ (0,9702 contra 0,9156), com 550 tokens contra 678, sem comparação pareada para esse par.
+
+\subsection{E2: os sinais contra o oracle}
+
+\begin{table}[t]
+  \caption{O mesmo satélite sob três sinais, medido nas fronteiras do oracle sobre os 40 documentos de E1, com o $P_k$
+  agregado e o de nunca dividir ao lado, e as diferenças pareadas em AUROC (bootstrap sobre os documentos).}
+  \label{tab:sinais}
+  \centering\footnotesize
+  \input{tabelas/e2_sinais}
+\end{table}
+
+S1 foi treinado em 64 documentos do corpus de treino (semente 101) e a perda de treino chega a zero na terceira
+época: ele satura. O corpus vem de um molde, e um modelo que aprende o molde acerta as fronteiras sem aprender nada
+que viaje, de modo que S1 menos S0, $+0{,}2977$ em AUROC, mede quanto o molde é aprendível. S2 é a auto-destilação,
+com o próprio S0 como professor, e ordena melhor as fronteiras (+0,0699) e calibra melhor, mas não segmenta melhor: o
+$P_k$ agregado vai de 0,5349 a 0,5401, os dois acima do de nunca dividir (0,3101), e o F1 quase não se move, porque o
+modelo continua prevendo o dobro das fronteiras que existem (122 contra 60). Ajustar num professor barato melhora o
+aluno só no que o professor já sabia ordenar. O Jev zero-shot, a referência fechada, fica entre os dois extremos da
+tabela: AUROC 0,9584, $0{,}2562$ acima de S0 e $0{,}0415$ abaixo de S1, que satura, e o único além de S1 com $P_k$
+abaixo do de nunca dividir (0,1473).
+
+\subsection{E2: o efeito no braço B}
+
+\begin{table}[t]
+  \caption{B refeito sob cada segmentador, com F e C no orçamento que o próprio B enviou, seletor lexical. As três
+  colunas do meio são \texttt{fact\_mrr}.}
+  \label{tab:unidade}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e2_unidade}}
+\end{table}
+
+Com o mesmo seletor e o mesmo orçamento, a unidade topificada põe o fato antes da página sob os três
+segmentadores, e a diferença cresce com a finura do catálogo: B menos F vai de $+0{,}1821$ (S1, 99 unidades) a
+$+0{,}3165$ (S0, 175) e $+0{,}3551$ (S2, 162). Contra C, que tem o primeiro estágio mais forte, B perde quando o catálogo é do
+tamanho da página ou mais grosso (S1 e oracle, $-0{,}17$) e a diferença encolhe quando é mais fino ($-0{,}0817$ em S0 e
+$-0{,}0320$ em S2, este com intervalo que inclui zero). S0 e S2 segmentam em excesso, e os micro-documentos menores fazem B
+enviar de 54\% a 58\% dos tokens do oracle (199 e 214 contra 367). Com o seletor lexical nenhuma medição aqui mostra B acima
+de C em posição do fato.
+
+As diferenças de E1, de E2 e do seletor foram medidas três vezes, no primeiro corpus, no corrigido e numa segunda semente, e a
+Tabela~\ref{tab:robusta} as põe lado a lado. As onze mantêm o sinal nos três, e 32 das 33 células excluem zero: a exceção é
+B menos C sob S2 no primeiro corpus. B fica acima de F sob o oracle, sob os três segmentadores e sob o seletor do satélite ($+0{,}05$
+a $+0{,}38$); B fica abaixo de C sob o oracle ($-0{,}15$ a $-0{,}24$) e sob S0, S1 e S2, e acima de C sob o seletor do satélite
+($+0{,}04$ a $+0{,}10$); e o seletor do satélite sobe B contra o seletor lexical ($+0{,}21$ a $+0{,}29$). O que a correção das
+\emph{multi-hop} move são os pontos centrais, de poucos centésimos, e nenhuma conclusão.
+
+\begin{table}[t]
+  \caption{As onze diferenças de \texttt{fact\_rr} de E1, E2 e do seletor no primeiro corpus, no corrigido e numa segunda semente
+  (itens pareados, documentos reamostrados; 285, 252 e 261 itens). Em negrito, o intervalo exclui zero.}
+  \label{tab:robusta}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e2_regra}}
+\end{table}
+
+A leitura de posição não é a única do fato. \texttt{fact\_hit}, acrescentada depois de ver estes resultados (e por isso
+descritiva, não uma leitura pré-registrada), vale 1 quando algum trecho enviado carrega o fato, em qualquer posição, e 0 quando nenhum o
+carrega (Tabela~\ref{tab:entregue}). Nela a unidade quase não importa sob o oracle: a diferença de B para F é zero em cada
+documento nos dois primeiros corpora e vale $+0{,}0421$ no terceiro; ela aparece sob S0 e S2 ($+0{,}15$ a $+0{,}19$), onde os
+micro-documentos menores deixam F com 10\% a 13\% menos tokens. Contra C a leitura muda de sinal: B entrega o fato tanto
+quanto C ou mais em 14 das 15 comparações (7 positivas e detectáveis, 7 indistinguíveis de zero e uma negativa, B menos C
+sob S0 no corpus corrigido), com $+0{,}0491$ sob o oracle no primeiro corpus ($[+0{,}0135;\,+0{,}0828]$). O que B perde para C em
+\texttt{fact\_rr} sob o seletor lexical é, portanto, posição e não entrega: o fato chega ao gerador, mais tarde no contexto.
+
+\begin{table}[t]
+  \caption{As mesmas onze diferenças na leitura de entrega, \texttt{fact\_hit} (1 quando algum trecho enviado carrega o fato, 0 quando
+  nenhum o carrega), no primeiro corpus, no corrigido e na segunda semente. Em negrito, o intervalo exclui zero.}
+  \label{tab:entregue}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e2_regra_entregue}}
+\end{table}
+
+Replicamos com outra semente (20261121, 40 documentos, com a regra corrigida): 233 perguntas factuais e 28
+\emph{multi-hop}, nenhuma com página concorrente. Os dois corpora corrigidos juntos, com 513 itens em 80 documentos e 53
+\emph{multi-hop} (Tabelas~\ref{tab:agrupado} e~\ref{tab:agrupadocmp}), dão B menos F de $+0{,}2075$
+($[+0{,}1719;\,+0{,}2451]$) em \texttt{fact\_rr} e B menos C de $-0{,}1970$ ($[-0{,}2403;\,-0{,}1539]$). Na leitura de página a
+unidade topificada contra a página tem um ganho pequeno ($+0{,}0346$ em \texttt{contained\_rr},
+$[+0{,}0067;\,+0{,}0682]$). Nas \emph{multi-hop} o contraste inverte: B completa o conjunto de fatos melhor que C
+($+0{,}0575$ em \texttt{fact\_set\_rr}, $[+0{,}0128;\,+0{,}1075]$) e A+ o completa melhor que B ($-0{,}1343$). B tem \texttt{fact\_rr} de
+0,7280 nas \emph{multi-hop}, contra 0,3749 de C, e perde nas factuais (0,7396 contra 1,0000), o que é compatível com a mesma
+frase de fato estar em outros documentos, de modo que qualquer cópia basta à busca híbrida.
+
+\begin{table}[t]
+  \caption{E1 nos dois corpora corrigidos juntos (semente 20260915 e 20261121): \texttt{fact\_mrr} por tipo de
+  pergunta e as métricas de conjunto das 53 \emph{multi-hop}.}
+  \label{tab:agrupado}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e1_agrupado}}
+\end{table}
+
+\begin{table}[t]
+  \caption{As comparações pareadas de E1 nos dois corpora corrigidos juntos ($n=513$ itens em 80 documentos; $n=53$ em 19
+  nas métricas de conjunto). Em negrito, o intervalo exclui zero.}
+  \label{tab:agrupadocmp}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e1_agrupado_comparacoes}}
+\end{table}
+
+\subsection{E3, a metade pública: texto escrito por pessoas}
+
+\begin{figure}[tb]
+  \centering
+  \input{tabelas/e3_curva_figura}
+  \caption{A curva de dados de S3: o AUROC de S3 treinado em 8, 16, 32 e 64 artigos do Wiki-727K, nos três
+  conjuntos, com S1 e S0 como referências fixas. Uma execução por tamanho; as diferenças pareadas e os intervalos
+  estão na Tabela~\ref{tab:curvadif}.}
+  \label{fig:curva}
+\end{figure}
+
+\begin{table}[t]
+  \caption{S0, S1, S3 e o Jev zero-shot em três conjuntos públicos, contra o rótulo de cada um: o título de seção na
+  Wikipédia (WIKI-50, unidade a frase), a mudança de documento do Choi e a mudança de seção do QASPER (unidade o
+  parágrafo). Ao lado de cada $P_k$ agregado, o que dividir nunca e o que dividir ao acaso fazem. 50 artigos no WIKI-50, 40 nos outros.}
+  \label{tab:humano}
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/e3_ancoras}}
+\end{table}
+
+\begin{table}[t]
+  \caption{Diferenças pareadas em AUROC entre os modelos, por conjunto (bootstrap sobre os artigos). Em negrito, o
+  intervalo exclui zero.}
+  \label{tab:humanocmp}
+  \centering\footnotesize
+  \input{tabelas/e3_comparacoes}
+\end{table}
+
+Os modelos abertos ficam perto do acaso (Tabela~\ref{tab:humano}, com S3 em 32 artigos). Entre S0, S1 e S3 o AUROC vai de 0,49 a 0,62, e o
+$P_k$ agregado de S0 no WIKI-50 (0,6829) é pior que o do piso aleatório (0,5074). O Jev vai bem mais longe: 0,9342 no Choi,
+0,7262 no WIKI-50 e 0,6388 no QASPER, e a diferença dele para S3 exclui zero nos três (Tabela~\ref{tab:humanocmp}).
+
+\begin{table}[t]
+  \caption{S3 menos S1 e S3 menos S0 em AUROC, por tamanho de treino e por conjunto (bootstrap sobre os artigos). Em
+  negrito, o intervalo exclui zero.}
+  \label{tab:curvadif}
+  \centering\footnotesize
+  \input{tabelas/e3_curva_dif}
+\end{table}
+
+A pergunta de aprendizado, S1 contra S3, depende de quantos artigos S3 viu (Figura~\ref{fig:curva} e Tabela~\ref{tab:curvadif}).
+Com 8 ou 16 artigos S3 não supera S1 em nenhum conjunto de modo detectável e perde para ele no Choi ($-0{,}0977$ e
+$-0{,}0552$); com 32 a diferença é positiva e inclui zero no WIKI-50 e no QASPER, e negativa no Choi ($-0{,}0494$); com 64
+ela é positiva e exclui zero nos três: $+0{,}0776$ no WIKI-50, $+0{,}0436$ no Choi e $+0{,}0307$ no QASPER. O AUROC de S3 nos
+três conjuntos sobe de 0,48 a 0,59 com 8 e 16 artigos para 0,61 a 0,66 com 64, e o do desenvolvimento na Wikipédia sobe junto
+(de 0,48 a 0,63). A decisão 0012 registra S3 com 128 artigos acima de S1 em $+0{,}18$ no Choi e $+0{,}10$ no QASPER, o mesmo
+sentido que aqui com um efeito maior, e esta curva não chega a 128. Cada ponto é uma execução, sem repetição de sementes, e
+a curva não é monótona entre 8 e 16 artigos no WIKI-50 e no QASPER, de modo que os tamanhos pequenos mostram a faixa de ruído e só a
+diferença com 64 artigos tem um intervalo fora de zero nos três conjuntos ao mesmo tempo.
+
+Há um limite que o AUROC esconde, e as colunas de piso o mostram. O limiar de S0, S1 e do Jev é escolhido no corpus
+sintético, e não viaja: o Jev prevê 6 fronteiras de 127 no WIKI-50 e nenhuma de 479 no QASPER, e por isso o $P_k$ dele
+no WIKI-50 (0,3030) é o de nunca dividir (0,3038) e o F1 é quase zero, embora o AUROC dele seja o maior. S3 escolhe o
+limiar na Wikipédia e é o mais calibrado no WIKI-50 (ECE 0,009), mas o $P_k$ dele (0,3473) ainda fica acima do de nunca
+dividir. Um modelo que ordena bem e corta mal precisa de um limiar do próprio domínio, e esse é um custo de
+transferência que o AUROC sozinho não mostra.
+
+\section{Análise}
+\label{sec:analysis}
+
+Lidas juntas, as medições contam uma história mais estreita que a da proposta, e diferente da que este relatório contava
+antes da auditoria da métrica. A primeira coisa que se aprende é onde o número se move. Entre o seletor, o segmentador e a
+unidade, é o seletor que vale mais: trocar o piso lexical pelo modelo sem ajuste dá $+0{,}27$ em \texttt{fact\_rr} no
+primeiro corpus ($+0{,}29$ e $+0{,}21$ nos outros dois), a um custo de 550 tokens em vez de 367, e com ele B deixa de ficar abaixo de C
+($-0{,}1726$ sob o oracle e lexical) e passa a ficar acima ($+0{,}0985$). Isso desfaz a leitura anterior, em que B nunca
+superava C: ela vinha de uma métrica de página que contava como erro o fato achado em outro documento, e uma cópia do
+fato responde à pergunta tanto quanto o original. A unidade vale mais do que parecia, mas de um jeito particular. B menos F é
+positivo e detectável nas 15 comparações em \texttt{fact\_rr}, e é ganho de posição: sob o oracle B e F entregam o fato com a
+mesma frequência em cada documento, e B o põe mais perto do começo do que chega ao gerador. A leitura vale para as unidades do
+oracle, o teto das fronteiras; o satélite como segmentador e como seletor ao mesmo tempo não foi medido.
+
+A segunda é que o instrumento precisou de correções que só apareceram ao medir. O chunk fixo era a página, e
+com isso o braço que deveria testar o corte fixo contra a topificação não podia cortar nada; a pergunta de E1 só
+tem sentido em documentos cujas páginas passam do tamanho do chunk, que o corpus por modelo de linguagem deve
+produzir. \texttt{page\_rr}, a métrica que o produto usa, fazia A+ parecer pior que A no instrumento de 26 perguntas, onde todo
+trecho de A+ tem várias páginas, quando ele é melhor (decisão 0013), porque um trecho que contém a página esperada mas
+começa antes dela conta como erro; \texttt{contained\_rr} existe por causa disso. E nenhuma métrica de página serve a um
+corpus em que o mesmo fato aparece em vários documentos: trocá-las por \texttt{fact\_rr} (decisão 0016) subiu os níveis
+absolutos de A, A+, C e D (de 0,20 a 0,22 em \texttt{contained\_mrr} para 0,87 a 0,92 em \texttt{fact\_mrr}) e mudou a
+leitura da unidade e do seletor.
+
+A terceira é o que o sinal de treino ensina. Que S1 sature era previsível pelo desenho, mas o tamanho dele, AUROC
+0,9999 com 64 documentos, diz que este corpus não tem como separar um sinal exato de um sinal barato, e que a
+pergunta S1 contra S3 só se responde em texto escrito por pessoas. Em texto de pessoas ela depende dos dados de S3: com 8 a 16 artigos
+não há vantagem sobre S1 e há perda no Choi, e com 64 S3 supera S1 de modo detectável nos três conjuntos, por $+0{,}03$ a
+$+0{,}08$ de AUROC. Isto é, o sintético não compra nada acima do sinal humano a partir de dezenas de artigos, e o sinal humano
+é que vence, por pouco, mas só com artigos suficientes; abaixo disso o sintético ainda ajuda no Choi, e ambos ficam longe do Jev. S2 mostra a forma do problema da
+auto-destilação: ordenar melhor sem cortar melhor. A \emph{calibração} melhora (ECE 0,3433 para 0,2057) e o limiar
+escolhido no desenvolvimento ainda assim prevê o dobro das fronteiras, o que sugere que o gargalo é a granularidade
+que o limiar escolhe, e não só a ordenação.
+
+A Tabela~\ref{tab:hip} põe as hipóteses da proposta ao lado do que a rodada pôde dizer sobre cada uma. A conclusão é
+que uma das quatro não foi testada, duas só no corpus \emph{template} e a da aprendizagem com uma execução por ponto da curva.
+
+\begin{table}[t]
+  \caption{As hipóteses da proposta e o que as medições desta fase sustentam. Os números estão nas Tabelas~\ref{tab:e1cmp}
+  a~\ref{tab:humanocmp}.}
+  \label{tab:hip}
+  \centering\footnotesize
+  \begin{tabular}{p{0.30\textwidth}p{0.22\textwidth}p{0.38\textwidth}}
+    \toprule
+    hipótese & estado & o que se pode dizer
+    \\ \midrule
+    A igual orçamento, o satélite não supera C nem D &
+    rejeitada para as unidades do oracle com o seletor do satélite; não testada para as unidades dele &
+    Com o seletor do satélite sem ajuste, B supera C em \texttt{fact\_rr} nos três corpora ($+0{,}0985$, $+0{,}0439$ e $+0{,}0549$,
+    intervalos fora de zero), e sob o seletor lexical fica abaixo ($-0{,}15$ a $-0{,}24$ sob o oracle). Com as unidades de S0, S1 e S2 B só rodou
+    com o seletor lexical e fica abaixo de C em 8 de 9 comparações. D não recebeu o orçamento de B.
+    \\
+    A topificação \emph{offline} compra algo acima da seleção \emph{online} (B contra F) &
+    testada: compra posição, não entrega, sob o oracle &
+    B menos F em \texttt{fact\_rr} é positivo e detectável nas 15 comparações ($+0{,}05$ a $+0{,}38$). Em \texttt{fact\_hit}
+    a diferença é zero em cada documento sob o oracle nos dois primeiros corpora e vale $+0{,}15$ a $+0{,}19$ sob S0 e S2, onde F envia
+    10\% a 13\% menos tokens. Em \texttt{contained\_rr} o ganho é $+0{,}0346$ nos dois corpora corrigidos juntos.
+    \\
+    O treino em sintético não compra nada acima da supervisão estrutural humana (S1 contra S3) &
+    testada em texto humano, com uma curva de 8 a 64 artigos &
+    Com 64 artigos S3 supera S1 nos três ($+0{,}03$ a $+0{,}08$ em AUROC, intervalos fora de zero): o sintético não compra
+    nada acima do sinal humano nessa escala, e a nula não é rejeitada. Com 8 a 16 artigos S1 é melhor no Choi, de modo que o
+    sintético compra algo quando o sinal humano é muito pequeno. A decisão 0012 aponta o sentido de 64 com 128 artigos.
+    \\
+    B preserva a factualidade a menos de 2 pontos de A+ com 2 a 5 vezes menos tokens &
+    não testada &
+    A medição existe no repositório (o gerador lê só o que o braço envia, e o juiz usa os prompts do filtro de
+    consistência da decisão 0010), mas não rodou nesta fase: falta fixar o modelo. Há só recuperação, e B posiciona o
+    fato abaixo de A+ ($-0{,}2185$ em \texttt{fact\_rr} no primeiro corpus).
+    \\ \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Limitações e ameaças à validade}
+\label{sec:limits}
+
+A recuperação só foi medida no corpus \emph{template}, não no corpus pelo escritor por modelo de linguagem, e os intervalos são de
+três corpora de 40 documentos, de duas sementes. As métricas de fato comparam texto e só valem para esse escritor: um modelo de
+linguagem parafraseia. As perguntas \emph{multi-hop} do primeiro corpus \emph{template} têm mais de uma resposta certa em 33 das 58. O gerador foi
+corrigido, e E1, o efeito em B sob cada sinal e o seletor do satélite foram refeitos no segundo corpus, com 25 delas, e num terceiro, de
+outra semente: as onze diferenças mantêm o sinal nos três e, em \texttt{fact\_rr}, 32 das 33 células excluem zero (a exceção é B menos C
+sob S2 no primeiro corpus; Tabela~\ref{tab:robusta}), e o poder das linhas \emph{multi-hop} caiu
+com o número de perguntas, que uma segunda semente repõe só em parte (53 juntas). A leitura de entrega (\texttt{fact\_hit}) foi
+escolhida depois de ver estes resultados, e descreve em vez de testar. O texto humano entra só na segmentação, com 40 a 50 artigos por conjunto, S3 com
+8 a 64 artigos de treino numa execução por tamanho, e não há recuperação em texto humano: os itens do MultiHop-RAG e do QASPER não foram rodados pelos braços.
+O satélite lê no máximo 1024 tokens por janela e corta o fim do que passa disso sem aviso; nas amostras medidas isso atinge 13 de 1.728 janelas do QASPER (0,75\%, nenhuma perde o lado direito inteiro) e nenhuma das 2.726 do WIKI-50 nem das 3.032 do Choi (\texttt{scripts/window\_lengths.py}). O limiar de S0, S1 e do Jev vem do corpus sintético e não viaja, e o $P_k$ de cada um tem de ser lido com o piso de nunca
+dividir ao lado. O Choi usa o carregador corrigido, que lê só os 920 arquivos \texttt{.ref}; as medições anteriores do Choi na
+decisão 0012 usaram o anterior e não foram refeitas. O Jev só foi medido sem ajuste e só em texto público. Não há
+medição de factualidade, só de recuperação, de modo que um trecho que contém a página certa pode diluí-la e nenhuma métrica daqui vê isso. O seletor do satélite rodou só sem ajuste
+e sob o oracle: não há seletor treinado, e o código ainda não o suporta. O Jev não foi usado como seletor de B. Os títulos das unidades de B sob os satélites
+vêm do esqueleto (o cabeçalho da seção onde a unidade começa), o mesmo que os braços de chunk fixo leem, então B
+contra F mede o que as fronteiras compram e não o que um resumo gerado compraria. O braço D não recebeu o orçamento
+de B. A paridade ao vivo do pipeline com o produto, com o embedder real, não rodou; vale a verificação por goldens,
+e o próprio produto não reproduz bit a bit as listas quando há empate exato de cosseno. E o oracle é o teto das
+fronteiras do esqueleto, não o melhor contexto para cada pergunta: S0 o supera em recuperação ao enviar menos tokens.
+
+\section{Dificuldades e como as tratamos}
+\label{sec:difficulties}
+
+\textbf{Medir o que o produto mede e o que ele não vê.} Reimplementar o caminho do produto e prendê-lo por teste a
+saídas gravadas deu a confiança de que os braços A, A+, C e D são o que o produto serve: em 672 listas ranqueadas,
+o produto, rodado cinco vezes em processos novos, deu a mesma lista nas cinco em 670, e o pipeline daqui reproduz
+as 670. As outras duas são empates exatos de cosseno entre trechos idênticos de documentos diferentes (o corpus
+sintético repete frases), que o índice do produto desempata de modo diferente em cada processo; aqui o desempate é
+a ordem de ingestão, determinística, e a divergência está registrada. \textbf{Dois orçamentos, duas perguntas.} Misturar a leitura a
+orçamento fixo (B, C, F) com a de qualidade tolerada (B contra A+) produziria uma comparação que parece limpa e não é;
+mantivemos as duas separadas na tabela e no texto. \textbf{Revisar o que mede.} Uma revisão do código que produz os
+números achou erros silenciosos (um \texttt{zip} que cortava a cauda quando páginas e seções não casavam, um
+desenvolvimento sem fronteira que daria limiar 1,0 e um satélite que nunca corta), hoje recusados com teste. E uma
+medição de referência (o mmBERT-base puro, sem o pré-treino de decisão) superou o Laya sob todos os sinais em dados
+públicos, o que a decisão 0012 registra e deixa aberto; não a repetimos nesta rodada. \textbf{Auditar o que mede, de
+novo.} Uma segunda auditoria, já com o relatório escrito, recomputou cada linha gravada a partir de corpora
+regenerados. A segmentação (AUROC, F1, $P_k$, ECE e as contagens de fronteira) bateu até a quarta casa; a recuperação
+não media o que o texto dizia, por quatro defeitos que nenhum teste via. A métrica de página contava como erro a
+cópia do fato em outro documento e, no sentido contrário, dava crédito a um fragmento da página sem o fato. O piso
+lexical desempatava pela ordem dos arquivos, e as linhas do catálogo do oracle empatam muito (no segundo corpus, 100
+entradas têm 24 linhas distintas), de modo que os dez últimos documentos davam zero em B e F nos três corpora. B
+contava as unidades sem a linha de título que todo chunk de F e C carrega, e um controle podia passar do orçamento
+de B, porque o casamento devolvia pelo menos um chunk. E o bootstrap reamostrava perguntas, que vêm agrupadas em 40
+documentos. Corrigimos os quatro com teste, mantivemos as métricas antigas gravadas ao lado e refizemos E1, o efeito
+em B sob cada sinal e o seletor nos três corpora (decisão 0016); a tabela de E2 passou a imprimir o $P_k$ agregado,
+como a de E3 já fazia.
+
+\section{Conclusão e próximos passos}
+\label{sec:conclusion}
+
+Esta fase entrega o instrumento (corpus determinístico, oracle, seis braços, métricas, bootstrap pareado por documento e um
+caminho de recuperação preso ao produto) e a primeira medição com modelos reais, e ela diz pouco do que a pesquisa
+quer saber. O que sustenta de fato é estreito: no corpus \emph{template}, o micro-documento por tópico põe o fato antes
+da página a igual orçamento sob todo seletor e todo segmentador ($+0{,}05$ a $+0{,}38$ em \texttt{fact\_rr}, nos três
+corpora); contra o chunk fixo com busca híbrida ele perde em posição quando o seletor é o piso lexical e ganha quando é o
+satélite sem ajuste ($+0{,}04$ a $+0{,}10$); medida só pela entrega do fato, sem posição, a unidade empata com o chunk fixo ou o
+supera em 14 das 15 comparações; e S1 satura. O que mais desbloqueia é
+o corpus pelo escritor por modelo de linguagem, com páginas que passam do tamanho do chunk e um S1 que não satura,
+seguido da repetição da curva de S3 em mais sementes e além de 64 artigos (o Jev mostra que há sinal a recuperar em
+texto humano além dos $0{,}48$ a $0{,}66$ de AUROC do modelo aberto) e do seletor treinado, e da combinação que não
+medimos: o satélite como segmentador e como seletor ao mesmo tempo. As comparações de que a pergunta
+de aprendizado depende, S1 contra S3 no mesmo modelo e B contra F em texto sem marcação estrutural, são as que a
+infraestrutura já permite rodar.
+
+\section*{Reprodutibilidade}
+
+Cada tabela é gerada por \texttt{scripts/report\_tables.py} a partir dos relatórios em \texttt{experiment/results/},
+cujas pastas de 2026-11-20 e de 2026-11-21 trazem um \texttt{README.md} que lista os comandos, na ordem, que regeneram cada relatório (corpus, \texttt{scripts/run\_e1.py},
+\texttt{satellite fit}, \texttt{eval}, \texttt{compare} e \texttt{arm}). Um teste (\texttt{tests/test\_report\_tables.py})
+falha se uma tabela rastreada diferir do que os relatórios dizem. Todo relatório grava a semente, o tamanho do
+corpus, o hash do banco de fatos, os provedores e o commit; o corpus e os pontos de controle do satélite ficam fora do
+git e se regeneram com a semente.
+
+\renewcommand{\refname}{Referências}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
