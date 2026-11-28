@@ -1,0 +1,20 @@
+{
+ "source": "wiki_727K.tar.bz2 (github.com/koomri/text-segmentation, the authors' Dropbox folder)",
+ "source_sha256": "873533aaffb5bf0250360bd8d57feaf8345e9653f2e7d66223295d74a8aa5191",
+ "rule": "keep a member iff int(sha256(member path), 16) % stride == 0; stride 1 keeps all",
+ "strides": {
+  "train": 100,
+  "dev": 100,
+  "test": 50
+ },
+ "articles_in_release": {
+  "dev": 72354,
+  "test": 73232,
+  "train": 582160
+ },
+ "articles_kept": {
+  "dev": 687,
+  "test": 1459,
+  "train": 5826
+ }
+}

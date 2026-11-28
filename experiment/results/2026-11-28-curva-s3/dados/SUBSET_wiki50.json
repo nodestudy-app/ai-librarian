@@ -1,0 +1,11 @@
+{
+ "source": "wiki_test_50.tar.bz2 (same folder)",
+ "source_sha256": "9a39de23dc3dfa5522819d485c82cb4454483543616c938da480d8de42ce8a2c",
+ "rule": "all 50 articles, `data/<id>` unpacked as `wiki_50/<id>`",
+ "articles_in_release": {
+  "all": 50
+ },
+ "articles_kept": {
+  "all": 50
+ }
+}
