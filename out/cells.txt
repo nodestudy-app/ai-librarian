@@ -1,0 +1,16 @@
+pt__llm__s3-lexical
+pt__nomarkup__s3-lexical
+pt__nopages__s3-lexical
+en__llm__s3-lexical
+en__nomarkup__s3-lexical
+en__nopages__s3-lexical
+pt__llm__s3-laya
+pt__nomarkup__s3-laya
+pt__nopages__s3-laya
+en__llm__s3-laya
+en__nomarkup__s3-laya
+en__nopages__s3-laya
+pt__llm__eval-s3
+pt__nomarkup__eval-s3
+en__llm__eval-s3
+en__nomarkup__eval-s3
