@@ -278,7 +278,7 @@ def test_run_copies_the_corpus_per_cell_logs_each_run_and_resumes(tmp_path):
     (corpus / "questions.jsonl").write_text("x", encoding="utf-8")
     calls = []
 
-    def fake(cmd, cwd=None):
+    def fake(cmd, cwd=None, env=None):
         calls.append(cmd)
         report = Path(cmd[cmd.index("--report") + 1])
         arm = cmd[cmd.index("--arm") + 1]
@@ -308,7 +308,7 @@ def test_a_failed_run_stops_its_cell_and_is_counted(tmp_path):
     cells = sweep.build_grid(a)
     seen = []
 
-    def failing(cmd, cwd=None):
+    def failing(cmd, cwd=None, env=None):
         seen.append(cmd)
         return subprocess.CompletedProcess(cmd, 1)
     assert sweep.execute(cells[:1], a, runner=failing) == 1 and len(seen) == 1
@@ -331,3 +331,45 @@ def test_cells_file_restricts_after_the_shard_and_logs_to_its_own_file(tmp_path,
     a.cells = None
     a.shard = (2, 4)
     assert sweep._log_name(a) == "runs.shard2of4.jsonl"
+
+
+def test_gpu_selectors_hide_the_gpu_from_every_run_but_b_and_f_of_a_listed_selector(tmp_path):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    a = _parse(tmp_path, "--corpora", str(corpus), "--blocks", "selector", "--topk-selectors", "lexical,laya",
+               "--topk-segmenters", "oracle", "--top-ks", "5", "--gpu-selectors", "laya")
+    a.shard, a.force = None, False
+    assert a.gpu_selectors == ("laya",)
+    cells = sweep.build_grid(a)
+    seen = []
+
+    def fake(cmd, cwd=None, env=None):
+        seen.append((cmd[cmd.index("--selector") + 1] if "--selector" in cmd else None, cmd[cmd.index("--arm") + 1], env))
+        report = Path(cmd[cmd.index("--report") + 1])
+        report.write_text(json.dumps({"selector_device": "cuda"}), encoding="utf-8")
+        return subprocess.CompletedProcess(cmd, 0)
+
+    assert sweep.execute(cells, a, runner=fake) == 0
+    by = {(sel, arm): env for sel, arm, env in seen}
+    assert by[("laya", "B")] is not None and by[("laya", "B")].get("CUDA_VISIBLE_DEVICES") != ""
+    assert by[("laya", "F")].get("CUDA_VISIBLE_DEVICES") != ""
+    assert by[("lexical", "B")]["CUDA_VISIBLE_DEVICES"] == "" and by[("lexical", "F")]["CUDA_VISIBLE_DEVICES"] == ""
+    assert by[(None, "C")]["CUDA_VISIBLE_DEVICES"] == ""
+    log = [json.loads(x) for x in (tmp_path / "work" / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert all(r["device"] == "cuda" for r in log)
+
+
+def test_without_gpu_selectors_the_runs_inherit_the_environment(tmp_path):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    a = _small(tmp_path, corpus)
+    a.shard = None
+    assert a.gpu_selectors == ()
+    seen = []
+
+    def fake(cmd, cwd=None, env=None):
+        seen.append(env)
+        Path(cmd[cmd.index("--report") + 1]).write_text("{}", encoding="utf-8")
+        return subprocess.CompletedProcess(cmd, 0)
+    sweep.execute(sweep.build_grid(a)[:1], a, runner=fake)
+    assert seen and all(e is None for e in seen)

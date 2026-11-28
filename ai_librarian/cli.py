@@ -200,6 +200,15 @@ def _selector_cache(a: argparse.Namespace):
     return None if a.no_cache or (a.selector or "lexical").partition(":")[0] != "ce" else DiskCache(a.cache)
 
 
+def _selector_device(selector) -> str | None:
+    """Where the selector's model ran ("cpu" or "cuda"); None for the lexical floor, which has no model (decision 0019)."""
+    model = getattr(selector, "model", None)
+    if model is None and hasattr(selector, "_model"):
+        model = selector._model()
+    dev = getattr(model, "device", None) or getattr(model, "_target_device", None)
+    return getattr(dev, "type", None) or (str(dev) if dev is not None else None)
+
+
 def _make_selector(a: argparse.Namespace):
     cache = _selector_cache(a)
     return make_selector(a.selector or "lexical", cache=cache) if cache is not None else make_selector(a.selector or "lexical")
@@ -346,6 +355,7 @@ def cmd_arm(a: argparse.Namespace) -> int:
             report["selector_scored"] = st["scored"]
             report["selector_truncated"] = st["truncated"]
             report["selector_truncated_sent"] = st["truncated_sent"]
+        report["selector_device"] = _selector_device(selector)
         (corpus / "budget_B.json").write_text(json.dumps(sent), encoding="utf-8")
         (corpus / "budget_B.selector.json").write_text(json.dumps(selector.describe()), encoding="utf-8")
         (corpus / "budget_B.run.json").write_text(
@@ -387,6 +397,7 @@ def cmd_arm(a: argparse.Namespace) -> int:
             report["selector_scored"] = st["scored"]
             report["selector_truncated"] = st["truncated"]
             report["selector_truncated_sent"] = st["truncated_sent"]
+        report["selector_device"] = _selector_device(selector)
     else:
         budget = _budget(a, arm)
         embedder, reranker, contextualizer, names, cache = _providers(a, arm)

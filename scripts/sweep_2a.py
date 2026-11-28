@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
 import shutil
@@ -266,6 +267,18 @@ def _code_commit() -> str | None:
     return head + ("+dirty" if dirty else "")
 
 
+def run_env(c: dict, run: dict, a: argparse.Namespace) -> dict | None:
+    """The environment of one run (decision 0019): with `--gpu-selectors`, B and F whose selector is listed inherit the
+    environment (the GPU stays visible) and every other run gets an empty CUDA_VISIBLE_DEVICES. None (inherit) without it."""
+    listed = tuple(getattr(a, "gpu_selectors", ()) or ())
+    if not listed:
+        return None
+    env = dict(os.environ)
+    if not (run["arm"] in ("B", "F") and c["selector"] in listed):
+        env["CUDA_VISIBLE_DEVICES"] = ""
+    return env
+
+
 def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> int:
     """Run the cells' runs, each cell on its own copy of the corpus. Returns the number of runs that failed."""
     log_name = _log_name(a)
@@ -291,14 +304,16 @@ def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> 
                 continue
             report.parent.mkdir(parents=True, exist_ok=True)
             wall = time.perf_counter()
-            done = runner(command(run), cwd=ROOT)
+            env = run_env(c, run, a)
+            done = runner(command(run), cwd=ROOT, **({} if env is None else {"env": env}))
             wall = time.perf_counter() - wall
             row = {"cell": c["id"], "status": run["status"], "run": run["name"], "report": run["report"],
                    "exit_code": done.returncode, "wall_seconds": round(wall, 3), "argv": command(run)}
             if done.returncode == 0 and report.exists():
                 rep = json.loads(report.read_text(encoding="utf-8"))
                 row.update({"code_commit": rep.get("code_commit"), "cpu_seconds": rep.get("cpu_seconds"),
-                            "tie_seed": rep.get("tie_seed")})
+                            "tie_seed": rep.get("tie_seed"),
+                            "device": rep.get("selector_device")})
             else:
                 failed += 1
                 row["code_commit"] = _code_commit()
@@ -348,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--shard", type=_shard, help="i/n: this machine's cells, i from 1 to n")
     ap.add_argument("--cells", type=Path, help="file of cell ids, one per line: run only those (after --shard); the "
                     "runs are logged to runs.<file stem>.jsonl, not to the shard's log")
+    ap.add_argument("--gpu-selectors", type=lambda t: _csv(t), default=(), help="selectors (laya, ...) whose B and F runs "
+                    "keep the GPU visible; every other run hides it (CUDA_VISIBLE_DEVICES empty). Default none: unchanged")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="print the commands and write the manifest; run nothing (default)")
     mode.add_argument("--run", action="store_true", help="execute the cells of the shard")
