@@ -1,8 +1,8 @@
 [
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.6848,
@@ -14,12 +14,14 @@
   "articles": 50,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_wiki50",
+  "right": "mm_tplv2_s1_wiki50"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.9209,
@@ -31,12 +33,14 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_choi",
+  "right": "mm_tplv2_s1_choi"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.6785,
@@ -48,12 +52,14 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_qasper",
+  "right": "mm_tplv2_s1_qasper"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "b_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "point_a": 0.6286,
@@ -65,12 +71,14 @@
   "articles": 50,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "laya_llm_s1_wiki50",
+  "right": "laya_tplv2_s1_wiki50"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "b_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "point_a": 0.7881,
@@ -82,12 +90,14 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "laya_llm_s1_choi",
+  "right": "laya_tplv2_s1_choi"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s1",
-  "metric": "auroc",
   "a_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "b_model": "convaiinnovations/laya:multilingual@55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
   "point_a": 0.6111,
@@ -99,12 +109,14 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "laya_llm_s1_qasper",
+  "right": "laya_tplv2_s1_qasper"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s0",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.6848,
@@ -116,12 +128,14 @@
   "articles": 50,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_wiki50",
+  "right": "mm_s0_wiki50"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s0",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.9209,
@@ -133,12 +147,14 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_choi",
+  "right": "mm_s0_choi"
  },
  {
+  "metric": "auroc",
   "a": "s1",
   "b": "s0",
-  "metric": "auroc",
   "a_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "b_model": "jhu-clsp/mmBERT-base@c5955035435e2bf121cde7f3c8863ef52ff35d82",
   "point_a": 0.6785,
@@ -150,11 +166,13 @@
   "articles": 40,
   "n_boot": 2000,
   "seed": 20260915,
-  "level": 0.95
+  "level": 0.95,
+  "left": "mm_llm_s1_qasper",
+  "right": "mm_s0_qasper"
  },
  {
-  "a": "mm_llm_s1_choi",
-  "b": "p1_jev_choi",
-  "error": "n/Documents/nodestudy-app/ai-librarian-public/ai_librarian/segmenter/compare.py\", line 54, in _scores\n    raise ValueError(\"this report has no per-article scores: rerun `satellite eval` with --save-scores\")\nValueError: this report has no per-article scores: rerun `satellite eval` with --save-scores\n"
+  "error": "n/Documents/nodestudy-app/ai-librarian-public/ai_librarian/segmenter/compare.py\", line 54, in _scores\n    raise ValueError(\"this report has no per-article scores: rerun `satellite eval` with --save-scores\")\nValueError: this report has no per-article scores: rerun `satellite eval` with --save-scores\n",
+  "left": "mm_llm_s1_choi",
+  "right": "p1_jev_choi"
  }
 ]

@@ -1,0 +1,18 @@
+{
+ "anchor": "qasper",
+ "citation": "Dasigi, P., Lo, K., Beltagy, I., Cohan, A., Smith, N. A. and Gardner, M. A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers. NAACL 2021.",
+ "licence_note": "CC BY 4.0 per the release page; cite the paper.",
+ "release_files": {
+  "qasper-train-v0.3.json": "9458bfe76074a8fa8d1685af02bcc73537aa6d338ad20591dfaff1946bc88bf4",
+  "qasper-dev-v0.3.json": "2ae7ee62a65b1c4225791c70de80c2aad4e8998cf1fd4f09a53103db4f21af93"
+ },
+ "writer": "anchor:qasper",
+ "language": "en",
+ "density": "human",
+ "n": 1168,
+ "pages": 16246,
+ "questions": 2986,
+ "limit": null,
+ "dropped": {},
+ "set_valued": 575
+}
