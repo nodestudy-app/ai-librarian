@@ -32,3 +32,7 @@ O instrumento do seletor do satélite na rodada confirmatória deixa de ser o do
 ## O que esta decisão não resolve
 
 A reprodutibilidade exata das execuções em GPU depende do modelo de GPU e das bibliotecas; as quatro máquinas usadas têm a mesma A4000 e o mesmo driver, exceto a lab0, que não roda o seletor do satélite. Rodar em fp32 na GPU pediria uma opção nova no código, e não foi feito.
+
+## Adendo de 2026-11-28: o segmentador também roda em GPU nas células do seletor do satélite
+
+Nas células com o seletor do satélite e segmentador S0 ou S2, o segmentador de B também roda em GPU (bf16), porque o dispositivo é escolhido automaticamente e a mesma execução de B faz a segmentação e a seleção. As unidades de B nessas células podem diferir, nas fronteiras de probabilidade perto do limiar, das unidades das células com o seletor lexical sob o mesmo segmentador, que rodam em CPU; os limiares da grade foram calculados em CPU. A comparação confirmatória é dentro de cada célula (B contra C e F do mesmo B), então não é afetada; a comparação entre os dois seletores sob o mesmo segmentador fica sujeita a essa diferença, e o relatório diz isso. O relatório grava o dispositivo do seletor (`selector_device`), e não o do segmentador. A parte 3 enviada antes da redistribuição (branch `results/2026-11-28-2a-shard-3`) tem o seletor do satélite em CPU e não entra na análise.
