@@ -53,3 +53,7 @@ the cloud metadata address `169.254.169.254` (explicitly refused although link-l
 local role gets the key `EMPTY` unless `key_env` is set. `family` must be one of qwen, mistral (aliases ministral, mixtral),
 gemma, gemini, llama, deepseek, phi, olmo, must appear in the `hf_id` or `model` name, and the two models of a pair must not
 share a family by either their declaration or their names.
+
+## Prompt changes
+
+2026-11-28: the question, multi-hop, answer and write prompts changed (new `prompts_sha256`; stages made with the old prompts are not reused). The open-model run showed the question parser keeping only a language label or an introduction (`_first_line`), questions cut at "Specifically:", invented concepts and unjustified "why" questions, a filter that rejected a fact-answer when the question asked for a reason, and pages shorter than asked ("About N words" is now "At least N words", with connecting prose allowed).

@@ -32,7 +32,7 @@ def _server(calls: list, *, bad_filter: str | None = None):
         first, last = payload["messages"][0]["content"], payload["messages"][-1]["content"]
         if first.startswith("You are writing one section"):
             facts = re.findall(r"^\d+\. (.+)$", first, re.M)
-            words = int(re.search(r"About (\d+) words", first).group(1))
+            words = int(re.search(r"At least (\d+) words", first).group(1))
             structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
             block = {"one markdown table": "| a | b |\n|---|---|\n| 1 | 2 |", "one markdown list": "- um\n- dois",
                      "a short derivation": "$$\nx = y\n$$"}

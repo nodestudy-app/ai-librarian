@@ -21,6 +21,7 @@ prompt hashes and date.
 from __future__ import annotations
 
 import hashlib
+import inspect
 import ipaddress
 import json
 import os
@@ -47,10 +48,10 @@ Structure: {structure}
 
 Rules:
 1. Write only the body of the section, in {language}: no heading, no title line, no preface, no note to the reader.
-2. State every fact above. Explain and connect them, but state no other proposition about the subject: no further definition, theorem, property, worked example or historical remark. Nothing may contradict a fact.
+2. State every fact above. Explain and connect them, but state no other proposition about the subject: no further definition, theorem, property, worked example or historical remark. Nothing may contradict a fact. Connecting prose that is not a new proposition is allowed and welcome: transitions, a restatement of the same fact in other words, context that states no new fact.
 3. One sentence per line. Leave a blank line between paragraphs and around a table, a list or a display equation.
 4. Inline mathematics goes between single dollar signs; display mathematics between $$ on lines of their own.
-5. About {words} words."""
+5. At least {words} words and at most {max_words} words."""
 
 # The structure is one of the proposal's three controlled variables, so each request names the one
 # block kind the section carries and rules out the others: a table page that also displays an
@@ -72,17 +73,20 @@ ASK_AGAIN = {
 QUESTION_PROMPT = """A study document in {language} states this fact in its section "{title}":
 {fact}
 
-Write one question a student studying this material would ask, whose complete answer is this fact. Ask it in {language} and in your own words: keep the technical terms a student would know, but do not copy the fact's sentence, and do not bring in a concept the fact does not mention. Reply with the question only."""
+Write one question a student studying this material would ask, whose complete answer is this fact. Ask it in {language} and in your own words: keep the technical terms a student would know, but do not copy the fact's sentence.
+Use only what the fact says: do not bring in a concept, a field or a theory the fact does not mention (do not add "in measure theory" to a definition the fact gives without it). Do not ask "why" (por que) unless the fact itself states a reason.
+Reply with the question only: no language label, no heading, no introduction, no "Specifically:", no quotation marks, no explanation after it."""
 
 MULTI_HOP_PROMPT = """A study document in {language} states these two facts, in two different sections:
 "{title_a}": {fact_a}
 "{title_b}": {fact_b}
 
-Write one question a student would ask whose complete answer needs BOTH facts. If the two facts are about unrelated subjects, ask about both in two parts rather than inventing a link between them. Ask it in {language} and in your own words. Reply with the question only."""
+Write one question a student would ask whose complete answer needs BOTH facts. The two facts may have nothing to do with each other: do not invent a connection, an application or a relation between them. Ask for the two facts in two parts, as one question (for example "What is ..., and what is ...?"). Ask it in {language} and in your own words, using only what the facts say: no concept the facts do not mention, and no "why" (por que) unless a fact states a reason.
+Reply with the question only: no language label, no heading, no introduction, no "Specifically:", no "Break this into two parts:", no quotation marks, no explanation after it."""
 
 INSUFFICIENT = "INSUFFICIENT"
 
-ANSWER_PROMPT = """Answer the question using only the text below. Do not use anything you know that the text does not say. If the text does not contain everything needed for a complete answer, reply with exactly """ + INSUFFICIENT + """.
+ANSWER_PROMPT = """Answer the question using only the text below. Do not use anything you know that the text does not say. If the text does not contain everything needed for a complete answer, reply with exactly """ + INSUFFICIENT + """. If the answer to the question is a fact the text states, answer with that fact, even when the question asks for a reason that the text does not detail.
 
 <text>
 {fragment}
@@ -122,10 +126,17 @@ def _sha(*parts) -> str:
 FILTER_PROCEDURE = "answer from the expected pages, then from each other page of the topic (answered elsewhere)"
 
 
+def _extraction_source() -> str:
+    """The source of the question extractor, hashed with the question prompts: any change to how a reply becomes a
+    question is a new question stage."""
+    return "\n".join([inspect.getsource(extract_question), inspect.getsource(_plain),
+                      _LANG_LABEL.pattern, _LANG_PREFIX.pattern, _ITEM.pattern, _LABEL.pattern, _QUOTES])
+
+
 def prompts_sha256() -> dict[str, str]:
     """What the manifest records, so a corpus names the exact instructions that wrote it."""
     return {"write": _sha(WRITE_PROMPT, STRUCTURE_REQUEST, ASK_AGAIN),
-            "question": _sha(QUESTION_PROMPT, MULTI_HOP_PROMPT),
+            "question": _sha(QUESTION_PROMPT, MULTI_HOP_PROMPT, _extraction_source()),
             "filter": _sha(ANSWER_PROMPT, VERDICT_PROMPT, FILTER_PROCEDURE)}
 
 
@@ -308,10 +319,11 @@ class LLMWriter:
         self.sections: dict[str, dict] = {}
 
     def write_section(self, section: Section, language: str) -> list[str]:
+        words = self.words or 80 + 60 * len(section.facts)
         facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
         prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=facts,
                                      structure=STRUCTURE_REQUEST[section.structure],
-                                     words=self.words or 80 + 60 * len(section.facts))
+                                     words=words, max_words=words * 3 // 2)
         messages = [{"role": "user", "content": prompt}]
         body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
         units, dropped = split_units(body)
@@ -332,12 +344,53 @@ class LLMWriter:
 
 # --- the consistency filter -----------------------------------------------------------------------
 
-_LABEL = re.compile(r"^(?:\*\*)?(?:question|pergunta)\s*:\s*(?:\*\*)?\s*", re.I)
+_LABEL = re.compile(r"^(?:question|pergunta)\s*:\s*", re.I)
+_LANG = r"(?:em\s+portugu[eê]s|in\s+english|portugu[eê]s|english)(?:\s*\([^)]*\)|\s+brasileiro)?"
+_LANG_LABEL = re.compile(rf"^{_LANG}\W*$", re.I)                       # a line that is only the label
+_LANG_PREFIX = re.compile(rf"^{_LANG}\s*:\s*", re.I)                  # the label in front of the question
+_ITEM = re.compile(r"^(?:\(?\d+[.)]|\(?[a-z][.)])\s+", re.I)          # "1. " or "a) " in front of a part
+_QUOTES = " \"“”«»`"
 
 
-def _first_line(text: str) -> str:
-    line = next((x.strip() for x in text.strip().splitlines() if x.strip()), "")
-    return _LABEL.sub("", line).strip().strip('"“”').strip()
+def _plain(line: str) -> str:
+    """One line without markdown emphasis, heading, quote, bullet and list marks, without a leading label and
+    without surrounding quotes."""
+    line = re.sub(r"^\s*(?:#{1,6}\s+|>\s*|[-+]\s+)", "", line.strip())
+    for _ in range(3):                                      # emphasis nested in emphasis: **"... *term* ..."**
+        line = re.sub(r"(\*{1,3})(?=\S)(.+?)(?<=\S)\1", r"\2", line)
+    line = line.replace("**", "").strip(_QUOTES)
+    line = _LANG_PREFIX.sub("", _LABEL.sub("", line)).strip(_QUOTES)
+    return _ITEM.sub("", line).strip(_QUOTES).strip()
+
+
+def extract_question(text: str, multi_hop: bool = False) -> str:
+    """The question in a model's reply, or "" (NO_QUESTION) when no text is left. Models open with a language label
+    ("**Em português (Brasil):**", "**In English:**", alone or in front of the question) or an introduction, trail
+    "Specifically:" or follow the question with an explanation. A label in front of the question is stripped and a line
+    that is only a label, or ends in ":" with no "?", is dropped; text after the last "?" of a line is cut when it holds
+    no "?" itself. A factual reply is the first line ending in "?" (the first line left when none does); a multi-hop
+    reply is the first block of consecutive lines ending in "?", joined, so its parts stay together."""
+    rows, paragraph, opens = [], 0, False        # (paragraph, line): parts of one question share a paragraph, and a
+    for raw in text.strip().splitlines():        # line ending in ":" ("Break this into two parts:") opens the next one
+        if not raw.strip():
+            paragraph += 0 if opens else 1
+            continue
+        line = _plain(raw)
+        opens = line.endswith(":")
+        if line and not _LANG_LABEL.match(line):
+            line = line[:line.rindex("?") + 1] if "?" in line else line
+            if "?" in line or not line.endswith(":"):
+                rows.append((paragraph, line))
+    lines = [x for _, x in rows]
+    marked = [i for i, x in enumerate(lines) if x.endswith("?")]
+    if not marked:
+        return lines[0] if lines else ""
+    if not multi_hop:
+        return lines[marked[0]]
+    end = marked[0]
+    while end + 1 < len(lines) and lines[end + 1].endswith("?") and rows[end + 1][0] == rows[marked[0]][0]:
+        end += 1
+    return " ".join(lines[marked[0]:end + 1])
 
 
 def _first_word(text: str) -> str:
@@ -345,15 +398,23 @@ def _first_word(text: str) -> str:
     return m.group(0).upper() if m else ""
 
 
+def _judge_raw(answerer: ChatModel, fragment: str, question: str, reference: str) -> tuple[str, str, str, str]:
+    """(answer, verdict, raw answer, raw verdict reply) of the answerer reading only `fragment`; the raw verdict
+    reply is "" when the answer was INSUFFICIENT and no verdict was asked."""
+    raw_answer = answerer.complete([{"role": "user", "content": ANSWER_PROMPT.format(
+        fragment=fragment, question=question)}], max_tokens=ANSWER_TOKENS)
+    answer = raw_answer.strip()
+    if _first_word(answer) == INSUFFICIENT:
+        return answer, INSUFFICIENT, raw_answer, ""
+    raw_verdict = answerer.complete([{"role": "user", "content": VERDICT_PROMPT.format(
+        fragment=fragment, question=question, answer=answer, fact=reference)}], max_tokens=VERDICT_TOKENS)
+    said = _first_word(raw_verdict)
+    return answer, said if said in VERDICTS else "UNPARSED", raw_answer, raw_verdict
+
+
 def _judge(answerer: ChatModel, fragment: str, question: str, reference: str) -> tuple[str, str]:
     """(answer, verdict) of the answerer reading only `fragment`."""
-    answer = answerer.complete([{"role": "user", "content": ANSWER_PROMPT.format(
-        fragment=fragment, question=question)}], max_tokens=ANSWER_TOKENS).strip()
-    if _first_word(answer) == INSUFFICIENT:
-        return answer, INSUFFICIENT
-    said = _first_word(answerer.complete([{"role": "user", "content": VERDICT_PROMPT.format(
-        fragment=fragment, question=question, answer=answer, fact=reference)}], max_tokens=VERDICT_TOKENS))
-    return answer, said if said in VERDICTS else "UNPARSED"
+    return _judge_raw(answerer, fragment, question, reference)[:2]
 
 
 def _fragment(page) -> str:
@@ -386,12 +447,14 @@ def consistency_filter(doc: Document, *, asker: ChatModel, answerer: ChatModel,
             (sa, fa), (sb, fb) = pairs
             prompt = MULTI_HOP_PROMPT.format(language=language, title_a=sa.title, fact_a=fa.text,
                                              title_b=sb.title, fact_b=fb.text)
-        question = _first_line(asker.complete([{"role": "user", "content": prompt}], max_tokens=QUESTION_TOKENS))
+        question_raw = asker.complete([{"role": "user", "content": prompt}], max_tokens=QUESTION_TOKENS)
+        question = extract_question(question_raw, multi_hop=len(pairs) > 1)
         reference = " ".join(f.text for _, f in pairs)
-        answer, verdict, elsewhere = "", "NO_QUESTION", []
+        answer, verdict, elsewhere, answer_raw, verdict_raw = "", "NO_QUESTION", [], "", ""
         if question:
-            answer, verdict = _judge(answerer, "\n\n".join(_fragment(pages[n]) for n in q.expect_pages),
-                                     question, reference)
+            answer, verdict, answer_raw, verdict_raw = _judge_raw(
+                answerer, "\n\n".join(_fragment(pages[n]) for n in q.expect_pages), question, reference)
+        judge_verdict = verdict
         if verdict == "ACCEPT" and q.kind == "factual":
             for n, page in pages.items():
                 if n not in q.expect_pages and topic_of[n] == pairs[0][0].topic:
@@ -402,7 +465,11 @@ def consistency_filter(doc: Document, *, asker: ChatModel, answerer: ChatModel,
         rows.append({"id": q.id, "kind": q.kind, "topic": "+".join(dict.fromkeys(s.topic for s, _ in pairs)),
                      "fact_id": q.fact_id, "fact": reference, "pages": list(q.expect_pages),
                      "question": question, "answer": answer, "verdict": verdict, "accepted": verdict == "ACCEPT",
-                     "answered_elsewhere_by": elsewhere})
+                     "answered_elsewhere_by": elsewhere,
+                     # as the models said it, to calibrate the filter: the asker's reply, the answerer's reply, the
+                     # verdict reply (empty when the answer was INSUFFICIENT) and the verdict before the elsewhere check
+                     "question_raw": question_raw, "answer_raw": answer_raw, "verdict_raw": verdict_raw,
+                     "judge_verdict": judge_verdict})
         if verdict == "ACCEPT":
             kept.append(replace(q, text=question))
     return kept, rows

@@ -37,7 +37,7 @@ def _provider(calls: list):
             facts = re.findall(r"^\d+\. (.+)$", first, re.M)
             structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
             block = next((b for k, b in _BLOCK.items() if structure.startswith(k)), "")
-            words = int(re.search(r"About (\d+) words", first).group(1))
+            words = int(re.search(r"At least (\d+) words", first).group(1))
             filler = " ".join(f"Frase de apoio número {i} repete o que foi dito." for i in range(words // 8))
             content = "\n".join(facts) + ("\n\n" + block if block else "") + "\n\n" + filler.replace(". ", ".\n")
         elif "Write one question" in last:

@@ -115,7 +115,7 @@ class EstimatingChat(ChatModel):
             kind = next((k for k, v in (("table", "one markdown table"), ("list", "one markdown list"),
                                         ("derivation", "a short derivation")) if structure.startswith(v)), None)
             body = "\n".join(facts) + ("\n\n" + BLOCK[kind] if kind else "")
-            words = int(re.search(r"About (\d+) words", first).group(1))
+            words = int(re.search(r"(?:About|At least) (\d+) words", first).group(1))
             filler, i = [], 0
             while len(body) + sum(len(w) + 1 for w in filler) < words * CHARS_PER_WORD:
                 filler.append(FILLER[lang][i % len(FILLER[lang])])

@@ -360,3 +360,83 @@ def test_a_redirect_error_says_it_was_refused_on_purpose():
             llm_writer._post_json(f"http://127.0.0.1:{srv.server_port}/v1", {}, api_key="k", timeout=5, retries=0)
     finally:
         srv.shutdown()
+
+
+# --- question extraction: the replies of the 2026-11-28 open-model run (filter_report_pt/en.json) -------------
+
+@pytest.mark.parametrize("reply, multi_hop, expected", [
+    # the Ministral opened with a label and the filter received only the label
+    ('**Em português (Brasil):**\n\n**"Como se calcula a esperança matemática de uma variável aleatória discreta?"**',
+     False, "Como se calcula a esperança matemática de uma variável aleatória discreta?"),
+    ('**Em português brasileiro:**\n\nComo podemos definir formalmente uma sequência de Cauchy em um espaço métrico?',
+     False, "Como podemos definir formalmente uma sequência de Cauchy em um espaço métrico?"),
+    ('**In English:**\n\n**"What exactly does it mean for the *supremum* of a set *A* to be the *least* among its '
+     '*upper bounds*?"**', False,
+     "What exactly does it mean for the supremum of a set A to be the least among its upper bounds?"),
+    # an introduction line, then the question, then a trailing remark
+    ("Claro! Aqui está a pergunta:\n\nPor que a temperatura deve ser expressa em kelvin?\n\nEspero que ajude.",
+     False, "Por que a temperatura deve ser expressa em kelvin?"),
+    ("Question: What is the expected value of a discrete random variable?", False,
+     "What is the expected value of a discrete random variable?"),
+    # cut at "Specifically:" (four English multi-hop questions of the run)
+    ("How can the concept of a **supremum** (as defined by the completeness axiom in real analysis) be applied to justify "
+     "why the **sample mean** is an unbiased estimator of the population mean? Specifically:", False,
+     "How can the concept of a supremum (as defined by the completeness axiom in real analysis) be applied to justify "
+     "why the sample mean is an unbiased estimator of the population mean?"),
+    ("**In English:**\n\nHow can the concept of **Cauchy sequences** be used to explain the expectation of a discrete "
+     "random variable? Break this into two parts:\n\n1. What is a Cauchy sequence?\n2. What is the expectation?\n\nThanks.",
+     True, "How can the concept of Cauchy sequences be used to explain the expectation of a discrete random variable? "
+           "What is a Cauchy sequence? What is the expectation?"),
+    # label and question on one line; the question first and an explanation after it; an explanation on the same line
+    ("**Em português (Brasil):** O que é um grupo?", False, "O que é um grupo?"),
+    ("**In English:** What is a group?", True, "What is a group?"),
+    ("O que é um grupo?\n\nEle é fechado pela operação. Faz sentido?", False, "O que é um grupo?"),
+    ("O que é um grupo? Ele é fechado pela operação.", False, "O que é um grupo?"),
+    ("1. O que é um grupo?", False, "O que é um grupo?"),
+    ("O que é um grupo?\nE o que é um anel?\n\nEle é fechado. Faz sentido?", True, "O que é um grupo? E o que é um anel?"),
+    ("**Em português (Brasil):**\n\n**Qual é a definição de supremo, e o que diz a lei de Dalton?**", True,
+     "Qual é a definição de supremo, e o que diz a lei de Dalton?"),
+])
+def test_extract_question_handles_labels_markup_and_cut_replies(reply, multi_hop, expected):
+    assert llm_writer.extract_question(reply, multi_hop=multi_hop) == expected
+
+
+@pytest.mark.parametrize("reply", ["**Em português (Brasil):**", "**In English:**", "**Em português brasileiro:**\n\n", "", "  \n "])
+def test_a_reply_with_only_a_label_is_no_question(reply):
+    assert llm_writer.extract_question(reply) == "" and llm_writer.extract_question(reply, multi_hop=True) == ""
+
+
+def test_the_filter_report_keeps_the_raw_replies_and_the_prompts_forbid_what_the_diagnosis_found(chat_calls):
+    chat = ChatModel("fake-model")
+    doc = render_document(generate_skeleton(doc_id="d", seed=3, density="dense", pages=4), LLMWriter(chat))
+    kept, rows = consistency_filter(doc, asker=chat, answerer=chat)
+    r = next(x for x in rows if x["verdict"] == "ACCEPT")
+    assert r["question_raw"].startswith("Pergunta:") and r["answer_raw"] and r["verdict_raw"] == "ACCEPT"
+    assert r["judge_verdict"] == "ACCEPT"
+    assert "no language label" in llm_writer.QUESTION_PROMPT and "no language label" in llm_writer.MULTI_HOP_PROMPT
+    assert "At least {words} words" in llm_writer.WRITE_PROMPT
+    assert "even when the question asks for a reason" in llm_writer.ANSWER_PROMPT
+
+
+def test_the_filter_report_has_no_raw_verdict_for_insufficient_and_a_judge_verdict_apart_from_the_final_one(monkeypatch):
+    sk = generate_skeleton(doc_id="f", seed=4, density="dense", pages=6)
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", _provider([], reject_title=sk.sections[0].title))
+    chat = ChatModel("fake-model")
+    _, rows = consistency_filter(render_document(sk, LLMWriter(chat)), asker=chat, answerer=chat)
+    insufficient = [r for r in rows if r["verdict"] == "INSUFFICIENT"]
+    assert insufficient and all(r["verdict_raw"] == "" and r["answer_raw"] == "INSUFFICIENT" for r in insufficient)
+    monkeypatch.setattr(llm_writer, "_post_json", _provider([]))
+    sk = generate_skeleton(doc_id="e", seed=2, density="shallow", pages=4)
+    _, rows = consistency_filter(render_document(sk, _LeakyWriter(sk)), asker=chat, answerer=chat)
+    elsewhere = [r for r in rows if r["verdict"] == "ANSWERED_ELSEWHERE"]
+    assert elsewhere and all(r["judge_verdict"] == "ACCEPT" and r["verdict_raw"] == "ACCEPT" for r in elsewhere)
+
+
+def test_the_extractor_source_and_the_write_length_bound_are_in_the_hashes(monkeypatch):
+    before = llm_writer.prompts_sha256()
+    monkeypatch.setattr(llm_writer, "_extraction_source", lambda: "another extractor")
+    after = llm_writer.prompts_sha256()
+    assert after["question"] != before["question"] and after["write"] == before["write"]
+    assert "extract_question" in (monkeypatch.undo() or llm_writer._extraction_source())
+    assert "at most {max_words} words" in llm_writer.WRITE_PROMPT
