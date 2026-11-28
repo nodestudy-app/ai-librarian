@@ -1,0 +1,454 @@
+{
+ "seed": 20260915,
+ "n_boot": 10000,
+ "cells": [
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L1",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-C",
+   "delta": -0.2059,
+   "ci95": [
+    -0.2628,
+    -0.1503
+   ],
+   "n_items": 298,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L1",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-F",
+   "delta": 0.1938,
+   "ci95": [
+    0.1303,
+    0.2596
+   ],
+   "n_items": 298,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L1",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-C",
+   "delta": 0.087,
+   "ci95": [
+    0.0202,
+    0.1467
+   ],
+   "n_items": 30,
+   "n_documents": 12
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L1",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-F",
+   "delta": 0.0233,
+   "ci95": [
+    -0.0153,
+    0.0654
+   ],
+   "n_items": 30,
+   "n_documents": 12
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L2",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-C",
+   "delta": -0.1856,
+   "ci95": [
+    -0.2373,
+    -0.134
+   ],
+   "n_items": 306,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L2",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-F",
+   "delta": 0.2349,
+   "ci95": [
+    0.1667,
+    0.3046
+   ],
+   "n_items": 306,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L2",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-C",
+   "delta": 0.1255,
+   "ci95": [
+    0.0519,
+    0.1935
+   ],
+   "n_items": 29,
+   "n_documents": 11
+  },
+  {
+   "selector": "lexical",
+   "corpus": "tplv2_L2",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-F",
+   "delta": 0.0639,
+   "ci95": [
+    0.0182,
+    0.1099
+   ],
+   "n_items": 29,
+   "n_documents": 11
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L1",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-C",
+   "delta": -0.2298,
+   "ci95": [
+    -0.283,
+    -0.1746
+   ],
+   "n_items": 275,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L1",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-F",
+   "delta": 0.0141,
+   "ci95": [
+    -0.036,
+    0.0634
+   ],
+   "n_items": 275,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L1",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-C",
+   "delta": 0.0435,
+   "ci95": [
+    -0.0454,
+    0.1396
+   ],
+   "n_items": 18,
+   "n_documents": 10
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L1",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-F",
+   "delta": 0.0569,
+   "ci95": [
+    0.023,
+    0.093
+   ],
+   "n_items": 18,
+   "n_documents": 10
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L2",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-C",
+   "delta": -0.1733,
+   "ci95": [
+    -0.2457,
+    -0.1
+   ],
+   "n_items": 279,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L2",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-F",
+   "delta": 0.0902,
+   "ci95": [
+    0.0339,
+    0.1478
+   ],
+   "n_items": 279,
+   "n_documents": 40
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L2",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-C",
+   "delta": -0.0855,
+   "ci95": [
+    -0.2178,
+    0.0783
+   ],
+   "n_items": 12,
+   "n_documents": 9
+  },
+  {
+   "selector": "lexical",
+   "corpus": "llm_L2",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-F",
+   "delta": 0.0375,
+   "ci95": [
+    0.0,
+    0.09
+   ],
+   "n_items": 12,
+   "n_documents": 9
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L1",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-C",
+   "delta": -0.0975,
+   "ci95": [
+    -0.1358,
+    -0.0625
+   ],
+   "n_items": 298,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L1",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-F",
+   "delta": 0.045,
+   "ci95": [
+    0.0035,
+    0.0882
+   ],
+   "n_items": 298,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L1",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-C",
+   "delta": 0.0719,
+   "ci95": [
+    0.0099,
+    0.1281
+   ],
+   "n_items": 30,
+   "n_documents": 12
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L1",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-F",
+   "delta": 0.0635,
+   "ci95": [
+    0.0339,
+    0.0963
+   ],
+   "n_items": 30,
+   "n_documents": 12
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L2",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-C",
+   "delta": -0.1087,
+   "ci95": [
+    -0.1488,
+    -0.0712
+   ],
+   "n_items": 306,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L2",
+   "kind": "factual",
+   "metric": "fact_rr",
+   "comparison": "B-F",
+   "delta": 0.0047,
+   "ci95": [
+    -0.0376,
+    0.0477
+   ],
+   "n_items": 306,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L2",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-C",
+   "delta": 0.0283,
+   "ci95": [
+    -0.0911,
+    0.1459
+   ],
+   "n_items": 29,
+   "n_documents": 11
+  },
+  {
+   "selector": "satellite",
+   "corpus": "tplv2_L2",
+   "kind": "multi_hop",
+   "metric": "fact_set_rr",
+   "comparison": "B-F",
+   "delta": 0.0306,
+   "ci95": [
+    -0.0035,
+    0.0624
+   ],
+   "n_items": 29,
+   "n_documents": 11
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L1",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-C",
+   "delta": -0.2569,
+   "ci95": [
+    -0.3155,
+    -0.1922
+   ],
+   "n_items": 275,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L1",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-F",
+   "delta": -0.0003,
+   "ci95": [
+    -0.0501,
+    0.0482
+   ],
+   "n_items": 275,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L1",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-C",
+   "delta": -0.2225,
+   "ci95": [
+    -0.28,
+    -0.1515
+   ],
+   "n_items": 18,
+   "n_documents": 10
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L1",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-F",
+   "delta": -0.0111,
+   "ci95": [
+    -0.04,
+    0.0
+   ],
+   "n_items": 18,
+   "n_documents": 10
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L2",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-C",
+   "delta": -0.2095,
+   "ci95": [
+    -0.277,
+    -0.1466
+   ],
+   "n_items": 279,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L2",
+   "kind": "factual",
+   "metric": "contained_rr",
+   "comparison": "B-F",
+   "delta": 0.0468,
+   "ci95": [
+    0.0052,
+    0.09
+   ],
+   "n_items": 279,
+   "n_documents": 40
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L2",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-C",
+   "delta": -0.205,
+   "ci95": [
+    -0.2972,
+    -0.1093
+   ],
+   "n_items": 12,
+   "n_documents": 9
+  },
+  {
+   "selector": "satellite",
+   "corpus": "llm_L2",
+   "kind": "multi_hop",
+   "metric": "set_rr",
+   "comparison": "B-F",
+   "delta": -0.018,
+   "ci95": [
+    -0.0402,
+    0.0
+   ],
+   "n_items": 12,
+   "n_documents": 9
+  }
+ ]
+}
