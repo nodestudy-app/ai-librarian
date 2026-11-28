@@ -1,0 +1,11 @@
+{
+ "stage": "review",
+ "set": "opcao1",
+ "key": "dad4c22d650b082310fd762648551475f886e43280bccd854f1638c629ef2e50",
+ "languages": [
+  "pt",
+  "en"
+ ],
+ "compare": "experiment/llm_test_2026-09-28",
+ "compare_sha256": "5242ac2b45b7e36e39fbde02de209633f26179aaaf2db999b1fd28ef2fb9b5cd"
+}
