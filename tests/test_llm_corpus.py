@@ -833,3 +833,84 @@ def test_the_length_asked_follows_the_number_of_facts_and_the_flag_replaces_page
     assert cfg()["words_per_fact"] == 50 and "page_words" not in cfg()
     before = len(local_provider)
     assert _set_run(tmp_path, ref, "--words-per-fact", "60") == 0 and len(local_provider) > before   # another length is another stage
+
+
+# --- --docs i/n and --merge-parts n -----------------------------------------------------------------
+
+def _argv(tmp_path, ref, runs, cache, *extra):
+    return ["--model-set", ref, "--runs-dir", str(tmp_path / runs), "--cache", str(tmp_path / cache), "--limit", "4",
+            "--pages", "3", "--languages", "pt", *extra]
+
+
+def _snapshot(run, language="pt"):
+    f, w = run / "filter" / language, run / "write" / language
+    rd = lambda p: json.loads(p.read_text(encoding="utf-8"))
+    return {"docs": {p.name: p.read_text(encoding="utf-8") for p in sorted((f / "docs").glob("*.md"))},
+            "units": {p.name: p.read_text(encoding="utf-8") for p in sorted((w / "units").glob("*.json"))},
+            "skeletons": {p.name: p.read_text(encoding="utf-8") for p in sorted((f / "skeletons").glob("*.json"))},
+            "questions": (f / "questions.jsonl").read_text(encoding="utf-8"), "labels": rd(f / "oracle_labels.json"),
+            "report": rd(f / "filter_report.json"), "sections": rd(w / "sections.json"),
+            "entries": rd(f / "manifest.json")["docs"], "excluded": rd(w / "manifest.json")["rule2"]}
+
+
+def test_three_parts_merge_into_the_run_of_no_parts(tmp_path, local_provider):
+    ref = _toml(tmp_path, "setP")
+    assert lc.main(_argv(tmp_path, ref, "whole", "whole.sqlite3")) == 0
+    whole = tmp_path / "whole" / "setP" / str(lc.SEED)
+    for i in (1, 2, 3):
+        assert lc.main(_argv(tmp_path, ref, "split", f"p{i}.sqlite3", "--docs", f"{i}/3")) == 0
+    split = tmp_path / "split" / "setP" / str(lc.SEED)
+    assert sorted(p.name for p in (split / "parts").iterdir()) == ["part-1-of-3", "part-2-of-3", "part-3-of-3"]
+    docs = [len(list((split / "parts" / f"part-{i}-of-3" / "write" / "pt" / "units").glob("*.json"))) for i in (1, 2, 3)]
+    assert docs == [2, 1, 1] and not (split / "write").exists() and not (split / "review").exists()
+    assert lc.main(_argv(tmp_path, ref, "split", "unused.sqlite3", "--merge-parts", "3")) == 0
+    assert not (tmp_path / "unused.sqlite3").exists()          # the merge opens no cache and calls no provider
+    assert _snapshot(split) == _snapshot(whole)
+    m = json.loads((split / "filter" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    assert [p["part"] for p in m["parts"]] == ["part-1-of-3", "part-2-of-3", "part-3-of-3"] and all(len(p["manifest_sha256"]) == 64 for p in m["parts"])
+    assert m["n"] == 4 and m["inputs_sha256"] == json.loads((whole / "filter" / "pt" / "manifest.json").read_text(encoding="utf-8"))["inputs_sha256"]
+    assert (split / "review" / "REVIEW_pt.md").exists()
+    before = len(local_provider)
+    assert lc.main(_argv(tmp_path, ref, "split", "unused.sqlite3", "--stage", "review", "--force")) == 0 and len(local_provider) == before
+
+
+def test_a_part_does_not_redo_the_documents_already_in_its_cache(tmp_path, local_provider):
+    import shutil
+    ref = _toml(tmp_path, "setQ")
+    assert lc.main(_argv(tmp_path, ref, "whole", "whole.sqlite3")) == 0
+    calls = len(local_provider)
+    for i in (1, 2, 3):
+        shutil.copyfile(tmp_path / "whole.sqlite3", tmp_path / f"p{i}.sqlite3")
+        assert lc.main(_argv(tmp_path, ref, "split", f"p{i}.sqlite3", "--docs", f"{i}/3")) == 0
+    assert len(local_provider) == calls                     # every call of the parts was answered by the copied cache
+    assert lc.main(_argv(tmp_path, ref, "split", "x.sqlite3", "--merge-parts", "3", "--stage", "filter")) == 0
+
+
+def test_the_merge_refuses_incomplete_or_stale_parts(tmp_path, local_provider, capsys):
+    ref = _toml(tmp_path, "setR")
+    for i in (1, 2):
+        assert lc.main(_argv(tmp_path, ref, "split", f"p{i}.sqlite3", "--docs", f"{i}/3")) == 0
+    merge = _argv(tmp_path, ref, "split", "x.sqlite3", "--merge-parts", "3")
+    assert lc.main(merge) == 2 and "part-3-of-3" in capsys.readouterr().err
+    assert lc.main(_argv(tmp_path, ref, "split", "p3.sqlite3", "--docs", "3/3")) == 0
+    run = tmp_path / "split" / "setR" / str(lc.SEED)
+    unit = next((run / "parts" / "part-2-of-3" / "write" / "pt" / "units").glob("*.json"))
+    unit.write_text(unit.read_text(encoding="utf-8").replace("Frase", "Outra"), encoding="utf-8")
+    assert lc.main(merge) == 2 and "no longer hash" in capsys.readouterr().err
+    assert not (run / "write").exists()
+    with pytest.raises(SystemExit):
+        lc.main(_argv(tmp_path, ref, "split", "x.sqlite3", "--docs", "4/3"))
+    with pytest.raises(SystemExit):
+        lc.main(_argv(tmp_path, ref, "split", "x.sqlite3", "--docs", "1/3", "--merge-parts", "3"))
+
+
+def test_two_parts_cannot_claim_the_same_document(tmp_path, local_provider, capsys):
+    import shutil
+    ref = _toml(tmp_path, "setS")
+    for i in (1, 2):
+        assert lc.main(_argv(tmp_path, ref, "split", f"p{i}.sqlite3", "--docs", f"{i}/2")) == 0
+    run = tmp_path / "split" / "setS" / str(lc.SEED)
+    shutil.rmtree(run / "parts" / "part-2-of-2")
+    shutil.copytree(run / "parts" / "part-1-of-2", run / "parts" / "part-2-of-2")
+    assert lc.main(_argv(tmp_path, ref, "split", "x.sqlite3", "--merge-parts", "2")) == 2
+    assert "not part 2 of 2" in capsys.readouterr().err

@@ -56,6 +56,7 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import os
 import queue
 import re
 import shutil
@@ -647,6 +648,16 @@ def _sibling(name: str):
 
 # --- the stages ------------------------------------------------------------------------------------
 
+def _put(path: Path, text: str) -> None:
+    """Write `text` unless the file already holds it, through a rename: parts of one run start together and all call
+    `shared_skeletons`, and none may read another's half-written file."""
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def shared_skeletons(shared: Path, languages, n: int, seed: int, pages: int, bank, facts_per_page=None) -> dict[str, list[tuple[str, Skeleton]]]:
     """The skeletons of the first n documents per language, under `shared`: nothing in them depends on a model, so
     every model set reads the same files. A skeleton already there must be the one the bank and the code produce now."""
@@ -657,8 +668,8 @@ def shared_skeletons(shared: Path, languages, n: int, seed: int, pages: int, ban
     if old and old != meta:
         raise ModelSetError(f"{shared}: built with {old}, this run has {meta}: another bank or page count is another "
                             "corpus, give it another --runs-dir")
-    (shared / "shared.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    (shared / "bank.json").write_text(json.dumps(bank, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    _put(shared / "shared.json", json.dumps(meta, indent=1))
+    _put(shared / "bank.json", json.dumps(bank, ensure_ascii=False, indent=1, sort_keys=True))
     out = {}
     for language in languages:
         out[language] = []
@@ -669,7 +680,7 @@ def shared_skeletons(shared: Path, languages, n: int, seed: int, pages: int, ban
             path = shared / "skeletons" / language / f"{doc_id}.json"
             if path.exists() and path.read_text(encoding="utf-8") != sk.to_json():
                 raise ModelSetError(f"{path} differs from the skeleton generated now (the bank or the generator changed)")
-            path.write_text(sk.to_json(), encoding="utf-8")
+            _put(path, sk.to_json())
             out[language].append((doc_id, sk))
     return out
 
@@ -697,6 +708,16 @@ class RunCtx(SimpleNamespace):
         p = prompts_sha256()
         return _sha({"asker": role_hash(self.W), "filter": role_hash(self.F), "question": p["question"],
                      "filter_prompts": p["filter"], "multi_hop": self.multi_hop})
+
+
+def part_info(rc, language, per_doc: dict | None = None) -> dict:
+    """`{"part": ...}` for the manifest of a part (`--docs i/n`): which documents it holds and, for the filter, how many
+    questions and report items each made, so `--merge-parts` can put them back in document order; {} for a whole run."""
+    if not rc.part:
+        return {}
+    i, n = rc.part
+    return {"part": {"i": i, "of": n, "docs": [d for d, _ in rc.sks[language]],
+                     **({"per_doc": per_doc} if per_doc is not None else {})}}
 
 
 def write_is_fresh(rc, language) -> bool:
@@ -768,6 +789,7 @@ def write_stage(rc, language):
     revs = {chat.model: rc.W["revision"], checker.model: rc.F["revision"]}
     (wdir / "manifest.json").write_text(json.dumps({
         "stage": "write", "set": rc.ms["name"], "language": language, "n": rc.n, "writer": writer.name,
+        **part_info(rc, language),
         "role": public_role(rc.W, ("model", "revision", "quantization", "family", "seed", "effort")),
         "role_sha256": role_hash(rc.W), "config_hash": rc.write_config(), "inputs_sha256": rc.sk_sha(language),
         "output_sha256": units_sha(rc, language, wdir),
@@ -858,6 +880,7 @@ def filter_stage(rc, language, docs, job: FilterJob):
     for sub in ("docs", "skeletons", "units"):
         (fdir / sub).mkdir(parents=True)
     questions, labels, checked, entries = [], {}, [], []
+    per_doc = {}
     for doc in docs:
         (fdir / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
         (fdir / "skeletons" / f"{doc.skeleton.doc_id}.json").write_text(doc.skeleton.to_json(), encoding="utf-8")
@@ -866,6 +889,7 @@ def filter_stage(rc, language, docs, job: FilterJob):
         labels[doc.file] = boundary_labels(doc)
         kept, rows = consistency_filter(doc, asker=job.asker, answerer=job.answerer, multi_hop=rc.multi_hop)
         checked += rows
+        per_doc[doc.file] = {"questions": len(kept), "items": len(rows)}
         for q in kept:
             questions.append({"id": q.id, "question": q.text, "expect_file": q.expect_file, "expect_pages": list(q.expect_pages),
                               "page_tolerance": 0, "kind": q.kind, "fact_id": q.fact_id, "all_pages": q.kind == "multi_hop"})
@@ -884,6 +908,7 @@ def filter_stage(rc, language, docs, job: FilterJob):
     now = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     (fdir / "manifest.json").write_text(json.dumps({
         "stage": "filter", "set": rc.ms["name"], "seed": rc.seed, "n": rc.n, "language": language, "density": "mixed",
+        **part_info(rc, language, per_doc),
         "pages": rc.pages, "words_per_fact": rc.words_per_fact, "writer": wm["writer"], "bank_sha256": bank_sha256(rc.bank),
         **({"facts_per_page": list(rc.facts_per_page)} if rc.facts_per_page else {}),
         "multi_hop_rule": rc.multi_hop, "docs": entries,
@@ -986,6 +1011,201 @@ def review_stage(rc, languages) -> None:
                                         encoding="utf-8")
 
 
+# --- parts: one language split among several processes (`--docs i/n`) and put back (`--merge-parts n`) ----------
+
+def parse_docs_arg(text: str) -> tuple[int, int]:
+    m = re.fullmatch(r"(\d+)/(\d+)", text.strip())
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        raise ValueError(f"--docs {text!r}: write i/n with 1 <= i <= n (e.g. 2/3)")
+    return int(m.group(1)), int(m.group(2))
+
+
+def part_docs(items: list, i: int, n: int) -> list:
+    """Part i of n: the items whose index d has d mod n == i-1 (a round robin, so every part has early and late documents)."""
+    return [x for d, x in enumerate(items) if d % n == i - 1]
+
+
+def part_run(run: Path, i: int, n: int) -> Path:
+    return run / "parts" / f"part-{i}-of-{n}"
+
+
+_SUMMED = ("live_calls", "cached_calls", "seconds", "prompt_tokens", "completion_tokens")
+
+
+def _sum_reports(reports: list[dict]) -> dict:
+    """The `local_report`s of the parts as one: counts add up, the wall-clock time is the slowest part's (they ran
+    together), throughput is recomputed; each part's own report stays in the manifest's `parts`."""
+    by_role: dict = {}
+    for r in reports:
+        for role, t in r["by_role"].items():
+            b = by_role.setdefault(role, {**t, **{k: 0 for k in _SUMMED}})
+            for k in _SUMMED:
+                b[k] += t[k]
+    for b in by_role.values():
+        b["seconds"] = round(b["seconds"], 3)
+        b["tokens_per_s"] = round(b["completion_tokens"] / b["seconds"], 2) if b["seconds"] else None
+    calls = [c for r in reports for c in r["calls"]]
+    secs, out = sum(c["seconds"] for c in calls), sum(c["completion_tokens"] for c in calls)
+    wall = max(r["wall_seconds"] for r in reports)
+    return {"wall_seconds": wall, "wall_seconds_by_part": [r["wall_seconds"] for r in reports], "by_role": by_role,
+            "live_calls": len(calls), "prompt_tokens": sum(c["prompt_tokens"] for c in calls), "completion_tokens": out,
+            "mean_tokens_per_s": round(out / secs, 2) if secs else None,
+            "wall_tokens_per_s": round(out / wall, 2) if wall and out else None, "calls": calls}
+
+
+def _sum_counts(dicts: list[dict]) -> dict:
+    out: dict = {}
+    for d in dicts:
+        for k, v in d.items():
+            out[k] = out.get(k, 0) + v
+    return dict(sorted(out.items()))
+
+
+def _file_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _no_overlap(what: str, seen: dict, keys, part: str) -> None:
+    for k in keys:
+        if k in seen:
+            raise ModelSetError(f"--merge-parts: {what} {k!r} is in {seen[k]} and in {part}")
+        seen[k] = part
+
+
+def _load_part(rc, language: str, order: list, i: int, n: int) -> dict:
+    base = part_run(rc.run, i, n)
+    tag = f"part-{i}-of-{n}"
+    wd, fd = base / "write" / language, base / "filter" / language
+    wm, fm = _read(wd / "manifest.json"), _read(fd / "manifest.json")
+    if not wm or not fm:
+        raise ModelSetError(f"--merge-parts: {language}: {tag} has no write/filter manifest under {base} (not finished)")
+    want = part_docs(order, i, n)
+    for kind, m in (("write", wm), ("filter", fm)):
+        if (m.get("part") or {}).get("i") != i or m["part"].get("of") != n or m["part"].get("docs") != want:
+            raise ModelSetError(f"--merge-parts: {language}: the {kind} manifest of {tag} is not part {i} of {n} of these documents")
+    if wm["config_hash"] != rc.write_config() or fm["config_hash"] != rc.filter_config():
+        raise ModelSetError(f"--merge-parts: {language}: {tag} was made with another configuration (models, prompts or "
+                            "words per fact)")
+    if wm["inputs_sha256"] != _sha([sk.to_json() for d, sk in rc.sks[language] if d in want]):
+        raise ModelSetError(f"--merge-parts: {language}: {tag} was written from other skeletons")
+    missing = [d for d in want if not (wd / "units" / f"{d}.json").is_file()]
+    if missing:
+        raise ModelSetError(f"--merge-parts: {language}: {tag} lacks the units of {missing}")
+    if _sha([_read(wd / "units" / f"{d}.json") for d in want]) != wm["output_sha256"] \
+            or fm["write"]["output_sha256"] != wm["output_sha256"]:
+        raise ModelSetError(f"--merge-parts: {language}: the units of {tag} no longer hash to its manifest")
+    kept = [d for d in want if d not in set(excluded_docs(wd))]
+    if [e["file"] for e in fm["docs"]] != [f"{d}.md" for d in kept]:
+        raise ModelSetError(f"--merge-parts: {language}: the filter of {tag} did not cover its documents")
+    return {"i": i, "tag": tag, "wd": wd, "fd": fd, "wm": wm, "fm": fm, "docs": want, "kept": kept}
+
+
+def merge_language(rc, language: str, n: int) -> None:
+    """Put the n parts of one language into `write/<language>` and `filter/<language>` of the run, the layout of a run
+    without parts. Refused when a part is missing or stale (another configuration), a document is missing or in two
+    parts, or a part's units are not the ones its manifest hashes."""
+    order = [d for d, _ in rc.sks[language]]
+    parts, claimed = [], {}
+    for i in range(1, n + 1):
+        p = _load_part(rc, language, order, i, n)
+        _no_overlap("document", claimed, p["docs"], p["tag"])
+        parts.append(p)
+    absent = [d for d in order if d not in claimed]
+    if absent:
+        raise ModelSetError(f"--merge-parts: {language}: no part holds {absent}")
+    sections: dict = {}
+    for p in parts:
+        part_sections = _read(p["wd"] / "sections.json") or {}
+        _no_overlap("section", sections, part_sections, p["tag"])
+        sections.update(part_sections)
+    sections = {sid: s for d in order for sid, s in sections.items() if sid.split(":")[0] == d}
+    by_doc = {d: p for p in parts for d in p["docs"]}
+
+    wdir = rc.run / "write" / language                                 # write/<language>
+    if wdir.exists():
+        shutil.rmtree(wdir)
+    for sub in ("docs", "units"):
+        (wdir / sub).mkdir(parents=True)
+    for d in order:
+        shutil.copyfile(by_doc[d]["wd"] / "docs" / f"{d}.md", wdir / "docs" / f"{d}.md")
+        shutil.copyfile(by_doc[d]["wd"] / "units" / f"{d}.json", wdir / "units" / f"{d}.json")
+    (wdir / "sections.json").write_text(json.dumps(sections, ensure_ascii=False, indent=1), encoding="utf-8")
+    w0 = parts[0]["wm"]
+    excluded = [e for d in order for e in by_doc[d]["wm"]["rule2"]["excluded"] if e["doc"] == d]
+    wman = {**{k: v for k, v in w0.items() if k not in ("part", "report")},
+            "n": rc.n, "inputs_sha256": rc.sk_sha(language), "output_sha256": units_sha(rc, language, wdir),
+            "rule2": {**w0["rule2"], "summary": rule2_summary(sections), "excluded": excluded},
+            "date": max(p["wm"]["date"] for p in parts),
+            "report": _sum_reports([p["wm"]["report"] for p in parts]),
+            "parts": [{"part": p["tag"], "docs": p["docs"], "manifest_sha256": _file_sha(p["wd"] / "manifest.json"),
+                       "report": p["wm"]["report"]} for p in parts]}
+    (wdir / "manifest.json").write_text(json.dumps(wman, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    fdir = rc.run / "filter" / language                                # filter/<language>
+    if fdir.exists():
+        shutil.rmtree(fdir)
+    for sub in ("docs", "skeletons", "units"):
+        (fdir / sub).mkdir(parents=True)
+    entries, questions, items, labels = [], [], [], {}
+    cursors = {p["i"]: {"q": 0, "i": 0} for p in parts}
+    qlines = {p["i"]: [x for x in (p["fd"] / "questions.jsonl").read_text(encoding="utf-8").splitlines() if x] for p in parts}
+    reports = {p["i"]: _read(p["fd"] / "filter_report.json") for p in parts}
+    labels_of = {p["i"]: _read(p["fd"] / "oracle_labels.json") for p in parts}
+    for d in order:
+        p = by_doc[d]
+        if d not in p["kept"]:
+            continue
+        f = f"{d}.md"
+        for sub, name in (("docs", f), ("skeletons", f"{d}.json"), ("units", f"{d}.json")):
+            shutil.copyfile(p["fd"] / sub / name, fdir / sub / name)
+        counts, c = p["fm"]["part"]["per_doc"][f], cursors[p["i"]]
+        questions += qlines[p["i"]][c["q"]:c["q"] + counts["questions"]]
+        items += reports[p["i"]]["items"][c["i"]:c["i"] + counts["items"]]
+        c["q"] += counts["questions"]
+        c["i"] += counts["items"]
+        labels[f] = labels_of[p["i"]][f]
+        entries.append(next(e for e in p["fm"]["docs"] if e["file"] == f))
+    r0 = reports[1]
+    for p in parts:
+        c = cursors[p["i"]]
+        if c["q"] != len(qlines[p["i"]]) or c["i"] != len(reports[p["i"]]["items"]):
+            raise ModelSetError(f"--merge-parts: {language}: the questions or report items of {p['tag']} do not add up to "
+                                "its per-document counts")
+        if any(reports[p["i"]][k] != r0[k] for k in ("writer", "question_model", "filter_model", "prompts_sha256")):
+            raise ModelSetError(f"--merge-parts: {language}: {p['tag']} was filtered by other models or prompts")
+    report = filter_report(items, writer=SimpleNamespace(name=r0["writer"], sections=sections),
+                           asker=SimpleNamespace(name=r0["question_model"]), answerer=SimpleNamespace(name=r0["filter_model"]))
+    (fdir / "questions.jsonl").write_text("\n".join(questions) + "\n", encoding="utf-8")
+    (fdir / "oracle_labels.json").write_text(json.dumps(labels, indent=0), encoding="utf-8")
+    (fdir / "filter_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    f0 = parts[0]["fm"]
+    llm = {**f0["llm"],
+           "system_fingerprints": sorted({x for p in parts for x in p["fm"]["llm"]["system_fingerprints"]}),
+           "usage": {r: _sum_counts([p["fm"]["llm"]["usage"][r] for p in parts]) for r in ("asker", "filter")},
+           "cache": [p["fm"]["llm"]["cache"] for p in parts], "filter": report["overall"],
+           "date": max(p["fm"]["llm"]["date"] for p in parts)}
+    v1 = {**f0["v1"], "page_chars": page_stats(fdir), "report": _sum_reports([p["fm"]["v1"]["report"] for p in parts])}
+    fman = {**{k: v for k, v in f0.items() if k != "part"},
+            "n": rc.n, "docs": entries, "rule2": {**f0["rule2"], "excluded": excluded, "summary": report.get("rule2")},
+            "inputs_sha256": filter_inputs_sha(rc, language, wdir),
+            "write": {**f0["write"], "dir": str(wdir), "output_sha256": wman["output_sha256"], "report": wman["report"]},
+            "llm": llm, "v1": v1,
+            "parts": [{"part": p["tag"], "docs": p["docs"], "manifest_sha256": _file_sha(p["fd"] / "manifest.json"),
+                       "write_manifest_sha256": _file_sha(p["wd"] / "manifest.json"),
+                       "filter_report_sha256": _file_sha(p["fd"] / "filter_report.json")} for p in parts]}
+    (fdir / "manifest.json").write_text(json.dumps(fman, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{language}: merged {n} parts -> {wdir} and {fdir} ({report['overall']['accepted']} of "
+          f"{report['overall']['questions']} questions kept)")
+
+
+def merge_parts(rc, n: int) -> None:
+    """`--merge-parts n`: every language of the run, then the review (as `--stage` asks); no provider is called."""
+    for language in rc.languages:
+        merge_language(rc, language, n)
+    if rc.stage in ("review", "all"):
+        review_stage(rc, rc.languages)
+
+
 def run_set(rc) -> None:
     """write -> filter -> review for the languages of `rc`, skipping every stage whose hashes did not change."""
     L = rc.languages
@@ -1032,7 +1252,7 @@ def run_set(rc) -> None:
                     ask_all_questions(doc, jobs[language].asker, rc.multi_hop)
         for language in pending:
             filter_stage(rc, language, loaded[language], jobs[language])
-    if rc.stage in ("review", "all"):
+    if rc.stage in ("review", "all") and not rc.part:        # a part has no review: the merged run does
         review_stage(rc, L)
 
 
@@ -1073,12 +1293,38 @@ def main_set(a, ap, n: int) -> int:
         sks = shared_skeletons(runs / "_shared" / str(a.seed), a.languages, n, a.seed, a.pages, bank, fpp)
     except ModelSetError as e:
         ap.error(str(e))
+    part = None
+    if a.docs:
+        try:
+            part = parse_docs_arg(a.docs)
+        except ValueError as e:
+            ap.error(str(e))
+        if a.merge_parts or a.stage == "review" or a.reuse_write:
+            ap.error("--docs runs the write and filter of one part: not with --merge-parts, --stage review or --reuse-write")
+    if a.merge_parts is not None and a.merge_parts < 1:
+        ap.error("--merge-parts takes the number of parts (1 or more)")
     reuse = Path(a.reuse_write) if a.reuse_write else None
     if reuse and (reuse / "write").is_dir():
         reuse = reuse / "write"
-    rc = RunCtx(ms=ms, run=runs / ms["name"] / str(a.seed), seed=a.seed, n=n, pages=a.pages, words_per_fact=a.words_per_fact,
+    run = runs / ms["name"] / str(a.seed)
+    full_sks = sks
+    if part:                                  # this process: its documents only, in its own folders under the run
+        sks = {lang: part_docs(docs, *part) for lang, docs in sks.items()}
+        if not all(sks.values()):
+            ap.error(f"--docs {a.docs}: a part with no document ({n} documents)")
+    rc = RunCtx(ms=ms, run=part_run(run, *part) if part else run, part=part, seed=a.seed,
+                n=len(next(iter(sks.values()))) if part else n, pages=a.pages, words_per_fact=a.words_per_fact,
                 facts_per_page=fpp, bank=bank, languages=list(a.languages), sks=sks, multi_hop=DEFAULT_MULTI_HOP_RULE, stage=a.stage,
                 reuse=reuse, sequential=a.sequential, force=a.force, compare=a.compare, cache=None, spent=None)
+    if a.merge_parts:
+        rc.sks = full_sks
+        rc.n = n
+        try:
+            merge_parts(rc, a.merge_parts)
+        except ModelSetError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        return 0
     est = estimate(languages=a.languages, n=n, seed=a.seed, pages=a.pages, bank=bank, words_per_fact=a.words_per_fact, facts_per_page=fpp,
                    writer_model=W["model"], filter_model=F["model"], chars_per_token=cpt,
                    reasoning_overhead=a.reasoning_overhead, rule2=True, rule2_share=a.rule2_fail_share)
@@ -1137,6 +1383,10 @@ def main(argv=None) -> int:
                     "stage this set's filter reads instead of writing its own")
     ap.add_argument("--sequential", action="store_true", help="one GPU: all of write, then every question, then every "
                     "verdict, never two models at once (default: writer and filter at the same time, on their own servers)")
+    ap.add_argument("--docs", metavar="i/n", help="with --model-set: write and filter only the documents whose index d (0 to N-1) has "
+                    "d mod n == i-1, into <run>/parts/part-i-of-n/ (one --cache per part); then --merge-parts n")
+    ap.add_argument("--merge-parts", type=int, metavar="n", help="with --model-set: put the n parts of each language into write/ and "
+                    "filter/ of the run (no provider called; it also writes the review unless --stage is write or filter)")
     ap.add_argument("--force", action="store_true", help="redo stages whose configuration and inputs did not change")
     ap.add_argument("--compare", help="a corpus to put beside each review packet (default: none)")
     ap.add_argument("--languages", nargs="+", choices=("pt", "en"), default=["pt", "en"])
