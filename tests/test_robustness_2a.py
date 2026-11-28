@@ -129,3 +129,12 @@ def test_the_output_is_json_and_the_text_table_lists_every_point(tmp_path, capsy
 def test_it_reads_scores_through_record_comparisons_so_fact_hit_means_the_same_there():
     assert rob.record_comparisons.scores.__module__ == "record_comparisons"
     assert rob.SEED == rob.record_comparisons.SEED == 20260915
+
+
+def test_schema_2_cells_are_ordered_by_r_and_kept_apart_per_corpus(tmp_path):
+    grid = _grid(tmp_path, [0.2, 0.1, -0.2])
+    for cell, r in zip(grid["cells"][:3], (4.0, 1.0, 0.25)):          # r in the reverse order of the thresholds
+        cell.update({"r": r, "corpus_name": "c1", "point": "own" if r == 1.0 else f"r{r}"})
+    series = rob.load_series(grid)
+    assert series[0]["key"] == ["c1", "granularity", "s0", "lexical"] and series[0]["axis"] == "r"
+    assert [p["x"] for p in series[0]["points"]] == [0.25, 1.0, 4.0]

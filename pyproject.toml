@@ -19,6 +19,8 @@ open = ["sentence-transformers>=3"]
 # the satellite: fitting and scoring the laya-multilingual checkpoint. The rest of the
 # package stays standard-library only.
 satellite = ["torch>=2.4", "transformers>=5.0", "safetensors", "huggingface_hub"]
+# the phase 2a confirmatory statistics (scripts/confirm_2a.py, ai_librarian/analysis/); the package core does not import it
+analysis = ["numpy"]
 
 [project.scripts]
 ai-librarian = "ai_librarian.cli:main"

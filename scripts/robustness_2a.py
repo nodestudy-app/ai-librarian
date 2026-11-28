@@ -1,5 +1,11 @@
 """How far B minus C and B minus F hold along the grid of `scripts/sweep_2a.py`, and where each difference crosses zero.
 
+Exploratory. This script is not the confirmatory analysis of phase 2a: the simultaneous band, the intersection-union p
+of crossing zero and the crossing's position with its interval are those of `scripts/confirm_2a.py`
+(`ai_librarian/analysis/stats2a.py`, `curve_band`; pre-registration, section 8.1, Q20). The crossing here follows an
+older rule (the first sign change of each curve, a point exactly zero is its own crossing, pointwise intervals, one
+corpus per series) and its numbers do not replace or decide anything confirmatory.
+
     python scripts/robustness_2a.py runs/sweep_2a/grid.json [--variant standard|truncate|fill]
         [--metrics fact_rr,contained_rr,fact_hit] [--seeds 20260915,20261121] [--n-boot 10000] [--out <work>/robustness_2a.json]
 
@@ -96,12 +102,20 @@ def crossing_bootstrap(xs: list[float], diffs: list[list[float]], docs: list[str
     return out
 
 
-def _series_key(cell: dict) -> tuple:
-    return ("granularity", cell["segmenter"], cell["selector"]) if cell["block"] == "granularity" else ("selector", cell["selector"])
-
-
 def _axis(cell: dict) -> float | None:
-    return cell["threshold"] if cell["block"] == "granularity" else cell["top_k"]
+    """Schema 2 (`scripts/sweep_2a.py`): the cut-rate multiple `r` of a granularity cell, `top_k` of a selector cell. Older
+    grids: `threshold` of a granularity cell. The oracle has none and is no point of a curve."""
+    if cell.get("block") == "selector":
+        return cell.get("top_k")
+    return cell["r"] if cell.get("r") is not None else cell.get("threshold")
+
+
+def _series_key(cell: dict) -> tuple:
+    """One series per corpus (schema 2 names it), segmenter and selector along the granularity axis; per corpus and
+    selector along top_k."""
+    corpus = (cell["corpus_name"],) if cell.get("corpus_name") else ()
+    return (*corpus, "selector", cell["selector"]) if cell.get("block") == "selector" else (
+        *corpus, "granularity", cell["segmenter"], cell["selector"])
 
 
 def load_series(grid: dict, variant: str = "standard", allow_missing: bool = False) -> list[dict]:
@@ -121,13 +135,15 @@ def load_series(grid: dict, variant: str = "standard", allow_missing: bool = Fal
         if absent:
             missing += absent
             continue
-        groups.setdefault(_series_key(cell), []).append({"cell": cell["id"], "x": float(x), "reports": wanted})
+        groups.setdefault(_series_key(cell), []).append({"cell": cell["id"], "x": float(x), "reports": wanted,
+                                                                    "axis": "top_k" if cell.get("block") == "selector" else
+                                                                    "r" if cell.get("r") is not None else "threshold"})
     if missing and not allow_missing:
         raise FileNotFoundError(f"{len(missing)} report(s) missing: {missing[:3]}")
     series = []
     for key, points in groups.items():
         points.sort(key=lambda p: p["x"])
-        series.append({"key": list(key), "axis": "threshold" if key[0] == "granularity" else "top_k", "points": points})
+        series.append({"key": list(key), "axis": points[0]["axis"], "points": points})
     return series
 
 

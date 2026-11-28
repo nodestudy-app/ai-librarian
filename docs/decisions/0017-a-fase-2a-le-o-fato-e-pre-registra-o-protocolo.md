@@ -1,0 +1,64 @@
+# 0017. A fase 2a lê o fato, não só a página, e pré-registra o protocolo antes de rodar
+
+Data: 2026-11-27, revista em 2026-11-28. Rascunho. Muda a métrica principal que o roadmap da fase 2 fixava para a 2a e o protocolo dela; nenhum corpus, braço ou relatório gravado muda. O roadmap, documento de trabalho não versionado, fixava `contained_rr` (decisão 0013) como a métrica principal e única métrica de teste da 2a.
+
+## Contexto
+
+O roadmap da fase 2 (documento de trabalho, não versionado) pede que a 2a pré-registre o protocolo antes de rodar e nomeia `contained_rr` como a métrica, com os números de referência da decisão 0013: isto é, a 2a testaria B contra C e F só em `contained_rr`, como métrica principal. Ele foi escrito antes da rerodada de 2026-11-27. A decisão 0016 já tinha feito de `fact_rr` a métrica principal de recuperação no corpus template, porque o banco de fatos é comum (a mesma frase de fato em 2 a 13 outros documentos) e `contained_rr` conta como erro o fato achado em outro documento e dá crédito a um fragmento de página que não carrega o fato (12 itens sob S0 e 14 sob S2 no primeiro corpus). Sob `contained_rr` e sob `fact_rr` as leituras de B (segmentação por tópico com o satélite) contra C (chunks fixos no orçamento de B) divergiam: com o seletor do satélite e o oracle, B − C é −0,047 em `contained_rr` e +0,050 em `fact_rr` na média de c2 e c3, sobre todas as perguntas que declaram fatos.
+
+Pré-registrar só `contained_rr` seria testar com rigor a métrica que a 0016 já deixou de ler como principal. As hipóteses da 2a, por outro lado, saíram da leitura de c1, c2 e c3, o que as torna inadequadas como amostra confirmatória.
+
+Na revisão de 2026-11-28, separar as perguntas por tipo mostrou que aquela divergência vem das multi-hop: só nas factuais, a mesma célula é −0,052 em `contained_rr` e −0,004 em `fact_rr`, e nas 53 multi-hop B − C em `fact_rr` é +0,52. Nas oito células medidas, `fact_rr` e `contained_rr` sobre as factuais têm o mesmo sinal. É por isso que as duas passam a ser lidas só nas factuais, e as multi-hop só em `fact_set_rr`.
+
+## Decisão
+
+1. **A 2a tem três métricas confirmatórias, cada uma com a sua família de Holm de 12 células.** `fact_rr` e `contained_rr`, só sobre as perguntas factuais, e `fact_set_rr`, só sobre as multi-hop (poder baixo). Quando `fact_rr` e `contained_rr` discordam, a leitura final é a de `fact_rr`, e o relatório traz uma tabela de discordâncias pré-registrada, célula a célula, com a causa: fato copiado em outro documento, ou fragmento que contém a página mas não o fato. `fact_rr` sobre todas as perguntas vira sensibilidade, `set_rr` é exploratória e `fact_hit` continua descritiva, como diz o adendo da 0016.
+
+2. **As 12 células são {B − C, B − F} × {oracle, S0, S2} × {seletor lexical, seletor do satélite}**, com F a página como unidade, no mesmo seletor e orçamento de B, S0 o satélite sem ajuste e S2 a auto-destilação de S0. S1 (o treinado em sintético com rótulo exato) roda em todas as células e varreduras, mas é descritivo: sem teste, fora das famílias, sem leitura de decisão, e o texto não afirma achado confirmado sob S1, porque S1 reproduz o oracle no template.
+
+3. **O protocolo é o de [`docs/fase-2/preregistro-2a.md`](../fase-2/preregistro-2a.md), e ele vale a partir do commit que o versionar.** Ele fixa o menor efeito de interesse (δ = 0,05), as quatro leituras de cada célula (B acima, B abaixo, equivalente por TOST, inconclusiva), a regra de sinal estável, o critério de cruzamento das curvas de granularidade (banda simultânea sobre a grade e teste de interseção-união), o orçamento exato com `--exact-budget truncate`, a grade de limiar por taxa de corte calculada só no corpus de desenvolvimento, e o que é confirmatório e o que é exploratório.
+
+4. **A amostra confirmatória são catálogos novos de 40 documentos: cinco por padrão (sementes 20261201 a 20261205), três como piso.** O catálogo de 40 é a unidade que se repete, porque todo braço recupera do corpus inteiro e um corpus maior é outro instrumento. O bootstrap reamostra documentos dentro de cada corpus, com 50 000 reamostras nas 36 células confirmatórias. c1, c2 e c3 são piloto e replicação e não entram no teste. O corpus de treino (semente 101) não entra: S1 e S2 foram ajustados nos documentos 000 a 063 dele.
+
+## Resumo das decisões de 2026-11-28
+
+- **Métricas.** `fact_rr` e `contained_rr` confirmatórias, cada uma com sua família de Holm; leitura final de `fact_rr` quando discordam; tabela de discordâncias célula a célula com a causa.
+- **Famílias.** `fact_rr` e `contained_rr` só sobre as perguntas factuais; multi-hop só em `fact_set_rr` (confirmatória, poder baixo); `set_rr` exploratória; `fact_rr` com todas as perguntas como sensibilidade.
+- **Amostra.** Catálogos de 40; cinco por padrão (20261201 a 20261205), três como piso, decidido por escrito antes de gerar o primeiro, com base no custo da fase 2c.
+- **Ablação de catálogo.** Um catálogo único de 200 documentos (semente 20261206), nas 12 células e nas três regras de orçamento, sem varredura, exploratório. Os autores consideram 40 documentos o regime mais realista para o uso real; é juízo dos autores, não dado de uso. Limitação registrada: o template tem documentos de tamanho fixo (4 páginas), e a heterogeneidade de tamanho do uso real não é coberta na 2a.
+- **Piloto.** c1, c2 e c3 são piloto e replicação; `runs/train` fica fora.
+- **Células.** 12 confirmatórias (eram 16); S1 descritivo em todas as células e varreduras.
+- **Orçamento.** `truncate` confirmatória; a regra de chunks inteiros de 2026-11-27 e `fill` como ablação nas 12 células e no catálogo de 200, com `fill` marcada porque altera a ordem do ranking; na varredura, só `truncate`. O pedaço cortado só ganha crédito em `fact_rr` se contiver a frase inteira do fato, porque a métrica compara texto.
+- **δ.** 0,05, mantido; o relatório lista as células sem poder para equivalência, sem afrouxar δ.
+- **Não inferioridade de B − C em `fact_rr` (Q21, 2026-11-28).** Nas perguntas factuais do template, C tem `fact_rr` = 1,000 em todas as execuções do piloto (a pergunta traz o fato quase literalmente, e a busca híbrida de C sempre o põe em primeiro). As 6 células B − C da família `fact_rr` viram teste de não inferioridade unilateral, H0: B − C ≤ −δ contra H1: B − C > −δ, δ = 0,05, p bootstrap unilateral, com Holm dentro da família junto com as 6 células B − F, que continuam bilaterais. Leituras: "B não inferior" (p ajustado < 0,05) ou "inferioridade não descartada"; separadamente, e descritivo, "B abaixo" quando o intervalo de 95% fica inteiro abaixo de zero. O critério de poder dessas células é (z₀,₉₅ + z₀,₈) · SE, e (z₁₋₀,₀₅/₁₂ + z₀,₈) · SE no pior caso de Holm. Em `contained_rr` C não está no teto (valor 1 em 24 das 227 e 24 das 233 perguntas factuais de c2 e c3), e a regra não se aplica a essa família. No template, a pergunta "B supera C?" só tem resposta nas multi-hop (`fact_set_rr`, poder baixo) e fica para o corpus escrito por LLM, onde a pergunta não cita o fato.
+- **Sinal estável.** Holm significativo e mesmo sinal em pelo menos 4 de 5 catálogos (3 de 3 se forem três); a meta-análise DerSimonian-Laird com intervalo de Hartung-Knapp vira sensibilidade, com τ e I².
+- **Varredura.** Grade por taxa de corte, calculada só em `runs/dev` por `scripts/threshold_grid.py` e versionada em `docs/fase-2/grade-limiar.json`; confirmatórias as 8 curvas de S0 e S2.
+- **Cross-encoder.** Implementado como seletor de B e F (`ai_librarian/librarian/selector.py`), exploratório na 2a (seletor × `top_k`); o limite de 512 tokens fica anotado como problema para a 2b, onde as páginas do corpus por LLM têm cerca de 800 tokens.
+- **Artefatos da fase 1.** Os checkpoints (`runs/sat/s0`, `s1`, `s2`) e os corpora `runs/dev` e `runs/train` estão fora do git público; os checkpoints de 2026-11-20 e o commit do ajuste deles (e9cea28) não foram encontrados (decisão 0018).
+
+## Consequências
+
+O poder foi calculado antes de rodar (as funções de `scripts/power_2a.py`, a partir da variância por documento das diferenças gravadas em c2 e c3, nas oito células confirmatórias já medidas): com 200 documentos, o menor efeito detectável em `fact_rr` sobre as factuais a 80% de poder e α 0,05 bilateral tem mediana 0,026, e 0,035 com Holm no pior caso de 12 células (máximo 0,051). Em `contained_rr` fica em 0,042 (0,055 com Holm), perto de δ; em `fact_set_rr` em 0,040, e a família multi-hop tem poder baixo mesmo assim. A variância entre catálogos que c2 e c3 sugerem (|z| > 2,5 em 3 das 8 células de `fact_rr`) pode subir esses números para cerca de 0,09 nas duas células do oracle com o seletor lexical; é isso que a contagem de sinal por catálogo e a meta-análise olham.
+
+O texto que citar a 2a diz que a métrica principal mudou em relação ao roadmap, e por quê, e cita esta decisão. Qualquer mudança no protocolo depois de versionado é uma decisão nova, e a análise original roda ao lado.
+
+## O que esta decisão não resolve
+
+`fact_rr` só existe no corpus template, onde o fato é uma frase literal; num corpus de outro escritor a 0016 já a deixa de fora, e a 2b precisa de outra principal. As quatro células confirmatórias com o satélite como segmentador e como seletor ao mesmo tempo (S0 e S2) nunca rodaram, e o rascunho não verificou que a linha de comando as aceita. As opções `--threshold`, `--top-k` e `--exact-budget` estão commitadas em 7cbb56b, mas não rodaram sobre um corpus. O commit do ajuste dos checkpoints de 2026-11-20 está no repositório de pesquisa dos autores e não foi conferido, então os documentos que S1 e S2 viram foram lidos no código atual e nos manifestos, não no código que rodou. A heterogeneidade de tamanho de documento do uso real fica sem medida na 2a.
+
+## Adendo de 2026-11-28: o poder depois de Q21, Q22 e do piloto com os checkpoints reajustados
+
+A seção de consequências acima cita os números de poder anteriores a Q21 (não inferioridade de B − C em `fact_rr`), a Q22 (não inferioridade estável) e ao piloto refeito sob a decisão 0018. Ela fica como está, e os números que valem são estes, de `scripts/power_2a.py` sobre c2 e c3, só perguntas factuais nas famílias de `fact_rr` e `contained_rr`, com 200 documentos em cinco catálogos (mediana, e entre colchetes o pior caso de Holm sobre 12 células, com o máximo):
+
+- `fact_rr`, B − F (bilateral): 0,035 [0,047; máximo 0,051].
+- `fact_rr`, B − C (não inferioridade, distância acima de −δ): 0,019 [0,026; máximo 0,034].
+- `contained_rr`: 0,042 [0,055; máximo 0,074]; 7 das 8 células medidas ficam sem poder para equivalência no pior caso de Holm (a versão anterior dizia 6, por arredondamento).
+- `fact_set_rr`: 0,040 [0,053].
+
+Somada a variância entre catálogos estimada no piloto, as duas células mais afetadas sobem para 0,080 e 0,086. As tabelas completas estão na seção 9 do pré-registro (`docs/fase-2/preregistro-2a.md`).
+
+## Adendo de 2026-11-28: revisão da estatística confirmatória
+
+Uma revisão independente de `scripts/confirm_2a.py` e `ai_librarian/analysis/stats2a.py` contra o pré-registro levou a correções, todas antes do passo 1 e sem dado confirmatório visto, registradas como desvio na seção 11 do pré-registro. A que muda uma regra: o Holm dos p de TOST na família `fact_rr` é sobre as 6 células B − F, porque a equivalência não se aplica às 6 células B − C de não inferioridade; o fator do pior caso de Holm para equivalência nessas células passa de 3,92 (z₁₋₀,₀₅/₁₂ + z₀,₉) a 3,68 (z₁₋₀,₀₅/₆ + z₀,₉), e nenhuma célula muda de classificação de poder. As outras alinham o código ao texto ou o texto ao código: a banda simultânea usa o quantil de 95% de M; a tabela de discordâncias conta por braço e pergunta as causas (a) `fact_rr` > `contained_rr` e (b) `contained_rr` > `fact_rr`, com um mapa de leituras compatíveis ("B não inferior" com "B acima" e "equivalente"; "inferioridade não descartada" com "B abaixo" e "inconclusiva"); o controle de manipulação da seção 4 é conferido e uma célula reprovada sai da família como falha de instrumento; o sinal estável conta ⌈0,8 · k⌉ sobre os catálogos que têm a métrica; as 8 curvas confirmatórias usam 50 000 reamostras; e `scripts/robustness_2a.py` é exploratório. Com a variância entre catálogos do piloto, B − F sob o oracle lexical também fica sem poder para equivalência (0,090 com 200 documentos), o que a seção 9.3 do pré-registro passa a dizer.
+
+Correção de remissão: onde a seção "O que esta decisão não resolve" diz que o commit do ajuste dos checkpoints de 2026-11-20 está no repositório de pesquisa dos autores, ele não foi encontrado (decisão 0018); para esses checkpoints, os documentos que S1 e S2 viram foram lidos no código atual e nos manifestos, e para os reajustados valem pelo código que rodou (7cbb56b). A banda simultânea usa o índice n − ⌈0,05 n⌉ dos M_b ordenados, e a curva cruza zero quando os dois p unilaterais ficam abaixo de 0,05.
