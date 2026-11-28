@@ -38,6 +38,16 @@ All retrieval numbers are on the deterministic template corpus (three corpora of
 
 What phase 1 does not show: retrieval on prose written by a language model, retrieval on human text, and factuality of the generated answers. These are the next steps the report lists.
 
+## Phase 2 results
+
+Phase 2 ran those steps and changes two conclusions. The full write-up (in Portuguese) is [`docs/resultados/2026-11-27-fase-2.md`](docs/resultados/2026-11-27-fase-2.md); the reports and commands are in [`experiment/results/2026-11-27-fase-2/`](experiment/results/2026-11-27-fase-2/README.md).
+
+- **Phase 1's retrieval gain came from the fact bank.** The six-topic bank repeats pages across documents. With a 44-topic bank (352 independently checked facts), B − C with the satellite selector flips from +0.04 to +0.10 to −0.09 in `fact_rr`.
+- **At an equal budget, topic units lose to fixed chunks with hybrid search** on template text (−0.09 to −0.18), on LLM-written prose (−0.18 to −0.27), on MultiHop-RAG and on QASPER (−0.074). Answer factuality on prose: 0.67 to 0.81 for B against 0.98 for A+.
+- **The backbone matters more than the training signal.** Untrained mmBERT reaches 0.73 (WIKI-50) and 0.88 (Choi) AUROC against 0.54 and 0.59 for Laya; mmBERT with S3 on 64 articles reaches 0.81 and 0.75 (QASPER), above the closed Jev reference.
+- **Synthetic labels transfer when the synthetic text is realistic.** S1 trained on LLM-written prose beats S1 trained on template text for both encoders (mmBERT: +0.244 on Choi, +0.054 on QASPER), yet free human headings (S3) still win on real document structure (WIKI-50 −0.110, QASPER −0.047).
+- **Human headings teach from about 32 articles and keep improving to 128** (mean 0.81 on WIKI-50 over three seeds); seed variance is large mid-curve and small at 128.
+
 ## Installation
 
 ```bash
