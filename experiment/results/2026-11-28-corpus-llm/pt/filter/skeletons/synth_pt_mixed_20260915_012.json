@@ -1,0 +1,116 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_012",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915012,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_012:s00",
+   "topic": "limiting_reagent",
+   "title": "Reagente limitante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_012:s00:f0",
+     "topic": "limiting_reagent",
+     "text": "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s00:f1",
+     "topic": "limiting_reagent",
+     "text": "A quantidade de matéria de um soluto em solução é o produto da sua concentração em quantidade de matéria pelo volume da solução."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s00:f2",
+     "topic": "limiting_reagent",
+     "text": "A quantidade que sobra do reagente em excesso é a quantidade inicial dele menos a que reage com todo o reagente limitante."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_012:s01",
+   "topic": "gas_laws",
+   "title": "Leis dos gases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_012:s01:f0",
+     "topic": "gas_laws",
+     "text": "O fator de compressibilidade Z = PV/(nRT) vale 1 para um gás ideal, e o seu afastamento de 1 mede o desvio de um gás real do comportamento ideal."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s01:f1",
+     "topic": "gas_laws",
+     "text": "A constante dos gases R vale aproximadamente 8,314 J por mol por kelvin."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s01:f2",
+     "topic": "gas_laws",
+     "text": "A temperatura na equação dos gases ideais é sempre absoluta, em kelvin."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s01:f3",
+     "topic": "gas_laws",
+     "text": "A equação de van der Waals corrige a lei dos gases ideais com um termo para as atrações entre as moléculas e outro para o volume que as próprias moléculas ocupam."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_012:s02",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_012:s02:f0",
+     "topic": "cauchy_sequences",
+     "text": "O produto de duas sequências de Cauchy de números reais é uma sequência de Cauchy."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s02:f1",
+     "topic": "cauchy_sequences",
+     "text": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s02:f2",
+     "topic": "cauchy_sequences",
+     "text": "A diferença entre termos consecutivos tender a zero não basta para uma sequência ser de Cauchy; as somas parciais da série harmônica são um contraexemplo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s02:f3",
+     "topic": "cauchy_sequences",
+     "text": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_012:s03",
+   "topic": "expectation",
+   "title": "Esperança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_012:s03:f0",
+     "topic": "expectation",
+     "text": "Pela desigualdade de Chebyshev, a probabilidade de X se afastar da média por pelo menos t, com t positivo, é no máximo Var(X) dividido por t²."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s03:f1",
+     "topic": "expectation",
+     "text": "A variância de uma soma é Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s03:f2",
+     "topic": "expectation",
+     "text": "A esperança de uma variável aleatória contínua é a integral, em toda a reta, de x multiplicado pela densidade de probabilidade."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_012:s03:f3",
+     "topic": "expectation",
+     "text": "A covariância de X e Y é a esperança do produto dos desvios de cada variável em relação à sua média."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

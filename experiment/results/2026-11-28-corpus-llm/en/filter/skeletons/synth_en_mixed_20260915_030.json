@@ -1,0 +1,111 @@
+{
+ "doc_id": "synth_en_mixed_20260915_030",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915030,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_030:s00",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_030:s00:f0",
+     "topic": "estimators",
+     "text": "An estimator whose mean squared error tends to zero as the sample size grows is consistent."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s00:f1",
+     "topic": "estimators",
+     "text": "The maximum likelihood estimator is the parameter value that maximizes the likelihood function of the observed data."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s00:f2",
+     "topic": "estimators",
+     "text": "The variance of the sample mean of n independent and identically distributed observations with variance sigma² is sigma² divided by n."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_en_mixed_20260915_030:s01",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_030:s01:f0",
+     "topic": "cauchy_sequences",
+     "text": "If a Cauchy sequence has a convergent subsequence, then the whole sequence converges to the same limit."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s01:f1",
+     "topic": "cauchy_sequences",
+     "text": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s01:f2",
+     "topic": "cauchy_sequences",
+     "text": "Every Cauchy sequence of real numbers is bounded."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_030:s02",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_030:s02:f0",
+     "topic": "estimators",
+     "text": "By the Rao-Blackwell theorem, the conditional expectation of an unbiased estimator given a sufficient statistic is an unbiased estimator with smaller or equal variance."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s02:f1",
+     "topic": "estimators",
+     "text": "A statistic is sufficient for a parameter when the conditional distribution of the sample, given the statistic, does not depend on the parameter."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s02:f2",
+     "topic": "estimators",
+     "text": "By the invariance of maximum likelihood, if theta-hat is the maximum likelihood estimator of theta, then g(theta-hat) is the maximum likelihood estimator of g(theta)."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s02:f3",
+     "topic": "estimators",
+     "text": "The sample mean is an unbiased estimator of the population mean."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_030:s03",
+   "topic": "limiting_reagent",
+   "title": "Limiting reagent",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_030:s03:f0",
+     "topic": "limiting_reagent",
+     "text": "To identify the limiting reagent, divide the moles of each reagent by its stoichiometric coefficient."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s03:f1",
+     "topic": "limiting_reagent",
+     "text": "The actual yield usually falls below the theoretical yield because of incomplete reactions, side reactions and losses while isolating the product."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s03:f2",
+     "topic": "limiting_reagent",
+     "text": "In a closed system, by conservation of mass, the mass of the products formed plus that of the leftover reagent equals the total mass of the initial reagents."
+    },
+    {
+     "id": "synth_en_mixed_20260915_030:s03:f3",
+     "topic": "limiting_reagent",
+     "text": "Which reagent is limiting depends on the amounts mixed, not on the identity of the substances, so the same reaction can have different limiting reagents in different experiments."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

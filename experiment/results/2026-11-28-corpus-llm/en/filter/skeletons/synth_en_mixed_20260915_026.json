@@ -1,0 +1,121 @@
+{
+ "doc_id": "synth_en_mixed_20260915_026",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915026,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_026:s00",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_026:s00:f0",
+     "topic": "cauchy_sequences",
+     "text": "The product of two Cauchy sequences of real numbers is a Cauchy sequence."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s00:f1",
+     "topic": "cauchy_sequences",
+     "text": "Every closed subset of a complete metric space is itself complete with the same metric."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s00:f2",
+     "topic": "cauchy_sequences",
+     "text": "Consecutive differences tending to zero is not enough for a sequence to be Cauchy; the partial sums of the harmonic series are a counterexample."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s00:f3",
+     "topic": "cauchy_sequences",
+     "text": "A contractive sequence, in which the distance between consecutive terms shrinks by at least a fixed factor less than 1 at each step, is Cauchy."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_026:s01",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_026:s01:f0",
+     "topic": "estimators",
+     "text": "Consistency means the estimator converges in probability to the parameter as n grows."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s01:f1",
+     "topic": "estimators",
+     "text": "The variance of the sample mean of n independent and identically distributed observations with variance sigma² is sigma² divided by n."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s01:f2",
+     "topic": "estimators",
+     "text": "A statistic is sufficient for a parameter when the conditional distribution of the sample, given the statistic, does not depend on the parameter."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s01:f3",
+     "topic": "estimators",
+     "text": "An estimator is unbiased when its expectation equals the parameter being estimated."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_026:s02",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_026:s02:f0",
+     "topic": "cauchy_sequences",
+     "text": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s02:f1",
+     "topic": "cauchy_sequences",
+     "text": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s02:f2",
+     "topic": "cauchy_sequences",
+     "text": "Every Cauchy sequence of real numbers is bounded."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s02:f3",
+     "topic": "cauchy_sequences",
+     "text": "Every convergent sequence in R is Cauchy."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_en_mixed_20260915_026:s03",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_026:s03:f0",
+     "topic": "expectation",
+     "text": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s03:f1",
+     "topic": "expectation",
+     "text": "Independent variables have zero covariance, but zero covariance does not imply independence."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s03:f2",
+     "topic": "expectation",
+     "text": "By Jensen's inequality, for every convex function g, g(E[X]) ≤ E[g(X)]."
+    },
+    {
+     "id": "synth_en_mixed_20260915_026:s03:f3",
+     "topic": "expectation",
+     "text": "The expectation of a continuous random variable is the integral over the whole real line of x times the probability density."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

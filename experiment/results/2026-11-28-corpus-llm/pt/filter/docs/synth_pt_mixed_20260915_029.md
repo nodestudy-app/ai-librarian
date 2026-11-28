@@ -1,0 +1,33 @@
+## Supremo
+
+O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em $\mathbb{R}$. Em outras palavras, se $A \subset \mathbb{R}$ é tal que $A \neq \emptyset$ e $A$ é limitado superiormente, então existe o supremo de $A$ em $\mathbb{R}$. Essa propriedade garante a existência do supremo, que podemos denotar por $\sup A$, sempre que essas duas condições sobre o conjunto são satisfeitas. Assim, basta que um subconjunto dos números reais não seja vazio e admita alguma cota superior para que seu supremo exista em $\mathbb{R}$. Esse resultado é fundamental para o estudo dos conjuntos limitados superiormente na reta real. Além da questão da existência, sabe-se que um conjunto tem no máximo um supremo. Isso significa que, para qualquer conjunto $A$, não pode haver dois números reais distintos que sejam ambos supremos de $A$. Caso exista um supremo para $A$, esse elemento é único, o que justifica falar no supremo do conjunto e representá-lo por um único símbolo, $\sup A$. Portanto, se um conjunto não possui supremo, ele tem zero supremos, e se possui, tem exatamente um. A unicidade garante que a noção de supremo esteja bem determinada para todo conjunto que o admita. Por fim, é importante observar a relação entre o supremo e o elemento máximo de um conjunto. Quando o supremo de um conjunto pertence a ele, o supremo é o máximo do conjunto. Em notação simbólica, se $\sup A \in A$, então $\sup A = \max A$. Dessa forma, sempre que o valor $\sup A$ faz parte do próprio conjunto $A$, ele coincide com o maior elemento de $A$.
+
+## Supremo
+
+O ínfimo de um conjunto $A$ é definido como a maior das cotas inferiores de $A$. Uma cota inferior de $A$ é qualquer número real $c$ que seja menor ou igual a todo elemento de $A$, ou seja, $c \leq a$ para todo $a \in A$. Assim, dizer que $m$ é o ínfimo de $A$, denotado por $\inf A$, significa que $m$ satisfaz duas condições simultâneas. Primeiro, $m \leq a$ para todo $a \in A$, o que garante que $m$ é uma cota inferior do conjunto. Segundo, se $c$ é qualquer outra cota inferior de $A$, então $c \leq m$, pois $m$ é a maior dentre todas elas. Para um conjunto $A$ não vazio e limitado inferiormente, o ínfimo de $A$ é igual a menos o supremo do conjunto formado pelos opostos dos elementos de $A$. Se denotarmos por $-A$ o conjunto $\{-a : a \in A\}$, essa relação escreve-se formalmente como $\inf A = -\sup(-A)$. De fato, se $c$ é uma cota inferior de $A$, então $c \leq a$ para todo $a \in A$, o que equivale a $-a \leq -c$ para todo $a \in A$. Portanto, $-c$ é uma cota superior de $-A$, e reciprocamente toda cota superior de $-A$ tem a forma $-c$ para alguma cota inferior $c$ de $A$. Como $m$ é a maior das cotas inferiores de $A$ se, e somente se, $-m$ é a menor das cotas superiores de $-A$, conclui-se que $\inf A = -\sup(-A)$. Por fim, a propriedade arquimediana, que é uma consequência do axioma da completude, afirma que o conjunto dos números naturais $\mathbb{N}$ não é limitado superiormente em $\mathbb{R}$. Em outras palavras, não existe nenhum número real $M$ tal que $n \leq M$ para todo $n \in \mathbb{N}$. Negar que $\mathbb{N}$ seja limitado superiormente equivale a dizer que, para qualquer número real $x$, existe ao menos um número natural $n$ tal que $n > x$. A partir da inexistência de uma cota superior para $\mathbb{N}$, a propriedade arquimediana estabelece um resultado central para a análise dos números reais.
+
+## Supremo
+
+O supremo de $A$ é a menor das cotas superiores de $A$. Em notação formal, o supremo de um conjunto $A$ é indicado por $\sup A$. Dizer que $\sup A$ é a menor das cotas superiores significa que nenhuma cota superior de $A$ pode ser menor do que $\sup A$. Esse conceito permite caracterizar o comportamento de certas sequências. Toda sequência crescente e limitada superiormente converge para o supremo do conjunto de seus termos. Se $(x_n)$ é uma sequência crescente e limitada superiormente, então o seu limite coincide com o supremo do conjunto formado por todos os seus termos.
+
+$$
+\lim_{n} x_n = \sup \{x_n\}
+$$
+
+Assim, o valor para o qual a sequência converge é justamente a menor das cotas superiores do conjunto de seus termos. O limite superior de uma sequência limitada é o limite, quando $n$ cresce, do supremo dos termos de índice maior ou igual a $n$. Para uma sequência limitada $(x_n)$, considera-se, para cada índice $n$, o supremo dos termos $x_k$ com $k \ge n$. Em seguida, toma-se o limite desses supremos à medida que $n$ cresce.
+
+$$
+\limsup_{n} x_n = \lim_{n} \left( \sup_{k \ge n} x_k \right)
+$$
+
+Desse modo, o limite superior de uma sequência limitada é obtido diretamente a partir do supremo dos termos de índice maior ou igual a $n$ quando $n$ cresce.
+
+## Supremo
+
+O conceito de cota superior é central para o estudo do supremo de conjuntos numéricos. Uma cota superior de um conjunto $A$ é um número maior ou igual a todo elemento de $A$. Em termos formais, um número $M$ é uma cota superior de $A$ quando $a \leq M$ para todo $a \in A$. Dessa forma, qualquer elemento pertencente ao conjunto $A$ não ultrapassa o valor dessa cota superior. A partir dessa noção, podemos analisar como o supremo se comporta quando comparamos dois conjuntos ou quando somamos seus elementos.
+
+- Uma cota superior de $A$ é um número $M$ tal que $a \leq M$ para todo $a \in A$.
+- Se $A \neq \emptyset$, $A \subseteq B$ e $B$ é limitado superiormente, então $\sup A \leq \sup B$.
+- Para $A$ e $B$ não vazios e limitados superiormente, $\sup(A + B) = \sup A + \sup B$, em que $A + B = \{a + b : a \in A \text{ e } b \in B\}$.
+
+Consideremos inicialmente a relação entre dois conjuntos em que um está contido no outro. Se $A$ é não vazio, está contido em $B$ e $B$ é limitado superiormente, então o supremo de $A$ é menor ou igual ao supremo de $B$. Na notação simbólica, as hipóteses $A \neq \emptyset$, $A \subseteq B$ e a limitação superior de $B$ implicam a desigualdade $\sup A \leq \sup B$. Isso significa que, ao restringirmos a análise a um subconjunto não vazio de um conjunto limitado superiormente, o supremo do subconjunto nunca supera o supremo do conjunto maior. Por fim, examinemos o comportamento do supremo diante da soma de elementos de dois conjuntos. Para conjuntos $A$ e $B$ não vazios e limitados superiormente, o supremo do conjunto das somas $a + b$ é a soma dos supremos de $A$ e de $B$. Denotando o conjunto das somas por $A + B = \{a + b : a \in A \text{ e } b \in B\}$, essa propriedade se escreve como $\sup(A + B) = \sup A + \sup B$. Assim, o supremo da soma coincide exatamente com a soma dos supremos individuais de cada conjunto, desde que ambos sejam não vazios e limitados superiormente.

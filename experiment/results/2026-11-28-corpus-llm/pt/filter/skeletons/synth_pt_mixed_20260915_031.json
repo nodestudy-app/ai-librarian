@@ -1,0 +1,101 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_031",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20260915031,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_031:s00",
+   "topic": "supremum",
+   "title": "Supremo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_031:s00:f0",
+     "topic": "supremum",
+     "text": "Para conjuntos A e B não vazios e limitados superiormente, o supremo do conjunto das somas a + b é a soma dos supremos de A e de B."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s00:f1",
+     "topic": "supremum",
+     "text": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s00:f2",
+     "topic": "supremum",
+     "text": "Para um conjunto A não vazio e limitado inferiormente, o ínfimo de A é igual a menos o supremo do conjunto formado pelos opostos dos elementos de A."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_031:s01",
+   "topic": "supremum",
+   "title": "Supremo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_031:s01:f0",
+     "topic": "supremum",
+     "text": "Um conjunto tem no máximo um supremo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s01:f1",
+     "topic": "supremum",
+     "text": "Os racionais não têm a propriedade do supremo: existem subconjuntos de Q não vazios e limitados superiormente que não têm supremo em Q."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s01:f2",
+     "topic": "supremum",
+     "text": "O ínfimo de A é a maior das cotas inferiores de A, isto é, dos números menores ou iguais a todo elemento de A."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_031:s02",
+   "topic": "supremum",
+   "title": "Supremo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_031:s02:f0",
+     "topic": "supremum",
+     "text": "Toda sequência crescente e limitada superiormente converge para o supremo do conjunto de seus termos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s02:f1",
+     "topic": "supremum",
+     "text": "O supremo de A é a menor das cotas superiores de A."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s02:f2",
+     "topic": "supremum",
+     "text": "O supremo de um conjunto não precisa pertencer ao conjunto; o intervalo aberto (0, 1) tem supremo 1."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_031:s03",
+   "topic": "supremum",
+   "title": "Supremo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_031:s03:f0",
+     "topic": "supremum",
+     "text": "O limite superior de uma sequência limitada é o limite, quando n cresce, do supremo dos termos de índice maior ou igual a n."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s03:f1",
+     "topic": "supremum",
+     "text": "Se A é não vazio, está contido em B e B é limitado superiormente, então o supremo de A é menor ou igual ao supremo de B."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_031:s03:f2",
+     "topic": "supremum",
+     "text": "A propriedade arquimediana, consequência do axioma da completude, diz que o conjunto dos números naturais não é limitado superiormente em R."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

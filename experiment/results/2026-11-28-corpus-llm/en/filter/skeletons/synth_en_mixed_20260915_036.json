@@ -1,0 +1,111 @@
+{
+ "doc_id": "synth_en_mixed_20260915_036",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915036,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_036:s00",
+   "topic": "supremum",
+   "title": "Supremum",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_036:s00:f0",
+     "topic": "supremum",
+     "text": "Every increasing sequence that is bounded above converges to the supremum of the set of its terms."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s00:f1",
+     "topic": "supremum",
+     "text": "The completeness axiom states that every non-empty set bounded above has a supremum in R."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s00:f2",
+     "topic": "supremum",
+     "text": "A set has at most one supremum."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_036:s01",
+   "topic": "limiting_reagent",
+   "title": "Limiting reagent",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_036:s01:f0",
+     "topic": "limiting_reagent",
+     "text": "The percent yield is the actual yield divided by the theoretical yield, multiplied by 100."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s01:f1",
+     "topic": "limiting_reagent",
+     "text": "The actual yield usually falls below the theoretical yield because of incomplete reactions, side reactions and losses while isolating the product."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s01:f2",
+     "topic": "limiting_reagent",
+     "text": "The limiting reagent is the one consumed first and it sets the maximum amount of product."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s01:f3",
+     "topic": "limiting_reagent",
+     "text": "The amount of substance in a sample, in moles, is its mass divided by the molar mass of the substance."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_036:s02",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_036:s02:f0",
+     "topic": "estimators",
+     "text": "The method of moments estimates the parameters by equating the sample moments to the corresponding population moments and solving the equations."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s02:f1",
+     "topic": "estimators",
+     "text": "The sample variance with denominator n minus 1 is unbiased; with denominator n it is biased downward."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s02:f2",
+     "topic": "estimators",
+     "text": "The variance of the sample mean of n independent and identically distributed observations with variance sigma² is sigma² divided by n."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_036:s03",
+   "topic": "limiting_reagent",
+   "title": "Limiting reagent",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_036:s03:f0",
+     "topic": "limiting_reagent",
+     "text": "The amount of excess reagent left over is its initial amount minus the amount that reacts with all of the limiting reagent."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s03:f1",
+     "topic": "limiting_reagent",
+     "text": "To identify the limiting reagent, divide the moles of each reagent by its stoichiometric coefficient."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s03:f2",
+     "topic": "limiting_reagent",
+     "text": "The amount of a solute in solution is the product of its molar concentration and the volume of the solution."
+    },
+    {
+     "id": "synth_en_mixed_20260915_036:s03:f3",
+     "topic": "limiting_reagent",
+     "text": "The coefficients of a balanced chemical equation give the ratio between the amounts of substance of reagents and products, not between their masses."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}
