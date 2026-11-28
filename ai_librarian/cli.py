@@ -195,6 +195,16 @@ def _workload(a: argparse.Namespace):
                             if k in manifest}}
 
 
+def _selector_cache(a: argparse.Namespace):
+    """The provider cache, opened only for a selector that calls a model through it (the default opens nothing)."""
+    return None if a.no_cache or (a.selector or "lexical").partition(":")[0] != "ce" else DiskCache(a.cache)
+
+
+def _make_selector(a: argparse.Namespace):
+    cache = _selector_cache(a)
+    return make_selector(a.selector or "lexical", cache=cache) if cache is not None else make_selector(a.selector or "lexical")
+
+
 def _providers(a: argparse.Namespace, arm):
     """The arm's embedder, reranker and contextualizer, cached unless --no-cache; and their names."""
     cache = None if a.no_cache else DiskCache(a.cache)
@@ -316,24 +326,32 @@ def cmd_arm(a: argparse.Namespace) -> int:
         language = corpus_docs[0].skeleton.language if corpus_docs else "pt"
         catalogue = build_catalogue(((d.file, md) for d in corpus_docs for md in segmenter.segment(d)),
                                     language=language)
-        selector = make_selector(a.selector or "lexical")
+        selector = _make_selector(a)
         report["selector"] = selector.describe()
         sent = {}
         texts = {}
         for it in items:
             passages = select_with(selector, it.question, catalogue)[:arm.top_k or 5]
+            if hasattr(selector, "note_sent"):
+                selector.note_sent(it.question, passages)
             row = per_item(it, passages)
             row["sent_tokens"] = sent_tokens(passages)
             sent[it.id] = row["sent_tokens"]
             texts[it.id] = passages
             report["rows"].append(row)
         report["catalogue_size"] = len(catalogue)
+        if hasattr(selector, "stats"):
+            st = selector.stats()
+            # Counts over the scored candidates (question x unit pairs), not over the units sent; the sent ones apart.
+            report["selector_scored"] = st["scored"]
+            report["selector_truncated"] = st["truncated"]
+            report["selector_truncated_sent"] = st["truncated_sent"]
         (corpus / "budget_B.json").write_text(json.dumps(sent), encoding="utf-8")
         (corpus / "budget_B.selector.json").write_text(json.dumps(selector.describe()), encoding="utf-8")
         (corpus / "budget_B.run.json").write_text(
             json.dumps({"segmenter": seg_name, "selector": selector.describe(), "items": len(items)}), encoding="utf-8")
     elif arm.path == "fixed_unit":
-        selector = make_selector(a.selector or "lexical")
+        selector = _make_selector(a)
         budget = {}
         if not a.instrument:
             budget = _budget(a, arm)
@@ -355,12 +373,20 @@ def cmd_arm(a: argparse.Namespace) -> int:
                 passages = exact_budget(budget.get(it.id, 0) or 1, ranked, a.exact_budget)
             else:
                 passages = ranked[:match_budget(budget.get(it.id, 0) or 1, [p["tokens"] for p in ranked])]
+            if hasattr(selector, "note_sent"):
+                selector.note_sent(it.question, passages)
             texts[it.id] = passages
             row = per_item(it, passages)
             row["sent_tokens"], row["k"] = sent_tokens(passages), len(passages)
             if a.exact_budget:
                 row["budget"] = budget.get(it.id, 0) or 1
             report["rows"].append(row)
+        if hasattr(selector, "stats"):
+            st = selector.stats()
+            # Counts over the scored candidates (question x unit pairs), not over the units sent; the sent ones apart.
+            report["selector_scored"] = st["scored"]
+            report["selector_truncated"] = st["truncated"]
+            report["selector_truncated_sent"] = st["truncated_sent"]
     else:
         budget = _budget(a, arm)
         embedder, reranker, contextualizer, names, cache = _providers(a, arm)
@@ -538,7 +564,8 @@ def main(argv: list[str] | None = None) -> int:
                            help="arms C and F: complete B's budget as closely as possible without passing it, by cutting the "
                                 "next chunk at the last word that fits (truncate) or by adding the later chunks that fit "
                                 "whole (fill); default: only whole chunks in rank order")
-            r.add_argument("--selector", help="arms B and F: lexical (default, no model) | laya | laya:<question id>; "
+            r.add_argument("--selector", help="arms B and F: lexical (default, no model) | laya | laya:<question id> | "
+                                              "ce:<hub id>@<revision> (cross-encoder); "
                                               "the same for both arms (decision 0007)")
     n = sub.add_parser("analyze"); n.set_defaults(fn=cmd_analyze)
     n.add_argument("--report", required=True); n.add_argument("--against")

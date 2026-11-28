@@ -1,27 +1,38 @@
-"""The grid of phase 2a: B against C and F as the segmenter's boundary threshold, the budget rule and the selector move.
+"""The grid of phase 2a: B against C and F as the segmenter's cut rate, the budget rule and the selector move.
 
-    python scripts/sweep_2a.py --corpus runs/c1 --work runs/sweep_2a --checkpoints runs/sat --plan
-    python scripts/sweep_2a.py --corpus runs/c1 --work runs/sweep_2a --checkpoints runs/sat --run --shard 2/4
+    python scripts/sweep_2a.py --work runs/sweep_2a --checkpoints runs/sat --plan
+    python scripts/sweep_2a.py --work runs/sweep_2a --checkpoints runs/sat --run --shard 2/4
 
-Three blocks, each cell a copy of the corpus of its own (`arm --arm B` rewrites `budget_B.json` in the corpus it runs on,
-and C and F read it, so two cells can never share a directory; see the README of 2026-11-27-corpus-template):
+Every cell is a copy of one corpus of its own (`arm --arm B` rewrites `budget_B.json` in the corpus it runs on, and C
+and F read it, so two cells can never share a directory), and carries a `status` (preregistration 5, 8 and 9):
 
-  granularity  for each satellite segmenter (s0, s1, s2) and each boundary threshold, B on that segmentation, then F and C
-               at the tokens that B sent (the budget of every cell is recomputed from its own B), each also under every
-               exact-budget mode: C and F complete B's budget as closely as they can without passing it (`truncate` cuts
-               the next chunk at the last word that fits, `fill` adds the later chunks that fit whole). The oracle
-               segmentation is one more cell, with no threshold.
-  selector     under the oracle segmentation, each selector (lexical, the satellite `laya`, the open cross-encoder of
-               decision 0012) with each top_k of B; F under the same selector and C at B's tokens.
+  confirmatory  oracle, s0 and s2 under `truncate` only (section 5: at the checkpoint's own threshold, x the lexical and
+                the satellite selector; section 8.1: the points of the s0 and s2 curves);
+  descriptive   s1 everywhere (own threshold, curve points, every rule): it saturates on the template;
+  ablation      the other budget rules (`standard`, `fill`) on the confirmatory cells, and the catalogue of 200
+                documents (a corpus of its own, the same cells, the three rules);
+  exploratory   selector x top_k (8.3): oracle and s0, selectors lexical, laya and `ce`, top_k 1, 2, 3, 5, 8. A cell
+                that is already a cell above (top_k 5, same selector and segmenter) is not run twice: it carries
+                `also: ["exploratory"]`.
 
-`--plan` (the default when `--run` is not given) prints the commands and writes the JSON manifest of the grid, which
-`scripts/robustness_2a.py` reads; it runs nothing. `--run` executes the cells in the shard, skipping a report that is
-already there (`--force` redoes it). `--shard i/n` (i from 1 to n) gives this machine every n-th cell in the manifest's
-order, whole cells, because the runs of a cell depend on each other. Each run appends to `<work>/runs.shard<i>of<n>.jsonl`
-the `code_commit`, the CPU seconds, the wall seconds and the `tie_seed` its report records. The tie seed orders the
-ties of the lexical floor, which B and F read; C reads none, so its `tie_seed` is null.
+Status is per run (`run["status"]`); a cell's `status` is its B run's.
 
-Nothing here calls a paid API: the providers are the ones named by `--embedder`, `--reranker` and `--selectors`, open
+The granularity thresholds are not swept raw: they are read from `docs/fase-2/grade-limiar.json`, written by
+`scripts/threshold_grid.py` on the development corpus (the thresholds that make each checkpoint cut at r times the
+oracle's boundary rate, plus the checkpoint's own threshold). A point the file dropped is not in the grid. The three
+rules: `standard` (the whole chunks that fit, no flag), `truncate` (the next chunk cut at the last word that fits) and
+`fill` (the later chunks that fit whole). B runs first, then F and C for each rule, at the tokens B sent.
+
+`--corpora` lists the corpora (default the five confirmatory c2a_20261201..05 and the 200-document one,
+`--catalogue-200` names which of them is the ablation). `--plan` (the default when `--run` is not given) prints the
+commands and writes the JSON manifest of the grid, which `scripts/robustness_2a.py` reads; it runs nothing. `--run`
+executes the cells in the shard, skipping a report that is already there (`--force` redoes it). `--shard i/n` (i from
+1 to n) gives this machine every n-th cell in the manifest's order, whole cells, because the runs of a cell depend on
+each other. Each run appends to `<work>/runs.shard<i>of<n>.jsonl` the `code_commit`, the CPU seconds, the wall seconds
+and the `tie_seed` its report records. The tie seed orders the ties of the lexical floor, which B and F read; C reads
+none, so its `tie_seed` is null.
+
+Nothing here calls a paid API: the providers are the ones named by `--embedder`, `--reranker` and `--ce-selector`, open
 models by default. It needs the `satellite` extra for s0 to s2 and for `laya`, and `open` for the cross-encoder.
 """
 
@@ -39,20 +50,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
-from ai_librarian.experiment.budget import EXACT_MODES  # noqa: E402
 from ai_librarian.librarian.catalogue import TIE_SEED  # noqa: E402
+from threshold_grid import read_grid, sha256_file  # noqa: E402
 
-SCHEMA = 1
+SCHEMA = 2
 EMBEDDER = "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 CROSS_ENCODER = "ce:cross-encoder/mmarco-mMiniLMv2-L12-H384-v1@1427fd652930e4ba29e8149678df786c240d8825"
-THRESHOLDS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+GRID_FILE = Path("docs/fase-2/grade-limiar.json")
+CORPORA = tuple(f"runs/c2a_2026120{i}" for i in range(1, 6)) + ("runs/c2a_200",)
+CATALOGUE_200 = ("c2a_200",)
 SEGMENTERS = ("s0", "s1", "s2")
-SELECTORS = ("lexical", "laya", "ce")
-TOP_KS = (1, 3, 5, 8, 12)
-BLOCKS = ("granularity", "selector")
-#: a selector alias in the grid -> the spec `--selector` takes
-SELECTOR_SPECS = {"lexical": "lexical", "laya": "laya", "ce": CROSS_ENCODER}
+DESCRIPTIVE = ("s1",)
+SELECTORS = ("lexical", "laya")
+TOPK_SELECTORS = ("lexical", "laya", "ce")
+TOPK_SEGMENTERS = ("oracle", "s0")
+TOP_KS = (1, 2, 3, 5, 8)
+DEFAULT_TOP_K = 5
+RULES = ("standard", "truncate", "fill")
+BLOCKS = ("granularity", "selector", "ablation")
+STATUSES = ("confirmatory", "descriptive", "ablation", "exploratory")
 
 
 def _csv(text: str, cast=str) -> tuple:
@@ -70,51 +88,116 @@ def _shard(text: str) -> tuple[int, int]:
     return int(m.group(1)), int(m.group(2))
 
 
-def _run(name: str, arm: str, report: Path, args: list[str], *, exact: str | None = None) -> dict:
-    return {"name": name, "arm": arm, "exact_budget": exact, "report": str(report), "args": args}
+def _run(name: str, arm: str, report: Path, args: list[str], *, exact: str | None = None, status: str | None = None) -> dict:
+    return {"name": name, "arm": arm, "exact_budget": exact, "status": status, "report": str(report), "args": args}
+
+
+def _points(grid: dict, seg: str) -> list[dict]:
+    try:
+        return grid["checkpoints"][seg]["points"]
+    except KeyError:
+        raise SystemExit(f"{seg} is not in the threshold grid; run scripts/threshold_grid.py first") from None
+
+
+def _own(grid: dict, seg: str) -> float:
+    try:
+        return float(grid["checkpoints"][seg]["own_threshold"])
+    except KeyError:
+        raise SystemExit(f"{seg} is not in the threshold grid; run scripts/threshold_grid.py first") from None
+
+
+def _fmt(t: float) -> str:
+    return format(t, ".10g")
 
 
 def build_grid(a: argparse.Namespace) -> list[dict]:
     """The cells of the grid, in a fixed order, each with its runs and their arguments (no paths of this machine inside
     `args` but the corpus copy and the report, both under `--work`)."""
     work = Path(a.work)
+    grid = a.threshold_grid
     cells = []
 
-    def cell(cid: str, block: str, *, segmenter: str, threshold, selector: str, top_k, exact_modes: tuple[str, ...]):
-        folder, reports = work / cid, work / cid / "reports"
-        corpus = folder / "corpus"
-        spec = SELECTOR_SPECS.get(selector, selector)
-        b_args = ["--arm", "B", "--corpus", str(corpus), "--segmenter", segmenter, "--selector", spec]
+    def cell(cid: str, block: str, status, src: str, *, segmenter: str, threshold, point, r, selector: str,
+             top_k, rules: tuple[str, ...]):
+        """`status` is one label for every run of the cell, or a dict {"B": ..., rule: ...} when the rules differ."""
+        st = status if isinstance(status, dict) else {k: status for k in ("B", *RULES)}
+        name = Path(src).name
+        folder = work / name / cid
+        reports, corpus = folder / "reports", folder / "corpus"
+        spec = a.selector_specs.get(selector, selector)
+        b_args = ["--arm", "B", "--corpus", str(corpus), "--segmenter", segmenter, "--selector", spec,
+                  "--cache", a.cache]
         if segmenter != "oracle":
             b_args += ["--checkpoint", str(Path(a.checkpoints) / segmenter)]
-        if threshold is not None:
-            b_args += ["--threshold", f"{threshold:g}"]
+        if threshold is not None and point != "own":     # the own threshold is the checkpoint manifest's
+            b_args += ["--threshold", _fmt(threshold)]
         if top_k is not None:
             b_args += ["--top-k", str(top_k)]
-        f_args = ["--arm", "F", "--corpus", str(corpus), "--selector", spec]
+        f_args = ["--arm", "F", "--corpus", str(corpus), "--selector", spec, "--cache", a.cache]
         c_args = ["--arm", "C", "--corpus", str(corpus), "--context-model", "section", "--embedder", a.embedder,
                   "--reranker", a.reranker, "--cache", a.cache]
-        runs = [_run("B", "B", reports / "B.json", b_args), _run("F", "F", reports / "F.json", f_args),
-                _run("C", "C", reports / "C.json", c_args)]
-        for mode in exact_modes:
-            runs.append(_run(f"F_{mode}", "F", reports / f"F_{mode}.json", f_args + ["--exact-budget", mode], exact=mode))
-            runs.append(_run(f"C_{mode}", "C", reports / f"C_{mode}.json", c_args + ["--exact-budget", mode], exact=mode))
-        cells.append({"id": cid, "block": block, "segmenter": segmenter, "threshold": threshold, "selector": selector,
-                      "selector_spec": spec, "top_k": top_k, "dir": str(folder), "corpus": str(corpus), "runs": runs})
+        runs = [_run("B", "B", reports / "B.json", b_args, status=st["B"])]
+        for rule in rules:
+            tag, extra = ("", []) if rule == "standard" else (f"_{rule}", ["--exact-budget", rule])
+            exact = None if rule == "standard" else rule
+            runs.append(_run(f"F{tag}", "F", reports / f"F{tag}.json", f_args + extra, exact=exact, status=st[rule]))
+            runs.append(_run(f"C{tag}", "C", reports / f"C{tag}.json", c_args + extra, exact=exact, status=st[rule]))
+        cells.append({"id": f"{name}__{cid}", "block": block, "status": st["B"], "also": [], "corpus_name": name,
+                      "catalogue": 200 if name in a.catalogue_200 else 40, "segmenter": segmenter,
+                      "threshold": threshold, "point": point, "r": r, "selector": selector, "selector_spec": spec,
+                      "top_k": top_k, "rules": list(rules), "dir": str(folder), "corpus_source": str(src),
+                      "corpus": str(corpus), "runs": runs})
 
-    modes = tuple(a.exact_modes)
-    if "granularity" in a.blocks:
-        cell("g-oracle", "granularity", segmenter="oracle", threshold=None, selector=a.granularity_selector, top_k=None,
-             exact_modes=modes)
-        for seg in a.segmenters:
-            for th in a.thresholds:
-                cell(f"g-{seg}-t{th:.2f}", "granularity", segmenter=seg, threshold=th, selector=a.granularity_selector,
-                     top_k=None, exact_modes=modes)
-    if "selector" in a.blocks:
+    def status(seg, own):
+        """Per run: S1 is descriptive everywhere; the oracle, S0 and S2 are confirmatory under `truncate` (their own
+        threshold, and the curve points) and the other rules at the own threshold are the ablation of the budget rule."""
+        if seg in a.descriptive:
+            return "descriptive"
+        return {"B": "confirmatory", "truncate": "confirmatory", "standard": "ablation", "fill": "ablation"}
+
+    def rules(own):
+        return tuple(a.confirm_rules) if own else tuple(a.sweep_rules)
+
+    def checkpoint_cells(src, block, only_own, status_of):
         for sel in a.selectors:
-            for k in a.top_ks:
-                cell(f"s-{_slug(sel)}-k{k:02d}", "selector", segmenter="oracle", threshold=None, selector=sel, top_k=k,
-                     exact_modes=())
+            cell(f"g-oracle-{_slug(sel)}", block, status_of("oracle", True), src, segmenter="oracle", threshold=None,
+                 point=None, r=None, selector=sel, top_k=None, rules=rules(True))
+        for seg in a.segmenters:
+            for pt in _points(grid, seg):
+                own = pt["label"] == "own"
+                if only_own and not own:
+                    continue
+                for sel in a.selectors:
+                    cell(f"g-{seg}-{pt['label']}-{_slug(sel)}", block, status_of(seg, own), src, segmenter=seg,
+                         threshold=float(pt["threshold"]), point=pt["label"], r=pt["r"], selector=sel, top_k=None,
+                         rules=rules(own))
+
+    def merge_or_add(src, sel, seg, k):
+        """A selector x top_k cell that is a cell of the grid already (same corpus, segmenter, selector, threshold, the
+        default top_k and a superset of the rules) is not run twice: the earlier cell gets the label in `also`."""
+        thr = None if seg == "oracle" else _own(grid, seg)
+        for c in cells:
+            if (c["corpus_source"] == str(src) and c["block"] == "granularity" and c["segmenter"] == seg
+                    and c["selector"] == sel and c["threshold"] == thr and k == a.default_top_k
+                    and set(a.topk_rules) <= set(c["rules"]) and (seg == "oracle" or c["point"] == "own")):
+                if "exploratory" not in c["also"]:
+                    c["also"].append("exploratory")
+                return
+        cell(f"s-{_slug(sel)}-{seg}-k{k:02d}", "selector", "exploratory", src, segmenter=seg, threshold=thr,
+             point=None if seg == "oracle" else "own", r=None, selector=sel, top_k=k, rules=tuple(a.topk_rules))
+
+    for src in a.corpora:
+        if Path(src).name in a.catalogue_200:
+            if "ablation" in a.blocks:
+                checkpoint_cells(src, "ablation", True, lambda seg, own: "descriptive" if seg in a.descriptive else "ablation")
+            continue
+        if "granularity" in a.blocks:
+            checkpoint_cells(src, "granularity", False, status)
+        if "selector" in a.blocks:
+            for sel in a.topk_selectors:
+                for seg in a.topk_segmenters:
+                    for k in a.top_ks:
+                        merge_or_add(src, sel, seg, k)
     for i, c in enumerate(cells):
         c["index"] = i
     return cells
@@ -126,12 +209,24 @@ def command(run: dict) -> list[str]:
 
 def manifest(a: argparse.Namespace, cells: list[dict]) -> dict:
     n_runs = sum(len(c["runs"]) for c in cells)
-    return {"schema": SCHEMA, "corpus": str(a.corpus), "work": str(a.work), "tie_seed": TIE_SEED,
-            "axes": {"segmenters": list(a.segmenters), "thresholds": list(a.thresholds), "selectors": list(a.selectors),
-                     "top_ks": list(a.top_ks), "exact_modes": list(a.exact_modes), "blocks": list(a.blocks),
-                     "granularity_selector": a.granularity_selector},
-            "providers": {"embedder": a.embedder, "reranker": a.reranker, "cross_encoder": CROSS_ENCODER},
-            "n_cells": len(cells), "n_runs": n_runs, "cells": cells}
+    by: dict = {}
+    by_run: dict = {}
+    for c in cells:
+        d = by.setdefault(f"{c['status']}/{c['catalogue']}", {"cells": 0})
+        d["cells"] += 1
+        for r in c["runs"]:
+            d2 = by_run.setdefault(f"{r['status']}/{c['catalogue']}", {"runs": 0})
+            d2["runs"] += 1
+    return {"schema": SCHEMA, "corpora": list(a.corpora), "work": str(a.work), "tie_seed": TIE_SEED,
+            "threshold_grid": {"file": str(a.grid_file), "dev": a.threshold_grid.get("dev"),
+                               "sha256": a.threshold_grid_sha256},
+            "axes": {"segmenters": list(a.segmenters), "descriptive": list(a.descriptive),
+                     "selectors": list(a.selectors), "topk_selectors": list(a.topk_selectors),
+                     "topk_segmenters": list(a.topk_segmenters), "top_ks": list(a.top_ks),
+                     "confirm_rules": list(a.confirm_rules), "sweep_rules": list(a.sweep_rules),
+                     "topk_rules": list(a.topk_rules), "blocks": list(a.blocks), "catalogue_200": list(a.catalogue_200)},
+            "providers": {"embedder": a.embedder, "reranker": a.reranker, "ce_selector": a.selector_specs["ce"]},
+            "n_cells": len(cells), "n_runs": n_runs, "cells_by_status_and_catalogue": by, "runs_by_status_and_catalogue": by_run, "cells": cells}
 
 
 def in_shard(cells: list[dict], shard: tuple[int, int] | None) -> list[dict]:
@@ -155,13 +250,21 @@ def _code_commit() -> str | None:
 def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> int:
     """Run the cells' runs, each cell on its own copy of the corpus. Returns the number of runs that failed."""
     log_name = "runs.jsonl" if a.shard is None else f"runs.shard{a.shard[0]}of{a.shard[1]}.jsonl"
-    log = Path(a.work) / log_name
+    work = Path(a.work).resolve()
+    log = work / log_name
     log.parent.mkdir(parents=True, exist_ok=True)
     failed = 0
     for c in cells:
+        # the runs execute with cwd=ROOT: every path they carry has to be absolute (--corpora and --work may be relative)
+        old = c["corpus"]
+        c["corpus"] = str(Path(old).resolve())
+        for run in c["runs"]:
+            run["args"] = [c["corpus"] if x == old else x for x in run["args"]]
+            run["report"] = str(Path(run["report"]).resolve())
+        c["corpus_source"] = str(Path(c["corpus_source"]).resolve())
         corpus = Path(c["corpus"])
         if not corpus.exists():
-            shutil.copytree(a.corpus, corpus)                       # the plan prints it as cp -R
+            shutil.copytree(Path(c["corpus_source"]).resolve(), corpus)             # the plan prints it as cp -R
         for run in c["runs"]:
             report = Path(run["report"])
             if report.exists() and not a.force:
@@ -171,8 +274,8 @@ def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> 
             wall = time.perf_counter()
             done = runner(command(run), cwd=ROOT)
             wall = time.perf_counter() - wall
-            row = {"cell": c["id"], "run": run["name"], "report": run["report"], "exit_code": done.returncode,
-                   "wall_seconds": round(wall, 3), "argv": command(run)}
+            row = {"cell": c["id"], "status": run["status"], "run": run["name"], "report": run["report"],
+                   "exit_code": done.returncode, "wall_seconds": round(wall, 3), "argv": command(run)}
             if done.returncode == 0 and report.exists():
                 rep = json.loads(report.read_text(encoding="utf-8"))
                 row.update({"code_commit": rep.get("code_commit"), "cpu_seconds": rep.get("cpu_seconds"),
@@ -191,26 +294,34 @@ def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> 
 
 def print_plan(cells: list[dict], a: argparse.Namespace) -> None:
     for c in cells:
-        print(f"# cell {c['index']} {c['id']}")
-        print(shlex.join(["cp", "-R", str(a.corpus), c["corpus"]]))
+        print(f"# cell {c['index']} {c['id']} [{c['status']}]")
+        print(shlex.join(["cp", "-R", c["corpus_source"], c["corpus"]]))
         for run in c["runs"]:
             print(shlex.join(["python", "-m", "ai_librarian", "arm", *run["args"], "--report", run["report"]]))
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--corpus", type=Path, required=True, help="the corpus directory every cell copies")
+    ap.add_argument("--corpora", type=lambda t: _csv(t), default=CORPORA, help="the corpora every cell copies, by path")
+    ap.add_argument("--catalogue-200", type=lambda t: _csv(t), default=CATALOGUE_200,
+                    help="names (the last path part) of the corpora that are the 200-document ablation")
     ap.add_argument("--work", type=Path, required=True, help="where the cells, their reports and the manifest go")
     ap.add_argument("--checkpoints", type=Path, default=Path("runs/sat"), help="the directory holding s0, s1 and s2")
+    ap.add_argument("--grid-file", type=Path, default=GRID_FILE, help="the thresholds scripts/threshold_grid.py wrote")
     ap.add_argument("--blocks", type=lambda t: _csv(t), default=BLOCKS, help=f"default {','.join(BLOCKS)}")
     ap.add_argument("--segmenters", type=lambda t: _csv(t), default=SEGMENTERS)
-    ap.add_argument("--thresholds", type=lambda t: _csv(t, float), default=THRESHOLDS)
-    ap.add_argument("--exact-modes", type=lambda t: _csv(t), default=EXACT_MODES,
-                    help="the exact-budget modes C and F also run under in the granularity block; empty for none")
-    ap.add_argument("--granularity-selector", default="lexical", help="the selector of the granularity block")
-    ap.add_argument("--selectors", type=lambda t: _csv(t), default=SELECTORS,
-                    help="selector block: lexical, laya, ce (the open cross-encoder of decision 0012) or any --selector spec")
+    ap.add_argument("--descriptive", type=lambda t: _csv(t), default=DESCRIPTIVE,
+                    help="segmenters whose off-own curve points are labelled descriptive")
+    ap.add_argument("--selectors", type=lambda t: _csv(t), default=SELECTORS, help="granularity and ablation selectors")
+    ap.add_argument("--confirm-rules", type=lambda t: _csv(t), default=RULES,
+                    help="budget rules of the confirmatory (own-threshold and oracle) cells: standard, truncate, fill")
+    ap.add_argument("--sweep-rules", type=lambda t: _csv(t), default=("truncate",), help="rules of the other curve points")
+    ap.add_argument("--topk-selectors", type=lambda t: _csv(t), default=TOPK_SELECTORS,
+                    help="selector block: lexical, laya, ce or any --selector spec")
+    ap.add_argument("--topk-segmenters", type=lambda t: _csv(t), default=TOPK_SEGMENTERS)
     ap.add_argument("--top-ks", type=lambda t: _csv(t, int), default=TOP_KS, help="selector block: B's top_k values")
+    ap.add_argument("--topk-rules", type=lambda t: _csv(t), default=("truncate",))
+    ap.add_argument("--ce-selector", default=CROSS_ENCODER, help="the --selector spec the alias `ce` stands for")
     ap.add_argument("--embedder", default=EMBEDDER)
     ap.add_argument("--reranker", default=CROSS_ENCODER)
     ap.add_argument("--cache", default="runs/cache/sweep_2a.sqlite3")
@@ -221,12 +332,19 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--run", action="store_true", help="execute the cells of the shard")
     ap.add_argument("--force", action="store_true", help="redo a run whose report already exists")
     a = ap.parse_args(argv)
-    bad = [x for x in a.blocks if x not in BLOCKS] + [m for m in a.exact_modes if m not in EXACT_MODES]
-    bad += [s for s in a.segmenters if s not in ("s0", "s1", "s2", "s3")]
+    bad = [x for x in a.blocks if x not in BLOCKS]
+    bad += [m for rules in (a.confirm_rules, a.sweep_rules, a.topk_rules) for m in rules if m not in RULES]
+    bad += [s for s in (*a.segmenters, *a.descriptive) if s not in ("s0", "s1", "s2", "s3")]
+    bad += [s for s in a.topk_segmenters if s not in ("oracle", "s0", "s1", "s2", "s3")]
     if bad:
         ap.error(f"unknown value(s): {bad}")
-    if any(not 0 < t < 1 for t in a.thresholds):
-        ap.error("thresholds are probabilities strictly between 0 and 1")
+    grid_path = a.grid_file if a.grid_file.is_absolute() or a.grid_file.exists() else ROOT / a.grid_file
+    if not grid_path.is_file():
+        ap.error(f"{a.grid_file} not found: run scripts/threshold_grid.py first")
+    a.threshold_grid = read_grid(grid_path)
+    a.threshold_grid_sha256 = sha256_file(grid_path)
+    a.default_top_k = DEFAULT_TOP_K
+    a.selector_specs = {"lexical": "lexical", "laya": "laya", "ce": a.ce_selector}
     cells = build_grid(a)
     grid = manifest(a, cells)
     target = a.manifest or Path(a.work) / "grid.json"
