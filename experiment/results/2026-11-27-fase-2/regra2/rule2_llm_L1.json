@@ -1,0 +1,1749 @@
+{
+ "corpus": "runs/llm_L1",
+ "pages": 160,
+ "fail": 160,
+ "pass": 0,
+ "unparsed": 0,
+ "mean_props": 6.58,
+ "rows": [
+  {
+   "section": "synth_pt_mixed_20260915_000:s00",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A estequiometria depende da relação entre a massa das substâncias e a quantidade de matéria.\"",
+    "2. \"Para trabalhar com essa relação, utilizamos o conce de mol.\"",
+    "3. \"Essas entidades podem ser átomos, moléculas ou íons\"",
+    "4. \"o número de Avogadro funciona como uma ponte entre o mundo microscópico e as medidas que fazemos em laboratório\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Em símbolos, isso significa que, se $b$ pertence ao intervalo entre $a$ e $c$, podemos escrever $\\int_a^c f(x)\\,dx = \\int_a^b f(x)\\,dx + \\int_b^c f(x)\\,dx$.\"",
+    "2. \"Essa propriedade é muito útil na prática, pois permite calcular a integral em um intervalo grande dividindo-o em subintervalos menores, calculando cada parte separadamente e somando os resultados.\"",
+    "3. \"Isso garante que, ao trabalharmos com funções contínuas em intervalos do tipo $[a, b]$, podemos ter a certeza de que a integral definida está bem definida e pode ser calculada.\"",
+    "4. \"Esses dois resultados são fundamentais para o estudo e o cálculo de integrais definidas.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Podemos entender essa expressão observando que o determinante combina os produtos das entradas da matriz de forma cruzada: multiplicamos a entrada da primeira linha e primeira coluna pela entrada da segunda linha e segunda coluna, e subtraímos o produto das duas outras entradas.\"",
+    "2. \"Assim, o determinante é um número associado à matriz, obtido diretamente de suas quatro entradas por meio dessa combinação de produtos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s03",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A estequiometria é o estudo das relações quantitativas entre as substâncias que participam de uma reação química.\"",
+    "2. \"se uma reação é representada por $$aA + bB \\rightarrow cC + dD,$$ podemos afirmar que $a$ mols de $A$ reagem com $b$ mols de $B$ para formar $c$ mols de $C$ e $d$ mols de $D$.\"",
+    "3. \"Esses coeficientes funcionam como uma receita\"",
+    "4. \"conhecendo a quantidade em mols de um participante da reação, usamos a proporção dada pelos coeficientes para calcular as quantidades de todos os demais.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A ideia central é procurar direções que a transformação associada a $A$ apenas escala, sem alterar sua direção.\"",
+    "2. \"Observe que a definição exige que o vetor $v$ seja não nulo, pois o vetor nulo satisfaria trivialmente a igualdade para qualquer escalar.\"",
+    "3. \"Já o escalar $\\lambda$, que multiplica o autovetor pela ação da matriz, recebe o nome de autovalor, e é ele que caracteriza o fator de escala na direção de $v$.\"",
+    "4. \"Como $Av = \\lambda v$ pode ser reescrito como $(A - \\lambda I)v = 0$, a existência de um vetor não nulo $v$ nessa condição está ligada ao determinante da matriz $A - \\lambda I$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"Isso significa que $(A - \\lambda I)v = 0$, e como $v$ é não nulo, a matriz $A - \\lambda I$ deve ser singular.\"",
+    "2. \"O polinômio característico de $A$ pode ser escrito como $p(\\lambda) = \\det(A - \\lambda I)$, e suas raízes, contadas com multiplicidade, são precisamente os autovalores de $A$.\"",
+    "3. \"Quando desenvolvemos esse determinante, o coeficiente de $\\lambda^{n-1}$ é dado por $-\\operatorname{tr}(A)$, onde $\\operatorname{tr}(A)$ denota o traço, isto é, a soma dos elementos da diagonal principal.\"",
+    "4. \"$$p(\\lambda) = \\lambda^n - \\operatorname{tr}(A)\\,\\lambda^{n-1} + \\cdots + (-1)^n \\det(A).$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"formam uma base adequada para o espaço em questão\"",
+    "2. \"a existência de uma base de autovetores é exatamente o que garante a diagonalização\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s03",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"Dado um operador linear representado por uma matriz quadrada $A$, é natural perguntar quais vetores não nulos são levados por $A$ em múltiplos escalares de si mesmos.\"",
+    "2. \"Esses vetores são os autovetores de $A$, e os escalares correspondentes são os autovalores.\"",
+    "3. \"Essa identidade é útil em ambas as direções: conhecendo os autovalores, obtemos o determinante sem expandi-lo diretamente, e conhecendo o determinante, obtemos uma verificação para os autovalores calculados.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O teorema central do limite afirma que, sob condições adequadas, a média de muitas variáveis aleatórias independentes e identicamente distribuídas se aproxima de uma distribuição normal quando o número de variáveis cresce.\"",
+    "2. \"Uma das condições usuais é que as variáveis tenham variância finita.\"",
+    "3. \"considere a média amostral $\\bar{X}_n$ e sua variância\"",
+    "4. \"$$\\operatorname{Var}(\\bar{X}_n) = \\frac{\\operatorname{Var}(X)}{n}.$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A genética mendeliana descreve como os caracteres hereditários são transmitidos dos pais para os filhos por meio dos gametas.\"",
+    "2. \"Para compreender esse processo, é fundamental conhecer as proporções que surgem nos cruzamentos entre indivíduos heterozigotos.\"",
+    "3. \"Quando dois indivíduos heterozigotos $Aa$ são cruzados, os gametas produzidos carregam os alelos $A$ ou $a$, e a combinação aleatória desses gametas gera descendência\"",
+    "4. \"Como os genótipos $AA$ e $Aa$ expressam o fenótipo dominante, enquanto apenas o genótipo $aa$ expressa o fenótipo recessivo\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A análise de complexidade de algoritmos busca estimar quanto tempo um algoritmo leva para executar em função do tamanho da entrada, geralmente denotado por $n$.\"",
+    "2. \"Um padrão muito comum aparece quando um laço que percorre $n$ elementos contém, em seu interior, outro laço que também percorre $n$ elementos.\"",
+    "3. \"para cada uma das $n$ iterações do laço externo, o laço interno executa $n$ passos, totalizando $n \\times n$ operações.\"",
+    "4. \"Essa notação indica que o tempo de execução cresce quadraticamente com o tamanho da entrada\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Esse comportamento ocorre porque a redução do volume comprime as moléculas gasosas em um espaço menor, e o sistema responde de modo a aliviar essa compressão.\"",
+    "2. \"Ao deslocar-se para o lado com menos mols de gás, o equilíbrio diminui o número total de partículas gasosas presentes no recipiente.\"",
+    "3. \"Assim, se uma reação gasosa possui mais mols de gás nos reagentes do que nos produtos, o aumento da pressão favorece a formação dos produtos.\"",
+    "4. \"Por outro lado, se os reagentes apresentam menos mols de gás, o deslocamento ocorre no sentido oposto, favorecendo os reagentes.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s00",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"a função pode nem sequer estar definida no ponto em questão, e ainda assim o limite pode existir perfeitamente\"",
+    "2. \"O que importa é o comportamento da função nas vizinhanças do ponto\"",
+    "3. \"os valores que a função assume quando a variável se aproxima desse ponto\"",
+    "4. \"por qualquer que seja o valor (ou a inexistência de valor) da função exatamente nele\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s01",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"ou seja, $\\lim_{x \\to a} f(x) = f(a)$\"",
+    "2. \"$\\lim_{x \\to a} [f(x) + g(x)] = \\lim_{x \\to a} f(x) + \\lim_{x \\to a} g(x)$\"",
+    "3. \"também conhecido como teorema do sanduíche\"",
+    "4. \"é especialmente útil quando a função $f$ é difícil de avaliar diretamente, mas pode ser \"espremida\" entre duas funções $g$ e $h$ cujo comportamento conhecemos\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s02",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Esse resultado é obtido por meio de argumentos geométricos e do teorema do sanduíche, comparando as áreas de triângulos e de um setor circular.\"",
+    "2. \"Note que, embora a função $\\frac{\\operatorname{sen}(x)}{x}$ não esteja definida em $x = 0$, o limite nesse ponto existe e vale $1$.\"",
+    "3. \"Esse limite é frequentemente utilizado na resolução de problemas que envolvem funções trigonométricas, servindo como base para a derivada das funções seno e cosseno.\"",
+    "4. \"Compreender a existência de limites por meio dos limites laterais e conhecer esse resultado fundamental são passos essenciais para avançar no estudo do cálculo diferencial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O conceito de limite descreve o comportamento de uma função $f(x)$ quando a variável $x$ se aproxima de um valor $a$.\"",
+    "2. \"A tabela a seguir organiza os elementos essenciais dessa definição.\"",
+    "3. \"o valor de $f$ no ponto $a$ não é considerado\"",
+    "4. \"proximidade de $f(x)$ em relação ao limite $L$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s00",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O polinômio de Taylor é uma ferramenta central do cálculo para aproximar funções por polinômios.\"",
+    "2. \"o polinômio de Taylor de grau $n$ de $f$ em torno de $a$ é construído de modo a reproduzir o comportamento local da função nesse ponto\"",
+    "3. \"A primeira propriedade da tabela mostra por que o polinômio de Taylor é uma boa aproximação local\"",
+    "4. \"em $x = a$, ele coincide com $f$ não apenas no valor, mas também em todas as derivadas até a ordem $n$, ou seja, $P_n^{(k)}(a) = f^{(k)}(a)$ para $k = 0, 1, \\dots, n$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s01",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"Esse resultado é frequentemente utilizado em situações envolvendo funções trigonométricas, pois permite simplificar expressões nas quais aparecem razões entre o seno de um ângulo e o próprio ângulo.\"",
+    "2. \"É importante observar que a variável $x$ deve estar medida em radianos para que o valor do limite seja exatamente $1$.\"",
+    "3. \"Esse limite é um exemplo clássico de situação em que a substituição direta do valor ao qual a variável tende produziria uma indeterminação do tipo $\\frac{0}{0}$, mas o comportamento da função nas proximidades de zero é perfeitamente definido e converge para o valor $1$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Queremos aproximar $f$ por um polinômio de grau 1 que coincida com $f$ em $a$ e cuja derivada coincida com $f'(a)$.\"",
+    "2. \"Escrevemos $$p_1(x) = f(a) + f'(a)(x-a).$$\"",
+    "3. \"De fato, temos $p_1(a) = f(a)$ e $p_1'(x) = f'(a)$, de modo que as condições desejadas são satisfeitas.\"",
+    "4. \"pois sua inclinação é $f'(a)$ e ele passa pelo ponto $(a, f(a))$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s03",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"Em símbolos, se $\\lim_{x \\to a} f(x)$ e $\\lim_{x \\to a} g(x)$ existem, então $\\lim_{x \\to a} [f(x) + g(x)] = \\lim_{x \\to a} f(x) + \\lim_{x \\to a} g(x)$.\"",
+    "2. \"Essa propriedade permite calcular limites de expressões mais complexas a partir de limites de parcelas mais simples, desde que cada parcela tenha limite bem definido no ponto em questão.\"",
+    "3. \"O que interessa é o comportamento da função nas vizinhanças do ponto, e não o valor que ela assume exatamente nele.\"",
+    "4. \"Por isso, uma função pode até não estar definida em um ponto e, ainda assim, ter limite nesse ponto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s00",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A genética mendeliana oferece critérios que permitem prever e analisar a transmissão dos caracteres hereditários de uma geração para outra.\"",
+    "2. \"Essa característica gera uma dificuldade prática\"",
+    "3. \"observando apenas o fenótipo dominante, não é possível distinguir diretamente um homozigoto de um heterozigoto\"",
+    "4. \"Para resolver essa questão, utiliza-se o cruzamento-teste\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s01",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"A genética mendeliana descreve como os fatores hereditários se transmitem dos pais para os filhos.\"",
+    "2. \"Um dos princípios fundamentais desse estudo é a segunda lei de Mendel, também conhecida como lei da segregação independente.\"",
+    "3. \"Essa distribuição independente vale para genes localizados em cromossomos distintos entre si.\"",
+    "4. \"Essa independência significa que a segregação de um par de fatores hereditários não interfere na segregação de outro par localizado em um cromossomo distinto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s02",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A genética mendeliana explica como as características são transmitidas dos pais para os filhos.\"",
+    "2. \"Assim, cada gameta recebe apenas um fator de cada par, e o encontro dos gametas na fecundação reconstitui o par nos descendentes.\"",
+    "3. \"Quando dois indivíduos heterozigotos são cruzados, é possível prever as combinações genotípicas resultantes.\"",
+    "4. \"cada progenitor produz gametas com o alelo $A$ ou com o alelo $a$ na mesma proporção\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A genética mendeliana descreve como os caracteres se transmitem de uma geração para outra por meio de cruzamentos entre indivíduos com genótipos conhecidos.\"",
+    "2. \"O caso mais importante é o cruzamento entre dois indivíduos heterozigotos, ambos com genótipo $Aa$, no qual o alelo $A$ é dominante sobre o alelo $a$.\"",
+    "3. \"O quadro a seguir resume esse cruzamento.\"",
+    "4. \"A cada quatro descendentes, três esperam-se dominantes e um recessivo\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s00",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"as concentrações de produtos e reagentes trocam de papel na expressão de $K$\"",
+    "2. \"o que faz a nova constante ser o inverso da original\"",
+    "3. \"aliviando o efeito da compressão\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s01",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O trabalho é uma grandeza fundamental no estudo da mecânica, pois relaciona a força aplicada a um corpo com o deslocamento por ela produzido.\"",
+    "2. \"A unidade de trabalho no Sistema Internacional é o joule, representado pela letra J.\"",
+    "3. \"A definição de joule pode ser compreendida por meio da relação entre força e deslocamento, como mostra a tabela a seguir.\"",
+    "4. \"Força | newton ($\\text{N}$) | grandeza que, ao longo de um metro, realiza trabalho de um joule\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"analisamos como o número de operações cresce com o tamanho $n$ da entrada\"",
+    "2. \"A razão entre os custos é dada por\"",
+    "3. \"\\lim_{n \\to \\infty} \\frac{n \\log n}{n^2} = \\lim_{n \\to \\infty} \\frac{\\log n}{n} = 0\"",
+    "4. \"o custo $n \\log n$ cresce estritamente mais devagar que $n^2$ quando $n$ aumenta\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s03",
+   "verdict": "FAIL",
+   "n_props": 14,
+   "props": [
+    "1. \"Considere uma reação genérica em que as velocidades direta e inversa são dadas por expressões de lei cinética.\"",
+    "2. \"No equilíbrio, essas velocidades se igualam\"",
+    "3. \"$$v_{\\text{direta}} = v_{\\text{inversa}}$$\"",
+    "4. \"a composição da mistura permanece constante\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s00",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Esse deslocamento da oferta altera o equilíbrio de mercado, reduzindo o preço de equilíbrio e aumentando a quantidade negociada.\"",
+    "2. \"Um preço mínimo é fixado, em geral, para proteger os produtores, garantindo que o preço de mercado não caia abaixo de certo patamar.\"",
+    "3. \"Quando esse preço mínimo é estabelecido acima do preço de equilíbrio, ele se torna vinculante\"",
+    "4. \"o que pode motivar a fixação de um preço mínimo\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s01",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"não há excesso de oferta nem de demanda\"",
+    "2. \"o que os produtores desejam vender coincide exatamente com o que os consumidores desejam comprar\"",
+    "3. \"mede como a quantidade demandada de um bem reage a mudanças no preço de outro bem\"",
+    "4. \"quando o preço de um deles sobe, a quantidade demandada do outro cai\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s02",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A oferta e a demanda são as forças fundamentais que determinam o preço e a quantidade de equilíbrio em um mercado.\"",
+    "2. \"A curva de demanda relaciona o preço de um bem à quantidade que os consumidores desejam comprar\"",
+    "3. \"sua posição pode ser alterada por fatores que não o próprio preço, como a renda dos consumidores.\"",
+    "4. \"Esse deslocamento indica que, a cada preço, os consumidores estão dispostos a comprar uma quantidade maior do bem.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"Essa relação pode ser expressa pela derivada da quantidade demandada em relação ao preço: $$\\frac{\\partial Q_d}{\\partial P} < 0$$\"",
+    "2. \"A condição de que tudo o mais permanece constante é essencial, pois isola o efeito do preço sobre a quantidade demandada, sem interferência de outros fatores.\"",
+    "3. \"Um caso interessante surge quando o preço de outro bem varia.\"",
+    "4. \"A elasticidade-preço cruzada da demanda mede essa sensibilidade e é definida por $$E_{xy} = \\frac{\\partial Q_x / Q_x}{\\partial P_y / P_y}$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s00",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"os juros de cada período são incorporados ao capital, passando a render também\"",
+    "2. \"o rendimento por período é sempre o mesmo\"",
+    "3. \"o crescimento é exponencial\"",
+    "4. \"a cada período a base de cálculo aumenta\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"As leis de Newton descrevem a relação entre as forças que atuam sobre um corpo e o movimento que ele realiza.\"",
+    "2. \"A segunda lei, expressa por $\\vec{F}_{\\text{resultante}} = m\\,\\vec{a}$, mostra que a força resultante aponta na mesma direção da aceleração.\"",
+    "3. \"Nesse movimento, o módulo da velocidade é constante, mas a direção do vetor velocidade muda continuamente, o que corresponde a uma aceleração dirigida para o centro da trajetória, chamada aceleração centrípeta.\"",
+    "4. \"Pela segunda lei, a força resultante deve ter a mesma direção dessa aceleração.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Os juros compostos são a modalidade de capitalização em que os juros de cada período são incorporados ao capital, passando a render juros também.\"",
+    "2. \"Isso significa que, a cada período, o cálculo é feito sobre um montante cada vez maior, e não apenas sobre o valor inicial.\"",
+    "3. \"Essa diferença decorre do efeito dos \"juros sobre juros\", pois o rendimento de cada período é somado ao capital antes do cálculo do período seguinte.\"",
+    "4. \"Nos juros simples, o rendimento é sempre calculado sobre o capital inicial, de modo que o montante cresce de forma linear ao longo do tempo.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s03",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"ou seja, $\\sum V = 0$ em qualquer percurso fechado do circuito\"",
+    "2. \"isto é, $V = R \\cdot I$\"",
+    "3. \"o que se escreve como $P = V \\cdot I$\"",
+    "4. \"A lei das malhas de Kirchhoff expressa um balanço de tensões: ao percorrer uma malha fechada e somar todas as quedas e elevações de tensão encontradas, o resultado é nulo.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s00",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Um grafo é dito bipartido quando seus vértices podem ser divididos em dois conjuntos de modo que toda aresta ligue vértices de conjuntos diferentes.\"",
+    "2. \"para decidir se um grafo é bipartido, basta examinar seus ciclos: se todos tiverem comprimento par, o grafo é bipartido; se existir algum ciclo de comprimento ímpar, ele não é.\"",
+    "3. \"cada aresta incide em exatamente dois vértices, e, ao percorrer todas as arestas contando as incidências, cada aresta é contada duas vezes.\"",
+    "4. \"se $V$ é o conjunto de vértices, $E$ o conjunto de arestas e $d(v)$ o grau do vértice $v$, vale $$\\sum_{v \\in V} d(v) = 2\\,|E|.$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Podemos denotar os dois grupos por $A$ e $B$, e então cada aresta tem a forma $\\{u, v\\}$ com $u \\in A$ e $v \\in B$.\"",
+    "2. \"Essa divisão em dois grupos é a característica que dá nome ao grafo bipartido\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s02",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"Grafos são estruturas fundamentais para modelar relações entre objetos\"",
+    "2. \"dois resultados clássicos sobre eles aparecem com frequência no estudo de algoritmos e de estruturas combinatórias\"",
+    "3. \"O primeiro desses pontos diz respeito a um dos algoritmos mais conhecidos da teoria dos grafos\"",
+    "4. \"a restrição aos pesos não negativos é essencial para a validade do método\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Podemos denotar um grafo por $G = (V, E)$, em que $V$ é o conjunto de vértices e $E$ é o conjunto de arestas, de modo que cada aresta liga um par de vértices.\"",
+    "2. \"O grau de um vértice $v$ é o número de arestas incidentes a ele\"",
+    "3. \"a soma dos graus de todos os vértices pode ser escrita como $$\\sum_{v \\in V} \\deg(v) = 2|E|,$$\"",
+    "4. \"pois cada aresta contribui com uma unidade para o grau de cada um de seus dois extremos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s00",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"o balanço funciona como uma fotografia em um instante, e a demonstração do resultado como um filme ao longo do tempo\"",
+    "2. \"A posição da empresa em uma data é descrita reunindo, de um lado, tudo aquilo que a empresa possui\"",
+    "3. \"Se denotarmos por $B$ o conjunto dos bens e por $D$ o conjunto dos direitos, podemos escrever o ativo como $$A = B + D.$$\"",
+    "4. \"Essa expressão deixa claro que o ativo é a soma dos bens e dos direitos, ambos avaliados na mesma data em que se levanta o balanço\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s01",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"a média se torna cada vez menos dispersa à medida que o tamanho da amostra cresce\"",
+    "2. \"a média de um número grande de variáveis independentes se comporta, para fins práticos, como se fosse normal\"",
+    "3. \"podemos usar os quantis da normal para delimitar a margem de erro, mesmo sem conhecer a distribuição exata dos dados originais\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Os custos de produção descrevem como o gasto total de uma firma varia conforme a quantidade produzida.\"",
+    "2. \"Entre os conceitos centrais desse estudo está o custo marginal, que mede o acréscimo de custo gerado pela produção de mais uma unidade.\"",
+    "3. \"Quando a quantidade de insumos fixos se torna um obstáculo ao aumento da produção, cada unidade adicional de insumo variável contribui menos para o produto total.\"",
+    "4. \"Essa diminuição da produtividade marginal faz com que seja necessário empregar mais insumos para obter cada unidade extra de produto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"é um dos resultados mais importantes da estatística\"",
+    "2. \"independentemente da forma da distribuição original das variáveis\"",
+    "3. \"mesmo quando os dados individuais seguem distribuições bastante diferentes da normal, a média amostral se comporta de maneira previsível\"",
+    "4. \"Sem variância finita, a aproximação normal da média não é garantida, e o resultado do teorema pode deixar de valer\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s00",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"A lógica proposicional fornece ferramentas para transformar e manipular afirmações de modo rigoroso.\"",
+    "2. \"Duas dessas ferramentas são as leis de De Morgan e o método de prova por absurdo, que se conectam naturalmente quando trabalhamos com negações de afirmações compostas.\"",
+    "3. \"Essa equivalência é muito útil quando precisamos negar uma afirmação do tipo \"p e q\", pois ela mostra que basta que pelo menos uma das partes falhe.\"",
+    "4. \"Quando a contradição aparece, concluímos que a suposição era impossível e, portanto, a afirmação original é verdadeira.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"duas fórmulas são equivalentes quando a bicondicional que as une é uma tautologia\"",
+    "2. \"para qualquer valoração das variáveis $p$ e $q$, as duas fórmulas assumem sempre o mesmo valor lógico\"",
+    "3. \"a bicondicional $\\left(p \\rightarrow q\\right) \\leftrightarrow \\left(\\neg q \\rightarrow \\neg p\\right)$ é uma tautologia\"",
+    "4. \"sempre que uma condicional for verdadeira, sua contrapositiva também será, e sempre que uma for falsa, a outra também será\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A lógica proposicional fornece regras de inferência que permitem obter conclusões válidas a partir de premissas conhecidas.\"",
+    "2. \"Entre essas regras, uma das mais importantes é o *modus ponens*\"",
+    "3. \"se $p$ e $p \\rightarrow q$ são ambas verdadeiras, a única situação em que a implicação seria falsa — a de $p$ verdadeira e $q$ falsa — fica descartada.\"",
+    "4. \"Logo, $q$ não pode ser falsa, e a conclusão $q$ se impõe necessariamente.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Esse cuidado é importante, por exemplo, quando se deseja demonstrar uma implicação: provar a recíproca não substitui a demonstração da proposição original.\"",
+    "2. \"A lógica quantificada também exige atenção com as negações.\"",
+    "3. \"que afirma que a propriedade $P$ vale para todos os elementos do universo em questão.\"",
+    "4. \"ou seja, para negar uma afirmação universal basta exibir um contraexemplo.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s00",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"cuja soma dos termos é dada por $\\sum_{n=1}^{\\infty} \\frac{1}{n}$\"",
+    "2. \"Embora os termos $\\frac{1}{n}$ tendam a zero quando $n$ cresce, isso não garante que a soma total seja finita\"",
+    "3. \"sua soma parcial cresce sem limite à medida que adicionamos mais termos\"",
+    "4. \"Pode-se perceber esse comportamento agrupando os termos em blocos cujas somas superam valores cada vez maiores\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O balanço patrimonial é uma demonstração contábil que reúne informações essenciais sobre a situação financeira de uma entidade\"",
+    "2. \"a partir dele podem ser calculados indicadores de grande utilidade para a análise gerencial\"",
+    "3. \"O índice de liquidez corrente permite avaliar a capacidade da empresa de honrar seus compromissos de curto prazo\"",
+    "4. \"compara os direitos e valores realizáveis no curto prazo com as obrigações vencíveis nesse mesmo horizonte\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s02",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A estequiometria permite calcular quantidades de substâncias envolvidas em uma reação química.\"",
+    "2. \"O ponto de partida é a equação química balanceada, que respeita a conservação do número de átomos de cada elemento.\"",
+    "3. \"Considere, por exemplo, uma equação balanceada na forma geral:\"",
+    "4. \"a\\,\\mathrm{A} + b\\,\\mathrm{B} \\rightarrow c\\,\\mathrm{C} + d\\,\\mathrm{D}\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s03",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"A primeira dessas propriedades mostra por que a forma polar é tão conveniente: em vez de lidar com a expansão algébrica de produtos, basta multiplicar os módulos e somar os argumentos, o que corresponde, geometricamente, a uma composição de rotações e escalonamentos.\"",
+    "2. \"Isso torna a multiplicação de complexos tão natural quanto a soma de ângulos e comprimentos.\"",
+    "3. \"Essa simetria garante um padrão previsível na fatoração de polinômios reais.\"",
+    "4. \"Essa identidade é frequentemente usada para calcular módulos e para racionalizar expressões que envolvem divisões por números complexos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O teorema central do limite descreve o comportamento da média de um grande número de variáveis aleatórias independentes.\"",
+    "2. \"Esse resultado é fundamental para entender por que médias se tornam mais estáveis à medida que aumentamos o número de observações.\"",
+    "3. \"Com mais variáveis na média, o fator $\\sqrt{n}$ no denominador faz com que a dispersão diminua, tornando o valor médio cada vez mais concentrado em torno de seu valor esperado.\"",
+    "4. \"o teorema central do limite não se aplica a qualquer distribuição.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"com média igual à média populacional $\\mu$ e variância igual a $\\sigma^2/n$, onde $\\sigma^2$ é a variância populacional\"",
+    "2. \"Em outras palavras, a lei dos grandes números garante que a média amostral se aproxima de $\\mu$ à medida que $n$ aumenta, e o teorema central do limite complementa essa informação ao caracterizar como essa média oscila ao redor de $\\mu$, fornecendo a escala e a forma dessas flutuações.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O teorema central do limite descreve o comportamento da soma de variáveis aleatórias quando o número de parcelas cresce.\"",
+    "2. \"considere variáveis aleatórias $X_1, X_2, \\ldots, X_n$ e a soma correspondente $S_n = X_1 + X_2 + \\cdots + X_n$\"",
+    "3. \"para cada variável $X_i$, deve valer $$\\operatorname{Var}(X_i) < \\infty.$$\"",
+    "4. \"Se essa exigência for satisfeita, o teorema central do limite pode ser enunciado.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"é um dos resultados mais importantes da probabilidade e da estatística\"",
+    "2. \"se tomamos um grande número de variáveis com as mesmas características e que não influenciam umas às outras, a média delas se comporta, para efeitos práticos, como uma variável normal\"",
+    "3. \"o resultado vale independentemente da forma da distribuição das variáveis originais\"",
+    "4. \"É justamente por essa razão que a distribuição normal ocupa um papel central na estatística\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"é útil pensar em como o valor total da produção pode ser calculado a partir dos preços e das quantidades dos bens e serviços finais\"",
+    "2. \"Se um país produz $n$ bens e serviços finais, com quantidades $q_1, q_2, \\ldots, q_n$ e preços de mercado $p_1, p_2, \\ldots, p_n$, o PIB do período pode ser escrito como\"",
+    "3. \"$$\\text{PIB} = \\sum_{i=1}^{n} p_i \\, q_i$$\"",
+    "4. \"Cada termo $p_i \\, q_i$ representa o valor de mercado do bem ou serviço final $i$, e a soma de todos esses termos fornece o valor total da produção do país no período considerado\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"o efeito produzido depende do caráter térmico da reação considerada\"",
+    "2. \"Esse comportamento reflete o deslocamento do sistema no sentido que absorve o calor fornecido\"",
+    "3. \"o que reduz o valor numérico de $K$\"",
+    "4. \"Quando o sistema é aquecido, a constante de equilíbrio $K$ passa a assumir valores menores\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s02",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"uma empresa estrangeira operando em solo nacional contribui para o PIB do país onde está instalada, mas não para o seu PNB\"",
+    "2. \"a renda obtida por residentes no exterior entra no PNB do seu país de residência, e não no PIB do território onde foi gerada\"",
+    "3. \"o PIB adota o critério geográfico, e o PNB adota o critério de nacionalidade ou residência dos fatores produtivos\"",
+    "4. \"Esse indicador permite separar o crescimento nominal, que mistura variações de quantidades e de preços, do crescimento real, que reflete apenas as variações das quantidades produzidas\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Considere uma reação reversa genérica em que os reagentes se transformam em produtos (reação direta) e os produtos se transformam novamente em reagentes (reação inversa).\"",
+    "2. \"Enquanto a reação se processa em um sistema fechado, as velocidades das duas reações opostas variam até que um estado especial seja atingido.\"",
+    "3. \"o que significa que a reação direta consome reagentes exatamente na mesma proporção em que a reação inversa os regenera\"",
+    "4. \"de modo que nenhuma das duas velocidades predomina sobre a outra\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s00",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"O balanço patrimonial é um demonstrativo que organiza as contas da empresa em grandes grupos, permitindo analisar sua situação financeira.\"",
+    "2. \"Já o lado do passivo agrupa as obrigações\"",
+    "3. \"a comparação entre os grupos circulantes dá origem a um importante indicador\"",
+    "4. \"| Grupo | Conteúdo | Papel no índice |\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s01",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"O balanço patrimonial é uma fotografia estática\"",
+    "2. \"a demonstração do resultado é um filme\"",
+    "3. \"Essa distinção entre data e período é fundamental para interpretar corretamente as duas demonstrações\"",
+    "4. \"Para entender o que aparece no lado do ativo, podemos raciocinar em termos de prazos de conversão em caixa\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s02",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"O balanço patrimonial é a demonstração que retrata a situação contábil de uma empresa em um determinado momento, reunindo seus principais componentes em três grandes grupos.\"",
+    "2. \"O ativo reúne os bens e os direitos da empresa.\"",
+    "3. \"A diferença entre ativo e passivo corresponde ao patrimônio líquido.\"",
+    "4. \"O ativo costuma ser dividido entre itens de circulação de curto prazo e itens de longa duração, como imobilizado e intangíveis.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O balanço patrimonial é uma demonstração contábil fundamental para a compreensão da situação financeira de uma entidade.\"",
+    "2. \"o lado esquerdo reúne o ativo, enquanto o lado direito apresenta o passivo e o patrimônio líquido\"",
+    "3. \"a soma desses dois últimos componentes corresponde exatamente ao valor do ativo\"",
+    "4. \"cada recurso controlado pela entidade tem uma origem, seja por meio de obrigações assumidas perante terceiros, seja por meio de recursos dos próprios sócios\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s00",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"O estudo do trabalho e da energia permite compreender como as forças modificam o estado de movimento de um corpo.\"",
+    "2. \"Quando uma força atua ao longo de um deslocamento, realiza trabalho, e esse trabalho está associado a variações de energia.\"",
+    "3. \"A tabela a seguir resume a ideia central desta seção.\"",
+    "4. \"Presença de forças dissipativas\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s01",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"A distinção entre elas é fundamental para interpretar corretamente os resultados obtidos em cada caso.\"",
+    "2. \"o que permite avaliar o comportamento da produção ao longo do tempo\"",
+    "3. \"A escolha entre as duas medidas depende do objetivo da análise.\"",
+    "4. \"Quando se deseja comparar valores em diferentes períodos, o PIB real tende a ser mais adequado, pois elimina o efeito das variações de preços ao fixá-los no ano base.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s02",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"O teorema trabalho-energia conecta a força aplicada a um corpo com a mudança em seu estado de movimento, permitindo relacionar o trabalho realizado com a energia cinética.\"",
+    "2. \"Em símbolos, se $W$ é o trabalho da força resultante e $\\Delta E_c$ é a variação da energia cinética, o teorema afirma que $W = \\Delta E_c$.\"",
+    "3. \"Isso significa que, quando a força resultante realiza trabalho positivo sobre um corpo, sua energia cinética aumenta; quando o trabalho é negativo, sua energia cinética diminui.\"",
+    "4. \"Assim, o trabalho da força resultante mede exatamente quanto a energia cinética do corpo variou durante o movimento.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"considere um capital $C$ aplicado a uma taxa $i$ por período\"",
+    "2. \"Ao final do primeiro período, o montante é $M_1 = C(1+i)$\"",
+    "3. \"Ao final do segundo período, temos: $$M_2 = C(1+i)(1+i) = C(1+i)^2$$\"",
+    "4. \"ao final de $n$ períodos obtemos: $$M_n = C(1+i)^n$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s00",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"O equilíbrio químico é um estado em que as reações direta e inversa ocorrem com a mesma velocidade, e a composição da mistura permanece constante.\"",
+    "2. \"aumenta a velocidade das reações que levam o sistema ao estado final\"",
+    "3. \"as proporções das substâncias quando o equilíbrio é atingido permanecem as mesmas, com ou sem a presença do catalisador\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"o calor se comporta como se fosse um produto da reação\"",
+    "2. \"o sistema responde no sentido de consumir esse excesso de calor\"",
+    "3. \"a posição de equilíbrio se torna menos favorável aos produtos à medida que a temperatura sobe\"",
+    "4. \"o sistema se reorganiza consumindo parte desse reagente adicionado\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s02",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"Muitas reações químicas são reversíveis, ou seja, ocorrem nos dois sentidos: do reagente para o produto e do produto para o reagente.\"",
+    "2. \"Quando um sistema fechado atinge o equilíbrio químico, as concentrações das substâncias permanecem constantes ao longo do tempo\"",
+    "3. \"mas isso não significa que as reações tenham parado.\"",
+    "4. \"Assim, enquanto os reagentes se transformam em produtos na reação direta, os produtos se transformam de volta em reagentes na reação inversa, exatamente na mesma taxa.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O equilíbrio químico é uma situação em que as reações direta e inversa ocorrem com velocidades iguais, de modo que as concentrações das espécies permanecem constantes ao longo do tempo.\"",
+    "2. \"a constante de equilíbrio é a grandeza que caracteriza quantitativamente o estado de equilíbrio de uma reação\"",
+    "3. \"Para uma reação genérica $aA + bB \\rightleftharpoons cC + dD$, escreve-se $K = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$, em que os colchetes indicam as concentrações das espécies no equilíbrio.\"",
+    "4. \"qualquer alteração nas concentrações dos reagentes ou produtos não modifica seu valor, desde que a temperatura se mantenha fixa\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s00",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Por exemplo, para um ácido genérico $HA$, a reação $HA + H_2O \\rightarrow H_3O^+ + A^-$ ocorre em extensão quase completa\"",
+    "2. \"de modo que a concentração de $H_3O^+$ formada é praticamente igual à concentração inicial do ácido\"",
+    "3. \"Essa característica é o que define a força do ácido em meio aquoso\"",
+    "4. \"Já as soluções tampão desempenham um papel importante no controle da acidez de um meio\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s01",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"O conceito de trabalho é fundamental para compreender como as forças transferem energia entre os corpos.\"",
+    "2. \"Quando uma força atua sobre um objeto e o desloca, dizemos que essa força realizou trabalho.\"",
+    "3. \"A unidade de medida dessa grandeza no Sistema Internacional é o joule.\"",
+    "4. \"o que estabelece uma relação direta entre força, deslocamento e trabalho\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s02",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A divisão celular é um processo fundamental para a vida dos organismos.\"",
+    "2. \"Esse mecanismo garante que a informação genética seja preservada de geração em geração de células.\"",
+    "3. \"O quadro a seguir resume o processo:\"",
+    "4. \"| Processo | Resultado | Número de cromossomos |\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s03",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A força de um ácido em solução está diretamente relacionada ao valor de seu pKa, que é uma medida obtida a partir da constante de acidez.\"",
+    "2. \"pois isso indica que a espécie química tem maior tendência a doar prótons em meio aquoso\"",
+    "3. \"Já o caráter ácido ou básico de uma solução pode ser avaliado por meio do pH e do pOH, grandezas que descrevem as concentrações de íons hidrônio e hidroxila.\"",
+    "4. \"o que permite converter um valor no outro de forma imediata\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s00",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"A integral definida de uma função $f$ entre $a$ e $b$ pode ser compreendida a partir de duas ideias complementares, apresentadas a seguir.\"",
+    "2. \"A primeira ideia constrói a integral a partir de aproximações: dividimos o intervalo $[a, b]$ em subintervalos, formamos as somas de Riemann e tomamos o limite quando a maior largura dos subintervalos tende a zero, obtendo assim o valor de $\\int_a^b f(x)\\,dx$.\"",
+    "3. \"se trocamos $a$ e $b$, o sinal da integral definida se inverte, de modo que $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$\"",
+    "4. \"Essas duas informações se conectam naturalmente, pois a definição via somas de Riemann fixa o sentido do intervalo de $a$ a $b$, e a propriedade dos limites indica o que ocorre quando esse sentido é percorrido ao contrário.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Essa conexão entre o cálculo e a noção de área é um dos pontos de partida mais importantes do estudo das integrais.\"",
+    "2. \"existem técnicas que permitem calcular integrais de forma mais eficiente\"",
+    "3. \"o que permite transformar uma integral em outra, esperançosamente mais simples\"",
+    "4. \"quando seu gráfico não fica abaixo do eixo horizontal no intervalo considerado\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"é um dos conceitos centrais do Cálculo\"",
+    "2. \"permite quantizar grandezas como áreas e valores acumulados ao longo de um intervalo\"",
+    "3. \"Essa propriedade expressa a ideia intuitiva de que o valor acumulado em um intervalo maior pode ser obtido somando os valores acumulados em partes consecutivas desse intervalo\"",
+    "4. \"podemos ter a segurança de que a integral definida existe\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"Essa propriedade vale para constantes $a$ e $b$ quaisquer, o que permite retirar fatores constantes de dentro da integral e separar somas de funções.\"",
+    "2. \"A linearidade é útil porque reduz o cálculo de integrais de expressões mais complicadas a integrais de funções mais simples.\"",
+    "3. \"Intuitivamente, esse valor representa a altura de um retângulo sobre $[a, b]$ cuja área coincide com a área sob o gráfico de $f$.\"",
+    "4. \"Observe que a divisão por $b - a$ faz sentido quando $a < b$, garantindo que o valor médio seja uma média genuína dos valores da função no intervalo.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s00",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"No contexto do teste, isso significa que a probabilidade de positivo dado que a pessoa tem a doença não coincide, em geral, com a probabilidade de a pessoa ter a doença dado que o resultado foi positivo.\"",
+    "2. \"O nome \"falácia do promotor\" lembra que essa confusão pode ter consequências sérias, como em julgamentos, quando se interpreta uma evidência de forma invertida.\"",
+    "3. \"Sempre verifique qual evento está condicionado a qual antes de interpretar um valor de probabilidade condicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"O intervalo de confiança é uma ferramenta que traduz a incerteza amostral em um intervalo de valores plausíveis para o parâmetro de interesse.\"",
+    "2. \"A interpretação correta do nível de confiança é frequentemente mal compreendida pelos estudantes.\"",
+    "3. \"Isso significa que a propriedade de 95% pertence ao método de construção do intervalo, e não a um intervalo particular já calculado.\"",
+    "4. \"Em outras palavras, se o procedimento fosse aplicado muitas vezes a amostras repetidas, aproximadamente 95% dos intervalos resultantes conteriam o parâmetro verdadeiro.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"lembre que o grau de um vértice é o número de arestas incidentes a ele\"",
+    "2. \"podemos percorrer as arestas uma a uma, contando, para cada aresta, as suas duas extremidades\"",
+    "3. \"Cada aresta contribui exatamente com $2$ para essa contagem, pois incide em dois vértices (que podem ser iguais no caso de um laço, caso em que contribui duas vezes para o mesmo vértice)\"",
+    "4. \"Se $d(v)$ denota o grau do vértice $v$ e $m$ é o número de arestas, obtemos $$\\sum_{v \\in V} d(v) = 2m.$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Esse resultado simultâneo ajuda a explicar por que tais choques representam um desafio para a condução da política econômica, pois as medidas que combatem a alta de preços podem agravar a queda do produto, e vice-versa.\"",
+    "2. \"É importante não confundir inflação com o fenômeno oposto.\"",
+    "3. \"Assim, enquanto a inflação corresponde ao aumento generalizado e contínuo dos preços, a deflação caracteriza-se justamente pela direção contrária e pela persistência do movimento de queda.\"",
+    "4. \"Compreender esses dois conceitos permite situar os choques de oferta em um contexto mais amplo.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s00",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A ideia central do polinômio de Taylor é aproximar uma função $f$ nas vizinhanças de um ponto $a$ por um polinômio construído a partir das derivadas de $f$ nesse ponto.\"",
+    "2. \"Quando $a = 0$, obtemos o caso particular conhecido como série de Maclaurin\"",
+    "3. \"que é justamente o que permite representar funções como somas infinitas de potências de $x$\"",
+    "4. \"Calculando as derivadas sucessivas de $e^x$ em $x = 0$, todas elas valem $1$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s01",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O polinômio de Taylor é uma ferramenta fundamental para aproximar funções por meio de polinômios construídos a partir das derivadas da função em um ponto $a$.\"",
+    "2. \"A fórmula do coeficiente mostra que cada termo do polinômio depende diretamente do comportamento das derivadas da função no ponto de expansão.\"",
+    "3. \"Assim, quanto maior a ordem do termo, maior a ordem da derivada utilizada em seu cálculo, sempre ajustada pelo fatorial correspondente.\"",
+    "4. \"O caso particular em que o ponto de expansão é a origem merece destaque, pois é muito comum nas aplicações.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s02",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"Seja $f$ uma função com derivadas até a ordem $n$ em torno de um ponto $a$.\"",
+    "2. \"A ideia central é construir um polinômio $P_n(x)$ que copie o comportamento local de $f$ da maneira mais fiel possível.\"",
+    "3. \"Essa condição determina completamente os coeficientes do polinômio, que fica na forma $$P_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(a)}{k!}\\,(x-a)^k.$$\"",
+    "4. \"O erro da aproximação é a diferença $R_n(x) = f(x) - P_n(x)$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s03",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"O polinômio de Taylor fornece uma aproximação polinomial de uma função em torno de um ponto\"",
+    "2. \"é fundamental saber o quão distante essa aproximação está do valor exato da função\"",
+    "3. \"em um ponto situado entre o centro da expansão e o ponto onde a função é avaliada\"",
+    "4. \"o comportamento dessa derivada no intervalo considerado permite controlar a qualidade da aproximação obtida pelo polinômio de Taylor\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O balanço patrimonial relaciona-se diretamente com o resultado da entidade\"",
+    "2. \"receitas e despesas alteram a situação líquida do patrimônio\"",
+    "3. \"a variação do patrimônio líquido decorre da diferença entre receitas e despesas\"",
+    "4. \"$\\Delta PL = R - D$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s01",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"Os juros compostos são a modalidade de capitalização em que os juros de cada período são incorporados ao capital para calcular os juros do período seguinte.\"",
+    "2. \"Isso ocorre porque, no regime composto, os juros gerados passam a render juros por sua vez, enquanto no regime simples apenas o capital inicial rende juros.\"",
+    "3. \"Assim, quanto maior a taxa, menor o tempo necessário para que o capital inicial se torne o dobro.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"a série harmônica ilustra perfeitamente a observação sobre a recíproca\"",
+    "2. \"o termo geral $1/n$ tende a zero quando $n$ cresce\"",
+    "3. \"o fato de o termo geral tender a zero é uma condição necessária para a convergência, mas não é uma condição suficiente\"",
+    "4. \"a convergência da série implica que o termo geral tende a zero\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O monopólio é uma estrutura de mercado em que um único vendedor controla a oferta de um bem ou serviço.\"",
+    "2. \"o monopolista captura todo o excedente do consumidor\"",
+    "3. \"todas as unidades cuja disposição a pagar supera o custo marginal são efetivamente produzidas e vendidas\"",
+    "4. \"se a demanda fosse inelástica, o monopolista poderia elevar o preço, aumentando a receita total e reduzindo simultaneamente a quantidade produzida, o que diminui seus custos\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s00",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A derivada é uma das ferramentas mais importantes do cálculo, pois mede a taxa de variação instantânea de uma função.\"",
+    "2. \"Entre as funções elementares, uma delas merece destaque especial: a função exponencial.\"",
+    "3. \"o que torna essa função única e de grande utilidade em diversos contextos\"",
+    "4. \"Para lidar com funções mais elaboradas, é fundamental conhecer a regra da cadeia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A derivada é um dos conceitos centrais do cálculo\"",
+    "2. \"Essa razão mede a variação da função em relação à variação da variável independente, e o limite captura a ideia de taxa de variação instantânea\"",
+    "3. \"Para organizar as principais informações sobre a derivada, considere a tabela a seguir\"",
+    "4. \"A interpretação geométrica dá um significado visual à definição\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s02",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A derivada mede a taxa de variação instantânea de uma função\"",
+    "2. \"operações entre funções exigem regras próprias de derivação\"",
+    "3. \"não se deriva o produto derivando cada fator separadamente\"",
+    "4. \"Papel de cada termo\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A derivada é um dos conceitos centrais do cálculo\"",
+    "2. \"seu estudo se apoia em resultados fundamentais que convém organizar com cuidado\"",
+    "3. \"Válida para potências de $x$\"",
+    "4. \"Essa regra permite calcular derivadas de funções da forma $x^n$ de maneira direta, bastando multiplicar pelo expoente e diminuí-lo de uma unidade.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s00",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"o que garante que, ao trabalhar com esse tipo de matriz, não surgem autovalores complexos\"",
+    "2. \"Esse fato torna o estudo de matrizes simétricas particularmente agradável\"",
+    "3. \"os autovalores podem sempre ser interpretados como números reais\"",
+    "4. \"Assim, conhecendo o traço, obtém-se imediatamente informação sobre a soma dos autovalores, e vice-versa\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"o custo do crédito aumenta e a remuneração de aplicações financeiras se torna mais atrativa\"",
+    "2. \"$$\\uparrow i \\;\\Rightarrow\\; \\downarrow C \\;\\text{e}\\; \\downarrow I \\;\\Rightarrow\\; \\downarrow AD \\;\\Rightarrow\\; \\downarrow \\pi$$\"",
+    "3. \"em que $i$ representa a taxa de juros, $C$ o consumo, $I$ o investimento, $AD$ a demanda agregada e $\\pi$ a inflação\"",
+    "4. \"a decisão sobre a meta da Selic pelo Comitê de Política Monetária do Banco Central é o instrumento\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"O teorema central do limite é um dos resultados mais importantes da estatística.\"",
+    "2. \"se tomarmos uma amostra de tamanho $n$ de uma mesma distribuição e calcularmos a média $\\bar{X}$, então, para $n$ suficientemente grande, a distribuição de $\\bar{X}$ se aproxima de uma distribuição normal, independentemente do formato da distribuição original das variáveis.\"",
+    "3. \"Se a distribuição original já se parece com uma normal, poucas variáveis bastam para que a média tenha comportamento aproximadamente normal.\"",
+    "4. \"Já se a distribuição original é fortemente assimétrica, é preciso combinar mais variáveis para que as irregularidades se suavizem e o formato normal apareça.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O trabalho é uma grandeza fundamental da mecânica que mede o efeito de uma força ao longo de um deslocamento.\"",
+    "2. \"Em símbolos, escrevemos $W = F \\cdot d \\cdot \\cos\\theta$\"",
+    "3. \"A unidade de trabalho no Sistema Internacional é o joule.\"",
+    "4. \"Assim, o joule relaciona diretamente as unidades de força e de deslocamento, de modo que $1\\,\\text{J} = 1\\,\\text{N} \\cdot 1\\,\\text{m}$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s00",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"formamos o polinômio característico\"",
+    "2. \"no qual $I$ é a matriz identidade da mesma ordem\"",
+    "3. \"os valores de $\\lambda$ para os quais $\\det(A - \\lambda I) = 0$\"",
+    "4. \"Se $A$ é uma matriz de ordem $n$, seu polinômio característico tem grau $n$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A ideia central é que a ação de $A$ sobre um autovetor se reduz a uma simples multiplicação por um escalar, sem alterar a direção do vetor, apenas podendo escalá-lo.\"",
+    "2. \"Essa é a razão pela qual autovetores e autovalores aparecem em tantas situações: eles descrevem as direções privilegiadas da transformação representada pela matriz.\"",
+    "3. \"Assim, se $v_1$ e $v_2$ são autovetores cujos autovalores $\\lambda_1$ e $\\lambda_2$ satisfazem $\\lambda_1 \\neq \\lambda_2$, então não existe escalar $c$ tal que $v_1 = c v_2$, pois isso forçaria os autovalores a coincidirem.\"",
+    "4. \"Essa independência garante, por exemplo, que uma matriz com autovalores todos distintos possui uma base de autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O conceito de diagonalização está diretamente ligado à existência de uma base adequada de autovetores.\"",
+    "2. \"Não possui $n$ autovetores linearmente independentes\"",
+    "3. \"Não é diagonalizável\"",
+    "4. \"Observe que a condição envolve exatamente a quantidade de autovetores linearmente independentes, e não apenas a existência de alguns deles.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"Considere uma matriz simétrica real $A$, ou seja, uma matriz com entradas reais satisfazendo $A^T = A$.\"",
+    "2. \"Seja $\\lambda$ um autovalor de $A$ associado ao autovetor $v \\neq 0$, de modo que",
+    "3. \"Tomando o conjugado complexo dessa igualdade e usando o fato de que $A$ tem entradas reais, obtemos $\\overline{Av} = \\overline{\\lambda v}$, isto é,",
+    "4. \"Multiplicando $Av = \\lambda v$ à esquerda por $\\overline{v}^{\\,T}$, segue que"
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"No caso da associação em paralelo, todos os ramos estão conectados aos mesmos dois nós, o que faz com que a tensão seja a mesma em todos eles.\"",
+    "2. \"se um ramo está submetido a uma tensão de $12\\,\\text{V}$, todos os demais ramos em paralelo com ele também estarão submetidos a essa mesma tensão.\"",
+    "3. \"na associação em série, os resistores são percorridos pela mesma corrente\"",
+    "4. \"A resistência equivalente de $n$ resistores em série é dada por $R_{eq} = R_1 + R_2 + \\cdots + R_n$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A probabilidade condicional descreve como a probabilidade de um evento muda quando temos informação adicional sobre a ocorrência de outro evento.\"",
+    "2. \"permitindo \"inverter\" a condicionalidade e calcular a probabilidade de uma causa a partir do efeito observado\"",
+    "3. \"A independência é um conceito que se conecta naturalmente à discussão.\"",
+    "4. \"o que significa que a ocorrência de um não altera a probabilidade do outro\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"A lei de Ohm relaciona as grandezas elétricas de um resistor por meio da expressão $V = R \\cdot i$, em que $V$ é a tensão, $R$ é a resistência e $i$ é a corrente.\"",
+    "2. \"podemos aplicar a lei de Ohm a cada resistor conhecendo essa corrente comum\"",
+    "3. \"os dois resultados se complementam\"",
+    "4. \"a lei de Ohm descreve o comportamento de cada resistor\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s03",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A elasticidade-preço da demanda mede a sensibilidade da quantidade demandada a variações no preço\"",
+    "2. \"sua magnitude determina o efeito de um reajuste de preço sobre a receita total\"",
+    "3. \"dada pelo produto entre preço e quantidade, $R = P \\times Q$\"",
+    "4. \"quando a quantidade demandada responde pouco às variações de preço\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O primeiro deles é um limite clássico, muito utilizado em diversos contextos do Cálculo.\"",
+    "2. \"O segundo resultado diz respeito ao comportamento dos limites em relação à operação de soma.\"",
+    "3. \"Assim, se conhecemos separadamente o limite de cada função, podemos obter o limite da soma somando os valores encontrados.\"",
+    "4. \"Esses dois resultados se complementam no estudo de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"O conceito de limite é central no estudo do cálculo\"",
+    "2. \"descreve o comportamento de uma função quando a variável se aproxima de um determinado ponto\"",
+    "3. \"procuramos entender para qual valor $f(x)$ se aproxima quando $x$ se aproxima de $a$\"",
+    "4. \"não precisamos saber quanto vale $f(a)$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"a existência do limite é um requisito para a continuidade\"",
+    "2. \"além de os limites laterais coincidirem, o valor da função no ponto também deve corresponder a esse limite comum\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s03",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"Essa exigência de que $x$ seja diferente de $a$ é essencial: o limite investiga o comportamento da função nas vizinhanças do ponto, e não necessariamente no próprio ponto.\"",
+    "2. \"Assim, mesmo que $f(a)$ não esteja definida, o limite pode perfeitamente existir.\"",
+    "3. \"Isso significa que, ao obter esse resultado, não podemos concluir nada diretamente sobre o valor do limite, sendo necessário prosseguir com a análise da função para determinar seu comportamento próximo ao ponto em questão.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s00",
+   "verdict": "FAIL",
+   "n_props": 12,
+   "props": [
+    "1. \"o que significa que os efeitos de uma decisão presente sobre os preços só se manifestam no futuro\"",
+    "2. \"Essa defasagem ocorre porque as mudanças na taxa de juros precisam percorrer a economia antes de atingir a demanda agregada e, por fim, os preços\"",
+    "3. \"Um dos canais de transição passa pela oferta de moeda, que depende do comportamento dos bancos e do depósito compulsório\"",
+    "4. \"considere o multiplicador monetário $m$, definido em função da razão depósito/compulsório $c$ e da razão moeda em poder do público/depósitos $r$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s01",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"pois nesse cenário o deslocamento de elementos é reduzido e o custo do algoritmo se aproxima de um crescimento linear em $n$\"",
+    "2. \"quando a ordem relativa de elementos com chaves iguais precisa ser preservada\"",
+    "3. \"a escolha do algoritmo depende do contexto\"",
+    "4. \"Se o vetor de entrada tende a estar quase ordenado, o insertion sort é uma opção eficiente\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"O determinante é um número associado a uma matriz quadrada\"",
+    "2. \"nesta seção estudaremos o caso mais simples, o das matrizes de ordem 2\"",
+    "3. \"O determinante dessa matriz é obtido por meio de um cálculo direto\"",
+    "4. \"multiplica-se o elemento $a$ da primeira linha e primeira coluna pelo elemento $d$ da segunda linha e segunda coluna, e desse produto subtrai-se o produto do elemento $b$ da primeira linha e segunda coluna pelo elemento $c$ da segunda linha e primeira coluna\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"O teste de hipóteses é uma ferramenta estatística que permite avaliar afirmações sobre parâmetros de uma população a partir de dados amostrais.\"",
+    "2. \"é fundamental compreender o significado da decisão tomada ao final do procedimento\"",
+    "3. \"Rejeitar $H_0$ | Conclui-se que há evidência amostral contra a hipótese nula\"",
+    "4. \"Isso ocorre porque a ausência de evidência contrária em uma amostra não equivale à demonstração de que a hipótese nula descreve corretamente a realidade populacional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s00",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"o fato de $p \\rightarrow q$ ser verdadeira não garante que $q \\rightarrow p$ também o seja\"",
+    "2. \"Essa equivalência permite transformar expressões lógicas em formas alternativas mais convenientes para a análise\"",
+    "3. \"Como a contradição não pode ser verdadeira, conclui-se que a suposição era impossível, o que estabelece a afirmação original\"",
+    "4. \"Esses três conteúdos se complementam no estudo da lógica e das demonstrações matemáticas\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"A lógica proposicional e de predicados exige cuidado ao negar afirmações quantificadas.\"",
+    "2. \"que pode ser organizado na tabela a seguir\"",
+    "3. \"A leitura da tabela mostra que, para negar que uma propriedade $P(x)$ vale para todos os $x$, basta afirmar que existe algum $x$ para o qual $P(x)$ falha.\"",
+    "4. \"em que o quantificador universal se transforma em existencial e a negação passa a atuar sobre a própria propriedade.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s02",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A lógica proposicional estuda fórmulas construídas a partir de variáveis proposicionais, como $p$ e $q$, e conectivos lógicos.\"",
+    "2. \"Um dos conectivos mais importantes é a implicação, denotada por $p \\rightarrow q$, que se lê \"se $p$, então $q$\".\"",
+    "3. \"Um argumento simples mostra por que as duas são equivalentes: suponha que $p \\rightarrow q$ seja verdadeira e que $\\neg q$ também seja verdadeira.\"",
+    "4. \"Se $p$ fosse verdadeira, então $q$ teria de ser verdadeira, o que contradiz $\\neg q$; logo, $p$ deve ser falsa, ou seja, $\\neg p$ é verdadeira.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A lógica proposicional estuda proposições, que são sentenças que podem ser classificadas como verdadeiras ou falsas, e as relações lógicas que podem ser estabelecidas entre elas.\"",
+    "2. \"Entre essas relações, destaca-se a implicação, representada por $p \\rightarrow q$, que se lê \"se $p$, então $q$\".\"",
+    "3. \"O valor lógico dessa relação depende dos valores das proposições $p$ e $q$ que a compõem.\"",
+    "4. \"Em todas as demais combinações de valores lógicos, a implicação é verdadeira.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s00",
+   "verdict": "FAIL",
+   "n_props": 3,
+   "props": [
+    "1. \"A probabilidade condicional surge quando temos informação parcial sobre um experimento aleatório e desejamos atualizar a probabilidade de um evento à luz dessa informação.\"",
+    "2. \"Intuitivamente, ao condicionar em $B$, restringimos o espaço de resultados àqueles em que $B$ ocorre, e a fórmula acima mede a fração desse novo espaço em que $A$ também ocorre.\"",
+    "3. \"Esse resultado é fundamental, pois permite calcular a probabilidade de $A$ dado $B$ quando conhecemos a probabilidade reversa, de $B$ dado $A$, juntamente com as probabilidades $P(A)$ e $P(B)$.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s01",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A elasticidade é uma medida de sensibilidade que relaciona variações de uma variável a variações de outra\"",
+    "2. \"seu estudo revela comportamentos importantes da demanda\"",
+    "3. \"os consumidores dispõem de mais tempo para ajustar seu comportamento quando o período considerado se alonga\"",
+    "4. \"um aumento na renda do consumidor se reflete em uma redução da quantidade demandada desses bens\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"a presença de água é essencial para que haja liberação de oxigênio na fotossíntese\"",
+    "2. \"sem a quebra da molécula de água, não há origem para o oxigênio liberado nesse processo\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s03",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"Isso significa que, embora anunciar a ameaça possa parecer vantajoso, quando o momento da decisão chega o jogador prefere não realizá-la, pois cumpri-la lhe traria um resultado pior do que não cumpri-la.\"",
+    "2. \"Essa noção se conecta com o conceito de equilíbrio de Nash, que exige que cada jogador escolha uma estratégia da qual não queira se desviar unilateralmente.\"",
+    "3. \"Se uma ameaça faz parte de uma estratégia que o jogador não deseja executar quando chega sua vez, ela não pode ser sustentada em um equilíbrio.\"",
+    "4. \"Um exemplo clássico de ausência de equilíbrio em estratégias puras é o jogo de par ou ímpar.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s00",
+   "verdict": "FAIL",
+   "n_props": 11,
+   "props": [
+    "1. \"As leis de Newton constituem a base da mecânica clássica e descrevem a relação entre forças e movimento.\"",
+    "2. \"A primeira lei, também conhecida como lei da inércia\"",
+    "3. \"mostra que o movimento não exige a ação constante de uma força.\"",
+    "4. \"Se a força resultante sobre um corpo é nula, seu estado de movimento não se altera: ele permanece em repouso, se já estava parado, ou segue em linha reta com velocidade constante, se já estava em movimento.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s01",
+   "verdict": "FAIL",
+   "n_props": 12,
+   "props": [
+    "1. \"As Leis de Newton constituem a base da mecânica clássica\"",
+    "2. \"permitem compreender o movimento dos corpos e as forças que atuam sobre eles\"",
+    "3. \"O coeficiente de atrito é um número que depende das características das superfícies em contato\"",
+    "4. \"a força normal representa a força que a superfície exerce sobre o corpo, perpendicularmente ao contato\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s02",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"As leis de Newton constituem a base da mecânica clássica, descrevendo como os corpos se movem e como interagem entre si.\"",
+    "2. \"a segunda lei de Newton estabelece a relação fundamental entre força e movimento\"",
+    "3. \"o que pode ser escrito na forma $F_{\\text{resultante}} = m \\cdot a$\"",
+    "4. \"para um mesmo corpo, quanto maior a força resultante aplicada, maior será a aceleração obtida\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"As leis de Newton constituem a base da mecânica clássica\"",
+    "2. \"A validade das leis de Newton não é universal\"",
+    "3. \"Ao aplicar a segunda lei na forma $F = ma$\"",
+    "4. \"Se o referencial não for inercial, as leis de Newton, em sua forma usual, deixam de descrever corretamente o movimento\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s00",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"cuja largura é determinada pela margem de erro multiplicada por dois\"",
+    "2. \"se o intervalo é $[\\bar{x} - E,\\; \\bar{x} + E]$, então sua largura é $2E$\"",
+    "3. \"$$L = 2E = 2 \\, z \\frac{\\sigma}{\\sqrt{n}}$$\"",
+    "4. \"Para um nível de confiança fixo, a margem de erro é proporcional a $1/\\sqrt{n}$, onde $n$ é o tamanho da amostra.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s01",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A estequiometria é a parte da química que estuda as relações quantitativas entre as substâncias que participam de uma reação.\"",
+    "2. \"é fundamental dominar o conceito de mol, que é a unidade de contagem usada para medir a quantidade de matéria\"",
+    "3. \"que podem ser átomos, moléculas ou íons\"",
+    "4. \"Quando escrevemos uma reação química, precisamos representá-la por meio de uma equação balanceada, na qual o número de átomos de cada elemento é o mesmo nos dois lados.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Essa relação permite calcular qualquer uma das três grandezas quando as outras duas são conhecidas em um resistor.\"",
+    "2. \"Permite obter $V$, $R$ ou $i$ conhecendo as outras duas grandezas\"",
+    "3. \"Observe que a lei de Ohm se aplica a cada resistor individualmente, independentemente de como o circuito esteja montado.\"",
+    "4. \"basta medir a corrente em um ponto do caminho para conhecê-la em todo o circuito\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Podemos representar essa estrutura formalmente escrevendo $G = (V, E)$, em que $V$ é o conjunto de vértices e $E$ é o conjunto de arestas, cada uma ligando um par de vértices.\"",
+    "2. \"Quando as arestas recebem valores numéricos, chamados de pesos, surge naturalmente a questão de encontrar caminhos de custo mínimo entre vértices.\"",
+    "3. \"A ideia central do algoritmo é manter, para cada vértice $v$, uma estimativa de distância $d(v)$, inicializada com $d(s) = 0$ para a origem $s$ e $d(v) = \\infty$ para os demais vértices.\"",
+    "4. \"A cada passo, escolhe-se o vértice ainda não processado de menor estimativa e relaxam-se suas arestas, ou seja, para cada aresta $(u, v)$ verifica-se se"
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s00",
+   "verdict": "FAIL",
+   "n_props": 13,
+   "props": [
+    "1. \"A célula é a unidade estrutural e funcional dos seres vivos\"",
+    "2. \"compreender seu funcionamento exige conhecer tanto suas estruturas internas quanto seus processos de divisão\"",
+    "3. \"desempenhando papel essencial na manutenção das atividades da célula\"",
+    "4. \"Para entender como as células se multiplicam, é preciso distinguir dois processos de divisão celular\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s01",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A célula é a unidade básica dos seres vivos\"",
+    "2. \"seu funcionamento depende de trocas de substâncias com o ambiente\"",
+    "3. \"Esse movimento da água ocorre espontaneamente\"",
+    "4. \"é essencial para o equilíbrio hídrico das células\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s02",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A célula é a unidade estrutural dos seres vivos\"",
+    "2. \"seu funcionamento depende de estruturas especializadas que garantem tanto a proteção quanto a produção de energia\"",
+    "3. \"Delimita a célula\"",
+    "4. \"Organela citoplasmática\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A célula é a unidade básica dos seres vivos, e suas estruturas internas desempenham funções especializadas que garantem a manutenção da vida.\"",
+    "2. \"A fotossíntese realizada pelos cloroplastos é essencial para plantas e algas.\"",
+    "3. \"A presença dos cloroplastos é o que permite que plantas e algas convertam a energia luminosa em energia química por meio da fotossíntese.\"",
+    "4. \"Esse processo é fundamental, pois produz os compostos orgânicos que sustentam o metabolismo desses organismos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s00",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"podemos partir do trabalho realizado pela força peso\"",
+    "2. \"Quando um corpo de massa $m$ é levado de uma altura inicial até uma altura $h$, a força necessária para sustentá-lo tem módulo igual ao peso, dado por $F = mg$\"",
+    "3. \"O trabalho realizado por essa força ao deslocar o corpo verticalmente uma distância $h$ é o produto da força pelo deslocamento\"",
+    "4. \"$$W = mgh$$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s01",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A ideia central da aproximação de Taylor é substituir uma função $f$ por um polinômio que a imita o melhor possível perto de um ponto $a$.\"",
+    "2. \"quanto maior o grau do polinômio, mais informações da função ele reproduz em $a$, o que torna a aproximação cada vez mais fiel na vizinhança desse ponto\"",
+    "3. \"O caso mais simples ilustra bem esse comportamento, como resume a tabela a seguir.\"",
+    "4. \"A reta tangente ao gráfico de $f$ no ponto $a$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"quando um agente realiza trabalho ao longo do tempo, a potência descreve quão rapidamente esse trabalho é realizado\"",
+    "2. \"a unidade watt expressa essa taxa no Sistema Internacional de Unidades\"",
+    "3. \"essa grandeza depende da constante elástica da mola e do quadrado da deformação\"",
+    "4. \"a energia armazenada cresce com a deformação\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s03",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"a região limitada pelo gráfico da função, pelo eixo $x$ e pelas retas verticais nos extremos do intervalo\"",
+    "2. \"Conexão direta entre integral e geometria\"",
+    "3. \"A integral respeita somas e múltiplos constantes\"",
+    "4. \"o que garante consistência na notação mesmo quando $a > b$\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s00",
+   "verdict": "FAIL",
+   "n_props": 13,
+   "props": [
+    "1. \"A inflação é um fenômeno central para a análise econômica, pois afeta diretamente o poder de compra da moeda e as decisões de consumo e investimento.\"",
+    "2. \"Para entender seus efeitos sobre as decisões financeiras, é fundamental distinguir entre taxas de juros nominais e reais.\"",
+    "3. \"A taxa de juros real mede o ganho efetivo de poder de compra de uma aplicação, e sua relação com as demais variáveis pode ser compreendida por meio de um argumento simples.\"",
+    "4. \"Se um investidor aplica a uma taxa nominal $i$, o rendimento monetário obtido não representa integralmente ganho real, pois parte dele é consumida pela perda de valor da moeda.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s01",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"Isso significa que não se trata de uma alta isolada de alguns bens, nem de um movimento passageiro, mas de um crescimento contínuo que alcança a economia como um todo.\"",
+    "2. \"em que $M$ representa a quantidade de moeda, $V$ a velocidade da circulação da moeda, $P$ o nível de preços e $Y$ o produto real da economia.\"",
+    "3. \"ou seja, que ela não se altera de forma significativa no curto prazo.\"",
+    "4. \"Com essa hipótese, a equação se torna uma ferramenta útil para relacionar moeda e preços.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s02",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"A tabela abaixo resume como um choque de oferta afeta as principais variáveis.\"",
+    "2. \"Inflação | Elevação, pois os custos maiores são repassados aos preços\"",
+    "3. \"Produto | Redução, pois a produção se torna mais cara e menos rentável\"",
+    "4. \"Essa combinação simultânea de alta de preços e queda do produto é justamente o que caracteriza o choque de oferta\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"os contratos de empréstimo são fixados em termos nominais\"",
+    "2. \"a inflação acima do previsto reduz o valor real do que o devedor precisa reembolsar\"",
+    "3. \"o devedor se beneficia, enquanto o credor recebe uma quantia com poder de compra menor do que o esperado\"",
+    "4. \"o excesso de procura sobre a oferta disponível gera pressões sobre os preços\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s00",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Os juros compostos caracterizam-se pela incorporação dos juros ao capital a cada período, de modo que o rendimento incide sobre um valor sempre crescente.\"",
+    "2. \"Quando essa incorporação ocorre de forma contínua, ou seja, em intervalos de tempo infinitamente pequenos\"",
+    "3. \"A base $e$ é a constante matemática conhecida como número de Euler, aproximadamente igual a $2{,}71828$.\"",
+    "4. \"Assim, quanto maior o capital, a taxa ou o tempo, maior será o montante obtido por meio dessa fórmula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s01",
+   "verdict": "FAIL",
+   "n_props": 5,
+   "props": [
+    "1. \"O determinante é um valor numérico associado a uma matriz quadrada\"",
+    "2. \"Para matrizes $A$ e $B$ de mesma ordem, vale $\\det(AB) = \\det(A) \\cdot \\det(B)$\"",
+    "3. \"permitindo calcular o determinante de um produto a partir dos determinantes das matrizes individuais\"",
+    "4. \"o que muitas vezes simplifica bastante os cálculos\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s02",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A integral definida possui uma propriedade fundamental conhecida como linearidade\"",
+    "2. \"que descreve como ela se comporta em relação a somas de funções e a multiplicações por constantes\"",
+    "3. \"Aditividade\"",
+    "4. \"Homogeneidade\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s03",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A genética mendeliana estuda como as características são transmitidas dos pais para os filhos\"",
+    "2. \"sua base é a primeira lei de Mendel\"",
+    "3. \"Isso significa que cada indivíduo possui dois fatores para uma mesma característica, um herdado de cada progenitor\"",
+    "4. \"na fecundação, a união dos gametas restabelece o par de fatores no descendente\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s00",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A célula é a unidade básica dos seres vivos\"",
+    "2. \"sua organização permite classificá-la em dois grandes tipos\"",
+    "3. \"seu material genético fica disperso no citoplasma, sem envoltório nuclear separando-o do restante da célula\"",
+    "4. \"Já as células eucarióticas possuem núcleo delimitado por membrana e também organelas citoplasmáticas especializadas\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s01",
+   "verdict": "FAIL",
+   "n_props": 8,
+   "props": [
+    "1. \"A célula é a unidade básica dos seres vivos\"",
+    "2. \"um dos processos fundamentais que ocorrem com ela é a divisão celular\"",
+    "3. \"Se a célula original possui $n$ cromossomos, cada célula filha resultante da mitose também possui $n$ cromossomos\"",
+    "4. \"célula original com \\( n \\) cromossomos\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s02",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A célula está envolvida por uma membrana que controla a passagem de substâncias\"",
+    "2. \"um dos processos mais importantes relacionados a esse controle é a osmose\"",
+    "3. \"Esse movimento ocorre porque a membrana semipermeável permite a passagem do solvente, mas restringe a passagem do soluto\"",
+    "4. \"de modo que a água se desloca buscando equilibrar as concentrações entre os dois meios\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s03",
+   "verdict": "FAIL",
+   "n_props": 12,
+   "props": [
+    "1. \"A célula é a unidade estrutural e funcional dos seres vivos\"",
+    "2. \"o entendimento de seus processos depende de conhecer onde e como ocorrem as reações fundamentais da vida\"",
+    "3. \"organelas responsáveis por abrigar essas etapas da respiração celular\"",
+    "4. \"desempenhando papel central na expressão da informação genética\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s00",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"as empresas operam sem obter lucro econômico extraordinário\"",
+    "2. \"A tabela a seguir organiza essa relação central do modelo\"",
+    "3. \"| Conceito | Condição no equilíbrio de longo prazo |\"",
+    "4. \"| Preço | Igual ao mínimo do custo médio |\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s01",
+   "verdict": "FAIL",
+   "n_props": 4,
+   "props": [
+    "1. \"Em símbolos, se $a_1 v_1 + a_2 v_2 + \\cdots + a_n v_n = 0$ implica $a_1 = a_2 = \\cdots = a_n = 0$, o conjunto $\\{v_1, v_2, \\ldots, v_n\\}$ é linearmente independente.\"",
+    "2. \"Em notação, se $T: V \\to W$ é linear, então $\\dim(V) = \\dim(\\ker T) + \\dim(\\operatorname{Im} T)$.\"",
+    "3. \"dois subespaços merecem destaque, o núcleo e a imagem\"",
+    "4. \"Esse resultado conecta a estrutura interna do domínio com o comportamento da transformação, mostrando como a independência linear e as dimensões dos subespaços se complementam na análise de espaços vetoriais.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s02",
+   "verdict": "FAIL",
+   "n_props": 6,
+   "props": [
+    "1. \"A concorrência perfeita serve como referência para avaliar a eficiência dos mercados, pois seu resultado tem uma propriedade de bem-estar importante.\"",
+    "2. \"O excedente total é a soma do excedente do consumidor com o excedente do produtor, medidos em relação ao preço e à quantidade de equilíbrio.\"",
+    "3. \"A intuição desse resultado vem da igualdade entre preço e custo marginal no equilíbrio, $P = CMg$, que garante que a última unidade trocada vale exatamente o que custa produzi-la.\"",
+    "4. \"Se a quantidade fosse menor que a de equilíbrio, unidades adicionais gerariam benefício maior que o custo, e o excedente total poderia crescer.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s03",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"que aparecem em praticamente todas as aplicações de álgebra linear\"",
+    "2. \"Note que a condição de não nulidade é essencial: o vetor nulo satisfaria $A \\cdot 0 = \\lambda \\cdot 0$ para qualquer $\\lambda$, e por isso não carrega informação útil sobre a matriz.\"",
+    "3. \"A equação $Av = \\lambda v$ diz que a ação de $A$ sobre $v$ apenas estica ou comprime o vetor, sem mudar sua direção, e o fator de escala é precisamente $\\lambda$.\"",
+    "4. \"A tabela a seguir resume os três resultados principais desta seção.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s00",
+   "verdict": "FAIL",
+   "n_props": 9,
+   "props": [
+    "1. \"A distribuição normal padrão é obtida a partir de uma variável aleatória normal qualquer por meio da transformação de padronização.\"",
+    "2. \"Se $X$ tem média $\\mu$ e desvio padrão $\\sigma$, definimos\"",
+    "3. \"$$Z = \\frac{X - \\mu}{\\sigma}.$$\"",
+    "4. \"Essa transformação subtrai a média e divide pelo desvio padrão, de modo que a nova variável $Z$ fica centrada em zero e com dispersão unitária.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s01",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A distribuição normal é um dos modelos mais importantes da estatística\"",
+    "2. \"sua forma simétrica em torno da média permite descrever com precisão como a probabilidade se concentra perto do centro\"",
+    "3. \"De modo equivalente, o intervalo de $\\mu - \\sigma$ a $\\mu + \\sigma$, onde $\\mu$ é a média e $\\sigma$ é o desvio padrão, contém aproximadamente 68% da probabilidade total.\"",
+    "4. \"Essa é a chamada regra de um desvio padrão\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s02",
+   "verdict": "FAIL",
+   "n_props": 10,
+   "props": [
+    "1. \"A distribuição normal é um dos modelos mais importantes da estatística\"",
+    "2. \"suas propriedades fundamentais facilitam muito o trabalho com dados contínuos\"",
+    "3. \"se combinamos várias quantidades que seguem esse tipo de distribuição e que não influenciam umas às outras, o resultado dessa combinação aditiva continua sendo descrito por uma normal\"",
+    "4. \"Essa propriedade de fechamento sob a soma torna o modelo extremamente conveniente em situações em que um total é formado por diversas parcelas independentes\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s03",
+   "verdict": "FAIL",
+   "n_props": 7,
+   "props": [
+    "1. \"A distribuição normal é um modelo de probabilidade amplamente utilizado\"",
+    "2. \"sua forma simétrica em torno da média permite descrever com precisão como os valores se distribuem perto do centro\"",
+    "3. \"Em termos práticos, isso corresponde ao intervalo entre $\\mu - 1{,}96\\,\\sigma$ e $\\mu + 1{,}96\\,\\sigma$\"",
+    "4. \"O valor $1{,}96$ funciona, assim, como uma referência central para construir intervalos que capturam a maior parte da probabilidade da distribuição\""
+   ]
+  }
+ ]
+}

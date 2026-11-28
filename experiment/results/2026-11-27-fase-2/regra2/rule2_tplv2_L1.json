@@ -1,0 +1,1443 @@
+{
+ "corpus": "runs/tplv2_L1",
+ "pages": 160,
+ "fail": 159,
+ "pass": 1,
+ "unparsed": 0,
+ "mean_props": 1.96,
+ "rows": [
+  {
+   "section": "synth_pt_mixed_20260915_000:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre estequiometria.\"",
+    "2. \"Isso encerra a discussão de estequiometria.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de integral definida são os seguintes.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre determinante.\"",
+    "2. \"Isso encerra a discussão de determinante.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_000:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre estequiometria.\"",
+    "2. \"Isso encerra a discussão de estequiometria.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s00",
+   "verdict": "FAIL",
+   "n_props": 1,
+   "props": [
+    "1. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de autovalores e autovetores são os seguintes.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_001:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre teorema central do limite.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de genética mendeliana são os seguintes.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de complexidade de algoritmos.\"",
+    "2. \"Isso encerra a discussão de complexidade de algoritmos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_002:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de equilíbrio químico são os seguintes.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de limites são os seguintes.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de limites são os seguintes.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_003:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_004:s03",
+   "verdict": "FAIL",
+   "n_props": 1,
+   "props": [
+    "1. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de genética mendeliana.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de genética mendeliana são os seguintes.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de genética mendeliana.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_005:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de genética mendeliana.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de equilíbrio químico.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre complexidade de algoritmos.\"",
+    "2. \"Isso encerra a discussão de complexidade de algoritmos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_006:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre equilíbrio químico.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de oferta e demanda.\"",
+    "2. \"Isso encerra a discussão de oferta e demanda.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de oferta e demanda.\"",
+    "2. \"Isso encerra a discussão de oferta e demanda.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de oferta e demanda.\"",
+    "2. \"Isso encerra a discussão de oferta e demanda.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_007:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre oferta e demanda.\"",
+    "2. \"Isso encerra a discussão de oferta e demanda.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de juros compostos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de juros compostos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre leis de newton.\"",
+    "2. \"Isso encerra a discussão de leis de newton.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de juros compostos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de juros compostos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_008:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de circuitos elétricos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de circuitos elétricos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre grafos.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de grafos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de grafos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_009:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre grafos.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre balanço patrimonial.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre teorema central do limite.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de custos de produção.\"",
+    "2. \"Isso encerra a discussão de custos de produção.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_010:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de teorema central do limite.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de lógica proposicional são os seguintes.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_011:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de séries numéricas.\"",
+    "2. \"Isso encerra a discussão de séries numéricas.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de balanço patrimonial são os seguintes.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre estequiometria.\"",
+    "2. \"Isso encerra a discussão de estequiometria.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_012:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de números complexos.\"",
+    "2. \"Isso encerra a discussão de números complexos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de teorema central do limite são os seguintes.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s01",
+   "verdict": "PASS",
+   "n_props": 0,
+   "props": []
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre teorema central do limite.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_013:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de teorema central do limite.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre produto interno bruto.\"",
+    "2. \"Isso encerra a discussão de produto interno bruto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de equilíbrio químico são os seguintes.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de produto interno bruto são os seguintes.\"",
+    "2. \"Isso encerra a discussão de produto interno bruto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_014:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre equilíbrio químico.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de balanço patrimonial.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre balanço patrimonial.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de balanço patrimonial são os seguintes.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_015:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de balanço patrimonial.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de produto interno bruto.\"",
+    "2. \"Isso encerra a discussão de produto interno bruto.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de trabalho e energia são os seguintes.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_016:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre juros compostos.\"",
+    "2. \"Isso encerra a discussão de juros compostos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de equilíbrio químico.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de equilíbrio químico são os seguintes.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de equilíbrio químico são os seguintes.\"",
+    "2. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_017:s03",
+   "verdict": "FAIL",
+   "n_props": 1,
+   "props": [
+    "1. \"Isso encerra a discussão de equilíbrio químico.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de ácidos e bases são os seguintes.\"",
+    "2. \"Isso encerra a discussão de ácidos e bases.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_018:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de ácidos e bases.\"",
+    "2. \"Isso encerra a discussão de ácidos e bases.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de integral definida.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de integral definida.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de integral definida.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_019:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de integral definida são os seguintes.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de probabilidade condicional são os seguintes.\"",
+    "2. \"Isso encerra a discussão de probabilidade condicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de intervalo de confiança.\"",
+    "2. \"Isso encerra a discussão de intervalo de confiança.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre grafos.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_020:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de inflação.\"",
+    "2. \"Isso encerra a discussão de inflação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de polinômio de taylor são os seguintes.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_021:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de balanço patrimonial.\"",
+    "2. \"Isso encerra a discussão de balanço patrimonial.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de juros compostos.\"",
+    "2. \"Isso encerra a discussão de juros compostos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de séries numéricas.\"",
+    "2. \"Isso encerra a discussão de séries numéricas.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_022:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de monopólio.\"",
+    "2. \"Isso encerra a discussão de monopólio.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de derivada.\"",
+    "2. \"Isso encerra a discussão de derivada.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de derivada.\"",
+    "2. \"Isso encerra a discussão de derivada.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de derivada.\"",
+    "2. \"Isso encerra a discussão de derivada.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_023:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de derivada.\"",
+    "2. \"Isso encerra a discussão de derivada.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre política monetária.\"",
+    "2. \"Isso encerra a discussão de política monetária.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de teorema central do limite são os seguintes.\"",
+    "2. \"Isso encerra a discussão de teorema central do limite.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_024:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de autovalores e autovetores são os seguintes.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_025:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de circuitos elétricos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de circuitos elétricos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de probabilidade condicional são os seguintes.\"",
+    "2. \"Isso encerra a discussão de probabilidade condicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de circuitos elétricos.\"",
+    "2. \"Isso encerra a discussão de circuitos elétricos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_026:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de elasticidade.\"",
+    "2. \"Isso encerra a discussão de elasticidade.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de limites são os seguintes.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_027:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de limites.\"",
+    "2. \"Isso encerra a discussão de limites.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre política monetária.\"",
+    "2. \"Isso encerra a discussão de política monetária.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de algoritmos de ordenação.\"",
+    "2. \"Isso encerra a discussão de algoritmos de ordenação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de determinante.\"",
+    "2. \"Isso encerra a discussão de determinante.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_028:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de teste de hipóteses.\"",
+    "2. \"Isso encerra a discussão de teste de hipóteses.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_029:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de lógica proposicional.\"",
+    "2. \"Isso encerra a discussão de lógica proposicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre probabilidade condicional.\"",
+    "2. \"Isso encerra a discussão de probabilidade condicional.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de elasticidade.\"",
+    "2. \"Isso encerra a discussão de elasticidade.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de fotossíntese.\"",
+    "2. \"Isso encerra a discussão de fotossíntese.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_030:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre teoria dos jogos.\"",
+    "2. \"Isso encerra a discussão de teoria dos jogos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de leis de newton são os seguintes.\"",
+    "2. \"Isso encerra a discussão de leis de newton.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de leis de newton.\"",
+    "2. \"Isso encerra a discussão de leis de newton.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de leis de newton.\"",
+    "2. \"Isso encerra a discussão de leis de newton.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_031:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de leis de newton são os seguintes.\"",
+    "2. \"Isso encerra a discussão de leis de newton.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre intervalo de confiança.\"",
+    "2. \"Isso encerra a discussão de intervalo de confiança.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de estequiometria.\"",
+    "2. \"Isso encerra a discussão de estequiometria.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de circuitos elétricos.\"",
+    "2. \"Isso encerra a discussão de circuitos elétricos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_032:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre grafos.\"",
+    "2. \"Isso encerra a discussão de grafos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_033:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de a célula são os seguintes.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de polinômio de taylor.\"",
+    "2. \"Isso encerra a discussão de polinômio de taylor.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de trabalho e energia.\"",
+    "2. \"Isso encerra a discussão de trabalho e energia.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_034:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de integral definida.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre inflação.\"",
+    "2. \"Isso encerra a discussão de inflação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Nesta seção tratamos de inflação.\"",
+    "2. \"Isso encerra a discussão de inflação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de inflação.\"",
+    "2. \"Isso encerra a discussão de inflação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_035:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de inflação.\"",
+    "2. \"Isso encerra a discussão de inflação.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de juros compostos são os seguintes.\"",
+    "2. \"Isso encerra a discussão de juros compostos.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de determinante.\"",
+    "2. \"Isso encerra a discussão de determinante.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de integral definida.\"",
+    "2. \"Isso encerra a discussão de integral definida.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_036:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de genética mendeliana são os seguintes.\"",
+    "2. \"Isso encerra a discussão de genética mendeliana.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_037:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de a célula.\"",
+    "2. \"Isso encerra a discussão de a célula.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de concorrência perfeita.\"",
+    "2. \"Isso encerra a discussão de concorrência perfeita.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de espaços vetoriais são os seguintes.\"",
+    "2. \"Isso encerra a discussão de espaços vetoriais.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s02",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de concorrência perfeita são os seguintes.\"",
+    "2. \"Isso encerra a discussão de concorrência perfeita.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_038:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"A tabela abaixo resume os casos de autovalores e autovetores.\"",
+    "2. \"Isso encerra a discussão de autovalores e autovetores.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s00",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Deduzimos a seguir o resultado central sobre distribuição normal.\"",
+    "2. \"Isso encerra a discussão de distribuição normal.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s01",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de distribuição normal são os seguintes.\"",
+    "2. \"Isso encerra a discussão de distribuição normal.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s02",
+   "verdict": "FAIL",
+   "n_props": 1,
+   "props": [
+    "1. \"Isso encerra a discussão de distribuição normal.\""
+   ]
+  },
+  {
+   "section": "synth_pt_mixed_20260915_039:s03",
+   "verdict": "FAIL",
+   "n_props": 2,
+   "props": [
+    "1. \"Os pontos essenciais de distribuição normal são os seguintes.\"",
+    "2. \"Isso encerra a discussão de distribuição normal.\""
+   ]
+  }
+ ]
+}
