@@ -1,0 +1,11 @@
+{
+ "stage": "review",
+ "set": "agy-hydrogen-codex",
+ "key": "ff1f2b6ac1bc97f633f54ea1ed1fa2d1e403b42f12c0ad02927569a093182d94",
+ "languages": [
+  "pt",
+  "en"
+ ],
+ "compare": null,
+ "compare_sha256": null
+}

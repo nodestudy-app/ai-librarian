@@ -32,18 +32,57 @@ def _quote(text: str) -> str:
     return "\n".join(f"> {line}" if line else ">" for line in text.splitlines())
 
 
+def _short(text: str, width: int = 110) -> str:
+    one = " ".join(text.split())
+    return one if len(one) <= width else one[:width - 1] + "…"
+
+
+def _label_text(x: dict) -> str:
+    return "new" if x["label"] == "new" else ("link" if x["label"] == "link" else "fact:" + ",".join(map(str, x["facts"])))
+
+
+def _history_text(event: dict) -> str:
+    if event["event"] == "check":
+        said = f"checagem {event['verdict']}"
+        if event.get("new"):
+            said += f" (frases new: {', '.join(map(str, event['new']))})"
+        if event.get("missing"):
+            said += f" (fatos sem frase: {', '.join(map(str, event['missing']))})"
+        return said + ("" if event.get("parsed", True) else " (resposta ilegível)")
+    if event["event"] == "repair":
+        acts = ", ".join(f"{x['n']} {'reescrita' if x['action'] == 'rewrite' else 'removida'}" for x in event["sentences"])
+        return f"reparo {event['attempt']} ({acts})"
+    return f"página refeita do zero ({event['reason']})"
+
+
 def _rule2_lines(r2: dict | None) -> list[str]:
-    """What the rule 2 check said of one page, for the reviewer (nothing for a corpus written without the check)."""
+    """What the rule 2 check said of one page, for the reviewer: the label of every sentence of the last check, the
+    coverage of the facts and the history of repairs (nothing for a corpus written without the check)."""
     if not r2:
         return []
-    first = f"{r2.get('verdict')} na primeira checagem"
-    if r2.get("rewritten"):
-        first += f", reescrita, {r2.get('final_verdict')} na segunda" + (" (documento EXCLUÍDO do corpus)" if r2.get("excluded") else "")
-    out = ["", f"Regra 2 (proposições além dos fatos): {first}."]
-    out += [f'{k}. "{p}"' for k, p in enumerate(r2.get("propositions") or [], start=1)]
-    if r2.get("rewritten") and r2.get("final_propositions"):
-        out += ["", "Ainda apontadas depois da reescrita:"] + [f'- "{p}"' for p in r2["final_propositions"]]
-    if not all(c.get("parsed", True) for c in r2.get("checks") or []):
+    checks = r2.get("checks") or []
+    last = checks[-1] if checks else {}
+    out = ["", f"Regra 2: {r2.get('verdict')} na primeira checagem, {r2.get('final_verdict', r2.get('verdict'))} na última"
+               + (" (documento EXCLUÍDO do corpus)" if r2.get("excluded") else "") + "."]
+    if r2.get("reason") and r2.get("excluded"):
+        out.append(f"Motivo da exclusão: {r2['reason']}.")
+    if last.get("labels"):
+        out += ["", "Rótulos por frase (última checagem):"]
+        out += [f"{x['n']}. [{_label_text(x)}]{' (sem rótulo)' if x.get('unlabeled') else ''} {_short(units)}"
+                for x, units in zip(last["labels"], last.get("units") or [""] * len(last["labels"]))]
+    n_facts = len(last.get("covered", [])) + len(last.get("missing", []))
+    if checks:
+        out.append("")
+        out.append(f"Cobertura: {len(last.get('covered', []))} de {n_facts} fatos com frase fact:<k>"
+                   + (f"; sem frase: {', '.join(map(str, last['missing']))}" if last.get("missing") else "") + ".")
+    if r2.get("history") and len(r2["history"]) > 1:
+        out.append("Histórico: " + " → ".join(_history_text(e) for e in r2["history"]) + ".")
+        for e in r2["history"]:
+            if e["event"] == "repair":
+                out += [f'- reparo {e["attempt"]}, frase {x["n"]} "{_short(x["text"])}": '
+                        + (f'reescrita como "{_short(x["replacement"])}"' if x["action"] == "rewrite" else "removida")
+                        for x in e["sentences"]]
+    if not all(c.get("parsed", True) for c in checks):
         out.append("(uma resposta da checagem não pôde ser lida; a página foi tratada como FAIL)")
     return out
 
@@ -70,8 +109,9 @@ def packet(root: Path) -> str:
     r2s = report.get("rule2")
     if r2s:
         out += ["", f"Regra 2: {r2s['pages_checked']} páginas checadas, {r2s['pass_first_time']} passaram de primeira, "
-                    f"{r2s['rewritten']} foram reescritas ({r2s['passed_after_rewrite']} passaram depois), "
-                    f"{len(r2s['excluded_pages'])} páginas reprovadas duas vezes, "
+                    f"{r2s.get('repaired', r2s['rewritten'])} tiveram frases reparadas, {r2s.get('redone', 0)} foram refeitas do zero "
+                    f"({r2s['passed_after_rewrite']} das {r2s['failed_first_time']} que falharam passaram depois), "
+                    f"{len(r2s['excluded_pages'])} páginas irrecuperáveis, "
                     f"{len(r2s['excluded_documents'])} documentos excluídos do corpus."]
     for doc in manifest["docs"]:
         doc_id = doc["file"].removesuffix(".md")
@@ -93,10 +133,15 @@ def packet(root: Path) -> str:
     excluded = (manifest.get("rule2") or {}).get("excluded") or []
     if excluded:
         out += ["", "## Documentos excluídos pela regra 2", "",
-                "Reprovados duas vezes na checagem; não estão no corpus (sem perguntas, sem páginas acima)."]
+                "Uma página não se recuperou (reparo das frases new ou página refeita); o documento não está no corpus "
+                "(sem perguntas, sem páginas acima)."]
         for e in excluded:
             out += ["", f"### {e['doc']}, {e['title']} ({e['section']})", "", f"Motivo: {e['reason']}.", "",
-                    "Proposições apontadas na segunda checagem:"] + [f'- "{p}"' for p in e.get("propositions") or []]
+                    "Frases new na última checagem:"] + [f'- "{p}"' for p in e.get("propositions") or []]
+            if e.get("missing_facts"):
+                out.append(f"Fatos sem frase fact:<k>: {', '.join(map(str, e['missing_facts']))}.")
+            if len(e.get("history") or []) > 1:
+                out.append("Histórico: " + " → ".join(_history_text(x) for x in e["history"]) + ".")
             out += ["", _quote(e.get("page", ""))]
     return "\n".join(out) + "\n"
 

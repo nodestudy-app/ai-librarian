@@ -27,7 +27,7 @@ from .experiment import (TOPIC_BANK, TemplateWriter, boundary_labels, derive_que
 from .experiment.corpus import load_corpus_documents
 from .experiment.synthetic import DEFAULT_MULTI_HOP_RULE, MULTI_HOP_RULES
 from .experiment.llm_writer import ChatModel, LLMWriter, consistency_filter, filter_report, prompts_sha256
-from .experiment.skeleton import bank_sha256, load_topic_bank
+from .experiment.skeleton import bank_sha256, load_bank_review, load_topic_bank, parse_facts_per_page
 from .experiment.budget import EXACT_MODES, approx_tokens, exact_budget, match_budget
 from .eval import (RECORDED_BASELINE, aggregate, bootstrap_ci, load_fixture_texts, load_items,
                    paired_bootstrap)
@@ -48,6 +48,12 @@ REPO = Path(__file__).resolve().parents[1]
 
 def cmd_corpus(a: argparse.Namespace) -> int:
     bank = load_topic_bank(a.bank) if a.bank else TOPIC_BANK
+    review = load_bank_review(a.bank) if a.bank else None
+    try:
+        facts_per_page = parse_facts_per_page(a.facts_per_page) if getattr(a, "facts_per_page", None) else None
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
     asker = answerer = cache = None
     if a.writer == "llm":
         if not a.writer_model:
@@ -72,13 +78,16 @@ def cmd_corpus(a: argparse.Namespace) -> int:
     manifest = {"seed": a.seed, "n": a.n, "language": a.language, "density": a.density,
                 "pages": a.pages, **({"page_words": a.page_words} if getattr(a, "page_words", None) else {}),
                 "writer": writer.name, "bank_sha256": bank_sha256(bank), "multi_hop_rule": a.multi_hop_rule,
+                **({"facts_per_page": list(facts_per_page)} if facts_per_page else {}),
+                **({"review": review} if review else {}),
                 "docs": []}
     questions, labels, checked = [], {}, []
     for i in range(a.n):
         doc_id = f"synth_{a.language}_{a.density}_{a.seed}_{i:03d}"
         density = a.density if a.density != "mixed" else ("dense" if i % 2 == 0 else "shallow")
         sk = generate_skeleton(doc_id=doc_id, seed=a.seed * 1000 + i, language=a.language,
-                               density=density, pages=a.pages, bank=bank)
+                               density=density, pages=a.pages, bank=bank,
+                               **({"facts_per_page": facts_per_page} if facts_per_page else {}))
         doc = render_document(sk, writer)
         (out / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
         (out / "skeletons" / f"{doc_id}.json").write_text(sk.to_json(), encoding="utf-8")
@@ -527,7 +536,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--pages", type=int, default=4)
     c.add_argument("--page-words", type=int, help="--writer llm: words asked of every section (default: 80 + 60 per fact, "
                                                   "pages shorter than a chunk)")
-    c.add_argument("--bank", help="a fact bank JSON in TOPIC_BANK's shape (default: the built-in bank)")
+    c.add_argument("--bank", help="a fact bank JSON in TOPIC_BANK's shape or a version 2 file such as "
+                                  "configs/fact_banks/banco-v2.json (default: the built-in bank)")
+    c.add_argument("--facts-per-page", help="the facts one page declares, drawn from these comma-separated numbers "
+                                            "(default: 1,2,2,3, the rule of the first corpora; e.g. 3,4); "
+                                            "recorded in the manifest only when given")
     c.add_argument("--multi-hop-rule", choices=MULTI_HOP_RULES, default=DEFAULT_MULTI_HOP_RULE,
                    help="which adjacent pairs get a multi-hop question: unique-topics (default, one correct pair) or "
                         "adjacent (every pair of different topics, the rule of the first corpus)")

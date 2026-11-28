@@ -6,11 +6,13 @@ list) honoured. It returns UNITS: one per prose sentence, one per list item, one
 per display equation, and the page keeps them as markdown (`synthetic.join_units`). A section whose
 structure is missing is asked once more, and whether it was finally honoured is reported.
 
-Rule 2 of decision 0010 (no proposition beyond the declared facts) is checked, not trusted: when the writer has a
-`checker` (the filter's model, of another family), each finished page goes to it with the facts and it lists the
-propositions that do not follow (`RULE2_PROMPT`, a strict PROPOSITIONS / VERDICT reply). A FAIL page is rewritten once
-(`REWRITE_PROMPT` quotes what to remove); a page that fails again excludes its document from the corpus. The raw
-replies are kept per page.
+Rule 2 of decision 0010 (no proposition beyond the declared facts) is checked, not trusted. ONE content specification
+(`ALLOWED`, `FORBIDDEN`, `content_spec`) says what a page may contain, and the prompts that write, check and repair a page
+are built from it. When the writer has a `checker` (the filter's model, of another family), each finished page goes to it with
+the facts and it labels every sentence `fact:<k>`, `link` or `new` (`RULE2_PROMPT`, one strict line per sentence); a page
+passes when no sentence is `new` and every fact has a `fact:<k>` sentence. A `new` sentence is removed or rewritten alone
+(`REPAIR_PROMPT`, the writer's model) and the page is checked again, up to twice; a page that does not state every fact is
+written again once; a document is excluded only when a page does not recover. The raw replies are kept per page.
 
 The filter is the proposal's (Dados). Each question derived from a declared fact is asked the way a
 student would ask it, answered by the filter model from ONLY its source fragment, and kept only when
@@ -32,17 +34,51 @@ import ipaddress
 import json
 import os
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import time
 import urllib.parse
+import uuid
+import weakref
 from collections import Counter, defaultdict
 from dataclasses import replace
 
 from ..retrieval.cache import DiskCache, cache_key
 from ..retrieval.providers import ProviderError, _key, _post_json
 from .skeleton import Section
-from .synthetic import DEFAULT_MULTI_HOP_RULE, Document, Question, derive_questions, join_units, unit_kind
+from .synthetic import DEFAULT_MULTI_HOP_RULE, Document, Question, derive_questions, unit_kind
 
 LANGUAGE = {"pt": "Brazilian Portuguese", "en": "English"}
+
+# The content specification: ONE place that says what a page may and may not contain (decision 0010, rule 2). The prompt
+# that writes the page, the one that labels its sentences and the one that repairs a sentence are all built from it, so
+# the writer is asked for exactly what the checker looks for.
+ALLOWED = (
+    "a restatement of a given fact in other words;",
+    "the formal notation of the fact itself (its own symbols and formula);",
+    "a derivation step that follows only from the given facts;",
+    "a connecting or framing sentence (a transition, a summary, a pointer to the next fact) that carries no new content;",
+    "an evaluative framing sentence that adds nothing checkable (\"X é fundamental para a análise\", \"this concept is central to "
+    "the study\"): the check labels it link and never fails a page for it, but the writer should use it sparingly.",
+)
+FORBIDDEN = (
+    "a fact that is not given (a historical remark and a statement about another topic are facts that are not given);",
+    "the definition of a term that no given fact defines;",
+    "an example with numbers (any number, case, figure or named object that is not in a fact);",
+    "another law, theorem, property or result, even a well-known neighbouring one;",
+    "an application or a consequence the facts do not state;",
+    "a sentence that is not in {language}, or that speaks to the reader about the task or these instructions.",
+)
+
+
+def content_spec(language: str) -> str:
+    """The specification as the prompts print it."""
+    return ("Content specification:\nAllowed:\n" + "\n".join(f"- {x}" for x in ALLOWED)
+            + "\nNot allowed (a sentence with any of these is new):\n"
+            + "\n".join(f"- {x.format(language=language)}" for x in FORBIDDEN))
+
 
 WRITE_PROMPT = """You are writing one section of a study document in {language}, the kind of text a student reads in a course handout.
 
@@ -52,12 +88,14 @@ Facts this section must state, all of them, each completely and correctly:
 
 Structure: {structure}
 
+{spec}
+
 Rules:
 1. Write only the body of the section, entirely in {language} (no word of any other language): no heading, no title line, no preface, no note to the reader, no mention of these instructions.
-2. State every fact above and nothing else about the subject. You may only rephrase the facts, connect them with transitions and summarise them. You must NOT add any of these: an example (no number, case, figure or named object that is not in a fact); a calculation or a formula that is not in a fact; another law, theorem, property or result, even a well-known neighbouring one; the definition of a term the facts do not define; an application or a consequence the facts do not state; a historical remark; a fact that belongs to another section. Nothing may contradict a fact. When the facts are few, the section is short: do not lengthen it with anything that is not in the facts.
+2. State every fact above, each in at least one sentence of its own, and write nothing the content specification does not allow. Nothing may contradict a fact.
 3. One sentence per line. Leave a blank line between paragraphs and around a table, a list or a display equation.
 4. Inline mathematics goes between single dollar signs; display mathematics between $$ on lines of their own.
-5. About {words} words, and fewer rather than more if reaching that length would need anything the facts do not say."""
+5. About {words} words in all ({per_fact} for each of the {n_facts} facts): develop each fact only with what the specification allows (restating it, its notation, derivation steps that follow from the facts, connecting sentences). If that does not reach the length, stop sooner: never pad with anything the specification does not allow."""
 
 # The structure is one of the proposal's three controlled variables, so each request names the one
 # block kind the section carries and rules out the others: a table page that also displays an
@@ -76,30 +114,64 @@ ASK_AGAIN = {
     "list": "The section must contain one markdown list of at least two '- ' items and no table and no display equation; keep formulas inline. Rewrite it following every rule.",
 }
 
-RULE2_PROMPT = """You check one section of a study document in {language} against the facts it was written from.
+RULE2_PROMPT = """You label the sentences of one section of a study document in {language} against the facts it was written from.
 
-Facts the section may state, and nothing more:
+Facts the section was written from:
 {facts}
+
+{spec}
 
 <section>
 {page}
 </section>
 
-List every proposition of the section that does not follow from the facts above. A proposition follows when it restates one or more of the facts in other words, or joins them. These do NOT follow: an example (any number, case, figure or named object that is not in a fact); a calculation or a formula that is not in a fact; another law, theorem, property or result; the definition of a term the facts do not define; an application; a historical remark; a statement about another topic; a sentence that is not in {language}; a sentence addressed to the reader about the task or the instructions. Transitions and connecting words are not propositions. Quote each proposition from the section in a few words, copied exactly.
+Label every sentence of the section above (each starts with its number in square brackets) with exactly one label:
+fact:<k>  the sentence states, restates, gives the notation of, or develops the fact numbered k in the list above (a derivation step that follows only from the given facts takes the number of the fact it develops; a sentence that states several facts lists them: fact:1,3);
+link      the sentence only connects, frames, summarises or evaluates in general terms (\"X is central to the study\"), and carries no checkable content beyond the facts;
+new       the sentence carries something the specification does not allow.
 
-Reply in exactly this format and nothing else:
-PROPOSITIONS:
-1. "<quote>"
-2. "<quote>"
-(write NONE on the line under PROPOSITIONS when there is none)
-VERDICT: PASS (when there is none) or FAIL (when there is at least one)"""
+Deciding between link and new: a sentence that only praises, situates or sums up a fact or the topic (it is central, fundamental, essential, a pillar, a cornerstone, it goes beyond a simple definition, recognising it matters in theory and practice) is link. Label it new only when you can name the specific checkable claim it adds: a fact, term, example, law, result or application that is not in the facts above.
+Examples of link: "O conceito de esperança ocupa um lugar central na teoria da probabilidade." / "This is a central result in real analysis." / "Essas propriedades orientam a aplicação prática em análises de dados."
+Examples of new: "A covariância mede como duas variáveis se movem juntas." (a definition not given) / "By the central limit theorem the sample mean is approximately normal." (another theorem)
 
-REWRITE_PROMPT = """The section you wrote states propositions that are not in the facts. Rewrite the whole section: the same facts, the same structure and every rule of the first request, with these propositions removed, together with whatever depends on them, and nothing added in their place:
-{propositions}
-Reply with the new body of the section only."""
+Reply with one line per sentence, in order, in exactly this format and nothing else:
+<number> | fact:<k>
+<number> | link
+<number> | new | "<the sentence, copied exactly>\""""
+
+REPAIR_PROMPT = """You repair one section of a study document in {language}: some sentences of it carry something the content specification does not allow, and only those sentences are to change.
+
+Facts the section was written from:
+{facts}
+
+{spec}
+
+<section>
+{page}
+</section>
+
+Sentences to repair (numbers as in the section above):
+{targets}
+
+For each of these sentences, and for no other, choose one:
+- remove it, when nothing the facts state depends on it;
+- rewrite it, using only the facts, so that it is allowed (one or more sentences, in {language}).
+Reply with one line per sentence, in exactly this format and nothing else:
+<number> | REMOVE
+<number> | REWRITE | <the new sentence(s)>"""
+
+REDO_NOTE = """
+
+Note: an earlier attempt at this section was rejected.{missing}{added}
+State every fact, each in a sentence of its own, and write nothing the content specification does not allow."""
 
 PASS, FAIL = "PASS", "FAIL"
-RULE2_PROCEDURE = "check each page once, with the facts; a FAIL page is rewritten once and checked again; a second FAIL excludes the document"
+REPAIR_ATTEMPTS = 2        # repairs of a page's `new` sentences, each followed by a new check
+REDO_ATTEMPTS = 1          # the page written again from scratch when a fact is not covered
+RULE2_PROCEDURE = ("a verifier labels every sentence of a page fact:<k>, link or new against the facts; a page passes when no "
+                   f"sentence is new and every fact has a fact:<k> sentence; a new sentence is removed or rewritten alone and the page "
+                   f"is checked again, up to {REPAIR_ATTEMPTS} times; a page whose coverage fails is written again once; a page "
+                   "that does not recover excludes its document")
 
 QUESTION_PROMPT = """A study document in {language} states this fact in its section "{title}":
 {fact}
@@ -146,7 +218,7 @@ CONTRADICTS if the answer or the text disagrees with the reference fact."""
 # Caps, not budgets: a model that stops at one fails the call rather than leaving a truncated page.
 # A thinking model's hidden reasoning counts against the cap (gemini-3.8-flash at effort "none"
 # still spent 476 of 500 tokens thinking before a 20-token question, 2026-09-28), so they are wide.
-WRITE_TOKENS, QUESTION_TOKENS, ANSWER_TOKENS, VERDICT_TOKENS, RULE2_TOKENS = 8000, 2000, 3000, 2000, 3000
+WRITE_TOKENS, QUESTION_TOKENS, ANSWER_TOKENS, VERDICT_TOKENS, RULE2_TOKENS, REPAIR_TOKENS = 8000, 2000, 3000, 2000, 3000, 3000
 
 
 def _sha(*parts) -> str:
@@ -165,16 +237,26 @@ def _extraction_source() -> str:
 
 
 def _rule2_source() -> str:
-    """The source of the rule 2 reply parser, hashed with its prompts: any change to how a reply becomes a verdict is
-    a new check."""
-    return "\n".join([inspect.getsource(parse_rule2), inspect.getsource(_rule2_line), _R2_VERDICT.pattern,
-                      _R2_LABEL.pattern, _R2_MARK.pattern, _R2_NONE.pattern])
+    """The source of the label parser and of the page judgement, hashed with the check's prompt: any change to how a
+    reply becomes a label or a label becomes a verdict is a new check."""
+    return "\n".join([inspect.getsource(parse_labels), inspect.getsource(judge_labels), inspect.getsource(_numbered_page),
+                      _R2_LINE.pattern, _R2_CLEAN.pattern])
+
+
+def _repair_source() -> str:
+    return "\n".join([inspect.getsource(parse_repair), inspect.getsource(apply_repair), _R2_REPAIR.pattern])
+
+
+def _spec_parts() -> tuple:
+    return ALLOWED, FORBIDDEN
 
 
 def prompts_sha256() -> dict[str, str]:
-    """What the manifest records, so a corpus names the exact instructions that wrote it."""
-    return {"write": _sha(WRITE_PROMPT, STRUCTURE_REQUEST, ASK_AGAIN),
-            "rule2": _sha(RULE2_PROMPT, REWRITE_PROMPT, RULE2_PROCEDURE, _rule2_source()),
+    """What the manifest records, so a corpus names the exact instructions that wrote it. The content specification is in
+    all three prompts built from it (write, rule2, repair), so a change to it is a new corpus at every one of them."""
+    return {"write": _sha(WRITE_PROMPT, STRUCTURE_REQUEST, ASK_AGAIN, REDO_NOTE, _spec_parts()),
+            "rule2": _sha(RULE2_PROMPT, RULE2_PROCEDURE, _spec_parts(), _rule2_source()),
+            "repair": _sha(REPAIR_PROMPT, REPAIR_ATTEMPTS, REDO_ATTEMPTS, _spec_parts(), _repair_source()),
             "question": _sha(QUESTION_PROMPT, MULTI_HOP_PROMPT, _extraction_source()),
             "filter": _sha(ANSWER_PROMPT, VERDICT_PROMPT, FILTER_PROCEDURE)}
 
@@ -276,6 +358,240 @@ class ChatModel:
         return hit["content"]
 
 
+class AgyError(ProviderError):
+    """A call of the `agy` CLI failed (exit code, status, timeout, no text); the cause is in the message."""
+
+
+class AgyFatalError(AgyError):
+    """Quota, authentication or a tool-permission request: retrying cannot help, the run stops and reports it."""
+
+
+_AGY_FATAL = re.compile(r"quota|rate.?limit|resource.?exhausted|too many requests|\b429\b|unauthori[sz]ed|not (?:logged|signed) in|"
+                        r"log ?in required|authenticat|credential|permission|approval|\b40[13]\b", re.I)
+
+
+def agy_command() -> list[str]:
+    """The `agy` executable: $AGY_BIN, or the one on PATH."""
+    found = os.environ.get("AGY_BIN") or shutil.which("agy")
+    if not found:
+        raise AgyError("the agy CLI is not on PATH (set AGY_BIN to its path)")
+    return [found]
+
+
+def _remove_dir(path: str) -> None:
+    """Remove a temporary directory, trying a few times: on Windows the CLI (or a helper it started) may still hold it."""
+    for _ in range(5):
+        shutil.rmtree(path, ignore_errors=True)
+        if not os.path.exists(path):
+            return
+        time.sleep(0.5)
+
+
+def _run_and_reap(argv: list[str], prompt: str, timeout: float, cwd: str, env: dict) -> subprocess.CompletedProcess:
+    """Run the CLI, wait for it to exit, and on a timeout kill it with its children (so nothing keeps `cwd` open)."""
+    proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            encoding="utf-8", cwd=cwd, env=env)
+    try:
+        out, err = proc.communicate(prompt, timeout=timeout)
+    except BaseException:
+        if sys.platform == "win32":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        proc.kill()
+        proc.communicate()
+        raise
+    return subprocess.CompletedProcess(argv, proc.returncode, out, err)
+
+
+class AgyChat(ChatModel):
+    """One model behind the local `agy` CLI (the user's own subscription): no key, no price, and no control of the
+    temperature or the seed (the manifest says so). Each call runs `agy --model M --output-format json --sandbox
+    --disable-slash-commands` with the prompt on the standard input (the CLI reads it from there when it is not a
+    terminal; `-p` takes the prompt as its own value, so it is not used), in an empty temporary directory outside
+    the repository, with a timeout and a few attempts. The answer is the `response` field of the JSON. A quota,
+    authentication or tool-permission message is not retried: `AgyFatalError`. `--dangerously-skip-permissions` is
+    never passed. Answers are cached like any other model's, keyed by provider, model and the exact request."""
+
+    provider = "agy"
+    temperature_controllable = seed_controllable = False
+
+    def __init__(self, model: str, *, command: list[str] | None = None, timeout: float = 300.0, attempts: int = 3,
+                 backoff: float = 5.0, cache: DiskCache | None = None):
+        super().__init__(model, base_url="agy://local", timeout=timeout, cache=cache)
+        self.name = f"agy:{model}"
+        self.command, self.attempts, self.backoff = command, attempts, backoff
+        self.workdir = tempfile.mkdtemp(prefix="agy-empty-")             # an empty working directory: nothing to read or edit
+        weakref.finalize(self, _remove_dir, self.workdir)                # a directory the CLI still holds never aborts a run
+        self._version: str | None = None
+
+    @property
+    def local(self) -> bool:
+        return True
+
+    def _cmd(self) -> list[str]:
+        return self.command or agy_command()
+
+    def version(self) -> str:
+        """`agy --version` (cached), or "unknown"."""
+        if self._version is None:
+            try:
+                out = subprocess.run([*self._cmd(), "--version"], capture_output=True, text=True, encoding="utf-8",
+                                     timeout=60, cwd=self.workdir, stdin=subprocess.DEVNULL).stdout.strip()
+            except (OSError, subprocess.SubprocessError, AgyError):
+                out = ""
+            self._version = out.splitlines()[0].strip() if out else "unknown"
+        return self._version
+
+    def _run_once(self, prompt: str) -> dict:
+        argv = [*self._cmd(), "--model", self.model, "--output-format", "json", "--sandbox", "--disable-slash-commands"]
+        env = {k: v for k, v in os.environ.items() if not k.upper().endswith("_API_KEY")}   # the subscription, never a paid key
+        try:
+            proc = _run_and_reap(argv, prompt, self.timeout, self.workdir, env)
+        except subprocess.TimeoutExpired as e:
+            raise AgyError(f"{self.name} timed out after {self.timeout:.0f} s") from e
+        except OSError as e:
+            raise AgyError(f"{self.name}: could not run the agy CLI ({e.__class__.__name__})") from e
+        try:
+            data = json.loads(proc.stdout)
+        except ValueError:
+            data = None
+        status = (data or {}).get("status") if isinstance(data, dict) else None
+        detail = (proc.stderr.strip() or proc.stdout.strip())[:300]
+        if proc.returncode != 0 or status != "SUCCESS":
+            msg = f"{self.name} failed (exit {proc.returncode}, status {status}): {detail}"
+            raise (AgyFatalError if _AGY_FATAL.search(f"{status} {detail}") else AgyError)(msg)
+        text = str(data.get("response") or "").strip()
+        if not text:
+            raise AgyError(f"{self.name} returned no text")
+        return {"text": text, "usage": data.get("usage") or {}, "turns": data.get("num_turns"),
+                "seconds": data.get("duration_seconds")}
+
+    def complete(self, messages: list[dict], *, max_tokens: int) -> str:
+        payload = {"model": self.model, "messages": messages, "max_tokens": max_tokens}      # no temperature, no seed
+        return self._complete_cached(payload, messages, "agy")
+
+    def _complete_cached(self, payload: dict, messages: list[dict], provider: str) -> str:
+        key = cache_key(provider, payload)
+        hit = self.cache.get_json("chat", key) if self.cache is not None else None
+        if hit is None:
+            prompt = "\n\n".join(m["content"] if m.get("role") in (None, "user") else f"[{m['role']}]\n{m['content']}"
+                                  for m in messages)
+            started = time.perf_counter()
+            for attempt in range(1, self.attempts + 1):
+                try:
+                    out = self._run_once(prompt)
+                    break
+                except AgyFatalError:     # (CodexFatalError is one)
+                    raise
+                except AgyError:
+                    if attempt == self.attempts:
+                        raise
+                    time.sleep(self.backoff * attempt)
+            seconds = time.perf_counter() - started
+            usage = out["usage"]
+            hit = {"content": out["text"], "fingerprint": None, "prompt_tokens": usage.get("input_tokens") or 0,
+                   "completion_tokens": (usage.get("output_tokens") or 0) + (usage.get("thinking_tokens") or 0)}
+            if self.cache is not None:
+                self.cache.put_json("chat", key, hit)
+            self.usage["calls"] += 1
+            self.call_log.append({"seconds": round(seconds, 4), "prompt_tokens": hit["prompt_tokens"],
+                                  "completion_tokens": hit["completion_tokens"], "turns": out["turns"]})
+            self.usage["prompt_tokens"] += hit["prompt_tokens"]
+            self.usage["completion_tokens"] += hit["completion_tokens"]
+        else:
+            self.usage["cached"] += 1
+        return hit["content"]
+
+
+class CodexError(AgyError):
+    """A call of the `codex` CLI failed (exit code, turn failure, timeout, no text); the cause is in the message."""
+
+
+class CodexFatalError(CodexError, AgyFatalError):
+    """Quota, authentication or a model the account cannot use: retrying cannot help, the run stops and reports it."""
+
+
+_CODEX_FATAL = re.compile(r"quota|usage limit|rate.?limit|resource.?exhausted|too many requests|429|unauthori[sz]ed|"
+                          r"not (?:logged|signed) in|log ?in|authenticat|credential|not supported|not available|"
+                          r"does not exist|access|40[13]", re.I)
+
+
+def codex_command() -> list[str]:
+    """The `codex` executable: $CODEX_BIN, or the one on PATH (`codex.cmd` on Windows)."""
+    found = os.environ.get("CODEX_BIN") or shutil.which("codex")
+    if not found:
+        raise CodexError("the codex CLI is not on PATH (set CODEX_BIN to its path)")
+    return [found]
+
+
+class CodexChat(AgyChat):
+    """One model behind the local `codex` CLI (the user's own ChatGPT subscription): no key, no price, no control of the
+    temperature or the seed. Each call runs `codex exec -m M -s read-only --skip-git-repo-check --ephemeral --color never
+    --json -o FILE -` with the prompt on the standard input, in an empty temporary directory outside the repository, with a
+    timeout and a few attempts. The answer is the last message the agent wrote (the `-o` file; the `--json` events carry
+    the usage and any failure). A quota, authentication or unsupported-model message is `CodexFatalError`, not retried.
+    Never `--dangerously-bypass-approvals-and-sandbox`. Cached by provider, model and the exact request."""
+
+    provider = "codex"
+
+    def __init__(self, model: str, **kw):
+        super().__init__(model, **kw)
+        self.name = f"codex:{model}"
+        self.base_url = "codex://local"
+
+    def _cmd(self) -> list[str]:
+        return self.command or codex_command()
+
+    def _run_once(self, prompt: str) -> dict:
+        outfile = os.path.join(self.workdir, f"last-{uuid.uuid4().hex}.txt")
+        argv = [*self._cmd(), "exec", "-m", self.model, "-s", "read-only", "--skip-git-repo-check", "--ephemeral",
+                "--color", "never", "--json", "-o", outfile, "-"]
+        env = {k: v for k, v in os.environ.items() if not k.upper().endswith("_API_KEY")}   # the subscription, never a paid key
+        try:
+            proc = _run_and_reap(argv, prompt, self.timeout, self.workdir, env)
+        except subprocess.TimeoutExpired as e:
+            raise CodexError(f"{self.name} timed out after {self.timeout:.0f} s") from e
+        except OSError as e:
+            raise CodexError(f"{self.name}: could not run the codex CLI ({e.__class__.__name__})") from e
+        failure, usage, message = "", {}, ""
+        for line in proc.stdout.splitlines():
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(ev, dict):
+                continue
+            kind = ev.get("type")
+            if kind == "turn.failed":
+                failure = str((ev.get("error") or {}).get("message") or "turn failed")
+            elif kind == "error" and not failure:
+                failure = str(ev.get("message") or "error")
+            elif kind == "turn.completed":
+                usage = ev.get("usage") or {}
+            elif kind == "item.completed" and (ev.get("item") or {}).get("type") == "agent_message":
+                message = str(ev["item"].get("text") or "")
+        text = ""
+        try:
+            with open(outfile, encoding="utf-8") as f:
+                text = f.read().strip()
+        except OSError:
+            pass
+        text = text or message.strip()
+        if proc.returncode != 0 or failure:
+            detail = (failure or proc.stderr.strip() or proc.stdout.strip())[:300]
+            msg = f"{self.name} failed (exit {proc.returncode}): {detail}"
+            raise (CodexFatalError if _CODEX_FATAL.search(detail) else CodexError)(msg)
+        if not text:
+            raise CodexError(f"{self.name} returned no text")
+        return {"text": text, "turns": 1, "seconds": None,
+                "usage": {"input_tokens": usage.get("input_tokens"),
+                          "output_tokens": usage.get("output_tokens"),
+                          "thinking_tokens": usage.get("reasoning_output_tokens")}}
+
+    def complete(self, messages: list[dict], *, max_tokens: int) -> str:
+        payload = {"model": self.model, "messages": messages, "max_tokens": max_tokens}      # no temperature, no seed
+        return self._complete_cached(payload, messages, "codex")
+
+
 # --- units ----------------------------------------------------------------------------------------
 
 _DROPPED = re.compile(r"^(?:#{1,6}(?:\s|$)|```|[-=*_]{3,}$)")
@@ -342,43 +658,88 @@ def structure_found(units: list[str], structure: str) -> bool:
             "list": blocks == {"item"} and kinds["item"] >= 2}[structure]
 
 
-# --- rule 2: the reply of the check ---------------------------------------------------------------
+# --- rule 2: the labels of the check --------------------------------------------------------------
 
-_R2_VERDICT = re.compile(r"^\W*(?:verdict|veredito)\W*(PASS|FAIL)\b", re.I | re.M)   # "**VERDICT:** FAIL", "- Veredito: **PASS**"
-_R2_LABEL = re.compile(r"^\W*propositions?\W*:?\W*", re.I)                            # the "PROPOSITIONS:" line, markdown around it
-_R2_MARK = re.compile(r"^\s*(?:[-*+]|\(?\d+[.)]|\(?[a-z][.)])\s+", re.I)              # "1. ", "- ", "a) " in front of an item
-_R2_NONE = re.compile(r"^(?:none|nenhuma?|n/a|-)\.?$", re.I)
-
-
-def _rule2_line(line: str) -> str:
-    """One listed proposition without list mark, markdown emphasis and surrounding quotes."""
-    line = _R2_MARK.sub("", line.strip())
-    for _ in range(3):
-        line = re.sub(r"(\*{1,3})(?=\S)(.+?)(?<=\S)\1", r"\2", line)
-    return line.replace("**", "").strip(_QUOTES).strip()
+_R2_CLEAN = re.compile(r"[*`]|^[\s>#+•-]+")                       # markdown emphasis, code ticks, bullets and quotes in front of a line
+_R2_LINE = re.compile(r"^\[?\s*(\d+)\s*\]?\s*[|:.)–—-]*\s*"
+                      r"(?:(fact)\s*[:=]\s*(\d+(?:\s*[,+/&]\s*\d+)*)|(link)|(new))\b[\s|:–—-]*(.*)$", re.I)
+_R2_REPAIR = re.compile(r"^\[?\s*(\d+)\s*\]?\s*[|:.)–—-]*\s*(remove|delete|rewrite)\b[\s|:–—-]*(.*)$", re.I)
 
 
-def parse_rule2(reply: str) -> dict:
-    """{"verdict": PASS | FAIL, "propositions": [quotes], "parsed": bool} from the check's reply. The verdict is the
-    last `VERDICT:` line, with or without markdown or the Portuguese word around it; the propositions are the items
-    between the `PROPOSITIONS:` label and that line (`NONE` is none). A page is PASS only when the reply says PASS and
-    lists nothing: a listed proposition under a PASS verdict makes it FAIL, and a reply with no readable verdict is
-    FAIL with `parsed` False (a page is not trusted on a reply nobody could read)."""
-    found = list(_R2_VERDICT.finditer(reply))
-    said = found[-1].group(1).upper() if found else None
-    lines = (reply[:found[-1].start()] if found else reply).strip().splitlines()
-    for n, line in enumerate(lines):                      # drop everything up to and including the label
-        if _R2_LABEL.match(line) and "proposition" in line.lower():
-            rest = _R2_LABEL.sub("", line, count=1)
-            lines = ([rest] if rest.strip(" *`_") else []) + lines[n + 1:]
-            break
-    listed = [x for x in (line.strip() for line in lines) if x.strip(" *`_")]
-    marked = [x for x in listed if _R2_MARK.match(x)]
-    props = [_rule2_line(x) for x in (marked or (listed if said else []))]       # no verdict, no list mark: not a list
-    props = [x for x in props if x and not _R2_NONE.match(x.strip(" *`_"))]
-    if said is None:
-        return {"verdict": FAIL, "propositions": props, "parsed": False}
-    return {"verdict": PASS if said == PASS and not props else FAIL, "propositions": props, "parsed": True}
+def _numbered_page(units: list[str]) -> str:
+    """The page as the check reads it: every unit under its number in square brackets."""
+    return "\n".join(f"[{n}] {u}" for n, u in enumerate(units, start=1))
+
+
+def _facts_text(section: Section) -> str:
+    return "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
+
+
+def parse_labels(reply: str, n_units: int, n_facts: int) -> dict:
+    """{"parsed": bool, "labels": [one per unit: {"n", "label": fact|link|new, "facts": [k], "quote", "unlabeled"}]} from the
+    check's reply. A line is `<n> | fact:<k>`, `<n> | link` or `<n> | new | "<quote>"`, with markdown, a bullet, `1.` for
+    `1 |` or a bracketed number around it; `fact:1,3` is two facts. The first line of a unit counts. A unit with no readable
+    label (or a fact number outside the list) is `new` with `unlabeled` True: a page is not trusted on a sentence nobody
+    labelled. A reply with no readable label at all is `parsed` False."""
+    found: dict[int, dict] = {}
+    for raw in reply.splitlines():
+        m = _R2_LINE.match(_R2_CLEAN.sub("", raw.strip()).strip())
+        if not m or not 1 <= int(m.group(1)) <= n_units or int(m.group(1)) in found:
+            continue
+        n, label = int(m.group(1)), "fact" if m.group(2) else ("link" if m.group(4) else "new")
+        ks = [int(x) for x in re.findall(r"\d+", m.group(3) or "") if 1 <= int(x) <= n_facts]
+        if label == "fact" and not ks:
+            continue
+        found[n] = {"n": n, "label": label, "facts": sorted(set(ks)), "quote": m.group(6).strip(_QUOTES).strip() or None,
+                    "unlabeled": False}
+    labels = [found.get(n) or {"n": n, "label": "new", "facts": [], "quote": None, "unlabeled": True}
+              for n in range(1, n_units + 1)]
+    return {"parsed": bool(found), "labels": labels}
+
+
+def judge_labels(labels: list[dict], units: list[str], n_facts: int, parsed: bool = True) -> dict:
+    """The page judged by its labels: PASS when no sentence is `new` and every fact has at least one `fact:<k>` sentence.
+    {"verdict", "new": [{"n", "quote" (as the checker quoted it), "text" (the unit), "unlabeled"}], "propositions": [the
+    texts of the new units], "covered": [k], "missing": [k]}. A page nobody could read has every fact missing."""
+    new = [{"n": x["n"], "quote": x["quote"], "text": units[x["n"] - 1], "unlabeled": x["unlabeled"]}
+           for x in labels if x["label"] == "new"]
+    covered = sorted({k for x in labels if x["label"] == "fact" for k in x["facts"]})
+    missing = [k for k in range(1, n_facts + 1) if k not in covered] if parsed else list(range(1, n_facts + 1))
+    return {"verdict": PASS if parsed and not new and not missing else FAIL, "new": new,
+            "propositions": [x["text"] for x in new], "covered": covered, "missing": missing}
+
+
+def check_page(checker: ChatModel, language: str, facts: list[str], units: list[str]) -> dict:
+    """One call of the verifier on a page: the labels, the judgement and the raw reply (no call for an empty page)."""
+    if not units:
+        return {"parsed": True, "labels": [], "raw": "", "units": [], **judge_labels([], [], len(facts))}
+    prompt = RULE2_PROMPT.format(language=LANGUAGE[language], facts="\n".join(f"{k}. {t}" for k, t in enumerate(facts, start=1)),
+                                 spec=content_spec(LANGUAGE[language]), page=_numbered_page(units))
+    reply = checker.complete([{"role": "user", "content": prompt}], max_tokens=RULE2_TOKENS)
+    read = parse_labels(reply, len(units), len(facts))
+    return {**read, **judge_labels(read["labels"], units, len(facts), read["parsed"]), "raw": reply, "units": list(units)}
+
+
+def parse_repair(reply: str, wanted: list[int]) -> dict[int, str | None]:
+    """{n: None (remove) | the new text} for each wanted sentence number. A sentence the reply does not mention, or rewrites
+    to nothing, is removed: removing a sentence the check called new cannot add a proposition."""
+    out: dict[int, str | None] = {}
+    for raw in reply.splitlines():
+        m = _R2_REPAIR.match(_R2_CLEAN.sub("", raw.strip()).strip())
+        if m and int(m.group(1)) in wanted and int(m.group(1)) not in out:
+            out[int(m.group(1))] = (m.group(3).strip(_QUOTES).strip() or None) if m.group(2).lower() == "rewrite" else None
+    return {n: out.get(n) for n in wanted}
+
+
+def apply_repair(units: list[str], edits: dict[int, str | None]) -> list[str]:
+    """The page with only the edited sentences changed: removed, or replaced by the sentences of the new text."""
+    out: list[str] = []
+    for n, unit in enumerate(units, start=1):
+        if n not in edits:
+            out.append(unit)
+        elif edits[n]:
+            out += split_units(edits[n])[0]
+    return out
 
 
 def rule2_summary(sections: dict) -> dict | None:
@@ -389,6 +750,8 @@ def rule2_summary(sections: dict) -> dict | None:
     first_fail = [c for _, c in checked if c["checks"][0]["verdict"] == FAIL]
     return {"pages_checked": len(checked), "pass_first_time": len(checked) - len(first_fail),
             "failed_first_time": len(first_fail), "rewritten": sum(c["rewritten"] for _, c in checked),
+            "repaired": sum(bool(c.get("repair_attempts")) for _, c in checked),
+            "redone": sum(bool(c.get("redone")) for _, c in checked),
             "passed_after_rewrite": sum(1 for c in first_fail if not c["excluded"]),
             "excluded_pages": sorted(sid for sid, c in checked if c["excluded"]),
             "excluded_documents": sorted({sid.split(":")[0] for sid, c in checked if c["excluded"]})}
@@ -396,100 +759,142 @@ def rule2_summary(sections: dict) -> dict | None:
 
 # --- the writer -----------------------------------------------------------------------------------
 
+WRITER, CHECKER = "writer", "checker"
+
+
 class LLMWriter:
     """One chat call per section, one more when the structure request is missing, and with a `checker` one check call
-    per page (and, when it fails, a rewrite, a structure ask if the rewrite lost it, and a second check). What each
-    section got is kept in `sections` for the filter report."""
+    per page; a page with `new` sentences gets one repair call (the writer's model, those sentences only) and a new check,
+    up to `REPAIR_ATTEMPTS` times, and a page that does not state every fact is written again once. What each section
+    got is kept in `sections` for the filter report."""
 
-    def __init__(self, chat: ChatModel, *, words: int | None = None, checker: ChatModel | None = None):
-        """`words`: one fixed length target per section (the long-page corpus, `scripts/llm_corpus.py`);
-        None keeps the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk.
+    def __init__(self, chat: ChatModel, *, words: int | None = None, words_per_fact: int | None = None,
+                 checker: ChatModel | None = None):
+        """`words_per_fact`: the length asked of a page is this many words for each fact it states (the long-page corpus,
+        `scripts/llm_corpus.py --words-per-fact`); `words`: one fixed length for every section (the `--out` mode); with
+        neither, the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk.
         `checker`: the model that checks rule 2 (the filter's, of another family); None writes the page unchecked."""
         self.chat = chat
-        self.words = words
+        self.words, self.words_per_fact = words, words_per_fact
         self.checker = checker
         revision = f"[{chat.revision[:12]}]" if getattr(chat, "revision", None) else ""
         self.name = f"llm:{chat.name.removeprefix('chat:')}{revision}#{prompts_sha256()['write'][:12]}"
         self.sections: dict[str, dict] = {}
+        self._units: dict[str, list[str]] = {}
 
-    # the steps, shared by `write_section` (one page at a time) and `write_batch` (one phase at a time)
+    # the steps are generators that yield the model the NEXT call goes to: one page runs them to the end
+    # (`write_section`), and `write_batch` advances every page one model at a time
 
-    def _ask_structure(self, state: dict, section: Section) -> None:
+    def _ask_structure(self, state: dict, section: Section):
         if not structure_found(state["units"], section.structure):
             state["messages"] += [{"role": "assistant", "content": state["body"]},
                                   {"role": "user", "content": ASK_AGAIN[section.structure]}]
+            yield WRITER
             state["body"] = self.chat.complete(state["messages"], max_tokens=WRITE_TOKENS)
             state["units"], state["dropped"] = split_units(state["body"])
             state["asks"] += 1
 
-    def _draft(self, section: Section, language: str) -> dict:
-        words = self.words or 80 + 60 * len(section.facts)
-        facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
-        prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=facts,
-                                     structure=STRUCTURE_REQUEST[section.structure], words=words)
-        messages = [{"role": "user", "content": prompt}]
-        body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
-        units, dropped = split_units(body)
-        state = {"messages": messages, "body": body, "units": units, "dropped": dropped, "asks": 1, "checks": [],
-                 "rewritten": False, "first_body": None}
-        self._ask_structure(state, section)
-        return state
-
-    def _check(self, state: dict, section: Section, language: str) -> None:
-        facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
-        reply = self.checker.complete([{"role": "user", "content": RULE2_PROMPT.format(
-            language=LANGUAGE[language], facts=facts, page=join_units(state["units"]))}], max_tokens=RULE2_TOKENS)
-        state["checks"].append({**parse_rule2(reply), "raw": reply})
-
-    def _rewrite(self, state: dict, section: Section) -> None:
-        props = state["checks"][-1]["propositions"]
-        listed = "\n".join(f'{k}. "{p}"' for k, p in enumerate(props, start=1)) or \
-            "(none was quoted: remove every example, number, other law, theorem, definition and application that is not in the facts)"
-        state["first_body"] = state["body"]
-        state["messages"] += [{"role": "assistant", "content": state["body"]},
-                              {"role": "user", "content": REWRITE_PROMPT.format(propositions=listed)}]
+    def _draft(self, state: dict, section: Section, language: str, note: str = ""):
+        n = len(section.facts)
+        words = self.words or (self.words_per_fact or 0) * n or 80 + 60 * n
+        prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=_facts_text(section),
+                                     structure=STRUCTURE_REQUEST[section.structure], words=words,
+                                     per_fact=round(words / n), n_facts=n, spec=content_spec(LANGUAGE[language])) + note
+        state["messages"] = [{"role": "user", "content": prompt}]
+        yield WRITER
         state["body"] = self.chat.complete(state["messages"], max_tokens=WRITE_TOKENS)
         state["units"], state["dropped"] = split_units(state["body"])
-        state["rewritten"] = True
-        self._ask_structure(state, section)
+        state["asks"] += 1
+        yield from self._ask_structure(state, section)
+        state["structure_lost"] = False
 
-    def _close(self, section: Section, state: dict) -> list[str]:
-        if not state["units"]:
+    def _repair(self, state: dict, section: Section, language: str, check: dict):
+        targets = "\n".join(f'{x["n"]}. "{x["text"]}"' for x in check["new"])
+        prompt = REPAIR_PROMPT.format(language=LANGUAGE[language], facts=_facts_text(section), spec=content_spec(LANGUAGE[language]),
+                                      page=_numbered_page(state["units"]), targets=targets)
+        yield WRITER
+        reply = self.chat.complete([{"role": "user", "content": prompt}], max_tokens=REPAIR_TOKENS)
+        edits = parse_repair(reply, [x["n"] for x in check["new"]])
+        state["units"] = apply_repair(state["units"], edits)
+        state["structure_lost"] = not structure_found(state["units"], section.structure)
+        state["history"].append({"event": "repair", "attempt": state["repairs"],
+                                 "sentences": [{"n": x["n"], "text": x["text"],
+                                                "action": "rewrite" if edits[x["n"]] else "remove",
+                                                "replacement": edits[x["n"]]} for x in check["new"]], "raw": reply})
+
+    def _steps(self, section: Section, language: str):
+        state = {"messages": [], "body": "", "units": [], "dropped": 0, "asks": 0, "checks": [], "history": [], "repairs": 0,
+                 "redone": False, "structure_lost": False, "reason": None}
+        yield from self._draft(state, section, language)
+        if self.checker is not None:
+            facts = [f.text for f in section.facts]
+            while True:
+                yield CHECKER
+                check = check_page(self.checker, language, facts, state["units"])
+                state["checks"].append(check)
+                state["history"].append({"event": "check", "verdict": check["verdict"], "new": [x["n"] for x in check["new"]],
+                                         "missing": check["missing"], "parsed": check["parsed"]})
+                lost = state["structure_lost"]
+                if check["verdict"] == PASS and not (lost and not state["redone"]):
+                    break
+                if (check["missing"] or not check["parsed"] or lost) and not state["redone"]:
+                    state["redone"] = True
+                    why = "unreadable check" if not check["parsed"] else "coverage" if check["missing"] else "structure lost"
+                    state["history"].append({"event": "redo", "reason": why, "missing": check["missing"]})
+                    missing = (f" It did not state: fact(s) {', '.join(map(str, check['missing']))}."
+                               if check["parsed"] and check["missing"] else "")
+                    added = (" It added these sentences, which must not come back: "
+                             + " | ".join(f'"{x["text"]}"' for x in check["new"]) + ".") if check["new"] else ""
+                    state["repairs"] = 0
+                    yield from self._draft(state, section, language, REDO_NOTE.format(missing=missing, added=added))
+                    continue
+                if check["missing"] or not check["parsed"]:
+                    state["reason"] = ("the check could not be read" if not check["parsed"] else
+                                       f"fact(s) {', '.join(map(str, check['missing']))} not stated") + " after the page was written again"
+                    break
+                if not check["new"]:
+                    break                     # (a page that passes but lost its structure after the redo is kept, not honoured)
+                if state["repairs"] >= REPAIR_ATTEMPTS:
+                    state["reason"] = f"{len(check['new'])} sentence(s) beyond the facts still after {REPAIR_ATTEMPTS} repair(s)"
+                    break
+                state["repairs"] += 1
+                yield from self._repair(state, section, language, check)
+        self._close(section, state)
+
+    def _close(self, section: Section, state: dict) -> None:
+        excluded = bool(state["checks"]) and state["checks"][-1]["verdict"] == FAIL
+        if not state["units"] and not excluded:
             raise ProviderError(f"{self.chat.name} wrote nothing usable for {section.id}")
         record = {"topic": section.topic, "structure": section.structure, "asks": state["asks"],
                   "honoured": structure_found(state["units"], section.structure),
                   "units": len(state["units"]), "dropped_lines": state["dropped"]}
         if state["checks"]:
             first, last = state["checks"][0], state["checks"][-1]
-            record["rule2"] = {"verdict": first["verdict"], "propositions": first["propositions"],
-                               "rewritten": state["rewritten"], "final_verdict": last["verdict"],
-                               "final_propositions": last["propositions"], "excluded": last["verdict"] == FAIL,
-                               "checks": state["checks"], "first_body": state["first_body"]}
+            record["rule2"] = {"verdict": first["verdict"], "propositions": first["propositions"], "missing": first["missing"],
+                               "rewritten": bool(state["repairs"] or state["redone"]), "repair_attempts": state["repairs"],
+                               "redone": state["redone"], "final_verdict": last["verdict"],
+                               "final_propositions": last["propositions"], "final_missing": last["missing"],
+                               "excluded": excluded, "reason": state["reason"] if excluded else None,
+                               "checks": state["checks"], "history": state["history"]}
         self.sections[section.id] = record
-        return state["units"]
+        self._units[section.id] = state["units"]
 
     def write_section(self, section: Section, language: str) -> list[str]:
-        state = self._draft(section, language)
-        if self.checker is not None:
-            self._check(state, section, language)
-            if state["checks"][-1]["verdict"] == FAIL:
-                self._rewrite(state, section)
-                self._check(state, section, language)
-        return self._close(section, state)
+        for _ in self._steps(section, language):
+            pass
+        return self._units[section.id]
 
     def write_batch(self, items: list[tuple[Section, str]]) -> dict[str, list[str]]:
-        """The same pages as `write_section`, one phase at a time (every draft, then every check, every rewrite, every
-        second check), so one GPU serves one model at a time. The calls are the same, so the cache serves either order."""
-        states = {s.id: self._draft(s, lang) for s, lang in items}
-        if self.checker is not None:
-            for s, lang in items:
-                self._check(states[s.id], s, lang)
-            failed = [(s, lang) for s, lang in items if states[s.id]["checks"][-1]["verdict"] == FAIL]
-            for s, _ in failed:
-                self._rewrite(states[s.id], s)
-            for s, lang in failed:
-                self._check(states[s.id], s, lang)
-        return {s.id: self._close(s, states[s.id]) for s, _ in items}
+        """The same pages as `write_section`, one model at a time: every page advances through its next writer calls, then
+        through its next checks, and so on until all are done, so one GPU serves one model at a time. The calls are the same,
+        so the cache serves either order."""
+        gens = {s.id: self._steps(s, lang) for s, lang in items}
+        pending = {sid: next(g, None) for sid, g in gens.items()}
+        while any(pending.values()):
+            for kind in (WRITER, CHECKER):
+                for sid in [x for x, k in pending.items() if k == kind]:
+                    pending[sid] = next(gens[sid], None)
+        return {s.id: self._units[s.id] for s, _ in items}
 
 
 # --- the consistency filter -----------------------------------------------------------------------

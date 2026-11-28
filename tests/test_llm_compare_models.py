@@ -24,16 +24,29 @@ def _load(name: str):
 lc, cmp = _load("llm_corpus"), _load("llm_compare_models")
 
 
+def label_reply(first: str, violation: str | None = None) -> str:
+    """The verifier's reply for a check prompt: every unit that is (part of) a fact is fact:<k>, the other units are links, and
+    a unit holding `violation` is new."""
+    head = first.split("<section>", 1)[0].split("Facts the section was written from:", 1)[1]
+    facts = re.findall(r"^(\d+)\. (.+)$", head, re.M)
+    page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
+    lines = []
+    for n, u in enumerate((x.strip() for x in re.split(r"(?m)^\[\d+\] ", page)[1:]), start=1):
+        k = next((k for k, f in facts if u in f or f in u), None)
+        lines.append(f'{n} | new | "{u}"' if violation and violation in u else f"{n} | fact:{k}" if k else f"{n} | link")
+    return "\n".join(lines)
+
+
 def _server(calls: list, *, bad_filter: str | None = None):
     """A fake chat server: every model writes the page at the asked length; the model `bad_filter` finds the text
     short of the fact in every answer (NOT_DEDUCIBLE), any other accepts what the page states."""
     def fake(url, payload, **_):
         calls.append(payload)
         first, last = payload["messages"][0]["content"], payload["messages"][-1]["content"]
-        if first.startswith("You check one section"):
-            content = "PROPOSITIONS:" + chr(10) + "NONE" + chr(10) + "VERDICT: PASS"      # rule 2: every page follows its facts
+        if first.startswith("You label the sentences"):
+            content = label_reply(first)      # rule 2: every page follows its facts
         elif first.startswith("You are writing one section"):
-            facts = re.findall(r"^\d+\. (.+)$", first, re.M)
+            facts = re.findall(r"^\d+\. (.+)$", first.split("Structure:", 1)[0], re.M)
             words = int(re.search(r"About (\d+) words", first).group(1))
             structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
             block = {"one markdown table": "| a | b |\n|---|---|\n| 1 | 2 |", "one markdown list": "- um\n- dois",
@@ -71,7 +84,7 @@ def two_runs(tmp_path, monkeypatch):
     runs = {}
     for name, fid, fam in (("lenient", "org/qwen-f", "qwen"), ("strict", "org/gemma-strict", "gemma")):
         assert lc.main(["--model-set", _toml(tmp_path, name, fid, fam), "--runs-dir", str(tmp_path / "runs"), "--limit", "2",
-                        "--pages", "3", "--cache", str(tmp_path / "c.sqlite3")] +
+                        "--pages", "3", "--words-per-fact", "400", "--cache", str(tmp_path / "c.sqlite3")] +
                        (["--reuse-write", str(runs["lenient"])] if name == "strict" else [])) == 0
         runs[name] = tmp_path / "runs" / name / str(lc.SEED)
     return runs, calls

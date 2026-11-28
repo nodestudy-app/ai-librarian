@@ -28,15 +28,28 @@ _BLOCK = {"one markdown table": "| caso | valor |\n|---|---|\n| a | 1 |\n| b | 2
           "a short derivation": "$$\nx = y\n$$"}
 
 
+def label_reply(first: str, violation: str | None = None) -> str:
+    """The verifier's reply for a check prompt: every unit that is (part of) a fact is fact:<k>, the other units are links, and
+    a unit holding `violation` is new."""
+    head = first.split("<section>", 1)[0].split("Facts the section was written from:", 1)[1]
+    facts = re.findall(r"^(\d+)\. (.+)$", head, re.M)
+    page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
+    lines = []
+    for n, u in enumerate((x.strip() for x in re.split(r"(?m)^\[\d+\] ", page)[1:]), start=1):
+        k = next((k for k, f in facts if u in f or f in u), None)
+        lines.append(f'{n} | new | "{u}"' if violation and violation in u else f"{n} | fact:{k}" if k else f"{n} | link")
+    return "\n".join(lines)
+
+
 def _provider(calls: list):
     """An OpenAI-shaped chat endpoint that writes the page at the length it is asked for."""
     def fake(url, payload, **_):
         calls.append(payload)
         first, last = payload["messages"][0]["content"], payload["messages"][-1]["content"]
-        if first.startswith("You check one section"):
-            content = "PROPOSITIONS:" + chr(10) + "NONE" + chr(10) + "VERDICT: PASS"
+        if first.startswith("You label the sentences"):
+            content = label_reply(first)
         elif first.startswith("You are writing one section"):
-            facts = re.findall(r"^\d+\. (.+)$", first, re.M)
+            facts = re.findall(r"^\d+\. (.+)$", first.split("Structure:", 1)[0], re.M)
             structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
             block = next((b for k, b in _BLOCK.items() if structure.startswith(k)), "")
             words = int(re.search(r"About (\d+) words", first).group(1))
@@ -336,6 +349,24 @@ def test_a_model_set_is_validated(tmp_path):
         lc.load_model_set(ok)
 
 
+def test_facts_per_page_and_bank_reach_the_shared_skeletons_the_manifests_and_the_hash(tmp_path, local_provider):
+    ref = _toml(tmp_path, "setF")
+    bank = str(lc.Path(__file__).resolve().parents[1] / "configs" / "fact_banks" / "banco-v2.json")
+    assert _set_run(tmp_path, ref, "--bank", bank, "--facts-per-page", "3,4") == 0
+    shared = tmp_path / "runs" / "_shared" / str(lc.SEED)
+    meta = json.loads((shared / "shared.json").read_text(encoding="utf-8"))
+    assert meta["facts_per_page"] == [3, 4]
+    sk = json.loads(next((shared / "skeletons" / "pt").glob("*.json")).read_text(encoding="utf-8"))
+    assert all(3 <= len(s["facts"]) <= 4 for s in sk["sections"])
+    run = _run_dir(tmp_path, "setF")
+    for stage in ("write", "filter"):
+        m = json.loads((run / stage / "pt" / "manifest.json").read_text(encoding="utf-8"))
+        assert m["facts_per_page"] == [3, 4]
+    # another draw is another corpus: the shared stage refuses to mix them
+    with pytest.raises(SystemExit):
+        _set_run(tmp_path, ref, "--bank", bank, "--facts-per-page", "1,2")
+
+
 def test_a_model_set_run_writes_each_stage_to_its_own_directory_and_a_rerun_calls_nothing(tmp_path, local_provider, capsys):
     ref = _toml(tmp_path, "setA")
     assert _set_run(tmp_path, ref) == 0
@@ -556,7 +587,7 @@ def test_a_reused_write_must_be_the_same_skeletons_and_its_units_are_rehashed(tm
     wm_path = _run_dir(tmp_path, "setA") / "write" / "pt" / "manifest.json"
     manifest = json.loads(wm_path.read_text(encoding="utf-8"))
     n = len(local_provider)
-    for key, bad in (("inputs_sha256", "0" * 64), ("page_words", 1), ("pages", 9), ("n", 7)):     # forged manifest fields
+    for key, bad in (("inputs_sha256", "0" * 64), ("words_per_fact", 1), ("pages", 9), ("n", 7)):     # forged manifest fields
         wm_path.write_text(json.dumps({**manifest, key: bad}), encoding="utf-8")
         assert _set_run(tmp_path, b, *reuse) == 2 and "another corpus" in capsys.readouterr().err
     wm_path.write_text(json.dumps({**manifest, "output_sha256": "0" * 64}), encoding="utf-8")      # a copied hash is not trusted
@@ -692,24 +723,25 @@ DICE = "Ao lançar um dado de seis faces, a esperança do resultado é 3.5."    
 
 
 def _rule2_provider(twice_marker: str, once_marker: str):
-    """The fake server, except that the writer adds DICE to the page whose facts hold `twice_marker` both times it writes
-    it (the draft and the rewrite) and to the page whose facts hold `once_marker` only the first time; the checker fails
-    a page that holds DICE, quoting it."""
+    """The fake server, except that the writer adds DICE to the draft of the page whose facts hold `twice_marker` or
+    `once_marker`; the verifier labels a unit holding DICE `new`; the repair of the `twice_marker` page rewrites the
+    sentence into DICE again (so the page never recovers) and the repair of the other page removes it."""
     base = _provider([])
 
+    def reply(content):
+        return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+
     def fake(url, payload, **kw):
-        msgs = payload["messages"]
-        first = msgs[0]["content"]
-        if first.startswith("You check one section"):
-            page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
-            content = f'PROPOSITIONS:\n1. "{DICE}"\n**VERDICT:** FAIL' if DICE in page else "PROPOSITIONS:\nNONE\nVERDICT: PASS"
-            return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
-                    "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+        first = payload["messages"][0]["content"]
+        if first.startswith("You label the sentences"):
+            return reply(label_reply(first, DICE))
+        if first.startswith("You repair one section"):
+            wanted = re.findall(r'^(\d+)\. "', first.split("Sentences to repair", 1)[1], re.M)
+            return reply("\n".join(f"{n} | REWRITE | {DICE}" if twice_marker in first else f"{n} | REMOVE" for n in wanted))
         out = base(url, payload, **kw)
-        if first.startswith("You are writing one section"):
-            first_try = len(msgs) == 1 or msgs[-2]["role"] != "assistant"
-            if twice_marker in first or (once_marker in first and first_try):
-                out["choices"][0]["message"]["content"] += "\n" + DICE
+        if first.startswith("You are writing one section") and (twice_marker in first or once_marker in first):
+            out["choices"][0]["message"]["content"] += "\n" + DICE
         return out
     return fake
 
@@ -723,7 +755,7 @@ def _pt_sections():
     return out
 
 
-def test_a_document_with_a_page_that_fails_rule_2_twice_is_left_out_with_its_reason_and_a_page_that_fails_once_is_rewritten(
+def test_a_document_with_a_page_that_does_not_recover_is_left_out_with_its_reason_and_a_repaired_page_is_kept(
         tmp_path, monkeypatch):
     sk0, sk1 = _pt_sections()
     twice = "\n".join(f"{k}. {f.text}" for k, f in enumerate(sk0.sections[0].facts, start=1))
@@ -739,28 +771,34 @@ def test_a_document_with_a_page_that_fails_rule_2_twice_is_left_out_with_its_rea
     w = json.loads((run / "write" / "pt" / "manifest.json").read_text(encoding="utf-8"))
     f = json.loads((run / "filter" / "pt" / "manifest.json").read_text(encoding="utf-8"))
     doc0, doc1 = sk0.doc_id, sk1.doc_id
-    # the excluded document is named, with the reason, the propositions and the page, in both manifests
+    # the excluded document is named, with the reason, the sentences and the page, in both manifests
     assert [e["doc"] for e in w["rule2"]["excluded"]] == [doc0] == [e["doc"] for e in f["rule2"]["excluded"]]
     e = w["rule2"]["excluded"][0]
-    assert e["section"] == sk0.sections[0].id and e["propositions"] == [DICE] and DICE in e["page"] and "rule 2" in e["reason"]
+    assert e["section"] == sk0.sections[0].id and e["propositions"] == [DICE] and DICE in e["page"]
+    assert "rule 2" in e["reason"] and "2 repair" in e["reason"] and [x["event"] for x in e["history"]] == \
+        ["check", "repair", "check", "repair", "check"]
     assert w["rule2"]["prompts_sha256"] == llm_writer.prompts_sha256()["rule2"] and w["rule2"]["checker"]["model"] == "org/qwen-f"
+    assert w["rule2"]["repair_prompts_sha256"] == llm_writer.prompts_sha256()["repair"] and w["words_per_fact"] == lc.WORDS_PER_FACT
     # it is not in the corpus: no page, no skeleton, no question; the other document is
     assert [d["file"] for d in f["docs"]] == [f"{doc1}.md"]
     assert not (run / "filter" / "pt" / "docs" / f"{doc0}.md").exists() and (run / "write" / "pt" / "docs" / f"{doc0}.md").exists()
     questions = (run / "filter" / "pt" / "questions.jsonl").read_text(encoding="utf-8")
     assert doc0 not in questions and doc1 in questions
-    # the page that failed once was rewritten and kept; the report says so, page by page, with the raw replies
+    # the page repaired once was kept; the report says so, page by page, with the raw replies and the labels
     report = json.loads((run / "filter" / "pt" / "filter_report.json").read_text(encoding="utf-8"))
-    rewritten = report["sections"][sk1.sections[1].id]["rule2"]
-    assert (rewritten["verdict"], rewritten["rewritten"], rewritten["final_verdict"], rewritten["excluded"]) == ("FAIL", True, "PASS", False)
-    assert rewritten["propositions"] == [DICE] and rewritten["checks"][0]["raw"].endswith("**VERDICT:** FAIL")
-    assert report["rule2"]["excluded_documents"] == [doc0] and report["rule2"]["rewritten"] == 2
+    repaired = report["sections"][sk1.sections[1].id]["rule2"]
+    assert (repaired["verdict"], repaired["repair_attempts"], repaired["redone"], repaired["final_verdict"], repaired["excluded"]) == \
+        ("FAIL", 1, False, "PASS", False)
+    assert repaired["propositions"] == [DICE] and "new" in repaired["checks"][0]["raw"] and repaired["checks"][1]["missing"] == []
+    assert [x["label"] for x in repaired["checks"][0]["labels"]].count("new") == 1
+    assert report["rule2"]["excluded_documents"] == [doc0] and report["rule2"]["repaired"] == 2 and report["rule2"]["redone"] == 0
     assert DICE not in (run / "filter" / "pt" / "docs" / f"{doc1}.md").read_text(encoding="utf-8")
     # the English corpus was written from other facts and is whole
     assert json.loads((run / "filter" / "en" / "manifest.json").read_text(encoding="utf-8"))["rule2"]["excluded"] == []
-    # the review packet shows the verdict beside each page and the excluded document apart
+    # the review packet shows the labels, the coverage and the repair history beside each page, and the excluded document apart
     text = (run / "review" / "REVIEW_pt.md").read_text(encoding="utf-8").split("Comparação", 1)[0]
-    assert "FAIL na primeira checagem, reescrita, PASS na segunda" in text and "Documentos excluídos pela regra 2" in text
+    assert "Rótulos por frase" in text and "[fact:1]" in text and "Cobertura:" in text and "Histórico:" in text
+    assert "checagem FAIL (frases new" in text and "reparo 1" in text and "Documentos excluídos pela regra 2" in text
     assert DICE in text and "PASS na primeira checagem" in text
     # a rerun replays everything from the cache, exclusions included
     n = len(seen)
@@ -774,8 +812,24 @@ def test_the_dry_run_counts_the_rule_2_calls_and_the_old_out_mode_does_not(capsy
     some = lc.group_totals(lc.estimate(**kw, rule2=True, rule2_share=0.5))
     assert none["filter"]["F"]["calls"] - plain["filter"]["F"]["calls"] == 2 * 4            # one check per page
     assert none["writer"]["W"]["calls"] == plain["writer"]["W"]["calls"]
-    assert some["writer"]["W"]["calls"] - plain["writer"]["W"]["calls"] == 2 * 4 // 2        # half of the pages are rewritten
-    assert some["filter"]["F"]["calls"] - none["filter"]["F"]["calls"] == 2 * 4 // 2         # and checked a second time
+    assert some["writer"]["W"]["calls"] - plain["writer"]["W"]["calls"] == 2 * 4 // 2        # half of the pages get one repair
+    assert some["filter"]["F"]["calls"] - none["filter"]["F"]["calls"] == 2 * 4 // 2         # and a second check
     est = lc.estimate(**kw, rule2=True)
     lc.print_estimate(est, None, "x")
     assert "rule 2" in capsys.readouterr().out and lc.RULE2_FAIL_SHARE == est["rule2_share"]
+
+
+def test_the_length_asked_follows_the_number_of_facts_and_the_flag_replaces_page_words_in_a_model_set(tmp_path, local_provider, capsys):
+    ref = _toml(tmp_path, "setW")
+    assert _set_run(tmp_path, ref, "--words-per-fact", "50") == 0
+    asked = {int(re.search(r"About (\d+) words", p["messages"][0]["content"]).group(1)):
+             len(re.findall(r"^\d+\. ", p["messages"][0]["content"].split("Structure:")[0], re.M))
+             for _, p, _ in local_provider if p["messages"][0]["content"].startswith("You are writing one section")}
+    assert asked and all(words == 50 * facts for words, facts in asked.items())
+    with pytest.raises(SystemExit):
+        _set_run(tmp_path, ref, "--page-words", "500", "--dry-run")
+    assert "--words-per-fact" in capsys.readouterr().err
+    cfg = lambda *extra: json.loads((_run_dir(tmp_path, "setW") / "write" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    assert cfg()["words_per_fact"] == 50 and "page_words" not in cfg()
+    before = len(local_provider)
+    assert _set_run(tmp_path, ref, "--words-per-fact", "60") == 0 and len(local_provider) > before   # another length is another stage
