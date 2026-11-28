@@ -54,22 +54,26 @@ def _flag(args, name):
     return args[args.index(name) + 1]
 
 
-def test_the_plan_for_two_languages_is_eighty_runs_in_thirty_two_cells(tmp_path, llm, sat, capsys):
+def test_the_plan_for_two_languages_is_136_runs_in_56_cells(tmp_path, llm, sat, capsys):
     g = _grid(tmp_path, llm, sat)
-    assert (g["n_cells"], g["n_arm_runs"], g["n_eval_runs"], g["n_runs"]) == (32, 72, 8, 80)
+    assert (g["n_cells"], g["n_arm_runs"], g["n_eval_runs"], g["n_runs"]) == (56, 128, 8, 136)
     assert g["status"] == "exploratory" and g["preregistered"] is False and g["item"] == "2b.3"
     assert {c["status"] for c in g["cells"]} == {"exploratory"} == {r["status"] for c in g["cells"] for r in c["runs"]}
-    assert g["device"]["gpu_selectors"] == ["laya"] and g["device"]["eval_device"] == "cpu"
+    assert g["device"]["gpu_selectors"] == ["laya"] and g["device"]["eval_device"] == "gpu"
     assert "fact_mrr" in g["metrics"]["not_valid"] and "contained_mrr" in g["metrics"]["read"]
     assert g["s3"] == {"n": 256, "seed": 20260915, "curve": "decision 0021"}
     arm = [c for c in g["cells"] if c["kind"] == "arm"]
-    assert len({c["id"] for c in g["cells"]}) == 32
+    assert len({c["id"] for c in g["cells"]}) == 56
     assert {(c["language"], c["variant"], c["segmenter"], c["selector"]) for c in arm} == {
-        (lang, var, seg, sel) for lang in ("pt", "en") for var in ("llm", "nomarkup") for seg in ("s0", "s1", "s3")
+        (lang, var, seg, sel) for lang in ("pt", "en") for var in ("llm", "nomarkup", "nopages") for seg in ("oracle", "s0", "s1", "s3")
         for sel in ("lexical", "laya")}
     assert {c["device"] for c in arm if c["selector"] == "laya"} == {"gpu"} and {c["device"] for c in arm if c["selector"] == "lexical"} == {"cpu"}
+    nopages = [c for c in arm if c["variant"] == "nopages"]
+    assert nopages and all([r["arm"] for r in c["runs"]] == ["B", "F"] for c in nopages)
+    oracle = [c for c in arm if c["segmenter"] == "oracle"]
+    assert oracle and all(c["checkpoint"] is None and "--checkpoint" not in c["runs"][0]["args"] for c in oracle)
     out = capsys.readouterr().out
-    assert out.count("scripts/strip_markup.py") == 2 and out.count("satellite eval") == 8
+    assert out.count("scripts/strip_markup.py") == 4 and out.count("--boundary none") == 2 and out.count("satellite eval") == 8
 
 
 def test_the_arm_commands_follow_the_sweep_and_carry_the_passages_for_the_factuality_judge(tmp_path, llm, sat):
@@ -152,7 +156,7 @@ def test_the_device_rule_gpu_for_the_satellite_selector_and_nothing_else(tmp_pat
         sel = _flag(cmd, "--selector") if "--selector" in cmd else None
         by[(arm, sel)] = env["CUDA_VISIBLE_DEVICES"] if env else "inherit"      # "0": the GPU the test left visible
     assert by == {("B", "lexical"): "", ("F", "lexical"): "", ("C", None): "", ("B", "laya"): "0",
-                  ("F", "laya"): "0", ("eval", None): ""}
+                  ("F", "laya"): "0", ("eval", None): "inherit"}
 
 
 def test_eval_device_gpu_and_no_gpu_selectors(tmp_path, llm, sat, monkeypatch):
@@ -176,7 +180,7 @@ def test_a_run_makes_the_stripped_corpora_copies_each_cell_logs_and_skips_what_i
     assert (tmp_path / "work" / "pt" / "nomarkup" / "s1-lexical" / "corpus" / "docs").is_dir()
     assert not (tmp_path / "work" / "pt" / "llm" / "eval-s1" / "corpus").exists()          # eval only reads
     rows = [json.loads(x) for x in (tmp_path / "work" / "runs2b3.shard1of1.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert len(rows) == 2 * 3 + 4 and {r["exit_code"] for r in rows} == {0}
+    assert len(rows) == 3 + 3 + 2 + 4 and {r["exit_code"] for r in rows} == {0}
     assert {(r["variant"], r["run"]) for r in rows} >= {("nomarkup", "B"), ("llm", "C_truncate"), ("llm", "eval")}
     assert all(r["code_commit"] == "abc" and r["status"] == "exploratory" for r in rows)
     again = _Fake()
@@ -198,7 +202,7 @@ def test_a_stale_stripped_corpus_is_refused_and_a_missing_checkpoint_is_named(tm
         _run(tmp_path, llm, sat, _Fake(), "--languages", "pt", "--segmenters", "s1", "--selectors", "lexical", "--force")
     shutil.rmtree(sat / "s3_n256_s20260915")
     with pytest.raises(SystemExit, match="s3_n256_s20260915"):
-        r2.main([*_args(tmp_path, llm, sat), "--run", "--shard", "1/4"])
+        r2.main([*_args(tmp_path, llm, sat), "--run", "--segmenters", "s3"])
 
 
 class _Scorer:
@@ -212,7 +216,9 @@ def test_a_whole_run_with_a_fake_satellite_writes_every_report(tmp_path, llm, sa
     def fake_sat(path):
         return SatelliteSegmenter(_Scorer(), TrainingManifest(signal=Path(path).name.split("_")[0], backbone="fake", revision="0",
                                                                question="q", window_size=2, seed=1, threshold=0.5))
-    monkeypatch.setattr(cli, "load_segmenter", lambda name, checkpoint=None: fake_sat(checkpoint))
+    real_load = cli.load_segmenter
+    monkeypatch.setattr(cli, "load_segmenter",
+                        lambda name, checkpoint=None: real_load(name) if name == "oracle" else fake_sat(checkpoint))
     monkeypatch.setattr(satellite_module, "load_satellite", fake_sat)
 
     def in_process(cmd, cwd=None, env=None):

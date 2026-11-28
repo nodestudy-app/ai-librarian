@@ -14,11 +14,15 @@ directory `scripts/llm_corpus.py` leaves), in two variants:
   nomarkup  the same corpus through `scripts/strip_markup.py` (`<--work>/_nomarkup/<language>`): the page titles become
             the text-less heading `## §`, which is where F finds its pages (generous to F: the oracle's page boundary
             is given, as it is in `llm`; see that script's docstring), and the markdown of the units is taken out.
+  nopages   the same stripping with `--boundary none` (`<--work>/_nopages/<language>`): no page heading at all, so F
+            sees one page per document, as in text with no structure. Only B and F run (B for the budget F reads; its
+            units are those of `nomarkup`). F's page metrics are not defined here (every expected page is read against
+            page 1): read F through the factuality of 2b.5 over its `.passages.jsonl`, and B's metrics as in `nomarkup`.
 
 Cells, one per (selector, language, variant, segmenter), each on a copy of its corpus because `arm --arm B` rewrites
 `budget_B.json` there and F and C read it:
 
-  B   segmenter S0, S1 and S3 (`--segmenters`; S3 is the checkpoint `<--checkpoints>/s3_n<--s3-n>_s<--s3-seed>`, the
+  B   segmenter oracle (the skeleton's boundaries, a reference with no checkpoint), S0, S1 and S3 (`--segmenters`; S3 is the checkpoint `<--checkpoints>/s3_n<--s3-n>_s<--s3-seed>`, the
       layout of `scripts/curve_s3.py`) at the checkpoint's own threshold, with the selector `lexical` and `laya`;
   F   as B's selector, under `--exact-budget truncate` at the tokens B sent;
   C   fixed chunks (`--context-model section`), the same budget rule.
@@ -33,8 +37,8 @@ to `<report stem>.passages.jsonl`, the input of the factuality judge of 2b.5, wh
 
 Device (decision 0019): with `--gpu-selectors laya` (default) B and F whose selector is `laya` keep the GPU visible, and
 so does the segmenter in that process; every other run, C and the lexical cells included, gets an empty
-CUDA_VISIBLE_DEVICES. `satellite eval` follows `--eval-device` (default cpu: S1 and S3 are compared on the same device,
-and the 2a numbers for the satellite are on CPU). Each cell and run records its device in `grid.json`.
+CUDA_VISIBLE_DEVICES. `satellite eval` follows `--eval-device` (default gpu, as the S3 curve of decision 0021: S1 and S3 are
+compared on the same device). Each cell and run records its device in `grid.json`.
 
 `--plan` (default) prints the commands and writes `<work>/grid.json`; it runs nothing. `--run` executes the cells of the
 shard (`--shard i/n`, whole cells, as scripts/sweep_2a.py), skipping a report that exists (`--force` redoes it), and
@@ -64,8 +68,9 @@ import strip_markup  # noqa: E402
 SCHEMA = 1
 STATUS = "exploratory"
 LANGUAGES = ("pt", "en")
-VARIANTS = ("llm", "nomarkup")
-SEGMENTERS = ("s0", "s1", "s3")
+VARIANTS = ("llm", "nomarkup", "nopages")
+STRIPPED = {"nomarkup": "sentinel", "nopages": "none"}
+SEGMENTERS = ("oracle", "s0", "s1", "s3")
 SELECTORS = ("lexical", "laya")
 EVAL_SEGMENTERS = ("s1", "s3")
 RULE = "truncate"
@@ -76,11 +81,15 @@ METRICS = {
     "not_valid": ["fact_mrr", "fact_set_coverage", "fact_set_mrr"],
     "why": "the corpus is written by a model: a fact is not one sentence of the page (decision 0016); the fact credit "
            "of 2b.5 is a judge's, over the `.passages.jsonl` each run writes",
+    "nopages": "F's page metrics (page_*, contained_*, hit_rate, set_*) are not defined in `nopages`: F has one page per "
+               "document; read F there through the 2b.5 judge over its passages",
     "eval": ["auroc", "f1", "pk_pooled", "pk", "window_diff", "ece"],
 }
 
 
-def checkpoint_name(seg: str, a: argparse.Namespace) -> str:
+def checkpoint_name(seg: str, a: argparse.Namespace) -> str | None:
+    if seg == "oracle":
+        return None
     return f"s3_n{a.s3_n}_s{a.s3_seed}" if seg == "s3" else {"s0": a.s0_name, "s1": a.s1_name}[seg]
 
 
@@ -89,7 +98,12 @@ def _run(name: str, kind: str, report: Path, args: list[str], arm: str | None = 
 
 
 def corpus_source(a: argparse.Namespace, language: str, variant: str) -> str:
-    return str(Path(a.llm_dir) / language) if variant == "llm" else str(Path(a.work) / "_nomarkup" / language)
+    return str(Path(a.llm_dir) / language) if variant == "llm" else str(Path(a.work) / f"_{variant}" / language)
+
+
+def checkpoint_path(seg: str, a: argparse.Namespace) -> str | None:
+    name = checkpoint_name(seg, a)
+    return None if name is None else str(Path(a.checkpoints) / name)
 
 
 def build_grid(a: argparse.Namespace) -> list[dict]:
@@ -105,8 +119,9 @@ def build_grid(a: argparse.Namespace) -> list[dict]:
                     folder = work / lang / var / f"{seg}-{sel}"
                     corpus, reports = folder / "corpus", folder / "reports"
                     spec = spec_of.get(sel, sel)
+                    ckpt = checkpoint_path(seg, a)
                     b = ["--arm", "B", "--corpus", str(corpus), "--segmenter", seg, "--selector", spec, "--cache", a.cache,
-                         "--checkpoint", str(Path(a.checkpoints) / checkpoint_name(seg, a)),
+                         *(["--checkpoint", ckpt] if ckpt else []),
                          "--passages", str(reports / "B.passages.jsonl")]
                     f = ["--arm", "F", "--corpus", str(corpus), "--selector", spec, "--cache", a.cache,
                          "--exact-budget", RULE, "--passages", str(reports / f"F_{RULE}.passages.jsonl")]
@@ -116,13 +131,15 @@ def build_grid(a: argparse.Namespace) -> list[dict]:
                     runs = [_run("B", "arm", reports / "B.json", b, "B"),
                             _run(f"F_{RULE}", "arm", reports / f"F_{RULE}.json", f, "F"),
                             _run(f"C_{RULE}", "arm", reports / f"C_{RULE}.json", c, "C")]
+                    if var == "nopages":
+                        runs = runs[:2]
                     cells.append({"id": cid, "kind": "arm", "status": STATUS, "language": lang, "variant": var,
                                   "segmenter": seg, "selector": sel, "selector_spec": spec, "rule": RULE,
-                                  "checkpoint": str(Path(a.checkpoints) / checkpoint_name(seg, a)),
+                                  "checkpoint": ckpt,
                                   "device": "gpu" if sel in a.gpu_selectors else "cpu",
                                   "dir": str(folder), "corpus_source": src, "corpus": str(corpus), "runs": runs})
     for lang in a.languages if a.eval_segmenters else ():
-        for var in a.variants:
+        for var in [v for v in a.variants if v != "nopages"]:
             src = corpus_source(a, lang, var)
             for seg in a.eval_segmenters:
                 cid = f"{lang}__{var}__eval-{seg}"
@@ -146,8 +163,9 @@ def command(run: dict) -> list[str]:
     return [sys.executable, "-m", "ai_librarian", "arm", *run["args"], "--report", run["report"]]
 
 
-def strip_command(a: argparse.Namespace, language: str) -> list[str]:
-    return ["python", "scripts/strip_markup.py", corpus_source(a, language, "llm"), corpus_source(a, language, "nomarkup")]
+def strip_command(a: argparse.Namespace, language: str, variant: str = "nomarkup") -> list[str]:
+    return ["python", "scripts/strip_markup.py", corpus_source(a, language, "llm"), corpus_source(a, language, variant),
+            "--boundary", STRIPPED[variant]]
 
 
 def manifest(a: argparse.Namespace, cells: list[dict]) -> dict:
@@ -156,11 +174,12 @@ def manifest(a: argparse.Namespace, cells: list[dict]) -> dict:
     return {"schema": SCHEMA, "item": "2b.3", "status": STATUS, "preregistered": False,
             "question": "S1 against S3 on the same model, and B against F on text with no structural markup",
             "corpus": {"dir": str(a.llm_dir), "languages": list(a.languages),
-                       "variants": {"llm": "as written", "nomarkup": "scripts/strip_markup.py, boundary=sentinel"},
-                       "nomarkup_dir": str(Path(a.work) / "_nomarkup"),
+                       "variants": {"llm": "as written", "nomarkup": "scripts/strip_markup.py, boundary=sentinel",
+                                    "nopages": "scripts/strip_markup.py, boundary=none; B and F only"},
+                       "nomarkup_dir": str(Path(a.work) / "_nomarkup"), "nopages_dir": str(Path(a.work) / "_nopages"),
                        "strip": {"boundary": "sentinel", "sentinel": strip_markup.SENTINEL},
                        "n_docs_per_language": {lang: _count_docs(Path(corpus_source(a, lang, "llm"))) for lang in a.languages}},
-            "segmenters": {s: str(Path(a.checkpoints) / checkpoint_name(s, a)) for s in sorted({*a.segmenters, *a.eval_segmenters})},
+            "segmenters": {s: checkpoint_path(s, a) or "the skeleton's boundaries" for s in sorted({*a.segmenters, *a.eval_segmenters})},
             "s3": {"n": a.s3_n, "seed": a.s3_seed, "curve": "decision 0021"},
             "selectors": list(a.selectors), "budget_rule": RULE, "threshold": "the checkpoint's own",
             "device": {"policy": "decision 0019", "gpu_selectors": list(a.gpu_selectors), "eval_device": a.eval_device,
@@ -192,22 +211,23 @@ def _absolute(args: list[str]) -> list[str]:
     return out
 
 
-def ensure_nomarkup(a: argparse.Namespace, languages) -> None:
+def ensure_nomarkup(a: argparse.Namespace, languages, variant: str = "nomarkup") -> None:
     """The stripped corpora the shard needs, made from the source, and checked against it when they exist."""
     for lang in languages:
-        src, dst = Path(corpus_source(a, lang, "llm")).resolve(), Path(corpus_source(a, lang, "nomarkup")).resolve()
+        src, dst = Path(corpus_source(a, lang, "llm")).resolve(), Path(corpus_source(a, lang, variant)).resolve()
         if not (src / "docs").is_dir():
             raise SystemExit(f"{src} is not a corpus: run the LLM corpus first (scripts/llm_corpus.py)")
         if dst.is_dir() and (dst / "manifest.json").exists():
             rec = json.loads((dst / "manifest.json").read_text(encoding="utf-8")).get("markup_stripped") or {}
-            if rec.get("source_sha256") != strip_markup.source_sha256(src):
+            if (rec.get("source_sha256") != strip_markup.source_sha256(src)
+                    or rec.get("boundary", STRIPPED[variant]) != STRIPPED[variant]):
                 raise SystemExit(f"{dst} was stripped from another version of {src}: remove it and run again")
             continue
-        strip_markup.strip_corpus(src, dst)
+        strip_markup.strip_corpus(src, dst, boundary=STRIPPED[variant])
 
 
 def preflight(cells: list[dict]) -> None:
-    missing = sorted({c["checkpoint"] for c in cells if not (ROOT / c["checkpoint"]).exists()
+    missing = sorted({c["checkpoint"] for c in cells if c["checkpoint"] and not (ROOT / c["checkpoint"]).exists()
                       and not Path(c["checkpoint"]).exists()})
     if missing:
         raise SystemExit("checkpoint(s) not found: " + ", ".join(missing))
@@ -221,8 +241,9 @@ def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> 
                 else "runs2b3.jsonl" if a.shard is None else f"runs2b3.shard{a.shard[0]}of{a.shard[1]}.jsonl")
     log = work / log_name
     log.parent.mkdir(parents=True, exist_ok=True)
-    if any(c["variant"] == "nomarkup" for c in cells):
-        ensure_nomarkup(a, sorted({c["language"] for c in cells if c["variant"] == "nomarkup"}))
+    for var in STRIPPED:
+        if any(c["variant"] == var for c in cells):
+            ensure_nomarkup(a, sorted({c["language"] for c in cells if c["variant"] == var}), var)
     failed = 0
     for c in cells:
         old, old_src = c["corpus"], c["corpus_source"]
@@ -264,9 +285,9 @@ def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> 
 
 
 def print_plan(cells: list[dict], a: argparse.Namespace) -> None:
-    if any(c["variant"] == "nomarkup" for c in cells):
-        for lang in sorted({c["language"] for c in cells if c["variant"] == "nomarkup"}):
-            print(shlex.join(strip_command(a, lang)))
+    for var in STRIPPED:
+        for lang in sorted({c["language"] for c in cells if c["variant"] == var}):
+            print(shlex.join(strip_command(a, lang, var)))
     for c in cells:
         print(f"# cell {c['index']} {c['id']} [{c['status']}, {c['device']}]")
         if c["kind"] == "arm":
@@ -281,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm-dir", type=Path, default=Path("runs/agy-v2-full/agy-hydrogen-codex/20260915/filter"),
                     help="the filter/ directory of the LLM corpus run, holding one corpus directory per language")
     ap.add_argument("--languages", type=lambda t: _csv(t), default=LANGUAGES)
-    ap.add_argument("--variants", type=lambda t: _csv(t), default=VARIANTS, help="llm, nomarkup")
+    ap.add_argument("--variants", type=lambda t: _csv(t), default=VARIANTS, help="llm, nomarkup, nopages")
     ap.add_argument("--checkpoints", type=Path, default=Path("runs/sat"), help="the directory holding s0, s1 and the S3 curve")
     ap.add_argument("--s3-n", type=int, required=True, help="S3's training size: the checkpoint is s3_n<N>_s<SEED>")
     ap.add_argument("--s3-seed", type=int, required=True, help="S3's seed (decision 0021: 20260915, 20261211..14)")
@@ -297,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gpu-selectors", type=lambda t: _csv(t), default=("laya",),
                     help="selectors whose B and F runs keep the GPU visible, every other run hiding it (decision 0019); "
                     "empty: the environment is left alone. Default laya")
-    ap.add_argument("--eval-device", choices=("cpu", "gpu"), default="cpu", help="where `satellite eval` runs (default cpu)")
+    ap.add_argument("--eval-device", choices=("cpu", "gpu"), default="gpu", help="where `satellite eval` runs (default gpu)")
     ap.add_argument("--manifest", type=Path, help="where to write the grid (default <work>/grid.json)")
     ap.add_argument("--shard", type=_shard, help="i/n: this machine's cells, i from 1 to n")
     ap.add_argument("--cells", type=Path, help="file of cell ids, one per line: run only those (after --shard)")
@@ -306,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--run", action="store_true", help="execute the cells of the shard")
     ap.add_argument("--force", action="store_true", help="redo a run whose report already exists")
     a = ap.parse_args(argv)
-    bad = [v for v in a.variants if v not in VARIANTS] + [s for s in (*a.segmenters, *a.eval_segmenters) if s not in ("s0", "s1", "s2", "s3")]
+    bad = [v for v in a.variants if v not in VARIANTS] + [s for s in (*a.segmenters, *a.eval_segmenters) if s not in ("oracle", "s0", "s1", "s2", "s3")]
     bad += [s for s in a.selectors if s not in ("lexical", "laya")]
     if bad:
         ap.error(f"unknown value(s): {bad}")
