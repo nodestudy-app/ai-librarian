@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "dev": {
+  "corpus": "dev",
+  "manifest_sha256": "2b874366761d0fc21e6fbaaca578b1229064bbda468c27856b795a584be823ea",
+  "windows": 509,
+  "oracle_boundaries": 60,
+  "oracle_rate": 0.11787819253438114
+ },
+ "ratios": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "rounding_decimals": 6,
+ "checkpoints": {
+  "s0": {
+   "signal": "s0",
+   "backbone": "convaiinnovations/laya:multilingual",
+   "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+   "manifest_sha256": "fc2c9027571cef46b08e2814b938c442b45146aaf94965288f66f91e81ddcebd",
+   "question": "noul_same_en",
+   "temperature": 2.4025,
+   "own_threshold": 0.5658,
+   "points": [
+    {
+     "label": "r0.25",
+     "r": 0.25,
+     "target_cuts": 15,
+     "threshold": 0.769837,
+     "cuts": 15,
+     "rate": 0.029469548133595286
+    },
+    {
+     "label": "r0.75",
+     "r": 0.75,
+     "target_cuts": 45,
+     "threshold": 0.704619,
+     "cuts": 45,
+     "rate": 0.08840864440078586
+    },
+    {
+     "label": "r1",
+     "r": 1.0,
+     "target_cuts": 60,
+     "threshold": 0.670515,
+     "cuts": 60,
+     "rate": 0.11787819253438114
+    },
+    {
+     "label": "r1.5",
+     "r": 1.5,
+     "target_cuts": 90,
+     "threshold": 0.62363,
+     "cuts": 90,
+     "rate": 0.17681728880157171
+    },
+    {
+     "label": "r2",
+     "r": 2.0,
+     "target_cuts": 120,
+     "threshold": 0.587398,
+     "cuts": 120,
+     "rate": 0.2357563850687623
+    },
+    {
+     "label": "r3",
+     "r": 3.0,
+     "target_cuts": 180,
+     "threshold": 0.531048,
+     "cuts": 180,
+     "rate": 0.35363457760314343
+    },
+    {
+     "label": "r4",
+     "r": 4.0,
+     "target_cuts": 240,
+     "threshold": 0.482438,
+     "cuts": 240,
+     "rate": 0.4715127701375246
+    },
+    {
+     "label": "own",
+     "r": 2.2666666666666666,
+     "target_cuts": null,
+     "threshold": 0.5658,
+     "cuts": 136,
+     "rate": 0.26719056974459726
+    }
+   ],
+   "dropped": [
+    {
+     "r": 0.5,
+     "target_cuts": 30,
+     "reason": "tied probabilities (0.7339093751755272) across the 30-th cut: no threshold cuts exactly 30"
+    }
+   ]
+  },
+  "s1": {
+   "signal": "s1",
+   "backbone": "convaiinnovations/laya:multilingual",
+   "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+   "manifest_sha256": "96c8a640a8f0ffc68363fd72fd41033ea42763726ae9ab4c8fc325baf6c86646",
+   "question": "noul_same_en",
+   "temperature": 1.4398,
+   "own_threshold": 0.7993,
+   "points": [
+    {
+     "label": "r0.25",
+     "r": 0.25,
+     "target_cuts": 15,
+     "threshold": 0.99999,
+     "cuts": 15,
+     "rate": 0.029469548133595286
+    },
+    {
+     "label": "r0.75",
+     "r": 0.75,
+     "target_cuts": 45,
+     "threshold": 0.999581,
+     "cuts": 45,
+     "rate": 0.08840864440078586
+    },
+    {
+     "label": "r1",
+     "r": 1.0,
+     "target_cuts": 60,
+     "threshold": 0.333797,
+     "cuts": 60,
+     "rate": 0.11787819253438114
+    },
+    {
+     "label": "r1.5",
+     "r": 1.5,
+     "target_cuts": 90,
+     "threshold": 0.004638,
+     "cuts": 90,
+     "rate": 0.17681728880157171
+    },
+    {
+     "label": "r2",
+     "r": 2.0,
+     "target_cuts": 120,
+     "threshold": 0.002769,
+     "cuts": 120,
+     "rate": 0.2357563850687623
+    },
+    {
+     "label": "r3",
+     "r": 3.0,
+     "target_cuts": 180,
+     "threshold": 0.001735,
+     "cuts": 180,
+     "rate": 0.35363457760314343
+    },
+    {
+     "label": "r4",
+     "r": 4.0,
+     "target_cuts": 240,
+     "threshold": 0.001281,
+     "cuts": 240,
+     "rate": 0.4715127701375246
+    },
+    {
+     "label": "own",
+     "r": 0.9833333333333333,
+     "target_cuts": null,
+     "threshold": 0.7993,
+     "cuts": 59,
+     "rate": 0.11591355599214145
+    }
+   ],
+   "dropped": [
+    {
+     "r": 0.5,
+     "target_cuts": 30,
+     "reason": "tied probabilities (0.9999798266987966) across the 30-th cut: no threshold cuts exactly 30"
+    }
+   ]
+  },
+  "s2": {
+   "signal": "s2",
+   "backbone": "convaiinnovations/laya:multilingual",
+   "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+   "manifest_sha256": "08b1cbb7f2ec534083d9bfd0e6a4258254b71efd6313ed470f33c01ad6cea1ca",
+   "question": "noul_same_en",
+   "temperature": 1.9715,
+   "own_threshold": 0.4616,
+   "points": [
+    {
+     "label": "r0.5",
+     "r": 0.5,
+     "target_cuts": 30,
+     "threshold": 0.836764,
+     "cuts": 30,
+     "rate": 0.05893909626719057
+    },
+    {
+     "label": "r0.75",
+     "r": 0.75,
+     "target_cuts": 45,
+     "threshold": 0.770267,
+     "cuts": 45,
+     "rate": 0.08840864440078586
+    },
+    {
+     "label": "r1",
+     "r": 1.0,
+     "target_cuts": 60,
+     "threshold": 0.717558,
+     "cuts": 60,
+     "rate": 0.11787819253438114
+    },
+    {
+     "label": "r1.5",
+     "r": 1.5,
+     "target_cuts": 90,
+     "threshold": 0.636302,
+     "cuts": 90,
+     "rate": 0.17681728880157171
+    },
+    {
+     "label": "r2",
+     "r": 2.0,
+     "target_cuts": 120,
+     "threshold": 0.520966,
+     "cuts": 120,
+     "rate": 0.2357563850687623
+    },
+    {
+     "label": "r3",
+     "r": 3.0,
+     "target_cuts": 180,
+     "threshold": 0.35809,
+     "cuts": 180,
+     "rate": 0.35363457760314343
+    },
+    {
+     "label": "r4",
+     "r": 4.0,
+     "target_cuts": 240,
+     "threshold": 0.258595,
+     "cuts": 240,
+     "rate": 0.4715127701375246
+    },
+    {
+     "label": "own",
+     "r": 2.25,
+     "target_cuts": null,
+     "threshold": 0.4616,
+     "cuts": 135,
+     "rate": 0.26522593320235754
+    }
+   ],
+   "dropped": [
+    {
+     "r": 0.25,
+     "target_cuts": 15,
+     "reason": "tied probabilities (0.8967449618605465) across the 15-th cut: no threshold cuts exactly 15"
+    }
+   ]
+  }
+ }
+}

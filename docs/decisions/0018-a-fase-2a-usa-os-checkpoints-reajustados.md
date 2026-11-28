@@ -43,3 +43,7 @@ O salto do limiar de S1 (de 0,0673 para 0,7993) diz que as probabilidades calibr
 - Se `runs/train` e `runs/dev` regenerados são byte a byte os de 2026-11-20: o hash de 2026-11-28 bate entre lab3 e lab6, mas não há hash gravado dos corpora de 2026-11-20 para comparar.
 - O reajuste rodou em CPU; se em GPU ele dá os mesmos checkpoints não foi medido.
 - As linhas de S1 e S2 do relatório da fase 1 (seção E2) continuam sendo as dos checkpoints de 2026-11-20, que não existem mais; elas ficam como registro; o piloto refeito reproduz as de S1 e difere nas de S2 em no máximo 0,02 em `fact_rr`.
+
+## Adendo de 2026-11-28: o reajuste reproduz só no mesmo processador
+
+O reajuste deu checkpoints idênticos em lab0, lab3, lab5 e lab6, todas com Xeon w3-2435, e um S1 diferente na lab7, com i9-14900K (limiar 0,5 em vez de 0,7993), com o mesmo commit, as mesmas bibliotecas e a mesma semente. O determinismo vale por tipo de processador, provavelmente pela ordem das somas em ponto flutuante da biblioteca de álgebra linear. A rodada confirmatória da 2a usa só as quatro máquinas Xeon; a lab7 fica fora dela.
