@@ -312,3 +312,22 @@ def test_a_failed_run_stops_its_cell_and_is_counted(tmp_path):
         seen.append(cmd)
         return subprocess.CompletedProcess(cmd, 1)
     assert sweep.execute(cells[:1], a, runner=failing) == 1 and len(seen) == 1
+
+
+def test_cells_file_restricts_after_the_shard_and_logs_to_its_own_file(tmp_path, capsys):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    a = _small(tmp_path, corpus)
+    a.shard = None
+    all_cells = sweep.build_grid(a)
+    assert len(all_cells) == 2
+    ids = tmp_path / "metade_b.txt"
+    ids.write_text("\n".join(["# comment", "", all_cells[1]["id"], "not-a-cell"]), encoding="utf-8")
+    assert [c["id"] for c in sweep.only_cells(all_cells, ids)] == [all_cells[1]["id"]]
+    assert sweep.only_cells(all_cells, None) is all_cells
+    assert sweep.only_cells(sweep.in_shard(all_cells, (1, 2)), ids) == []
+    a.cells = ids
+    assert sweep._log_name(a) == "runs.metade_b.jsonl"
+    a.cells = None
+    a.shard = (2, 4)
+    assert sweep._log_name(a) == "runs.shard2of4.jsonl"

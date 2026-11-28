@@ -236,6 +236,25 @@ def in_shard(cells: list[dict], shard: tuple[int, int] | None) -> list[dict]:
     return [c for c in cells if c["index"] % n == i - 1]
 
 
+def only_cells(cells: list[dict], path: Path | None) -> list[dict]:
+    """Keep the cells whose id is a line of `path` (blank lines and `#` comments ignored), in the grid's order."""
+    if path is None:
+        return cells
+    wanted = [x.strip() for x in Path(path).read_text(encoding="utf-8").splitlines()]
+    wanted = {x for x in wanted if x and not x.startswith("#")}
+    unknown = wanted - {c["id"] for c in cells}
+    if unknown:
+        print(f"warning: {len(unknown)} id(s) of {path} are not cells of this shard: {sorted(unknown)[:3]}", file=sys.stderr)
+    return [c for c in cells if c["id"] in wanted]
+
+
+def _log_name(a: argparse.Namespace) -> str:
+    cells = getattr(a, "cells", None)
+    if cells is not None:
+        return f"runs.{Path(cells).stem}.jsonl"
+    return "runs.jsonl" if a.shard is None else f"runs.shard{a.shard[0]}of{a.shard[1]}.jsonl"
+
+
 def _code_commit() -> str | None:
     try:
         head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
@@ -249,7 +268,7 @@ def _code_commit() -> str | None:
 
 def execute(cells: list[dict], a: argparse.Namespace, runner=subprocess.run) -> int:
     """Run the cells' runs, each cell on its own copy of the corpus. Returns the number of runs that failed."""
-    log_name = "runs.jsonl" if a.shard is None else f"runs.shard{a.shard[0]}of{a.shard[1]}.jsonl"
+    log_name = _log_name(a)
     work = Path(a.work).resolve()
     log = work / log_name
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -327,6 +346,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache", default="runs/cache/sweep_2a.sqlite3")
     ap.add_argument("--manifest", type=Path, help="where to write the grid (default <work>/grid.json)")
     ap.add_argument("--shard", type=_shard, help="i/n: this machine's cells, i from 1 to n")
+    ap.add_argument("--cells", type=Path, help="file of cell ids, one per line: run only those (after --shard); the "
+                    "runs are logged to runs.<file stem>.jsonl, not to the shard's log")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="print the commands and write the manifest; run nothing (default)")
     mode.add_argument("--run", action="store_true", help="execute the cells of the shard")
@@ -350,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     target = a.manifest or Path(a.work) / "grid.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(grid, indent=1) + "\n", encoding="utf-8")
-    mine = in_shard(cells, a.shard)
+    mine = only_cells(in_shard(cells, a.shard), a.cells)
     if not a.run:
         print_plan(mine, a)
         print(f"# {len(mine)} of {len(cells)} cells, {sum(len(c['runs']) for c in mine)} of {grid['n_runs']} runs; "
