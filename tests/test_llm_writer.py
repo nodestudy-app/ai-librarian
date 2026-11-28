@@ -414,7 +414,7 @@ def test_the_filter_report_keeps_the_raw_replies_and_the_prompts_forbid_what_the
     assert r["question_raw"].startswith("Pergunta:") and r["answer_raw"] and r["verdict_raw"] == "ACCEPT"
     assert r["judge_verdict"] == "ACCEPT"
     assert "no language label" in llm_writer.QUESTION_PROMPT and "no language label" in llm_writer.MULTI_HOP_PROMPT
-    assert "At least {words} words" in llm_writer.WRITE_PROMPT
+    assert "About {words} words" in llm_writer.WRITE_PROMPT and "At least" not in llm_writer.WRITE_PROMPT
     assert "even when the question asks for a reason" in llm_writer.ANSWER_PROMPT
 
 
@@ -439,4 +439,172 @@ def test_the_extractor_source_and_the_write_length_bound_are_in_the_hashes(monke
     after = llm_writer.prompts_sha256()
     assert after["question"] != before["question"] and after["write"] == before["write"]
     assert "extract_question" in (monkeypatch.undo() or llm_writer._extraction_source())
-    assert "at most {max_words} words" in llm_writer.WRITE_PROMPT
+    assert "{max_words}" not in llm_writer.WRITE_PROMPT
+
+
+# --- rule 2 (decision 0010): the check, the rewrite and the exclusion. Sentences from experiment/results/2026-11-28-llm-opcao1-teste2/REVISAO_assistida.md
+
+DICE = "Ao lançar um dado de seis faces, a esperança do resultado é 3.5."                    # pt-000 p1: an example no fact asked for
+DALTON = "A lei de Dalton das pressões parciais diz que a pressão total é a soma das parciais."   # pt-000 p2 and four more pages
+COVARIANCE = "A covariância mede o grau em que duas variáveis se movem juntas."               # pt-000 p1: a new definition
+LEAK = "Worth emphasizing que a pressão cresce com a temperatura."                             # pt-002 p3: English in a Portuguese page
+PROMPT_LEAK = "Essa informação não foi solicitada neste contexto."                              # pt-001 p4: the prompt shows through
+
+
+def _reply_pass():
+    return "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+
+
+def _reply_fail(*quotes):
+    return "PROPOSITIONS:\n" + "\n".join(f'{k}. "{q}"' for k, q in enumerate(quotes, start=1)) + "\nVERDICT: FAIL"
+
+
+def _r2_server(calls: list, *, violation: str, bad_drafts: int):
+    """A writer that adds `violation` to its first `bad_drafts` answers of each section (the draft, then the rewrite), and a
+    checker that quotes the violation when the page holds it. A rewrite is told apart by the assistant turns before it."""
+    def fake(url, payload, **_):
+        calls.append(payload)
+        msgs = payload["messages"]
+        first = msgs[0]["content"]
+        if first.startswith("You check one section"):
+            page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
+            content = _reply_fail(violation) if violation in page else _reply_pass()
+        else:
+            facts = first.split("each completely and correctly:\n", 1)[1].split("\n\nStructure:", 1)[0]
+            content = "\n".join(re.findall(r"^\d+\. (.+)$", facts, re.M))
+            structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
+            block = next((b for k, b in _BLOCK.items() if structure.startswith(k)), None)
+            if block:
+                content += "\n\n" + block
+            drafts = sum(1 for m in msgs if m["role"] == "assistant") + 1       # 1 for the draft, 2 for the rewrite
+            if drafts <= bad_drafts:
+                content += "\n" + violation
+        return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 7, "completion_tokens": 3}}
+    return fake
+
+
+def _pair(monkeypatch, calls, **kw):
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(llm_writer, "_post_json", _r2_server(calls, **kw))
+    return ChatModel("writer-m"), ChatModel("filter-m")
+
+
+def _section(structure="prose"):
+    sk = generate_skeleton(doc_id="r", seed=6, density="dense", pages=8)
+    return next(s for s in sk.sections if s.structure == structure)
+
+
+@pytest.mark.parametrize("reply, verdict, props, parsed", [
+    (f'PROPOSITIONS:\n1. "{DICE}"\n2. "{COVARIANCE}"\nVERDICT: FAIL', "FAIL", [DICE, COVARIANCE], True),
+    # markdown around the labels, bullets, italics and bold inside the quotes, text before and after
+    (f'Aqui está a análise.\n\n**PROPOSITIONS:**\n- *"{DALTON}"*\n- **"{LEAK}"**\n\n**VERDICT:** FAIL\n\nEspero ter ajudado.',
+     "FAIL", [DALTON, LEAK], True),
+    ("**PROPOSITIONS:** NONE\n\n**VERDICT:** PASS", "PASS", [], True),
+    ("Propositions:\n  NONE.\nVerdict: **PASS**", "PASS", [], True),
+    ("PROPOSITIONS:\nNone\nveredito: pass", "PASS", [], True),
+    (f"## PROPOSITIONS\n1) {PROMPT_LEAK}\n\n- VERDICT: FAIL", "FAIL", [PROMPT_LEAK], True),
+    # a PASS that lists a proposition is not a PASS
+    (f'PROPOSITIONS:\n1. "{DICE}"\nVERDICT: PASS', "FAIL", [DICE], True),
+    # a FAIL with nothing quoted stays a FAIL
+    ("PROPOSITIONS:\nNONE\nVERDICT: FAIL", "FAIL", [], True),
+    # no readable verdict: FAIL, flagged, and prose is not taken for a list
+    ("A página parece correta.", "FAIL", [], False),
+])
+def test_the_rule2_reply_is_parsed_with_labels_and_markdown_around_it(reply, verdict, props, parsed):
+    assert llm_writer.parse_rule2(reply) == {"verdict": verdict, "propositions": props, "parsed": parsed}
+
+
+def test_a_page_that_follows_its_facts_passes_without_a_rewrite(monkeypatch):
+    calls: list = []
+    writer_chat, checker = _pair(monkeypatch, calls, violation=DICE, bad_drafts=0)
+    writer = LLMWriter(writer_chat, checker=checker)
+    section = _section()
+    units = writer.write_section(section, "pt")
+    assert units == [f.text for f in section.facts]
+    r2 = writer.sections[section.id]["rule2"]
+    assert (r2["verdict"], r2["rewritten"], r2["excluded"], r2["propositions"]) == ("PASS", False, False, [])
+    assert [p["model"] for p in calls] == ["writer-m", "filter-m"] and r2["checks"][0]["raw"] == _reply_pass()
+    check = calls[1]["messages"][0]["content"]
+    assert all(f.text in check for f in section.facts) and "Brazilian Portuguese" in check and "VERDICT: PASS" in check
+
+
+def test_a_page_with_a_numeric_example_fails_is_rewritten_with_the_proposition_quoted_and_then_passes(monkeypatch):
+    calls: list = []
+    writer_chat, checker = _pair(monkeypatch, calls, violation=DICE, bad_drafts=1)
+    writer = LLMWriter(writer_chat, checker=checker)
+    section = _section()
+    units = writer.write_section(section, "pt")
+    assert DICE not in units and units == [f.text for f in section.facts]
+    r2 = writer.sections[section.id]["rule2"]
+    assert (r2["verdict"], r2["propositions"], r2["rewritten"]) == ("FAIL", [DICE], True)
+    assert (r2["final_verdict"], r2["excluded"]) == ("PASS", False)
+    assert DICE in r2["first_body"] and [c["raw"] for c in r2["checks"]] == [_reply_fail(DICE), _reply_pass()]
+    assert [p["model"] for p in calls] == ["writer-m", "filter-m", "writer-m", "filter-m"]
+    ask = calls[2]["messages"]                                     # the rewrite continues the writer's own conversation
+    assert [m["role"] for m in ask] == ["user", "assistant", "user"] and DICE in ask[1]["content"]
+    assert f'1. "{DICE}"' in ask[2]["content"] and "removed" in ask[2]["content"]
+
+
+def test_a_page_that_fails_twice_is_excluded_and_the_report_says_why(monkeypatch):
+    calls: list = []
+    writer_chat, checker = _pair(monkeypatch, calls, violation=DALTON, bad_drafts=2)
+    writer = LLMWriter(writer_chat, checker=checker)
+    good, bad = _section("prose"), _section("list")
+    writer.write_section(good, "pt")
+    writer.write_section(bad, "pt")
+    r2 = writer.sections[bad.id]["rule2"]
+    assert (r2["verdict"], r2["final_verdict"], r2["rewritten"], r2["excluded"]) == ("FAIL", "FAIL", True, True)
+    assert r2["final_propositions"] == [DALTON] and len(r2["checks"]) == 2                  # one rewrite, never two
+    summary = llm_writer.rule2_summary(writer.sections)
+    assert summary["pages_checked"] == 2 and summary["failed_first_time"] == 2 and summary["passed_after_rewrite"] == 0
+    assert summary["excluded_pages"] == sorted([good.id, bad.id]) and summary["excluded_documents"] == ["r"]
+    assert llm_writer.rule2_summary({"x": {"asks": 1}}) is None                              # a corpus written without the check
+    report = filter_report([], writer=writer, asker=writer_chat, answerer=checker)
+    assert report["rule2"] == summary and report["sections"][bad.id]["rule2"]["checks"][1]["raw"] == _reply_fail(DALTON)
+    assert "rule2" in report["prompts_sha256"]
+
+
+@pytest.mark.parametrize("violation", [COVARIANCE, LEAK, PROMPT_LEAK])
+def test_other_kinds_of_violation_take_the_same_path(monkeypatch, violation):
+    calls: list = []
+    writer_chat, checker = _pair(monkeypatch, calls, violation=violation, bad_drafts=1)
+    writer = LLMWriter(writer_chat, checker=checker)
+    section = _section("derivation")
+    units = writer.write_section(section, "pt")
+    assert violation not in units and writer.sections[section.id]["honoured"]
+    assert writer.sections[section.id]["rule2"]["propositions"] == [violation]
+
+
+def test_batch_phases_write_the_same_pages_and_records_as_page_by_page(monkeypatch):
+    sk = generate_skeleton(doc_id="b", seed=8, density="dense", pages=4)
+    items = [(s, "pt") for s in sk.sections]
+    out = {}
+    for mode in ("page", "batch"):
+        calls: list = []
+        writer_chat, checker = _pair(monkeypatch, calls, violation=DICE, bad_drafts=1)
+        writer = LLMWriter(writer_chat, checker=checker)
+        units = ({s.id: writer.write_section(s, lang) for s, lang in items} if mode == "page" else writer.write_batch(items))
+        out[mode] = (units, writer.sections, [p["model"] for p in calls])
+    assert out["page"][:2] == out["batch"][:2]
+    seq = out["batch"][2]
+    blocks = [m for k, m in enumerate(seq) if k == 0 or m != seq[k - 1]]
+    assert blocks == ["writer-m", "filter-m", "writer-m", "filter-m"]            # draft, check, rewrite, second check: no swapping
+
+
+def test_a_writer_without_a_checker_calls_one_model_and_records_no_rule2(chat_calls):
+    section = _section()
+    writer = LLMWriter(ChatModel("fake-model"))
+    writer.write_section(section, "pt")
+    assert "rule2" not in writer.sections[section.id] and len(chat_calls) == 1
+
+
+def test_the_rule2_prompts_are_in_the_hashes_and_the_write_prompt_forbids_what_the_review_found(monkeypatch):
+    before = llm_writer.prompts_sha256()
+    assert set(before) == {"write", "rule2", "question", "filter"}
+    for needle in ("example", "calculation", "theorem", "definition of a term", "application", "another section", "entirely in {language}"):
+        assert needle in llm_writer.WRITE_PROMPT
+    assert llm_writer.RULE2_PROMPT.count("{facts}") == 1 and "VERDICT: PASS" in llm_writer.RULE2_PROMPT
+    monkeypatch.setattr(llm_writer, "parse_rule2", lambda reply: {"verdict": "PASS", "propositions": [], "parsed": True})
+    after = llm_writer.prompts_sha256()
+    assert after["rule2"] != before["rule2"] and after["write"] == before["write"]

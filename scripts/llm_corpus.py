@@ -19,6 +19,13 @@ shared, under runs/llm/_shared/<seed>/, since no model decides them):
     python scripts/llm_corpus.py --model-set outro --reuse-write runs/llm/opcao1/20260915   # only the filter changes
     python scripts/llm_corpus.py --model-set opcao1 --sequential                # one GPU: all of write, then all of filter
 
+Rule 2 of decision 0010 (the writer states no proposition beyond the page's facts) is checked in the write stage of a
+model set: the filter's model, of another family, reads each page with its facts and lists the propositions that do not
+follow (PASS or FAIL); a FAIL page is rewritten once by the writer's model with those propositions quoted, and a page
+that fails again leaves its document out of the corpus, named with the reason in the write and filter manifests. The
+check's raw replies are in `write/<language>/sections.json` and the filter report. The old `--out` mode does not check
+(it runs through `ai_librarian.cli`). `--rule2-fail-share` sets the share of pages the estimate assumes fail the check.
+
 Each stage writes a manifest with the hash of the configuration of the roles that produced it and of its inputs; a
 stage whose hashes did not change is skipped (`--force` redoes it), and the SQLite cache makes a redone stage free
 for every call already made.
@@ -62,9 +69,9 @@ from ai_librarian.experiment import (TOPIC_BANK, boundary_labels, derive_questio
                                      render_document)
 from ai_librarian.experiment.llm_writer import (LANGUAGE, MULTI_HOP_PROMPT, QUESTION_PROMPT, QUESTION_TOKENS, ChatModel,
                                                 LLMWriter, consistency_filter, filter_report, is_local_url,
-                                                prompts_sha256)
+                                                prompts_sha256, rule2_summary)
 from ai_librarian.experiment.skeleton import Skeleton, bank_sha256, load_topic_bank
-from ai_librarian.experiment.synthetic import DEFAULT_MULTI_HOP_RULE, StoredWriter
+from ai_librarian.experiment.synthetic import DEFAULT_MULTI_HOP_RULE, StoredWriter, join_units
 from ai_librarian.retrieval.cache import DiskCache
 from ai_librarian.retrieval.config import RetrievalConfig
 
@@ -80,6 +87,9 @@ BLOCK = {"table": "| caso | valor |\n|---|---|\n| a | 1 |\n| b | 2 |", "list": "
          "derivation": "$$\nx = y\n$$"}
 ROLES = ("writer:sections", "writer:questions", "filter:answers", "filter:verdicts")
 CANNED = {"question": 120, "answer": 200, "verdict": 6, "insufficient": 12}   # reply characters
+# What the estimate assumes of rule 2: the share of pages the check fails the first time (they cost a rewrite and a
+# second check). The open model broke the rule on 32 of 40 pages under the old prompt; the new prompt has no measure yet.
+RULE2_FAIL_SHARE = 0.3
 
 
 def chunks_per_page(page_chars: int, size: int = CHUNK_SIZE, overlap: int = 300) -> int:
@@ -94,10 +104,11 @@ class EstimatingChat(ChatModel):
     answers with a canned reply shaped like the real one (the section body at the target length, a
     question, an answer that exists only when the fragment holds the question's facts, ACCEPT)."""
 
-    def __init__(self, model: str, ledger: dict, *, page_words: int):
+    def __init__(self, model: str, ledger: dict, *, page_words: int, rule2_share: float = RULE2_FAIL_SHARE):
         super().__init__(model, cache=None)
         self.ledger, self.page_words = ledger, page_words
         self.questions: dict[str, list[str]] = {}
+        self.rule2_share, self._owed, self._failed = rule2_share, 0.0, set()
 
     def _book(self, role: str, text_in: str, text_out: str) -> None:
         row = self.ledger[(self.model, role)]
@@ -108,6 +119,18 @@ class EstimatingChat(ChatModel):
     def complete(self, messages: list[dict], *, max_tokens: int) -> str:
         text_in = "".join(m["content"] for m in messages)
         first, last = messages[0]["content"], messages[-1]["content"]
+        if first.startswith("You check one section"):           # rule 2: a page fails the first check by share, never the second
+            page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
+            first_check = page not in self._failed
+            self._owed += self.rule2_share if first_check else 0
+            if first_check and self._owed >= 1:
+                self._owed -= 1
+                self._failed.add(page)
+                reply = 'PROPOSITIONS:\n1. "' + "x" * 80 + '"\nVERDICT: FAIL'
+            else:
+                reply = "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+            self._book("filter:rule2", text_in, reply)
+            return reply
         if first.startswith("You are writing one section"):
             lang = "pt" if "Brazilian Portuguese" in first else "en"
             facts = re.findall(r"^\d+\. (.+)$", first, re.M)
@@ -155,9 +178,11 @@ def _doc_plan(language: str, n: int, seed: int, pages: int, bank) -> list[tuple[
 
 def estimate(*, languages, n: int, seed: int, pages: int, bank, page_words: int, writer_model: str,
              filter_model: str, chars_per_token=CHARS_PER_TOKEN, reasoning_overhead: int = 0,
-             multi_hop: str = DEFAULT_MULTI_HOP_RULE) -> dict:
+             multi_hop: str = DEFAULT_MULTI_HOP_RULE, rule2: bool = False, rule2_share: float = RULE2_FAIL_SHARE) -> dict:
     """Calls and tokens of a run with nothing sent: the real prompts of `LLMWriter` and `consistency_filter`
-    over the skeletons the run will use. Returns per language, per document and in total, by role."""
+    over the skeletons the run will use. Returns per language, per document and in total, by role. With `rule2` the
+    filter's model also checks every page, and `rule2_share` of the pages fail the first check and are rewritten and
+    checked again (the model-set run does this; the old `--out` mode does not)."""
     ledger_all = defaultdict(lambda: defaultdict(int))
     per_doc = []
     for language in languages:
@@ -166,9 +191,9 @@ def estimate(*, languages, n: int, seed: int, pages: int, bank, page_words: int,
             sk = generate_skeleton(doc_id=doc_id, seed=sk_seed, language=language, density=density, pages=pages,
                                    bank=bank)
             writer_chat = EstimatingChat(writer_model, ledger, page_words=page_words)
-            filter_chat = EstimatingChat(filter_model, ledger, page_words=page_words)
+            filter_chat = EstimatingChat(filter_model, ledger, page_words=page_words, rule2_share=rule2_share)
             writer_chat.facts_pool = filter_chat.facts_pool = {f.text for s in sk.sections for f in s.facts}
-            doc = render_document(sk, LLMWriter(writer_chat, words=page_words))
+            doc = render_document(sk, LLMWriter(writer_chat, words=page_words, checker=filter_chat if rule2 else None))
             filter_chat.questions = writer_chat.questions       # one question table: the asker is the writer model
             consistency_filter(doc, asker=writer_chat, answerer=filter_chat, multi_hop=multi_hop)
             row = {"doc": doc_id, "language": language, "page_chars": [len(f"## {p.title}\n\n{p.text}") for p in doc.pages]}
@@ -182,7 +207,8 @@ def estimate(*, languages, n: int, seed: int, pages: int, bank, page_words: int,
                 tot["calls"] += v["calls"]; tot["in"] += t_in; tot["out"] += t_out
             per_doc.append(row)
     total = {f"{role}@{model}": {k: round(v) for k, v in row.items()} for (model, role), row in ledger_all.items()}
-    return {"docs": per_doc, "total": total, "n": n, "languages": list(languages), "page_words": page_words}
+    return {"docs": per_doc, "total": total, "n": n, "languages": list(languages), "page_words": page_words,
+            "rule2_share": rule2_share if rule2 else None}
 
 
 def group_totals(est: dict) -> dict:
@@ -235,6 +261,9 @@ def print_estimate(est: dict, prices: dict | None, header: str) -> None:
     print(header)
     print(f"  documents: {est['n']} per language x {len(est['languages'])} ({', '.join(est['languages'])}); "
           f"{est['page_words']} words a page")
+    if est.get("rule2_share") is not None:
+        print(f"  rule 2: the filter's model checks every page; {est['rule2_share']:.0%} of the pages are assumed to fail "
+              "the first check (one rewrite by the writer's model and a second check each); an excluded document is not modelled")
     chars = [c for d in est["docs"] for c in d["page_chars"]]
     print(f"  target page, in the canned body the filter reads: {min(chars)}-{max(chars)} chars "
           f"(chunk {CHUNK_SIZE}; {chunks_per_page(min(chars))}-{chunks_per_page(max(chars))} chunks a page)")
@@ -283,6 +312,8 @@ def page_stats(corpus: Path) -> dict:
     for md in sorted((corpus / "docs").glob("*.md")):
         sizes += [len(p) for p in re.split(r"(?m)^(?=## )", md.read_text(encoding="utf-8")) if p.strip()]
     sizes.sort()
+    if not sizes:                                    # every document left out by rule 2
+        return {"pages": 0, "min": None, "median": None, "max": None, "chunk_size": CHUNK_SIZE, "pages_not_above_chunk": 0}
     return {"pages": len(sizes), "min": sizes[0], "median": sizes[len(sizes) // 2], "max": sizes[-1],
             "chunk_size": CHUNK_SIZE, "pages_not_above_chunk": sum(s <= CHUNK_SIZE for s in sizes)}
 
@@ -350,7 +381,7 @@ def corpus_args(a, language: str, out: Path, n: int, *, writer_model, filter_mod
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs" / "llm_models"
 ROLES = ("writer", "filter", "generator", "judge", "context")
-USED = {"write": ("writer",), "filter": ("writer", "filter")}   # the filter stage also asks the questions: the writer's model
+USED = {"write": ("writer", "filter"), "filter": ("writer", "filter")}   # the write stage's rule 2 check is the filter's model; the filter stage also asks the questions, the writer's
 PROVIDERS = ("vllm", "ollama", "openai-compat")
 LOCAL_PROVIDERS = ("vllm", "ollama")
 PENDING = "TODO"
@@ -597,7 +628,9 @@ class RunCtx(SimpleNamespace):
         return _sha([sk.to_json() for _, sk in self.sks[language]])
 
     def write_config(self):
-        return _sha({"writer": role_hash(self.W), "prompts": prompts_sha256()["write"], "page_words": self.page_words})
+        p = prompts_sha256()
+        return _sha({"writer": role_hash(self.W), "prompts": p["write"], "page_words": self.page_words,
+                     "rule2": p["rule2"], "rule2_checker": role_hash(self.F)})
 
     def filter_config(self):
         p = prompts_sha256()
@@ -611,41 +644,77 @@ def write_is_fresh(rc, language) -> bool:
         and m["n"] == rc.n
 
 
+def excluded_docs(write_dir: Path) -> list[str]:
+    """The ids of the documents a write stage left out of the corpus (rule 2 failed twice); none for a write made
+    without the check."""
+    return sorted({e["doc"] for e in ((_read(write_dir / "manifest.json") or {}).get("rule2") or {}).get("excluded", [])})
+
+
 def load_docs(rc, language, write_dir: Path, writer_name: str) -> list:
     units = {}
     for doc_id, _ in rc.sks[language]:
         units.update(json.loads((write_dir / "units" / f"{doc_id}.json").read_text(encoding="utf-8")))
-    return [render_document(sk, StoredWriter(units, writer_name)) for _, sk in rc.sks[language]]
+    left_out = set(excluded_docs(write_dir))
+    return [render_document(sk, StoredWriter(units, writer_name)) for doc_id, sk in rc.sks[language] if doc_id not in left_out]
+
+
+def rule2_excluded(writer, doc, units: dict) -> list[dict]:
+    """The pages of `doc` that failed the rule 2 check twice: why, and the text the check last read."""
+    out = []
+    for section in doc.skeleton.sections:
+        r2 = (writer.sections.get(section.id) or {}).get("rule2")
+        if r2 and r2["excluded"]:
+            out.append({"doc": doc.skeleton.doc_id, "section": section.id, "title": section.title,
+                        "reason": f"rule 2: {len(r2['final_propositions'])} proposition(s) beyond the facts still after one rewrite",
+                        "propositions": r2["final_propositions"], "first_propositions": r2["propositions"],
+                        "page": join_units(units[section.id])})
+    return out
 
 
 def write_stage(rc, language):
     """Skeleton to text, one document at a time (a generator, so the filter can start on the first while the writer
-    model is still on the second). The manifest is written when the last document is, naming the role's config hash."""
+    model is still on the second), each page checked against rule 2 by the filter's model and rewritten once when it
+    fails. A document with a page that fails twice is written to `docs/` and `units/` for the record, named in the
+    manifest and not yielded: it is not in the corpus. With `--sequential` the whole language is written in phases
+    (every draft, every check, every rewrite, every second check) so one GPU serves one model at a time. The manifest
+    is written when the last document is, naming the role's config hash."""
     wdir = rc.run / "write" / language
     if wdir.exists():
         shutil.rmtree(wdir)
     (wdir / "docs").mkdir(parents=True)
     (wdir / "units").mkdir()
-    chat = make_chat(rc.W, rc.cache)
-    writer = LLMWriter(chat, words=rc.page_words)
+    chat, checker = make_chat(rc.W, rc.cache), make_chat(rc.F, rc.cache)
+    writer = LLMWriter(chat, words=rc.page_words, checker=checker)
+    stored = None
     started = time.perf_counter()
+    if rc.sequential:
+        stored = StoredWriter(writer.write_batch([(s, language) for _, sk in rc.sks[language] for s in sk.sections]),
+                              writer.name)
+    excluded = []
     for doc_id, sk in rc.sks[language]:
-        doc = render_document(sk, writer)
+        doc = render_document(sk, stored or writer)
+        units = {p.section_id: list(p.sentences) for p in doc.pages}
         (wdir / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
-        (wdir / "units" / f"{doc_id}.json").write_text(
-            json.dumps({p.section_id: list(p.sentences) for p in doc.pages}, ensure_ascii=False, indent=0), encoding="utf-8")
-        yield doc
+        (wdir / "units" / f"{doc_id}.json").write_text(json.dumps(units, ensure_ascii=False, indent=0), encoding="utf-8")
+        out = rule2_excluded(writer, doc, units)
+        excluded += out
+        if not out:
+            yield doc
     wall = time.perf_counter() - started
     (wdir / "sections.json").write_text(json.dumps(writer.sections, ensure_ascii=False, indent=1), encoding="utf-8")
+    revs = {chat.model: rc.W["revision"], checker.model: rc.F["revision"]}
     (wdir / "manifest.json").write_text(json.dumps({
         "stage": "write", "set": rc.ms["name"], "language": language, "n": rc.n, "writer": writer.name,
         "role": public_role(rc.W, ("model", "revision", "quantization", "family", "seed", "effort")),
         "role_sha256": role_hash(rc.W), "config_hash": rc.write_config(), "inputs_sha256": rc.sk_sha(language),
         "output_sha256": units_sha(rc, language, wdir),
         "page_words": rc.page_words, "pages": rc.pages, "prompts_sha256": prompts_sha256()["write"],
+        "rule2": {"checker": public_role(rc.F, ("model", "revision", "quantization", "family", "seed", "effort")),
+                  "checker_sha256": role_hash(rc.F), "prompts_sha256": prompts_sha256()["rule2"],
+                  "summary": rule2_summary(writer.sections), "excluded": excluded},
         "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
-        "report": local_report([chat], wall, {chat.model: rc.W["revision"]}, ["writer"], {"writer": rc.W["gpu"]})}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        "report": local_report([chat, checker], wall, revs, ["writer", "rule2"], {"writer": rc.W["gpu"], "rule2": rc.F["gpu"]})},
+        ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def _question_prompt(doc, q, facts):
@@ -685,7 +754,8 @@ def units_sha(rc, language, wdir: Path) -> str:
 
 
 def filter_inputs_sha(rc, language, wdir: Path) -> str:
-    return _sha({"write_output": units_sha(rc, language, wdir), "skeletons": rc.sk_sha(language), "n": rc.n})
+    return _sha({"write_output": units_sha(rc, language, wdir), "skeletons": rc.sk_sha(language), "n": rc.n,
+                 **({"excluded": excluded_docs(wdir)} if excluded_docs(wdir) else {})})
 
 
 def check_reuse(rc, language, wdir: Path, wm: dict) -> None:
@@ -751,6 +821,8 @@ def filter_stage(rc, language, docs, job: FilterJob):
         "stage": "filter", "set": rc.ms["name"], "seed": rc.seed, "n": rc.n, "language": language, "density": "mixed",
         "pages": rc.pages, "page_words": rc.page_words, "writer": wm["writer"], "bank_sha256": bank_sha256(rc.bank),
         "multi_hop_rule": rc.multi_hop, "docs": entries,
+        "rule2": {"excluded": (wm.get("rule2") or {}).get("excluded", []), "summary": report.get("rule2"),
+                  "checker": (wm.get("rule2") or {}).get("checker"), "prompts_sha256": (wm.get("rule2") or {}).get("prompts_sha256")},
         "config_hash": rc.filter_config(), "inputs_sha256": filter_inputs_sha(rc, language, wdir),
         "write": {"dir": str(wdir), "set": wm["set"], "config_hash": wm["config_hash"], "role": wm["role"],
                   "output_sha256": wm["output_sha256"], "report": wm["report"]},
@@ -939,7 +1011,7 @@ def main_set(a, ap, n: int) -> int:
                 reuse=reuse, sequential=a.sequential, force=a.force, compare=a.compare, cache=None, spent=None)
     est = estimate(languages=a.languages, n=n, seed=a.seed, pages=a.pages, bank=bank, page_words=a.page_words,
                    writer_model=W["model"], filter_model=F["model"], chars_per_token=cpt,
-                   reasoning_overhead=a.reasoning_overhead)
+                   reasoning_overhead=a.reasoning_overhead, rule2=True, rule2_share=a.rule2_fail_share)
     if a.dry_run:
         print_estimate(est, prices, f"dry run of model set {ms['name']}: no provider called, no key read")
         print(f"  writer {W['model']} ({W['family']}) at {W['base_url']}; filter {F['model']} ({F['family']}) at {F['base_url']}")
@@ -1029,6 +1101,8 @@ def main(argv=None) -> int:
     ap.add_argument("--reasoning-overhead", type=int, default=0,
                     help="hidden reasoning tokens added to every call's output (gemini-3.8-flash at effort none still "
                          "spent 476 of 500 on a 20-token question)")
+    ap.add_argument("--rule2-fail-share", type=float, default=RULE2_FAIL_SHARE, help="the estimate's assumption: the share of "
+                    f"pages that fail the rule 2 check the first time and are rewritten (default {RULE2_FAIL_SHARE}; model sets only)")
     ap.add_argument("--calibrate", help="a test corpus's manifest.json, to report what its usage can calibrate")
     a = ap.parse_args(argv)
 

@@ -32,6 +32,22 @@ def _quote(text: str) -> str:
     return "\n".join(f"> {line}" if line else ">" for line in text.splitlines())
 
 
+def _rule2_lines(r2: dict | None) -> list[str]:
+    """What the rule 2 check said of one page, for the reviewer (nothing for a corpus written without the check)."""
+    if not r2:
+        return []
+    first = f"{r2.get('verdict')} na primeira checagem"
+    if r2.get("rewritten"):
+        first += f", reescrita, {r2.get('final_verdict')} na segunda" + (" (documento EXCLUÍDO do corpus)" if r2.get("excluded") else "")
+    out = ["", f"Regra 2 (proposições além dos fatos): {first}."]
+    out += [f'{k}. "{p}"' for k, p in enumerate(r2.get("propositions") or [], start=1)]
+    if r2.get("rewritten") and r2.get("final_propositions"):
+        out += ["", "Ainda apontadas depois da reescrita:"] + [f'- "{p}"' for p in r2["final_propositions"]]
+    if not all(c.get("parsed", True) for c in r2.get("checks") or []):
+        out.append("(uma resposta da checagem não pôde ser lida; a página foi tratada como FAIL)")
+    return out
+
+
 def packet(root: Path) -> str:
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     report = json.loads((root / "filter_report.json").read_text(encoding="utf-8"))
@@ -51,6 +67,12 @@ def packet(root: Path) -> str:
     out += ["", "| estrutura | seções | atendidas | pedidas duas vezes |", "|---|---|---|---|"]
     for name, s in report["structure"].items():
         out.append(f"| {name} | {s.get('sections', 0)} | {s.get('honoured', 0)} | {s.get('asked_twice', 0)} |")
+    r2s = report.get("rule2")
+    if r2s:
+        out += ["", f"Regra 2: {r2s['pages_checked']} páginas checadas, {r2s['pass_first_time']} passaram de primeira, "
+                    f"{r2s['rewritten']} foram reescritas ({r2s['passed_after_rewrite']} passaram depois), "
+                    f"{len(r2s['excluded_pages'])} páginas reprovadas duas vezes, "
+                    f"{len(r2s['excluded_documents'])} documentos excluídos do corpus."]
     for doc in manifest["docs"]:
         doc_id = doc["file"].removesuffix(".md")
         skeleton = json.loads((root / "skeletons" / f"{doc_id}.json").read_text(encoding="utf-8"))
@@ -61,13 +83,21 @@ def packet(root: Path) -> str:
             out += ["", f"### Página {k}: {title} ({section['structure']}, "
                         f"{'atendida' if got.get('honoured') else 'NÃO atendida'})", "", "Fatos declarados:", ""]
             out += [f"{j}. {f['text']}" for j, f in enumerate(section["facts"], start=1)]
-            out += ["", _quote(text)]
+            out += ["", _quote(text)] + _rule2_lines(got.get("rule2"))
         out += ["", "### Perguntas", ""]
         for item in by_doc.get(doc_id, []):
             also = item.get("answered_elsewhere_by") or []
             out.append(f"- **{item['verdict']}** ({item['kind']}, páginas {item['pages']}"
                        + (f", também respondida pela página {', '.join(map(str, also))}" if also else "")
                        + f"). Pergunta: {item['question']} Resposta do filtro: {' '.join(item['answer'].split())}")
+    excluded = (manifest.get("rule2") or {}).get("excluded") or []
+    if excluded:
+        out += ["", "## Documentos excluídos pela regra 2", "",
+                "Reprovados duas vezes na checagem; não estão no corpus (sem perguntas, sem páginas acima)."]
+        for e in excluded:
+            out += ["", f"### {e['doc']}, {e['title']} ({e['section']})", "", f"Motivo: {e['reason']}.", "",
+                    "Proposições apontadas na segunda checagem:"] + [f'- "{p}"' for p in e.get("propositions") or []]
+            out += ["", _quote(e.get("page", ""))]
     return "\n".join(out) + "\n"
 
 

@@ -6,6 +6,12 @@ list) honoured. It returns UNITS: one per prose sentence, one per list item, one
 per display equation, and the page keeps them as markdown (`synthetic.join_units`). A section whose
 structure is missing is asked once more, and whether it was finally honoured is reported.
 
+Rule 2 of decision 0010 (no proposition beyond the declared facts) is checked, not trusted: when the writer has a
+`checker` (the filter's model, of another family), each finished page goes to it with the facts and it lists the
+propositions that do not follow (`RULE2_PROMPT`, a strict PROPOSITIONS / VERDICT reply). A FAIL page is rewritten once
+(`REWRITE_PROMPT` quotes what to remove); a page that fails again excludes its document from the corpus. The raw
+replies are kept per page.
+
 The filter is the proposal's (Dados). Each question derived from a declared fact is asked the way a
 student would ask it, answered by the filter model from ONLY its source fragment, and kept only when
 that answer is fully deducible from the fragment and agrees with the fact. Rejections are reported
@@ -34,7 +40,7 @@ from dataclasses import replace
 from ..retrieval.cache import DiskCache, cache_key
 from ..retrieval.providers import ProviderError, _key, _post_json
 from .skeleton import Section
-from .synthetic import DEFAULT_MULTI_HOP_RULE, Document, Question, derive_questions, unit_kind
+from .synthetic import DEFAULT_MULTI_HOP_RULE, Document, Question, derive_questions, join_units, unit_kind
 
 LANGUAGE = {"pt": "Brazilian Portuguese", "en": "English"}
 
@@ -47,11 +53,11 @@ Facts this section must state, all of them, each completely and correctly:
 Structure: {structure}
 
 Rules:
-1. Write only the body of the section, in {language}: no heading, no title line, no preface, no note to the reader.
-2. State every fact above. Explain and connect them, but state no other proposition about the subject: no further definition, theorem, property, worked example or historical remark. Nothing may contradict a fact. Connecting prose that is not a new proposition is allowed and welcome: transitions, a restatement of the same fact in other words, context that states no new fact.
+1. Write only the body of the section, entirely in {language} (no word of any other language): no heading, no title line, no preface, no note to the reader, no mention of these instructions.
+2. State every fact above and nothing else about the subject. You may only rephrase the facts, connect them with transitions and summarise them. You must NOT add any of these: an example (no number, case, figure or named object that is not in a fact); a calculation or a formula that is not in a fact; another law, theorem, property or result, even a well-known neighbouring one; the definition of a term the facts do not define; an application or a consequence the facts do not state; a historical remark; a fact that belongs to another section. Nothing may contradict a fact. When the facts are few, the section is short: do not lengthen it with anything that is not in the facts.
 3. One sentence per line. Leave a blank line between paragraphs and around a table, a list or a display equation.
 4. Inline mathematics goes between single dollar signs; display mathematics between $$ on lines of their own.
-5. At least {words} words and at most {max_words} words."""
+5. About {words} words, and fewer rather than more if reaching that length would need anything the facts do not say."""
 
 # The structure is one of the proposal's three controlled variables, so each request names the one
 # block kind the section carries and rules out the others: a table page that also displays an
@@ -69,6 +75,31 @@ ASK_AGAIN = {
     "table": "The section must contain one markdown table (a header row, the separator row and at least two data rows, each line starting with |) and no list and no display equation; keep formulas inline. Rewrite it following every rule.",
     "list": "The section must contain one markdown list of at least two '- ' items and no table and no display equation; keep formulas inline. Rewrite it following every rule.",
 }
+
+RULE2_PROMPT = """You check one section of a study document in {language} against the facts it was written from.
+
+Facts the section may state, and nothing more:
+{facts}
+
+<section>
+{page}
+</section>
+
+List every proposition of the section that does not follow from the facts above. A proposition follows when it restates one or more of the facts in other words, or joins them. These do NOT follow: an example (any number, case, figure or named object that is not in a fact); a calculation or a formula that is not in a fact; another law, theorem, property or result; the definition of a term the facts do not define; an application; a historical remark; a statement about another topic; a sentence that is not in {language}; a sentence addressed to the reader about the task or the instructions. Transitions and connecting words are not propositions. Quote each proposition from the section in a few words, copied exactly.
+
+Reply in exactly this format and nothing else:
+PROPOSITIONS:
+1. "<quote>"
+2. "<quote>"
+(write NONE on the line under PROPOSITIONS when there is none)
+VERDICT: PASS (when there is none) or FAIL (when there is at least one)"""
+
+REWRITE_PROMPT = """The section you wrote states propositions that are not in the facts. Rewrite the whole section: the same facts, the same structure and every rule of the first request, with these propositions removed, together with whatever depends on them, and nothing added in their place:
+{propositions}
+Reply with the new body of the section only."""
+
+PASS, FAIL = "PASS", "FAIL"
+RULE2_PROCEDURE = "check each page once, with the facts; a FAIL page is rewritten once and checked again; a second FAIL excludes the document"
 
 QUESTION_PROMPT = """A study document in {language} states this fact in its section "{title}":
 {fact}
@@ -115,7 +146,7 @@ CONTRADICTS if the answer or the text disagrees with the reference fact."""
 # Caps, not budgets: a model that stops at one fails the call rather than leaving a truncated page.
 # A thinking model's hidden reasoning counts against the cap (gemini-3.8-flash at effort "none"
 # still spent 476 of 500 tokens thinking before a 20-token question, 2026-09-28), so they are wide.
-WRITE_TOKENS, QUESTION_TOKENS, ANSWER_TOKENS, VERDICT_TOKENS = 8000, 2000, 3000, 2000
+WRITE_TOKENS, QUESTION_TOKENS, ANSWER_TOKENS, VERDICT_TOKENS, RULE2_TOKENS = 8000, 2000, 3000, 2000, 3000
 
 
 def _sha(*parts) -> str:
@@ -133,9 +164,17 @@ def _extraction_source() -> str:
                       _LANG_LABEL.pattern, _LANG_PREFIX.pattern, _ITEM.pattern, _LABEL.pattern, _QUOTES])
 
 
+def _rule2_source() -> str:
+    """The source of the rule 2 reply parser, hashed with its prompts: any change to how a reply becomes a verdict is
+    a new check."""
+    return "\n".join([inspect.getsource(parse_rule2), inspect.getsource(_rule2_line), _R2_VERDICT.pattern,
+                      _R2_LABEL.pattern, _R2_MARK.pattern, _R2_NONE.pattern])
+
+
 def prompts_sha256() -> dict[str, str]:
     """What the manifest records, so a corpus names the exact instructions that wrote it."""
     return {"write": _sha(WRITE_PROMPT, STRUCTURE_REQUEST, ASK_AGAIN),
+            "rule2": _sha(RULE2_PROMPT, REWRITE_PROMPT, RULE2_PROCEDURE, _rule2_source()),
             "question": _sha(QUESTION_PROMPT, MULTI_HOP_PROMPT, _extraction_source()),
             "filter": _sha(ANSWER_PROMPT, VERDICT_PROMPT, FILTER_PROCEDURE)}
 
@@ -303,43 +342,154 @@ def structure_found(units: list[str], structure: str) -> bool:
             "list": blocks == {"item"} and kinds["item"] >= 2}[structure]
 
 
+# --- rule 2: the reply of the check ---------------------------------------------------------------
+
+_R2_VERDICT = re.compile(r"^\W*(?:verdict|veredito)\W*(PASS|FAIL)\b", re.I | re.M)   # "**VERDICT:** FAIL", "- Veredito: **PASS**"
+_R2_LABEL = re.compile(r"^\W*propositions?\W*:?\W*", re.I)                            # the "PROPOSITIONS:" line, markdown around it
+_R2_MARK = re.compile(r"^\s*(?:[-*+]|\(?\d+[.)]|\(?[a-z][.)])\s+", re.I)              # "1. ", "- ", "a) " in front of an item
+_R2_NONE = re.compile(r"^(?:none|nenhuma?|n/a|-)\.?$", re.I)
+
+
+def _rule2_line(line: str) -> str:
+    """One listed proposition without list mark, markdown emphasis and surrounding quotes."""
+    line = _R2_MARK.sub("", line.strip())
+    for _ in range(3):
+        line = re.sub(r"(\*{1,3})(?=\S)(.+?)(?<=\S)\1", r"\2", line)
+    return line.replace("**", "").strip(_QUOTES).strip()
+
+
+def parse_rule2(reply: str) -> dict:
+    """{"verdict": PASS | FAIL, "propositions": [quotes], "parsed": bool} from the check's reply. The verdict is the
+    last `VERDICT:` line, with or without markdown or the Portuguese word around it; the propositions are the items
+    between the `PROPOSITIONS:` label and that line (`NONE` is none). A page is PASS only when the reply says PASS and
+    lists nothing: a listed proposition under a PASS verdict makes it FAIL, and a reply with no readable verdict is
+    FAIL with `parsed` False (a page is not trusted on a reply nobody could read)."""
+    found = list(_R2_VERDICT.finditer(reply))
+    said = found[-1].group(1).upper() if found else None
+    lines = (reply[:found[-1].start()] if found else reply).strip().splitlines()
+    for n, line in enumerate(lines):                      # drop everything up to and including the label
+        if _R2_LABEL.match(line) and "proposition" in line.lower():
+            rest = _R2_LABEL.sub("", line, count=1)
+            lines = ([rest] if rest.strip(" *`_") else []) + lines[n + 1:]
+            break
+    listed = [x for x in (line.strip() for line in lines) if x.strip(" *`_")]
+    marked = [x for x in listed if _R2_MARK.match(x)]
+    props = [_rule2_line(x) for x in (marked or (listed if said else []))]       # no verdict, no list mark: not a list
+    props = [x for x in props if x and not _R2_NONE.match(x.strip(" *`_"))]
+    if said is None:
+        return {"verdict": FAIL, "propositions": props, "parsed": False}
+    return {"verdict": PASS if said == PASS and not props else FAIL, "propositions": props, "parsed": True}
+
+
+def rule2_summary(sections: dict) -> dict | None:
+    """What the pages say of rule 2, or None when no page was checked (a corpus written without the check)."""
+    checked = [(sid, s["rule2"]) for sid, s in sections.items() if s.get("rule2")]
+    if not checked:
+        return None
+    first_fail = [c for _, c in checked if c["checks"][0]["verdict"] == FAIL]
+    return {"pages_checked": len(checked), "pass_first_time": len(checked) - len(first_fail),
+            "failed_first_time": len(first_fail), "rewritten": sum(c["rewritten"] for _, c in checked),
+            "passed_after_rewrite": sum(1 for c in first_fail if not c["excluded"]),
+            "excluded_pages": sorted(sid for sid, c in checked if c["excluded"]),
+            "excluded_documents": sorted({sid.split(":")[0] for sid, c in checked if c["excluded"]})}
+
+
 # --- the writer -----------------------------------------------------------------------------------
 
 class LLMWriter:
-    """One chat call per section, and one more when the structure request is missing. What each
+    """One chat call per section, one more when the structure request is missing, and with a `checker` one check call
+    per page (and, when it fails, a rewrite, a structure ask if the rewrite lost it, and a second check). What each
     section got is kept in `sections` for the filter report."""
 
-    def __init__(self, chat: ChatModel, *, words: int | None = None):
+    def __init__(self, chat: ChatModel, *, words: int | None = None, checker: ChatModel | None = None):
         """`words`: one fixed length target per section (the long-page corpus, `scripts/llm_corpus.py`);
-        None keeps the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk."""
+        None keeps the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk.
+        `checker`: the model that checks rule 2 (the filter's, of another family); None writes the page unchecked."""
         self.chat = chat
         self.words = words
+        self.checker = checker
         revision = f"[{chat.revision[:12]}]" if getattr(chat, "revision", None) else ""
         self.name = f"llm:{chat.name.removeprefix('chat:')}{revision}#{prompts_sha256()['write'][:12]}"
         self.sections: dict[str, dict] = {}
 
-    def write_section(self, section: Section, language: str) -> list[str]:
+    # the steps, shared by `write_section` (one page at a time) and `write_batch` (one phase at a time)
+
+    def _ask_structure(self, state: dict, section: Section) -> None:
+        if not structure_found(state["units"], section.structure):
+            state["messages"] += [{"role": "assistant", "content": state["body"]},
+                                  {"role": "user", "content": ASK_AGAIN[section.structure]}]
+            state["body"] = self.chat.complete(state["messages"], max_tokens=WRITE_TOKENS)
+            state["units"], state["dropped"] = split_units(state["body"])
+            state["asks"] += 1
+
+    def _draft(self, section: Section, language: str) -> dict:
         words = self.words or 80 + 60 * len(section.facts)
         facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
         prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=facts,
-                                     structure=STRUCTURE_REQUEST[section.structure],
-                                     words=words, max_words=words * 3 // 2)
+                                     structure=STRUCTURE_REQUEST[section.structure], words=words)
         messages = [{"role": "user", "content": prompt}]
         body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
         units, dropped = split_units(body)
-        asks = 1
-        if not structure_found(units, section.structure):
-            messages += [{"role": "assistant", "content": body},
-                         {"role": "user", "content": ASK_AGAIN[section.structure]}]
-            body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
-            units, dropped = split_units(body)
-            asks = 2
-        if not units:
+        state = {"messages": messages, "body": body, "units": units, "dropped": dropped, "asks": 1, "checks": [],
+                 "rewritten": False, "first_body": None}
+        self._ask_structure(state, section)
+        return state
+
+    def _check(self, state: dict, section: Section, language: str) -> None:
+        facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
+        reply = self.checker.complete([{"role": "user", "content": RULE2_PROMPT.format(
+            language=LANGUAGE[language], facts=facts, page=join_units(state["units"]))}], max_tokens=RULE2_TOKENS)
+        state["checks"].append({**parse_rule2(reply), "raw": reply})
+
+    def _rewrite(self, state: dict, section: Section) -> None:
+        props = state["checks"][-1]["propositions"]
+        listed = "\n".join(f'{k}. "{p}"' for k, p in enumerate(props, start=1)) or \
+            "(none was quoted: remove every example, number, other law, theorem, definition and application that is not in the facts)"
+        state["first_body"] = state["body"]
+        state["messages"] += [{"role": "assistant", "content": state["body"]},
+                              {"role": "user", "content": REWRITE_PROMPT.format(propositions=listed)}]
+        state["body"] = self.chat.complete(state["messages"], max_tokens=WRITE_TOKENS)
+        state["units"], state["dropped"] = split_units(state["body"])
+        state["rewritten"] = True
+        self._ask_structure(state, section)
+
+    def _close(self, section: Section, state: dict) -> list[str]:
+        if not state["units"]:
             raise ProviderError(f"{self.chat.name} wrote nothing usable for {section.id}")
-        self.sections[section.id] = {"topic": section.topic, "structure": section.structure, "asks": asks,
-                                     "honoured": structure_found(units, section.structure),
-                                     "units": len(units), "dropped_lines": dropped}
-        return units
+        record = {"topic": section.topic, "structure": section.structure, "asks": state["asks"],
+                  "honoured": structure_found(state["units"], section.structure),
+                  "units": len(state["units"]), "dropped_lines": state["dropped"]}
+        if state["checks"]:
+            first, last = state["checks"][0], state["checks"][-1]
+            record["rule2"] = {"verdict": first["verdict"], "propositions": first["propositions"],
+                               "rewritten": state["rewritten"], "final_verdict": last["verdict"],
+                               "final_propositions": last["propositions"], "excluded": last["verdict"] == FAIL,
+                               "checks": state["checks"], "first_body": state["first_body"]}
+        self.sections[section.id] = record
+        return state["units"]
+
+    def write_section(self, section: Section, language: str) -> list[str]:
+        state = self._draft(section, language)
+        if self.checker is not None:
+            self._check(state, section, language)
+            if state["checks"][-1]["verdict"] == FAIL:
+                self._rewrite(state, section)
+                self._check(state, section, language)
+        return self._close(section, state)
+
+    def write_batch(self, items: list[tuple[Section, str]]) -> dict[str, list[str]]:
+        """The same pages as `write_section`, one phase at a time (every draft, then every check, every rewrite, every
+        second check), so one GPU serves one model at a time. The calls are the same, so the cache serves either order."""
+        states = {s.id: self._draft(s, lang) for s, lang in items}
+        if self.checker is not None:
+            for s, lang in items:
+                self._check(states[s.id], s, lang)
+            failed = [(s, lang) for s, lang in items if states[s.id]["checks"][-1]["verdict"] == FAIL]
+            for s, _ in failed:
+                self._rewrite(states[s.id], s)
+            for s, lang in failed:
+                self._check(states[s.id], s, lang)
+        return {s.id: self._close(s, states[s.id]) for s, _ in items}
 
 
 # --- the consistency filter -----------------------------------------------------------------------
@@ -503,4 +653,4 @@ def filter_report(rows: list[dict], *, writer: LLMWriter, asker: ChatModel, answ
             "by_topic": {t: _tally(v) for t, v in sorted(by_topic.items())},
             "by_kind": {k: _tally(v) for k, v in sorted(by_kind.items())},
             "structure": {k: dict(v) for k, v in sorted(structure.items())},
-            "sections": writer.sections, "items": rows}
+            "rule2": rule2_summary(writer.sections), "sections": writer.sections, "items": rows}

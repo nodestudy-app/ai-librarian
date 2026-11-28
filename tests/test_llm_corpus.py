@@ -33,11 +33,13 @@ def _provider(calls: list):
     def fake(url, payload, **_):
         calls.append(payload)
         first, last = payload["messages"][0]["content"], payload["messages"][-1]["content"]
-        if first.startswith("You are writing one section"):
+        if first.startswith("You check one section"):
+            content = "PROPOSITIONS:" + chr(10) + "NONE" + chr(10) + "VERDICT: PASS"
+        elif first.startswith("You are writing one section"):
             facts = re.findall(r"^\d+\. (.+)$", first, re.M)
             structure = re.search(r"^Structure: (.+)$", first, re.M).group(1)
             block = next((b for k, b in _BLOCK.items() if structure.startswith(k)), "")
-            words = int(re.search(r"At least (\d+) words", first).group(1))
+            words = int(re.search(r"About (\d+) words", first).group(1))
             filler = " ".join(f"Frase de apoio número {i} repete o que foi dito." for i in range(words // 8))
             content = "\n".join(facts) + ("\n\n" + block if block else "") + "\n\n" + filler.replace(". ", ".\n")
         elif "Write one question" in last:
@@ -408,11 +410,12 @@ def test_a_pending_checkpoint_refuses_a_run_but_not_a_dry_run(tmp_path, local_pr
     assert "NOT READY" in capsys.readouterr().out and local_provider == []
 
 
-def test_sequential_runs_every_writer_call_before_the_first_filter_call_and_writes_the_same_corpus(tmp_path, local_provider):
+def test_sequential_serves_one_model_at_a_time_in_phases_and_writes_the_same_corpus(tmp_path, local_provider):
     assert _set_run(tmp_path, _toml(tmp_path, "setS"), "--sequential") == 0
     models = _models_of(local_provider)
-    assert models[0] == "org/mistral-w" and "org/qwen-f" in models
-    assert "org/mistral-w" not in models[models.index("org/qwen-f"):]                       # one GPU: the writer's model is done by then
+    blocks = [m for k, m in enumerate(models) if k == 0 or m != models[k - 1]]
+    # per language every draft (writer) then every rule 2 check (filter), then every question (writer), then every verdict
+    assert blocks == ["org/mistral-w", "org/qwen-f"] * 3
     live = len(local_provider)
     assert _set_run(tmp_path, _toml(tmp_path, "setP")) == 0 and len(local_provider) == live   # both at once: all cached
     for language in ("pt", "en"):
@@ -429,7 +432,7 @@ def test_stages_can_be_run_one_at_a_time(tmp_path, local_provider, capsys):
     assert _set_run(tmp_path, ref, "--stage", "write") == 0
     run = _run_dir(tmp_path, "setT")
     assert (run / "write" / "pt" / "manifest.json").exists() and not (run / "filter").exists()
-    assert set(_models_of(local_provider)) == {"org/mistral-w"}
+    assert set(_models_of(local_provider)) == {"org/mistral-w", "org/qwen-f"}               # the writer, and the filter's rule 2 check
     assert _set_run(tmp_path, ref, "--stage", "filter") == 0 and (run / "filter" / "en" / "manifest.json").exists()
     assert not (run / "review").exists()
     assert _set_run(tmp_path, ref, "--stage", "review") == 0 and (run / "review" / "REVIEW_pt.md").exists()
@@ -681,3 +684,98 @@ def test_effort_flags_override_the_toml_with_a_model_set(tmp_path, local_provide
             got = m["role"] if stage == "write" else m["roles"]["filter"]
             assert got["effort"] == effort
             assert (m["role_sha256"] if stage == "write" else m["roles"]["filter_sha256"]) != lc.role_hash(base[role])
+
+
+# --- rule 2 in a model-set run: check, one rewrite, exclusion of the document --------------------------------------
+
+DICE = "Ao lançar um dado de seis faces, a esperança do resultado é 3.5."        # a sentence of the 2026-11-28 review (pt-000 p1)
+
+
+def _rule2_provider(twice_marker: str, once_marker: str):
+    """The fake server, except that the writer adds DICE to the page whose facts hold `twice_marker` both times it writes
+    it (the draft and the rewrite) and to the page whose facts hold `once_marker` only the first time; the checker fails
+    a page that holds DICE, quoting it."""
+    base = _provider([])
+
+    def fake(url, payload, **kw):
+        msgs = payload["messages"]
+        first = msgs[0]["content"]
+        if first.startswith("You check one section"):
+            page = first.split("<section>\n", 1)[1].split("\n</section>", 1)[0]
+            content = f'PROPOSITIONS:\n1. "{DICE}"\n**VERDICT:** FAIL' if DICE in page else "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+            return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                    "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+        out = base(url, payload, **kw)
+        if first.startswith("You are writing one section"):
+            first_try = len(msgs) == 1 or msgs[-2]["role"] != "assistant"
+            if twice_marker in first or (once_marker in first and first_try):
+                out["choices"][0]["message"]["content"] += "\n" + DICE
+        return out
+    return fake
+
+
+def _pt_sections():
+    from ai_librarian.experiment import generate_skeleton
+    out = []
+    for i, density in ((0, "dense"), (1, "shallow")):
+        out.append(generate_skeleton(doc_id=f"synth_pt_mixed_{lc.SEED}_{i:03d}", seed=lc.SEED * 1000 + i, language="pt",
+                                     density=density, pages=3, bank=TOPIC_BANK))
+    return out
+
+
+def test_a_document_with_a_page_that_fails_rule_2_twice_is_left_out_with_its_reason_and_a_page_that_fails_once_is_rewritten(
+        tmp_path, monkeypatch):
+    sk0, sk1 = _pt_sections()
+    twice = "\n".join(f"{k}. {f.text}" for k, f in enumerate(sk0.sections[0].facts, start=1))
+    once = "\n".join(f"{k}. {f.text}" for k, f in enumerate(sk1.sections[1].facts, start=1))
+    assert twice != once
+    seen: list = []
+    fake = _rule2_provider(twice, once)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    monkeypatch.setattr(llm_writer, "_post_json", lambda url, payload, **kw: (seen.append(payload), fake(url, payload, **kw))[1])
+    assert _set_run(tmp_path, _toml(tmp_path, "setR"), "--limit", "2") == 0
+    run = _run_dir(tmp_path, "setR")
+    w = json.loads((run / "write" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    f = json.loads((run / "filter" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    doc0, doc1 = sk0.doc_id, sk1.doc_id
+    # the excluded document is named, with the reason, the propositions and the page, in both manifests
+    assert [e["doc"] for e in w["rule2"]["excluded"]] == [doc0] == [e["doc"] for e in f["rule2"]["excluded"]]
+    e = w["rule2"]["excluded"][0]
+    assert e["section"] == sk0.sections[0].id and e["propositions"] == [DICE] and DICE in e["page"] and "rule 2" in e["reason"]
+    assert w["rule2"]["prompts_sha256"] == llm_writer.prompts_sha256()["rule2"] and w["rule2"]["checker"]["model"] == "org/qwen-f"
+    # it is not in the corpus: no page, no skeleton, no question; the other document is
+    assert [d["file"] for d in f["docs"]] == [f"{doc1}.md"]
+    assert not (run / "filter" / "pt" / "docs" / f"{doc0}.md").exists() and (run / "write" / "pt" / "docs" / f"{doc0}.md").exists()
+    questions = (run / "filter" / "pt" / "questions.jsonl").read_text(encoding="utf-8")
+    assert doc0 not in questions and doc1 in questions
+    # the page that failed once was rewritten and kept; the report says so, page by page, with the raw replies
+    report = json.loads((run / "filter" / "pt" / "filter_report.json").read_text(encoding="utf-8"))
+    rewritten = report["sections"][sk1.sections[1].id]["rule2"]
+    assert (rewritten["verdict"], rewritten["rewritten"], rewritten["final_verdict"], rewritten["excluded"]) == ("FAIL", True, "PASS", False)
+    assert rewritten["propositions"] == [DICE] and rewritten["checks"][0]["raw"].endswith("**VERDICT:** FAIL")
+    assert report["rule2"]["excluded_documents"] == [doc0] and report["rule2"]["rewritten"] == 2
+    assert DICE not in (run / "filter" / "pt" / "docs" / f"{doc1}.md").read_text(encoding="utf-8")
+    # the English corpus was written from other facts and is whole
+    assert json.loads((run / "filter" / "en" / "manifest.json").read_text(encoding="utf-8"))["rule2"]["excluded"] == []
+    # the review packet shows the verdict beside each page and the excluded document apart
+    text = (run / "review" / "REVIEW_pt.md").read_text(encoding="utf-8").split("Comparação", 1)[0]
+    assert "FAIL na primeira checagem, reescrita, PASS na segunda" in text and "Documentos excluídos pela regra 2" in text
+    assert DICE in text and "PASS na primeira checagem" in text
+    # a rerun replays everything from the cache, exclusions included
+    n = len(seen)
+    assert _set_run(tmp_path, _toml(tmp_path, "setR"), "--limit", "2", "--force") == 0 and len(seen) == n
+
+
+def test_the_dry_run_counts_the_rule_2_calls_and_the_old_out_mode_does_not(capsys):
+    kw = dict(languages=["pt"], n=2, seed=lc.SEED, pages=4, bank=TOPIC_BANK, page_words=lc.PAGE_WORDS, writer_model="W", filter_model="F")
+    plain = lc.group_totals(lc.estimate(**kw))
+    none = lc.group_totals(lc.estimate(**kw, rule2=True, rule2_share=0.0))
+    some = lc.group_totals(lc.estimate(**kw, rule2=True, rule2_share=0.5))
+    assert none["filter"]["F"]["calls"] - plain["filter"]["F"]["calls"] == 2 * 4            # one check per page
+    assert none["writer"]["W"]["calls"] == plain["writer"]["W"]["calls"]
+    assert some["writer"]["W"]["calls"] - plain["writer"]["W"]["calls"] == 2 * 4 // 2        # half of the pages are rewritten
+    assert some["filter"]["F"]["calls"] - none["filter"]["F"]["calls"] == 2 * 4 // 2         # and checked a second time
+    est = lc.estimate(**kw, rule2=True)
+    lc.print_estimate(est, None, "x")
+    assert "rule 2" in capsys.readouterr().out and lc.RULE2_FAIL_SHARE == est["rule2_share"]
