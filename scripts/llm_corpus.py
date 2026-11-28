@@ -915,6 +915,9 @@ def main_set(a, ap, n: int) -> int:
     try:
         ms = load_model_set(a.model_set)
         override_base_urls(ms, a.writer_base_url, a.filter_base_url)
+        for r, effort in (("writer", a.llm_effort), ("filter", a.filter_effort)):
+            if effort:                              # over the .toml's: it is hashed and written to the manifest like the field
+                ms["roles"][r]["effort"] = effort
     except ModelSetError as e:
         ap.error(str(e))
     W, F = ms["roles"]["writer"], ms["roles"]["filter"]
@@ -1010,7 +1013,8 @@ def main(argv=None) -> int:
     ap.add_argument("--filter-revision", help="the same for the filter model (default: the writer's, if the model is the same)")
     ap.add_argument("--llm-base-url"); ap.add_argument("--llm-key-env")
     ap.add_argument("--llm-token-field", default="max_completion_tokens"); ap.add_argument("--llm-seed", type=int)
-    ap.add_argument("--llm-effort"); ap.add_argument("--filter-effort"); ap.add_argument("--filter-base-url", help="the filter's server (see --writer-base-url)")
+    ap.add_argument("--llm-effort", "--writer-effort", dest="llm_effort", help="the writer's effort; with --model-set it overrides the .toml's")
+    ap.add_argument("--filter-effort", help="the filter's effort; with --model-set it overrides the .toml's"); ap.add_argument("--filter-base-url", help="the filter's server (see --writer-base-url)")
     ap.add_argument("--filter-key-env")
     ap.add_argument("--writer-base-url", help="the writer's server, over the .toml's (a model set) or --llm-base-url "
                     "(the --out mode); it goes into the cache key and into no manifest")

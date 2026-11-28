@@ -35,6 +35,13 @@ Output: `runs/llm/<set>/<seed>/{write,filter,review}/` (`filter/<language>` is a
 Keep the same `--cache` file: every call already made (same model, revision, request) is replayed, not sent again.
 A stage whose configuration hash and input hash are unchanged is skipped; `--force` redoes it.
 
+## The lab7 name from lab3
+
+On lab3 the name `lab7` does not resolve to the right address, so the run there passes
+`--filter-base-url http://<address of lab7 according to labm check>:8012/v1` (the address is not written in any file).
+`--writer-effort` and `--filter-effort` also work with `--model-set`: they override the `effort` of the `.toml`
+(hashed and written to the manifest like the other fields).
+
 ## What counts as a local server
 
 `base_url` is local (no key, no price, no ceiling) when its host is loopback, an RFC 1918 address (10/8, 172.16/12,

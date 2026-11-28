@@ -445,9 +445,12 @@ def test_the_serve_plan_reads_a_model_set(tmp_path, capsys):
     assert plan.main(["--model-set", "opcao1"]) == 0          # writer and filter are filled; the other roles are not served
     shipped = capsys.readouterr().out
     assert "generator: TODO, não servido" in shipped and "--host 127.0.0.1 --port 8003" in shipped \
-        and "--host 0.0.0.0 --port 8002" in shipped and "RTX 4090 24 GB (lab7)" in shipped
+        and "--host 0.0.0.0 --port 8012" in shipped and "RTX 4090 24 GB (lab7)" in shipped
+    assert "--quantization" not in shipped and "--attention-backend TRITON_ATTN" in shipped
     with pytest.raises(SystemExit, match="TODO"):
         plan.main(["--model-set", "opcao1", "--roles", "writer", "generator"])
+    assert "--quantization" not in plan.role_serve_command({**lc.load_model_set("opcao1")["roles"]["writer"], "quantization": None})
+    assert "--quantization awq" in plan.role_serve_command({**lc.load_model_set("opcao1")["roles"]["writer"], "quantization": "awq"})
     assert plan.main(["--model-set", _toml(tmp_path, "setV")]) == 0
     out = capsys.readouterr().out
     for needle in ("vllm serve org/mistral-w --revision wr1 --served-model-name org/mistral-w --max-model-len 16384", "--quantization awq",
@@ -658,3 +661,23 @@ def test_the_review_key_skips_nothing_and_survives_subfolders_of_the_compared_co
     (cmp_dir / "pt" / "docs" / "nested").mkdir(parents=True)
     (cmp_dir / "pt" / "docs" / "nested" / "b.md").write_text("x", encoding="utf-8")
     assert lc.compare_manifest_sha(str(cmp_dir), ["pt"])
+
+
+def test_option_one_matches_the_measured_run():
+    ms = lc.load_model_set("opcao1")
+    W, F = ms["roles"]["writer"], ms["roles"]["filter"]
+    assert W["quantization"] == F["quantization"] == "compressed-tensors"
+    assert F["base_url"] == "http://lab7:8012/v1" and F["effort"] == "none"
+    assert "--attention-backend TRITON_ATTN" in F["extra_args"]
+
+
+def test_effort_flags_override_the_toml_with_a_model_set(tmp_path, local_provider):
+    ref = _toml(tmp_path, "setE")
+    assert _set_run(tmp_path, ref, "--writer-effort", "low", "--filter-effort", "none") == 0
+    base = lc.load_model_set(ref)["roles"]
+    for stage, role, effort in (("write", "writer", "low"), ("filter", "filter", "none")):
+        for path in _run_dir(tmp_path, "setE").glob(f"{stage}/*/manifest.json"):
+            m = json.loads(path.read_text(encoding="utf-8"))
+            got = m["role"] if stage == "write" else m["roles"]["filter"]
+            assert got["effort"] == effort
+            assert (m["role_sha256"] if stage == "write" else m["roles"]["filter_sha256"]) != lc.role_hash(base[role])

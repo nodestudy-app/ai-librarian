@@ -157,12 +157,13 @@ def _bind_host(hostname: str | None) -> str:
 
 
 def role_serve_command(role: dict) -> str:
-    """`vllm serve` for one role of a model set; the served name is the role's `model`, which is what the corpus asks for."""
+    """`vllm serve` for one role of a model set; the served name is the role's `model`, which is what the corpus asks for.
+    No `--quantization` for `compressed-tensors` (vLLM reads it from the checkpoint and refuses a mismatch) or when absent."""
     url = urllib.parse.urlparse(role["base_url"])
     parts = ["vllm", "serve", role["hf_id"] or role["model"], "--revision", role["revision"], "--served-model-name",
              role["model"], *(["--max-model-len", str(role["max_model_len"])] if role["max_model_len"] else []),
              *(["--gpu-memory-utilization", str(role["gpu_memory_utilization"])] if role["gpu_memory_utilization"] else []),
-             *(["--quantization", role["quantization"]] if role["quantization"] else []),
+             *(["--quantization", role["quantization"]] if role["quantization"] not in (None, "compressed-tensors") else []),
              *(["--tensor-parallel-size", str(role["tensor_parallel_size"])] if role["tensor_parallel_size"] else []),
              "--host", _bind_host(url.hostname), *(["--port", str(url.port)] if url.port else []),
              *(["--seed", str(role["seed"])] if role["seed"] is not None else []),
