@@ -1,0 +1,12 @@
+# lab7 (RTX 4090, filter), nvidia-smi memory.used, memory.total every 10 s; consecutive identical samples collapsed (count first). 218 samples, max 23432 MiB
+      1 40 MiB, 24564 MiB
+      1 43 MiB, 24564 MiB
+      1 19293 MiB, 24564 MiB
+      1 20371 MiB, 24564 MiB
+     13 21803 MiB, 24564 MiB
+      2 22253 MiB, 24564 MiB
+     46 22361 MiB, 24564 MiB
+     87 22369 MiB, 24564 MiB
+      2 22760 MiB, 24564 MiB
+      1 23382 MiB, 24564 MiB
+     63 23432 MiB, 24564 MiB

@@ -1,0 +1,1079 @@
+{
+ "writer": "llm:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit[99f3df6a39e8]#af0b205159ff",
+ "question_model": "chat:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+ "filter_model": "chat:cyankiwi/Qwen3.8-27B-AWQ-INT4@none",
+ "prompts_sha256": {
+  "write": "af0b205159ff618b44b955deb0081a1b6db27cdb6735b50661dd0d3834235d34",
+  "question": "e0d7990f4a1a8db547706cec52d6d383f10f00a8e1f5c7512f5343eb48da35a6",
+  "filter": "c4842a7757d58d7cf24a5456558b88e4cc2589a4cf5b077ddb87101c4715a1d6"
+ },
+ "overall": {
+  "questions": 41,
+  "accepted": 28,
+  "rejected": 13,
+  "rejection_rate": 0.3171,
+  "verdicts": {
+   "ACCEPT": 28,
+   "ANSWERED_ELSEWHERE": 4,
+   "INSUFFICIENT": 9
+  }
+ },
+ "by_topic": {
+  "cauchy_sequences": {
+   "questions": 11,
+   "accepted": 7,
+   "rejected": 4,
+   "rejection_rate": 0.3636,
+   "verdicts": {
+    "ACCEPT": 7,
+    "ANSWERED_ELSEWHERE": 1,
+    "INSUFFICIENT": 3
+   }
+  },
+  "estimators": {
+   "questions": 2,
+   "accepted": 2,
+   "rejected": 0,
+   "rejection_rate": 0.0,
+   "verdicts": {
+    "ACCEPT": 2
+   }
+  },
+  "expectation": {
+   "questions": 7,
+   "accepted": 5,
+   "rejected": 2,
+   "rejection_rate": 0.2857,
+   "verdicts": {
+    "ACCEPT": 5,
+    "INSUFFICIENT": 2
+   }
+  },
+  "gas_laws": {
+   "questions": 10,
+   "accepted": 5,
+   "rejected": 5,
+   "rejection_rate": 0.5,
+   "verdicts": {
+    "ACCEPT": 5,
+    "ANSWERED_ELSEWHERE": 3,
+    "INSUFFICIENT": 2
+   }
+  },
+  "supremum": {
+   "questions": 5,
+   "accepted": 4,
+   "rejected": 1,
+   "rejection_rate": 0.2,
+   "verdicts": {
+    "ACCEPT": 4,
+    "INSUFFICIENT": 1
+   }
+  }
+ },
+ "by_kind": {
+  "factual": {
+   "questions": 35,
+   "accepted": 23,
+   "rejected": 12,
+   "rejection_rate": 0.3429,
+   "verdicts": {
+    "ACCEPT": 23,
+    "ANSWERED_ELSEWHERE": 4,
+    "INSUFFICIENT": 8
+   }
+  },
+  "multi_hop": {
+   "questions": 6,
+   "accepted": 5,
+   "rejected": 1,
+   "rejection_rate": 0.1667,
+   "verdicts": {
+    "ACCEPT": 5,
+    "INSUFFICIENT": 1
+   }
+  }
+ },
+ "structure": {
+  "derivation": {
+   "sections": 7,
+   "honoured": 7,
+   "asked_twice": 0
+  },
+  "list": {
+   "sections": 5,
+   "honoured": 4,
+   "asked_twice": 3
+  },
+  "prose": {
+   "sections": 3,
+   "honoured": 3,
+   "asked_twice": 0
+  },
+  "table": {
+   "sections": 5,
+   "honoured": 5,
+   "asked_twice": 0
+  }
+ },
+ "sections": {
+  "synth_pt_mixed_20260915_000:s00": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 2,
+   "honoured": true,
+   "units": 8,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_000:s01": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 19,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_000:s02": {
+   "topic": "supremum",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 25,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_000:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 20,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_001:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 16,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_001:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_001:s02": {
+   "topic": "cauchy_sequences",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_001:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 22,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_002:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 17,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_002:s01": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 2,
+   "honoured": true,
+   "units": 19,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_002:s02": {
+   "topic": "supremum",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 19,
+   "dropped_lines": 2
+  },
+  "synth_pt_mixed_20260915_002:s03": {
+   "topic": "estimators",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 21,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_003:s00": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 21,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_003:s01": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 20,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_003:s02": {
+   "topic": "gas_laws",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 17,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_003:s03": {
+   "topic": "gas_laws",
+   "structure": "list",
+   "asks": 2,
+   "honoured": false,
+   "units": 27,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_004:s00": {
+   "topic": "gas_laws",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 19,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_004:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 17,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_004:s02": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 22,
+   "dropped_lines": 0
+  },
+  "synth_pt_mixed_20260915_004:s03": {
+   "topic": "expectation",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 16,
+   "dropped_lines": 0
+  }
+ },
+ "items": [
+  {
+   "id": "synth_pt_mixed_20260915_000:s00:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_000:s00:f0",
+   "fact": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.",
+   "pages": [
+    1
+   ],
+   "question": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer": "A esperança de uma variável aleatória discreta é calculada como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer_raw": "A esperança de uma variável aleatória discreta é calculada como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s00:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_000:s00:f1",
+   "fact": "Variáveis independentes têm covariância zero, mas covariância zero não implica independência.",
+   "pages": [
+    1
+   ],
+   "question": "Por que duas variáveis podem apresentar covariância zero, mas ainda assim não serem consideradas independentes?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que duas variáveis podem apresentar covariância zero, mas ainda assim não serem consideradas independentes?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_000:s01:f0",
+   "fact": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT.",
+   "pages": [
+    2
+   ],
+   "question": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer": "A lei dos gases ideais expressa essa relação por meio da equação $PV = nRT$, onde $R$ é a constante universal dos gases ideais.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer_raw": "A lei dos gases ideais expressa essa relação por meio da equação $PV = nRT$, onde $R$ é a constante universal dos gases ideais.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_000:s01:f1",
+   "fact": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.",
+   "pages": [
+    2
+   ],
+   "question": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer": "A pressão parcial de um gás em uma mistura gasosa é a pressão que ele exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura, independentemente dos outros gases presentes.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer_raw": "A pressão parcial de um gás em uma mistura gasosa é a pressão que ele exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura, independentemente dos outros gases presentes.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_pt_mixed_20260915_000:s02:f0",
+   "fact": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+   "pages": [
+    3
+   ],
+   "question": "O que significa dizer que um número é uma cota superior de um conjunto A, segundo a definição apresentada no texto?",
+   "answer": "Segundo a definição apresentada no texto, uma cota superior de um conjunto \\( A \\) é qualquer número real que seja maior ou igual a todos os elementos de \\( A \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa dizer que um número é uma cota superior de um conjunto A, segundo a definição apresentada no texto?",
+   "answer_raw": "Segundo a definição apresentada no texto, uma cota superior de um conjunto \\( A \\) é qualquer número real que seja maior ou igual a todos os elementos de \\( A \\).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_pt_mixed_20260915_000:s02:f1",
+   "fact": "O supremo de A é a menor das cotas superiores de A.",
+   "pages": [
+    3
+   ],
+   "question": "Qual é a definição exata do que significa \"o supremo de um conjunto A\" segundo a afirmação apresentada no texto?",
+   "answer": "O supremo de A, denotado por sup A, é definido como a menor das cotas superiores de A.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Qual é a definição exata do que significa \"o supremo de um conjunto A\" segundo a afirmação apresentada no texto?",
+   "answer_raw": "O supremo de A, denotado por sup A, é definido como a menor das cotas superiores de A.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_000:s03:f0",
+   "fact": "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2.",
+   "pages": [
+    4
+   ],
+   "question": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_000:s03:f1",
+   "fact": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R.",
+   "pages": [
+    4
+   ],
+   "question": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer": "A completude de $\\mathbb{R}$ é precisamente o que garante que toda sequência de Cauchy em $\\mathbb{R}$ converge para um limite dentro de $\\mathbb{R}$. Isso revela que o conjunto dos números reais não possui \"buracos\" que possam ser ocupados por limites de sequências de Cauchy, ao contrário de $\\mathbb{Q}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer_raw": "A completude de $\\mathbb{R}$ é precisamente o que garante que toda sequência de Cauchy em $\\mathbb{R}$ converge para um limite dentro de $\\mathbb{R}$. Isso revela que o conjunto dos números reais não possui \"buracos\" que possam ser ocupados por limites de sequências de Cauchy, ao contrário de $\\mathbb{Q}$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s03:f2:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_000:s03:f2",
+   "fact": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon.",
+   "pages": [
+    4
+   ],
+   "question": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer": "Uma sequência $(x_n)_{n \\in \\mathbb{N}}$ é de Cauchy se, para todo $\\epsilon > 0$, existe um índice $N \\in \\mathbb{N}$ tal que, para todos $m, n \\geq N$, a distância entre $x_m$ e $x_n$ é menor que $\\epsilon$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer_raw": "Uma sequência $(x_n)_{n \\in \\mathbb{N}}$ é de Cauchy se, para todo $\\epsilon > 0$, existe um índice $N \\in \\mathbb{N}$ tal que, para todos $m, n \\geq N$, a distância entre $x_m$ e $x_n$ é menor que $\\epsilon$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s00+synth_pt_mixed_20260915_000:s01:q",
+   "kind": "multi_hop",
+   "topic": "expectation+gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_000:s00:f0+synth_pt_mixed_20260915_000:s01:f0",
+   "fact": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades. A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "O que é a esperança de uma variável aleatória discreta segundo a definição dada, e qual é a equação que relaciona pressão, volume, quantidade de matéria e temperatura na lei dos gases ideais?",
+   "answer": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade. A equação que relaciona pressão, volume, quantidade de matéria e temperatura na lei dos gases ideais é $PV = nRT$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que é a esperança de uma variável aleatória discreta segundo a definição dada, e qual é a equação que relaciona pressão, volume, quantidade de matéria e temperatura na lei dos gases ideais?",
+   "answer_raw": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade. A equação que relaciona pressão, volume, quantidade de matéria e temperatura na lei dos gases ideais é $PV = nRT$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s01+synth_pt_mixed_20260915_000:s02:q",
+   "kind": "multi_hop",
+   "topic": "gas_laws+supremum",
+   "fact_id": "synth_pt_mixed_20260915_000:s01:f0+synth_pt_mixed_20260915_000:s02:f0",
+   "fact": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT. Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "O que é a lei dos gases ideais segundo a relação PV = nRT, e o que é uma cota superior de um conjunto A?",
+   "answer": "A lei dos gases ideais estabelece uma relação quantitativa entre quatro variáveis físicas: pressão (P), volume (V), quantidade de matéria (n, em moles) e temperatura (T), expressa pela equação $PV = nRT$, onde $R$ é a constante universal dos gases ideais. Uma cota superior de um conjunto $A$ é qualquer número real que seja maior ou igual a todos os elementos de $A$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que é a lei dos gases ideais segundo a relação PV = nRT, e o que é uma cota superior de um conjunto A?",
+   "answer_raw": "A lei dos gases ideais estabelece uma relação quantitativa entre quatro variáveis físicas: pressão (P), volume (V), quantidade de matéria (n, em moles) e temperatura (T), expressa pela equação $PV = nRT$, onde $R$ é a constante universal dos gases ideais. Uma cota superior de um conjunto $A$ é qualquer número real que seja maior ou igual a todos os elementos de $A$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_000:s02+synth_pt_mixed_20260915_000:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_000:s02:f0+synth_pt_mixed_20260915_000:s03:f0",
+   "fact": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A. Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "O que é uma cota superior de um conjunto A, e o que são sequências de Cauchy nos racionais?",
+   "answer": "Uma cota superior de um conjunto \\( A \\) é qualquer número real que seja maior ou igual a todos os elementos de \\( A \\).\n\nNo espaço dos números racionais, é possível encontrar sequências que satisfazem a condição de Cauchy, mas que não convergem para um limite dentro de \\( \\mathbb{Q} \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que é uma cota superior de um conjunto A, e o que são sequências de Cauchy nos racionais?",
+   "answer_raw": "Uma cota superior de um conjunto \\( A \\) é qualquer número real que seja maior ou igual a todos os elementos de \\( A \\).\n\nNo espaço dos números racionais, é possível encontrar sequências que satisfazem a condição de Cauchy, mas que não convergem para um limite dentro de \\( \\mathbb{Q} \\).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_001:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_001:s00:f0",
+   "fact": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon.",
+   "pages": [
+    1
+   ],
+   "question": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer": "Para qualquer \\(\\epsilon\\) positivo, por menor que seja, existe um índice \\(N\\) a partir do qual todos os termos subsequentes \\(x_n\\) e \\(x_m\\) (com \\(n, m \\geq N\\)) satisfazem a condição \\(d(x_n, x_m) < \\epsilon\\).",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2,
+    3,
+    4
+   ],
+   "question_raw": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer_raw": "Para qualquer \\(\\epsilon\\) positivo, por menor que seja, existe um índice \\(N\\) a partir do qual todos os termos subsequentes \\(x_n\\) e \\(x_m\\) (com \\(n, m \\geq N\\)) satisfazem a condição \\(d(x_n, x_m) < \\epsilon\\).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_001:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_001:s01:f0",
+   "fact": "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2.",
+   "pages": [
+    2
+   ],
+   "question": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_001:s02:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_001:s02:f0",
+   "fact": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R.",
+   "pages": [
+    3
+   ],
+   "question": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer": "A completude de $\\mathbb{R}$ significa que toda sequência de Cauchy em $\\mathbb{R}$ converge para um limite que também pertence a $\\mathbb{R}$. Isso revela que $\\mathbb{R}$ é um espaço métrico completo, garantindo que não há \"buracos\" no espaço, pois toda sequência que se aproxima cada vez mais de um ponto realmente atinge um limite dentro de $\\mathbb{R}$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer_raw": "A completude de $\\mathbb{R}$ significa que toda sequência de Cauchy em $\\mathbb{R}$ converge para um limite que também pertence a $\\mathbb{R}$. Isso revela que $\\mathbb{R}$ é um espaço métrico completo, garantindo que não há \"buracos\" no espaço, pois toda sequência que se aproxima cada vez mais de um ponto realmente atinge um limite dentro de $\\mathbb{R}$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_001:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_001:s03:f0",
+   "fact": "Toda sequência convergente em R é de Cauchy.",
+   "pages": [
+    4
+   ],
+   "question": "Qual é a relação entre uma sequência convergente em ℝ e a propriedade de ser uma sequência de Cauchy?",
+   "answer": "Toda sequência convergente em ℝ é necessariamente de Cauchy.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Qual é a relação entre uma sequência convergente em ℝ e a propriedade de ser uma sequência de Cauchy?",
+   "answer_raw": "Toda sequência convergente em ℝ é necessariamente de Cauchy.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_002:s00:f0",
+   "fact": "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2.",
+   "pages": [
+    1
+   ],
+   "question": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que as sequências de aproximações decimais da raiz de 2, que são sequências de Cauchy nos racionais, não têm um limite dentro de Q?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s00:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_002:s00:f1",
+   "fact": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon.",
+   "pages": [
+    1
+   ],
+   "question": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer": "Uma sequência de Cauchy é definida pela propriedade de que, para qualquer número positivo $\\epsilon$, é possível encontrar um índice $N$ a partir do qual todos os termos subsequentes estão a uma distância menor que $\\epsilon$ entre si.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como podemos definir formalmente uma sequência de Cauchy em termos da proximidade entre seus termos a partir de um certo índice, sem depender da convergência para um limite?",
+   "answer_raw": "Uma sequência de Cauchy é definida pela propriedade de que, para qualquer número positivo $\\epsilon$, é possível encontrar um índice $N$ a partir do qual todos os termos subsequentes estão a uma distância menor que $\\epsilon$ entre si.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_002:s01:f0",
+   "fact": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.",
+   "pages": [
+    2
+   ],
+   "question": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis dessa variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer_raw": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis dessa variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_002:s01:f1",
+   "fact": "A variância é a esperança do quadrado do desvio em relação à média.",
+   "pages": [
+    2
+   ],
+   "question": "Como se define matematicamente a variância de um conjunto de dados em relação à sua média, usando o conceito de desvio e a operação de esperança?",
+   "answer": "Matematicamente, a variância se expressa como: $Var(X) = E[(X - \\mu)^2]$, onde $\\mu$ é a esperança de $X$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como se define matematicamente a variância de um conjunto de dados em relação à sua média, usando o conceito de desvio e a operação de esperança?",
+   "answer_raw": "Matematicamente, a variância se expressa como: $Var(X) = E[(X - \\mu)^2]$, onde $\\mu$ é a esperança de $X$.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_pt_mixed_20260915_002:s02:f0",
+   "fact": "O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em R.",
+   "pages": [
+    3
+   ],
+   "question": "Como podemos garantir que, em qualquer subconjunto não vazio de números reais que tenha um limite superior, existe um menor número real que é maior do que todos os elementos desse conjunto?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como podemos garantir que, em qualquer subconjunto não vazio de números reais que tenha um limite superior, existe um menor número real que é maior do que todos os elementos desse conjunto?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_pt_mixed_20260915_002:s02:f1",
+   "fact": "O supremo de A é a menor das cotas superiores de A.",
+   "pages": [
+    3
+   ],
+   "question": "Qual é a definição exata do que significa \"o supremo de um conjunto A\" segundo a afirmação apresentada no texto?",
+   "answer": "O supremo de \\( A \\) é a menor das cotas superiores de \\( A \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Qual é a definição exata do que significa \"o supremo de um conjunto A\" segundo a afirmação apresentada no texto?",
+   "answer_raw": "O supremo de \\( A \\) é a menor das cotas superiores de \\( A \\).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02:f2:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_pt_mixed_20260915_002:s02:f2",
+   "fact": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+   "pages": [
+    3
+   ],
+   "question": "O que significa dizer que um número é uma cota superior de um conjunto A, segundo a definição apresentada no texto?",
+   "answer": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa dizer que um número é uma cota superior de um conjunto A, segundo a definição apresentada no texto?",
+   "answer_raw": "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s03:f0:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_pt_mixed_20260915_002:s03:f0",
+   "fact": "A média amostral é um estimador não viesado da média populacional.",
+   "pages": [
+    4
+   ],
+   "question": "Por que a média amostral pode ser considerada um bom indicador da média da população, sem apresentar tendenciosidade em relação a ela?",
+   "answer": "Porque a média amostral é um estimador não viesado para a média populacional $\\mu$, o que significa que, em média, o valor estimado pela amostra coincide com o parâmetro populacional, sem superestimar nem subestimá-lo sistematicamente.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que a média amostral pode ser considerada um bom indicador da média da população, sem apresentar tendenciosidade em relação a ela?",
+   "answer_raw": "Porque a média amostral é um estimador não viesado para a média populacional $\\mu$, o que significa que, em média, o valor estimado pela amostra coincide com o parâmetro populacional, sem superestimar nem subestimá-lo sistematicamente.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s03:f1:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_pt_mixed_20260915_002:s03:f1",
+   "fact": "Consistência significa que o estimador converge em probabilidade para o parâmetro quando n cresce.",
+   "pages": [
+    4
+   ],
+   "question": "O que significa, na teoria de estimadores, que um estimador é consistente quando a amostra cresce?",
+   "answer": "Um estimador é consistente se, à medida que o tamanho da amostra $n$ cresce, ele converge em probabilidade para o parâmetro verdadeiro.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa, na teoria de estimadores, que um estimador é consistente quando a amostra cresce?",
+   "answer_raw": "Um estimador é consistente se, à medida que o tamanho da amostra $n$ cresce, ele converge em probabilidade para o parâmetro verdadeiro.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s00+synth_pt_mixed_20260915_002:s01:q",
+   "kind": "multi_hop",
+   "topic": "cauchy_sequences+expectation",
+   "fact_id": "synth_pt_mixed_20260915_002:s00:f0+synth_pt_mixed_20260915_002:s01:f0",
+   "fact": "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2. A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "O que é uma sequência de Cauchy nos racionais que não converge em Q, como as aproximações decimais de raiz de 2, e o que é a esperança de uma variável aleatória discreta?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que é uma sequência de Cauchy nos racionais que não converge em Q, como as aproximações decimais de raiz de 2, e o que é a esperança de uma variável aleatória discreta?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01+synth_pt_mixed_20260915_002:s02:q",
+   "kind": "multi_hop",
+   "topic": "expectation+supremum",
+   "fact_id": "synth_pt_mixed_20260915_002:s01:f0+synth_pt_mixed_20260915_002:s02:f0",
+   "fact": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades. O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em R.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "O que é a esperança de uma variável aleatória discreta segundo a definição dada, e o que afirma o axioma da completude sobre conjuntos não vazios e limitados superiormente em R?",
+   "answer": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis dessa variável, cada um multiplicado pela sua respectiva probabilidade. O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em \\( \\mathbb{R} \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que é a esperança de uma variável aleatória discreta segundo a definição dada, e o que afirma o axioma da completude sobre conjuntos não vazios e limitados superiormente em R?",
+   "answer_raw": "A esperança de uma variável aleatória discreta é definida como a soma dos valores possíveis dessa variável, cada um multiplicado pela sua respectiva probabilidade. O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em \\( \\mathbb{R} \\).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02+synth_pt_mixed_20260915_002:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+estimators",
+   "fact_id": "synth_pt_mixed_20260915_002:s02:f0+synth_pt_mixed_20260915_002:s03:f0",
+   "fact": "O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em R. A média amostral é um estimador não viesado da média populacional.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "Qual é o enunciado do axioma da completude para conjuntos em R, e o que significa que a média amostral é um estimador não viesado da média populacional?",
+   "answer": "O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em \\( \\mathbb{R} \\).\n\nSignifica que, em média, o valor estimado pela amostra coincide com o parâmetro populacional (ou seja, a média amostral não possui viés, não superestima nem subestima sistematicamente o parâmetro populacional).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Qual é o enunciado do axioma da completude para conjuntos em R, e o que significa que a média amostral é um estimador não viesado da média populacional?",
+   "answer_raw": "O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em \\( \\mathbb{R} \\).\n\nSignifica que, em média, o valor estimado pela amostra coincide com o parâmetro populacional (ou seja, a média amostral não possui viés, não superestima nem subestima sistematicamente o parâmetro populacional).",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_003:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_003:s00:f0",
+   "fact": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer": "A lei dos gases ideais expressa essa relação por meio da equação **PV = nRT**, onde cada símbolo representa uma grandeza específica: P para pressão, V para volume, n para quantidade de matéria, R para a constante universal dos gases e T para temperatura.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2,
+    3
+   ],
+   "question_raw": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer_raw": "A lei dos gases ideais expressa essa relação por meio da equação **PV = nRT**, onde cada símbolo representa uma grandeza específica: P para pressão, V para volume, n para quantidade de matéria, R para a constante universal dos gases e T para temperatura.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_003:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_003:s01:f0",
+   "fact": "Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura.",
+   "pages": [
+    2
+   ],
+   "question": "Por que os gases reais não seguem o comportamento previsto para gases ideais quando estão submetidos a condições de alta pressão ou de baixa temperatura?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que os gases reais não seguem o comportamento previsto para gases ideais quando estão submetidos a condições de alta pressão ou de baixa temperatura?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_003:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_003:s02:f0",
+   "fact": "A temperatura na equação dos gases ideais é sempre absoluta, em kelvin.",
+   "pages": [
+    3
+   ],
+   "question": "Por que a equação dos gases ideais exige que a temperatura seja expressa sempre em escala absoluta, como kelvin?",
+   "answer": "A temperatura absoluta é uma condição não negociável na equação dos gases ideais, pois ela reflete diretamente a energia cinética média das moléculas do gás, que é a base física por trás das leis dos gases.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    1
+   ],
+   "question_raw": "Por que a equação dos gases ideais exige que a temperatura seja expressa sempre em escala absoluta, como kelvin?",
+   "answer_raw": "A temperatura absoluta é uma condição não negociável na equação dos gases ideais, pois ela reflete diretamente a energia cinética média das moléculas do gás, que é a base física por trás das leis dos gases.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_003:s03:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_003:s03:f0",
+   "fact": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.",
+   "pages": [
+    4
+   ],
+   "question": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer": "A pressão parcial de um gás em uma mistura é a pressão que ele exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura da mistura.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer_raw": "A pressão parcial de um gás em uma mistura é a pressão que ele exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura da mistura.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_004:s00:f0",
+   "fact": "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer": "A lei dos gases ideais expressa essa relação pela equação $PV = nRT$, onde $P$ representa a pressão, $V$ o volume, $n$ a quantidade de matéria, $T$ a temperatura e $R$ a constante universal dos gases.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ],
+   "question_raw": "Como a lei dos gases ideais expressa a relação entre pressão, volume, temperatura e a quantidade de matéria de um gás?",
+   "answer_raw": "A lei dos gases ideais expressa essa relação pela equação $PV = nRT$, onde $P$ representa a pressão, $V$ o volume, $n$ a quantidade de matéria, $T$ a temperatura e $R$ a constante universal dos gases.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s00:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_004:s00:f1",
+   "fact": "Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura.",
+   "pages": [
+    1
+   ],
+   "question": "Por que os gases reais não seguem o comportamento previsto para gases ideais quando estão submetidos a condições de alta pressão ou de baixa temperatura?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que os gases reais não seguem o comportamento previsto para gases ideais quando estão submetidos a condições de alta pressão ou de baixa temperatura?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_004:s01:f0",
+   "fact": "Toda sequência convergente em R é de Cauchy.",
+   "pages": [
+    2
+   ],
+   "question": "Qual é a relação entre uma sequência convergente em ℝ e a propriedade de ser uma sequência de Cauchy?",
+   "answer": "Toda sequência convergente em ℝ é de Cauchy.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Qual é a relação entre uma sequência convergente em ℝ e a propriedade de ser uma sequência de Cauchy?",
+   "answer_raw": "Toda sequência convergente em ℝ é de Cauchy.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s01:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_pt_mixed_20260915_004:s01:f1",
+   "fact": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R.",
+   "pages": [
+    2
+   ],
+   "question": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer": "A convergência de toda sequência de Cauchy em \\(\\mathbb{R}\\) é uma consequência direta da **completude de \\(\\mathbb{R}\\)**. Isso revela que não existem \"buracos\" ou lacunas no conjunto dos números reais, garantindo que toda sequência de Cauchy possua um limite real.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que toda sequência de Cauchy em ℝ garante a convergência, e o que isso revela sobre a propriedade de completude do conjunto dos números reais?",
+   "answer_raw": "A convergência de toda sequência de Cauchy em \\(\\mathbb{R}\\) é uma consequência direta da **completude de \\(\\mathbb{R}\\)**. Isso revela que não existem \"buracos\" ou lacunas no conjunto dos números reais, garantindo que toda sequência de Cauchy possua um limite real.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_004:s02:f0",
+   "fact": "A temperatura na equação dos gases ideais é sempre absoluta, em kelvin.",
+   "pages": [
+    3
+   ],
+   "question": "Por que a equação dos gases ideais exige que a temperatura seja expressa sempre em escala absoluta, como kelvin?",
+   "answer": "Porque as leis dos gases dependem diretamente da energia cinética média das moléculas, que está diretamente ligada à temperatura medida em kelvin, e a escala Celsius não considera o ponto zero absoluto, onde a energia cinética das moléculas seria nula.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que a equação dos gases ideais exige que a temperatura seja expressa sempre em escala absoluta, como kelvin?",
+   "answer_raw": "Porque as leis dos gases dependem diretamente da energia cinética média das moléculas, que está diretamente ligada à temperatura medida em kelvin, e a escala Celsius não considera o ponto zero absoluto, onde a energia cinética das moléculas seria nula.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s02:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_pt_mixed_20260915_004:s02:f1",
+   "fact": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.",
+   "pages": [
+    3
+   ],
+   "question": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer": "A pressão parcial de um gás em uma mistura é definida como a pressão que esse gás exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "O que significa, na prática, a pressão parcial de um gás dentro de uma mistura gasosa, considerando apenas o volume e a temperatura do sistema?",
+   "answer_raw": "A pressão parcial de um gás em uma mistura é definida como a pressão que esse gás exerceria se ocupasse sozinho o mesmo volume e à mesma temperatura.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_004:s03:f0",
+   "fact": "A variância é a esperança do quadrado do desvio em relação à média.",
+   "pages": [
+    4
+   ],
+   "question": "Como se define matematicamente a variância de um conjunto de dados em relação à sua média, usando o conceito de desvio e a operação de esperança?",
+   "answer": "A variância é interpretada como a esperança do quadrado do desvio em relação à média.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como se define matematicamente a variância de um conjunto de dados em relação à sua média, usando o conceito de desvio e a operação de esperança?",
+   "answer_raw": "A variância é interpretada como a esperança do quadrado do desvio em relação à média.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_004:s03:f1",
+   "fact": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.",
+   "pages": [
+    4
+   ],
+   "question": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer": "A esperança é calculada como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": [],
+   "question_raw": "Como se calcula a esperança matemática de uma variável aleatória que assume valores discretos?",
+   "answer_raw": "A esperança é calculada como a soma dos valores possíveis da variável, cada um multiplicado pela sua respectiva probabilidade.",
+   "verdict_raw": "ACCEPT",
+   "judge_verdict": "ACCEPT"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_004:s03:f2:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_pt_mixed_20260915_004:s03:f2",
+   "fact": "Variáveis independentes têm covariância zero, mas covariância zero não implica independência.",
+   "pages": [
+    4
+   ],
+   "question": "Por que duas variáveis podem apresentar covariância zero, mas ainda assim não serem consideradas independentes?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": [],
+   "question_raw": "Por que duas variáveis podem apresentar covariância zero, mas ainda assim não serem consideradas independentes?",
+   "answer_raw": "INSUFFICIENT",
+   "verdict_raw": "",
+   "judge_verdict": "INSUFFICIENT"
+  }
+ ]
+}
