@@ -5,6 +5,13 @@ from them, then every question with the filter's answer and verdict. The JSON fi
 pipeline reads; this is what a person reads to decide whether the writer carries the bank.
 
     python scripts/llm_review_packet.py <corpus dir> > <corpus dir>/REVIEW.md
+
+A `llm_corpus.py` output has one corpus per language (<out>/pt, <out>/en). Given that directory the script writes one
+packet per language, <out>/REVIEW_pt.md and <out>/REVIEW_en.md, each followed by the same documents of the 2026-09-28
+Gemini test (experiment/llm_test_2026-09-28/<language>, the same seed, so the same skeletons) for comparing the
+quality in Portuguese and in English; `--compare DIR` points at another test, `--no-compare` leaves it out.
+A model-set run (`llm_corpus.py --model-set`, runs/llm/<set>/<seed>) is read from its `filter/` stage; that script's
+`review` stage writes the packets itself, to <run>/review/.
 """
 
 from __future__ import annotations
@@ -64,5 +71,49 @@ def packet(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+COMPARE = Path(__file__).resolve().parents[1] / "experiment" / "llm_test_2026-09-28"
+LANGUAGES = ("pt", "en")
+
+
+def language_packets(root: Path, compare: Path | None = COMPARE) -> dict[str, str]:
+    """{language: packet} for every language folder of `root`; each packet ends with the comparison test's packet
+    for the same language (its headings one level down), when that folder exists."""
+    out = {}
+    for language in LANGUAGES:
+        if not (root / language / "manifest.json").exists():
+            continue
+        text = packet(root / language)
+        if compare is not None and (compare / language / "manifest.json").exists():
+            old = packet(compare / language).replace("\n#", "\n##")
+            text += (f"\n---\n\n# Comparação ({language}): o teste de {compare.name.removeprefix('llm_test_')}, "
+                     f"mesma semente e mesmos esqueletos\n\n" + old.replace("# Revisão manual:", "Revisão manual:", 1))
+        out[language] = text
+    return out
+
+
+def main(argv: list[str]) -> int:
+    args = [x for x in argv if not x.startswith("--")]
+    compare = COMPARE
+    if "--no-compare" in argv:
+        compare = None
+    if "--compare" in argv:
+        compare = Path(argv[argv.index("--compare") + 1])
+        args = [x for x in args if x != str(compare)]
+    root = Path(args[0])
+    if (root / "filter").is_dir() and not (root / "manifest.json").exists():     # runs/llm/<set>/<seed>
+        root = root / "filter"
+    if (root / "manifest.json").exists():
+        sys.stdout.write(packet(root))
+        return 0
+    packets = language_packets(root, compare)
+    if not packets:
+        print(f"{root}: no manifest.json, and no pt/ or en/ corpus inside", file=sys.stderr)
+        return 2
+    for language, text in packets.items():
+        (root / f"REVIEW_{language}.md").write_text(text, encoding="utf-8")
+        print(f"{root / f'REVIEW_{language}.md'}")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.stdout.write(packet(Path(sys.argv[1])))
+    sys.exit(main(sys.argv[1:]))

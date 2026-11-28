@@ -21,9 +21,12 @@ prompt hashes and date.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import os
 import re
+import time
+import urllib.parse
 from collections import Counter, defaultdict
 from dataclasses import replace
 
@@ -126,23 +129,65 @@ def prompts_sha256() -> dict[str, str]:
             "filter": _sha(ANSWER_PROMPT, VERDICT_PROMPT, FILTER_PROCEDURE)}
 
 
+_PRIVATE = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"))
+_METADATA = tuple(ipaddress.ip_address(a) for a in ("169.254.169.254", "169.254.170.2", "fd00:ec2::254"))
+_NUMERIC_HOST = re.compile(r"(?:0x[0-9a-f]+|\d+)(?:\.(?:0x[0-9a-f]+|\d+))*")
+
+
+def is_local_url(base_url: str) -> bool:
+    """A server on this machine or this network: loopback, an RFC 1918 (or unique-local) address, a link-local address,
+    a `.local`/`.lan`/`.internal`/`.localhost` name, or a bare host name such as `lab7`. A host made only of numbers or
+    hex (`134744072`, `0x08080808`, which the OS reads as a public IPv4 address), the unspecified address and the
+    documentation ranges are NOT local."""
+    parsed = urllib.parse.urlparse(base_url)
+    host = (parsed.hostname or "").lower()
+    if not host or "@" in parsed.netloc or host.startswith("metadata"):    # no user:pass@host; no metadata.* name
+        return False
+    try:
+        ip = ipaddress.ip_address(host.split("%")[0])               # a zone id (fe80::1%eth0) is not part of the address
+    except ValueError:
+        if _NUMERIC_HOST.fullmatch(host):
+            return False
+        return "." not in host or host.endswith((".local", ".lan", ".localhost", ".internal"))
+    if getattr(ip, "ipv4_mapped", None):
+        ip = ip.ipv4_mapped
+    if ip in _METADATA:                                              # compared as addresses, not as text
+        return False
+    return ip.is_loopback or ip.is_link_local or any(ip in net for net in _PRIVATE if net.version == ip.version)
+
+
 class ChatModel:
     """One model behind an OpenAI-compatible chat endpoint (OpenAI's by default; a local vLLM or
     Ollama server, or a provider's compatibility endpoint, by `base_url`), always at temperature 0.
-    Every answer is cached under the endpoint, the model and the exact request, so a replay never
+    `revision` (the hash of the checkpoint a local server serves) is not sent: it joins the cache key, so
+    another checkpoint under the same model id never replays an old answer. A local `base_url` needs no key.
+    Every answer is cached under the endpoint, the model, the revision and the exact request, so a replay never
     reaches the provider. The key is read from the environment at call time and never stored."""
 
-    def __init__(self, model: str, *, base_url: str | None = None, api_key_env: str = "OPENAI_API_KEY",
+    def __init__(self, model: str, *, base_url: str | None = None, api_key_env: str | None = None,
                  token_field: str = "max_completion_tokens", seed: int | None = None, effort: str | None = None,
-                 timeout: float = 120.0, cache: DiskCache | None = None):
+                 timeout: float = 120.0, cache: DiskCache | None = None, revision: str | None = None):
         self.model, self.token_field, self.seed, self.effort = model, token_field, seed, effort
+        self.revision = revision
         self.timeout, self.cache = timeout, cache
         self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
-        self.api_key_env = api_key_env
+        self.key_explicit = api_key_env is not None      # a local server gets a key only when one was asked for
+        self.api_key_env = api_key_env or "OPENAI_API_KEY"
         # the effort is part of the name: a thinking model at another effort writes another corpus
         self.name = f"chat:{model}" + (f"@{effort}" if effort else "")
         self.usage: Counter = Counter()
         self.fingerprints: set[str] = set()
+        self.call_log: list[dict] = []        # live calls only: seconds, prompt and completion tokens
+
+    @property
+    def local(self) -> bool:
+        return is_local_url(self.base_url)
+
+    def _api_key(self) -> str:
+        if self.local:
+            # never the default (paid) key over http to a local host
+            return (os.environ.get(self.api_key_env, "").strip() if self.key_explicit else "") or "EMPTY"
+        return _key(self.api_key_env)
 
     def complete(self, messages: list[dict], *, max_tokens: int) -> str:
         payload = {"model": self.model, "messages": messages, "temperature": 0, self.token_field: max_tokens}
@@ -150,11 +195,13 @@ class ChatModel:
             payload["seed"] = self.seed
         if self.effort:
             payload["reasoning_effort"] = self.effort
-        key = cache_key(self.base_url, payload)
+        key = cache_key(self.base_url, payload, self.revision) if self.revision else cache_key(self.base_url, payload)
         hit = self.cache.get_json("chat", key) if self.cache is not None else None
         if hit is None:
-            out = _post_json(f"{self.base_url}/chat/completions", payload, api_key=_key(self.api_key_env),
+            started = time.perf_counter()
+            out = _post_json(f"{self.base_url}/chat/completions", payload, api_key=self._api_key(),
                              timeout=self.timeout)
+            seconds = time.perf_counter() - started
             choice = (out.get("choices") or [{}])[0]
             content = ((choice.get("message") or {}).get("content") or "").strip()
             if choice.get("finish_reason") == "length":
@@ -168,6 +215,8 @@ class ChatModel:
             if self.cache is not None:
                 self.cache.put_json("chat", key, hit)
             self.usage["calls"] += 1
+            self.call_log.append({"seconds": round(seconds, 4), "prompt_tokens": hit["prompt_tokens"],
+                                  "completion_tokens": hit["completion_tokens"]})
             self.usage["prompt_tokens"] += hit["prompt_tokens"]
             self.usage["completion_tokens"] += hit["completion_tokens"]
         else:
@@ -254,7 +303,8 @@ class LLMWriter:
         None keeps the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk."""
         self.chat = chat
         self.words = words
-        self.name = f"llm:{chat.name.removeprefix('chat:')}#{prompts_sha256()['write'][:12]}"
+        revision = f"[{chat.revision[:12]}]" if getattr(chat, "revision", None) else ""
+        self.name = f"llm:{chat.name.removeprefix('chat:')}{revision}#{prompts_sha256()['write'][:12]}"
         self.sections: dict[str, dict] = {}
 
     def write_section(self, section: Section, language: str) -> list[str]:

@@ -267,3 +267,96 @@ def test_an_llm_corpus_without_units_is_refused_instead_of_re_rendered_with_the_
         cli._corpus_docs(out)
     assert cli.main(["arm", "--arm", "B", "--corpus", str(out), "--report", str(tmp_path / "b.json")]) == 2
     assert "generate it again" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("url", ["http://134744072/v1", "http://0x08080808/v1", "http://0177.0.0.1/v1", "http://0.0.0.0:8000/v1",
+                                 "http://192.0.2.5/v1", "http://198.51.100.1/v1", "http://203.0.113.9/v1",
+                                 "http://8.8.8.8/v1", "http://100.64.0.1/v1", "https://api.openai.com/v1"])
+def test_a_numeric_or_documentation_or_public_host_is_not_local(url):
+    assert not llm_writer.is_local_url(url)
+
+
+@pytest.mark.parametrize("url", ["http://127.0.0.1:8003/v1", "http://localhost:8000/v1", "http://10.1.2.3:8002/v1",
+                                 "http://172.16.0.9/v1", "http://192.168.1.5/v1", "http://169.254.1.1/v1", "http://[::1]:8000/v1",
+                                 "http://lab7:8002/v1", "http://box.lan/v1", "http://gpu.internal/v1", "http://x.local/v1"])
+def test_loopback_private_link_local_and_lab_names_are_local(url):
+    assert llm_writer.is_local_url(url)
+
+
+@pytest.mark.parametrize("url", ["http://user:pw@lab7:8002/v1", "http://169.254.169.254/v1", "http://[fd00:ec2::254]/v1"])
+def test_userinfo_and_the_metadata_address_are_not_local(url):
+    assert not llm_writer.is_local_url(url)
+
+
+def test_a_redirect_is_never_followed_with_the_key():
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    seen = []
+
+    class Target(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.do_POST()
+
+        def do_POST(self):
+            seen.append(self.headers.get("Authorization"))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *_):
+            pass
+    target = HTTPServer(("127.0.0.1", 0), Target)
+
+    class Redirect(Target):
+        def do_POST(self):
+            # read the body first: answering before it is read aborts the connection on Windows
+            self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            self.send_response(302)
+            self.send_header("Location", f"http://127.0.0.1:{target.server_port}/x")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+    front = HTTPServer(("127.0.0.1", 0), Redirect)
+    for srv in (target, front):
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(ProviderError, match="302"):
+            llm_writer._post_json(f"http://127.0.0.1:{front.server_port}/v1", {}, api_key="sk-secret", timeout=5, retries=0)
+    finally:
+        target.shutdown()
+        front.shutdown()
+    assert seen == []
+
+
+@pytest.mark.parametrize("url", ["http://[fd00:0ec2::0254]/v1", "http://[fd00:ec2:0:0:0:0:0:254]/v1", "http://169.254.170.2/v1",
+                                 "http://[fe80::1%25eth0]/v1x" if False else "http://[::ffff:169.254.169.254]/v1",
+                                 "http://metadata.google.internal/v1", "http://metadata/v1"])
+def test_the_metadata_address_in_any_spelling_is_not_local(url):
+    assert not llm_writer.is_local_url(url)
+
+
+def test_a_zone_id_link_local_address_is_still_local():
+    assert llm_writer.is_local_url("http://[fe80::1%25eth0]:8000/v1")
+
+
+def test_a_redirect_error_says_it_was_refused_on_purpose():
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Redirect(BaseHTTPRequestHandler):
+        def do_POST(self):
+            # read the body first: answering before it is read aborts the connection on Windows
+            self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            self.send_response(302)
+            self.send_header("Location", "http://127.0.0.1:1/x")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *_):
+            pass
+    srv = HTTPServer(("127.0.0.1", 0), Redirect)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(ProviderError, match="302.*refused on purpose"):
+            llm_writer._post_json(f"http://127.0.0.1:{srv.server_port}/v1", {}, api_key="k", timeout=5, retries=0)
+    finally:
+        srv.shutdown()

@@ -1,0 +1,48 @@
+# Model sets for the LLM corpus
+
+One `.toml` per set of models. `scripts/llm_corpus.py --model-set <name>` reads it; `scripts/vllm_serve_plan.py
+--model-set <name>` prints the `vllm serve` commands for its local roles; `scripts/llm_compare_models.py` compares runs.
+
+Roles: `writer` and `filter` (required; the filter stage also asks the questions, with the writer's model), and `generator`,
+`judge`, `context` (factuality and arm D; validated, not yet read by the corpus script).
+
+Fields of a role: `provider` (`vllm`, `ollama`, `openai-compat`), `model` (the name the server answers to; defaults to
+`hf_id`), `hf_id`, `revision`, `quantization`, `base_url`, `family`, `temperature` (0), `seed`, `effort`, `max_model_len`,
+`token_field`, `key_env`, and for the serve plan `gpu`, `gpu_memory_utilization`, `tensor_parallel_size`, `extra_args`.
+
+Rules checked on load: writer and filter of different `family`; generator and judge likewise; `revision` required for a
+local server (a `vllm`/`ollama` provider or a local URL); temperature 0. A value of `TODO` loads, but a run refuses to
+start while the writer or filter has one (`--dry-run` and the serve plan say what is missing).
+
+What changes a stage's hash: provider, model, revision, quantization, temperature, seed, effort, max_model_len,
+token_field. What does not: `base_url`, `key_env`, `gpu`, `family`: moving a server does not redo the work.
+
+## Running
+
+    python scripts/llm_corpus.py --model-set opcao1 --dry-run          # estimate, and which stages are up to date
+    python scripts/llm_corpus.py --model-set opcao1 --limit 5          # write, filter and review, two servers at once
+    python scripts/llm_corpus.py --model-set opcao1 --sequential       # one GPU: write, then questions, then verdicts
+
+Output: `runs/llm/<set>/<seed>/{write,filter,review}/` (`filter/<language>` is a complete corpus directory), and
+`runs/llm/_shared/<seed>/` for the skeletons and the fact bank, which every set reads.
+
+## Re-evaluating with another set
+
+    python scripts/llm_corpus.py --model-set outro --reuse-write runs/llm/opcao1/20260915   # new filter, same pages
+    python scripts/llm_corpus.py --model-set outro                                           # new writer and filter
+    python scripts/llm_compare_models.py runs/llm/opcao1/20260915 runs/llm/outro/20260915 --md cmp.md --json cmp.json
+
+Keep the same `--cache` file: every call already made (same model, revision, request) is replayed, not sent again.
+A stage whose configuration hash and input hash are unchanged is skipped; `--force` redoes it.
+
+## What counts as a local server
+
+`base_url` is local (no key, no price, no ceiling) when its host is loopback, an RFC 1918 address (10/8, 172.16/12,
+192.168/16), a link-local address (169.254/16, fe80::/10), a name ending in `.local`, `.lan`, `.internal` or `.localhost`, or a
+bare name without a dot such as `lab7`. A bare name is trusted as a lab host: whoever controls DNS or `hosts` decides where it
+goes, so the `--writer-base-url` / `--filter-base-url` overrides take an IP when the name does not resolve. Never local: a
+host made only of digits or hex (`134744072`, `0x08080808`), `0.0.0.0`, the documentation ranges, a URL with `user:pass@`, and
+the cloud metadata address `169.254.169.254` (explicitly refused although link-local). A `vllm`/`ollama` role must be local; a
+local role gets the key `EMPTY` unless `key_env` is set. `family` must be one of qwen, mistral (aliases ministral, mixtral),
+gemma, gemini, llama, deepseek, phi, olmo, must appear in the `hf_id` or `model` name, and the two models of a pair must not
+share a family by either their declaration or their names.

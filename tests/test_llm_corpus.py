@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -69,7 +70,7 @@ def prices(tmp_path):
 
 
 def _run(tmp_path, *extra, out="corpus"):
-    return lc.main(["--out", str(tmp_path / out), "--writer-model", "fake-model", "--cache", str(tmp_path / "c.sqlite3"),
+    return lc.main(["--out", str(tmp_path / out), "--writer-model", "fake-model", "--allow-same-filter", "--cache", str(tmp_path / "c.sqlite3"),
                     *extra])
 
 
@@ -162,3 +163,498 @@ def test_the_first_documents_of_a_full_run_are_a_test_run(tmp_path, provider, pr
         few = {p.name: p.read_bytes() for p in (tmp_path / "few" / language / "docs").glob("*.md")}
         full = {p.name: p.read_bytes() for p in (tmp_path / "all" / language / "docs").glob("*.md")}
         assert len(few) == 2 and len(full) == 4 and all(full[k] == v for k, v in few.items())
+
+
+# --- local vLLM servers (openai-compat:<model>@<base_url>) ----------------------------------------------------
+
+_SPEC = "openai-compat:org/mistral-writer@http://lab7:8001/v1"
+_SPEC_F = "openai-compat:org/qwen-filter@http://lab7:8002/v1"
+
+
+def _local_run(tmp_path, *extra, out="local", writer=_SPEC, filt=_SPEC_F):
+    return lc.main(["--out", str(tmp_path / out), "--writer-model", writer, "--filter-model", filt,
+                    "--writer-revision", "w-rev-1", "--filter-revision", "f-rev-1", "--limit", "1", "--pages", "3",
+                    "--cache", str(tmp_path / "local.sqlite3"), *extra])
+
+
+@pytest.fixture
+def local_provider(monkeypatch):
+    """The fake server again, with no key in the environment and every request recorded with its url and key."""
+    seen: list = []
+    fake = _provider([])
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+
+    def post(url, payload, **kw):
+        seen.append((url, payload, kw.get("api_key")))
+        return fake(url, payload, **kw)
+    monkeypatch.setattr(llm_writer, "_post_json", post)
+    return seen
+
+
+def test_the_provider_syntax_splits_the_model_from_its_server():
+    assert lc.parse_model_spec(_SPEC) == ("org/mistral-writer", "http://lab7:8001/v1")
+    assert lc.parse_model_spec("plain-model") == ("plain-model", None) and lc.parse_model_spec(None) == (None, None)
+    for bad in ("openai-compat:org/mistral-writer", "openai-compat:@http://x/v1", "openai-compat:m@lab7:8001"):
+        with pytest.raises(ValueError):
+            lc.parse_model_spec(bad)
+
+
+def test_a_local_run_needs_no_key_no_prices_and_records_time_tokens_and_throughput(tmp_path, local_provider):
+    assert _local_run(tmp_path) == 0
+    assert local_provider and all(k == "EMPTY" and u.startswith(("http://lab7:8001/v1/", "http://lab7:8002/v1/"))
+                                  for u, _, k in local_provider)
+    assert all(p["temperature"] == 0 and p["seed"] == lc.SEED and "revision" not in p for _, p, _ in local_provider)
+    assert {p["model"] for _, p, _ in local_provider} == {"org/mistral-writer", "org/qwen-filter"}
+    for language in ("pt", "en"):
+        m = json.loads((tmp_path / "local" / language / "manifest.json").read_text(encoding="utf-8"))
+        assert (m["llm"]["writer_revision"], m["llm"]["filter_revision"]) == ("w-rev-1", "f-rev-1")
+        assert m["llm"]["seed"] == lc.SEED and m["llm"]["temperature"] == 0
+        loc = m["v1"]["local"]
+        assert "estimate_usd" not in m["v1"] and "max_usd" not in m["v1"]
+        assert loc["wall_seconds"] >= 0 and loc["live_calls"] == len(loc["calls"]) > 0
+        assert loc["prompt_tokens"] == 1000 * loc["live_calls"] and loc["completion_tokens"] == 100 * loc["live_calls"]
+        assert {c["role"] for c in loc["calls"]} == {"writer", "filter"}
+        assert all(c["prompt_tokens"] == 1000 and c["completion_tokens"] == 100 and c["seconds"] >= 0 for c in loc["calls"])
+        assert loc["by_role"]["writer"]["revision"] == "w-rev-1" and loc["by_role"]["filter"]["model"] == "org/qwen-filter"
+        assert loc["mean_tokens_per_s"] is None or loc["mean_tokens_per_s"] > 0
+
+
+def test_the_revision_is_in_the_cache_key_and_is_required(tmp_path, local_provider, capsys):
+    assert _local_run(tmp_path) == 0
+    first = len(local_provider)
+    assert _local_run(tmp_path, out="replay") == 0 and len(local_provider) == first        # same revision: replayed
+    assert lc.main(["--out", str(tmp_path / "r2"), "--writer-model", _SPEC, "--filter-model", _SPEC_F, "--limit", "1",
+                    "--pages", "3", "--cache", str(tmp_path / "local.sqlite3"), "--writer-revision", "w-rev-2",
+                    "--filter-revision", "f-rev-1"]) == 0
+    assert len(local_provider) > first                                                     # another checkpoint: asked again
+    with pytest.raises(SystemExit) as e:
+        lc.main(["--out", str(tmp_path / "r3"), "--writer-model", _SPEC, "--limit", "1"])
+    assert e.value.code == 2 and "--writer-revision" in capsys.readouterr().err
+
+
+def test_a_hosted_openai_compat_server_still_needs_prices_and_a_key(tmp_path, local_provider, capsys):
+    hosted = "openai-compat:m@https://api.example.com/v1"
+    assert lc.main(["--out", str(tmp_path / "h"), "--writer-model", hosted, "--writer-revision", "r", "--limit", "1",
+                    "--allow-same-filter"]) == 2
+    assert "--prices and --max-usd" in capsys.readouterr().err and local_provider == []
+
+
+def test_the_review_packet_is_split_by_language_and_carries_the_gemini_test_beside_it(tmp_path, local_provider):
+    spec = importlib.util.spec_from_file_location("llm_review_packet", Path(lc.__file__).with_name("llm_review_packet.py"))
+    rp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rp)
+    assert _local_run(tmp_path) == 0
+    assert rp.main([str(tmp_path / "local")]) == 0
+    old = rp.COMPARE
+    for language in ("pt", "en"):
+        text = (tmp_path / "local" / f"REVIEW_{language}.md").read_text(encoding="utf-8")
+        assert f"({language})" in text and "Comparação" in text and "2026-09-28" in text
+        assert f"synth_{language}_mixed_{lc.SEED}_000" in text.split("Comparação", 1)[0]
+        if old.exists():
+            assert "gemini-3.8-flash" in text.split("Comparação", 1)[1]
+    other = tmp_path / "local" / "REVIEW_pt.md"
+    assert "synth_en" not in other.read_text(encoding="utf-8")
+
+
+def test_the_serve_plan_prints_commands_and_demands_every_checkpoint_id(capsys):
+    spec = importlib.util.spec_from_file_location("vllm_serve_plan", Path(lc.__file__).with_name("vllm_serve_plan.py"))
+    plan = importlib.util.module_from_spec(spec)
+    sys.modules["vllm_serve_plan"] = plan                      # a dataclass looks its module up by name
+    spec.loader.exec_module(plan)
+    with pytest.raises(SystemExit) as e:
+        plan.main(["--only", "gemma4-31b"])
+    assert "gemma4-31b" in str(e.value)
+    assert plan.main(["--only", "gemma4-31b", "qwen3.8-27b", "--hf-id", "gemma4-31b=a/g", "--revision", "gemma4-31b=r1",
+                      "--hf-id", "qwen3.8-27b=b/q", "--revision", "qwen3.8-27b=r2"]) == 0
+    out = capsys.readouterr().out
+    for needle in ("vllm serve a/g --revision r1", "--max-model-len 8192", "--gpu-memory-utilization", "--quantization awq",
+                   "--port 8001", "--port 8002", "openai-compat:a/g@http://localhost:8001/v1", "--writer-revision r1",
+                   "VRAM", "estimate", "scripts/llm_corpus.py"):
+        assert needle in out or needle.lower() in out.lower()
+
+
+# --- model sets: stages, reuse, families, one GPU ---------------------------------------------------------------
+
+_ROLE = ('provider = "vllm"\nhf_id = "{id}"\nrevision = "{rev}"\nquantization = "awq"\nbase_url = "{url}"\n'
+         'family = "{family}"\nseed = 20260915\nmax_model_len = 16384\n')
+
+
+def _toml(tmp_path, name, writer=("org/mistral-w", "wr1", "http://lab3:8003/v1", "mistral"),
+          filt=("org/qwen-f", "fr1", "http://lab7:8002/v1", "qwen")):
+    def role(tag, v):
+        return f"[{tag}]\n" + _ROLE.format(id=v[0], rev=v[1], url=v[2], family=v[3])
+    path = tmp_path / f"{name}.toml"
+    path.write_text(f'name = "{name}"\n' + role("writer", writer) + role("filter", filt), encoding="utf-8")
+    return str(path)
+
+
+def _set_run(tmp_path, ref, *extra):
+    return lc.main(["--model-set", ref, "--runs-dir", str(tmp_path / "runs"), "--cache", str(tmp_path / "set.sqlite3"),
+                    "--limit", "1", "--pages", "3", *extra])
+
+
+def _run_dir(tmp_path, name):
+    return tmp_path / "runs" / name / str(lc.SEED)
+
+
+def _models_of(calls):
+    return [p["model"] for _, p, _ in calls]
+
+
+def test_the_shipped_model_sets_load_and_the_option_one_ids_are_still_todo():
+    one = lc.load_model_set("opcao1")
+    assert one["roles"]["writer"]["family"] != one["roles"]["filter"]["family"]
+    assert {"generator", "judge", "context"} <= set(one["roles"])
+    lc.ensure_ready(one, ("writer", "filter"))          # the roles that are served carry no TODO
+    assert not lc.pending_fields(one["roles"]["writer"]) and not lc.pending_fields(one["roles"]["filter"])
+    assert "10." + "23." not in Path(one["path"]).read_text(encoding="utf-8")           # the repo is public: no internal IP
+    gem = lc.load_model_set("gemini-api")
+    assert (gem["roles"]["writer"]["model"], gem["roles"]["filter"]["model"]) == ("gemini-3.8-flash", "qwen3.8-flash")
+    assert not lc.role_is_local(gem["roles"]["writer"]) and gem["roles"]["writer"]["seed"] is None
+    lc.ensure_ready(gem, ("writer", "filter"))
+
+
+def test_a_model_set_is_validated(tmp_path):
+    same = _toml(tmp_path, "same", filt=("org/mistral-f", "fr1", "http://lab7:8002/v1", "Mistral"))
+    with pytest.raises(lc.ModelSetError, match="writer and filter.*differ"):
+        lc.load_model_set(same)
+    ok = _toml(tmp_path, "ok")
+    assert lc.load_model_set(ok)["roles"]["filter"]["revision"] == "fr1"
+    text = Path(ok).read_text(encoding="utf-8")
+    Path(ok).write_text(text.replace('revision = "wr1"\n', ""), encoding="utf-8")
+    with pytest.raises(lc.ModelSetError, match="needs `revision`"):
+        lc.load_model_set(ok)
+    Path(ok).write_text(text + "[generator]\n" + _ROLE.format(id="gemma-g", rev="1", url="http://a:1/v1", family="gemma")
+                        + "[judge]\n" + _ROLE.format(id="gemma-j", rev="1", url="http://b:1/v1", family="Gemma"), encoding="utf-8")
+    with pytest.raises(lc.ModelSetError, match="generator and judge"):
+        lc.load_model_set(ok)
+    Path(ok).write_text(text.replace("seed = 20260915", "temperature = 0.7\nseed = 1", 1), encoding="utf-8")
+    with pytest.raises(lc.ModelSetError, match="temperature"):
+        lc.load_model_set(ok)
+
+
+def test_a_model_set_run_writes_each_stage_to_its_own_directory_and_a_rerun_calls_nothing(tmp_path, local_provider, capsys):
+    ref = _toml(tmp_path, "setA")
+    assert _set_run(tmp_path, ref) == 0
+    run = _run_dir(tmp_path, "setA")
+    shared = tmp_path / "runs" / "_shared" / str(lc.SEED)
+    assert (shared / "bank.json").exists() and len(list((shared / "skeletons" / "pt").glob("*.json"))) == 1
+    for language in ("pt", "en"):
+        w = json.loads((run / "write" / language / "manifest.json").read_text(encoding="utf-8"))
+        f = json.loads((run / "filter" / language / "manifest.json").read_text(encoding="utf-8"))
+        assert w["stage"] == "write" and w["role_sha256"] == lc.role_hash(lc.load_model_set(ref)["roles"]["writer"])
+        assert f["stage"] == "filter" and f["write"]["config_hash"] == w["config_hash"] and f["roles"]["filter"]["family"] == "qwen"
+        assert (run / "filter" / language / "questions.jsonl").exists() and (run / "review" / f"REVIEW_{language}.md").exists()
+        assert w["report"]["by_role"]["writer"]["live_calls"] > 0 and f["v1"]["report"]["by_role"]["filter"]["live_calls"] > 0
+    assert {"org/mistral-w", "org/qwen-f"} == set(_models_of(local_provider))
+    first = len(local_provider)
+    mtime = (run / "filter" / "pt" / "manifest.json").stat().st_mtime_ns
+    capsys.readouterr()
+    assert _set_run(tmp_path, ref) == 0
+    out = capsys.readouterr().out
+    assert len(local_provider) == first and "write is up to date" in out and "filter is up to date" in out
+    assert (run / "filter" / "pt" / "manifest.json").stat().st_mtime_ns == mtime
+    assert _set_run(tmp_path, ref, "--force") == 0 and len(local_provider) == first        # redone, but from the cache
+
+
+def test_changing_only_the_filter_reuses_the_write_and_repeats_no_call(tmp_path, local_provider):
+    a = _toml(tmp_path, "setA")
+    b = _toml(tmp_path, "setB", filt=("org/gemma-f2", "fr2", "http://lab8:8002/v1", "gemma"))
+    assert _set_run(tmp_path, a) == 0
+    before = len(local_provider)
+    assert _set_run(tmp_path, b, "--reuse-write", str(_run_dir(tmp_path, "setA"))) == 0
+    new = local_provider[before:]
+    assert new and set(_models_of(new)) == {"org/gemma-f2"}                          # no section written, no question asked again
+    assert not (_run_dir(tmp_path, "setB") / "write").exists()
+    f = json.loads((_run_dir(tmp_path, "setB") / "filter" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    assert f["write"]["set"] == "setA" and f["llm"]["filter_model"] == "org/gemma-f2" and f["llm"]["writer_model"] == "org/mistral-w"
+    n = len(local_provider)
+    assert _set_run(tmp_path, b, "--reuse-write", str(_run_dir(tmp_path, "setA"))) == 0 and len(local_provider) == n
+    for language in ("pt", "en"):                                              # the same pages, judged by another filter
+        pa = {p.name: p.read_bytes() for p in (_run_dir(tmp_path, "setA") / "filter" / language / "docs").glob("*.md")}
+        pb = {p.name: p.read_bytes() for p in (_run_dir(tmp_path, "setB") / "filter" / language / "docs").glob("*.md")}
+        assert pa == pb and pa
+
+
+def test_a_reused_write_by_the_filters_own_family_is_refused_before_any_call(tmp_path, local_provider, capsys):
+    a = _toml(tmp_path, "setA")
+    assert _set_run(tmp_path, a) == 0
+    n = len(local_provider)
+    c = _toml(tmp_path, "setC", writer=("org/gemma-w3", "wr3", "http://lab3:8003/v1", "gemma"),
+                  filt=("org/mistral-f3", "fr3", "http://lab8:8002/v1", "mistral"))
+    assert _set_run(tmp_path, c, "--reuse-write", str(_run_dir(tmp_path, "setA"))) == 2
+    assert "same family" in capsys.readouterr().err and len(local_provider) == n
+
+
+def _pending_toml(tmp_path):
+    path = Path(_toml(tmp_path, "pend"))
+    path.write_text(path.read_text(encoding="utf-8").replace('hf_id = "org/mistral-w"', 'hf_id = "TODO"', 1)
+                    .replace('revision = "wr1"', 'revision = "TODO"'), encoding="utf-8")
+    return str(path)
+
+
+def test_the_shipped_option_one_has_no_todo_in_writer_and_filter():
+    text = Path(lc.CONFIG_DIR / "opcao1.toml").read_text(encoding="utf-8")
+    for table in ("writer", "filter"):
+        block = text.split(f"[{table}]", 1)[1].split("\n[", 1)[0]
+        assert "TODO" not in block
+
+
+def test_a_pending_checkpoint_refuses_a_run_but_not_a_dry_run(tmp_path, local_provider, capsys):
+    ref = _pending_toml(tmp_path)
+    assert _set_run(tmp_path, ref) == 2 and "TODO" in capsys.readouterr().err and local_provider == []
+    assert _set_run(tmp_path, ref, "--dry-run") == 0
+    assert "NOT READY" in capsys.readouterr().out and local_provider == []
+
+
+def test_sequential_runs_every_writer_call_before_the_first_filter_call_and_writes_the_same_corpus(tmp_path, local_provider):
+    assert _set_run(tmp_path, _toml(tmp_path, "setS"), "--sequential") == 0
+    models = _models_of(local_provider)
+    assert models[0] == "org/mistral-w" and "org/qwen-f" in models
+    assert "org/mistral-w" not in models[models.index("org/qwen-f"):]                       # one GPU: the writer's model is done by then
+    live = len(local_provider)
+    assert _set_run(tmp_path, _toml(tmp_path, "setP")) == 0 and len(local_provider) == live   # both at once: all cached
+    for language in ("pt", "en"):
+        seq, par = (_run_dir(tmp_path, n) / "filter" / language for n in ("setS", "setP"))
+        for name in ("questions.jsonl", "oracle_labels.json"):
+            assert (seq / name).read_bytes() == (par / name).read_bytes()
+        assert {x.name: x.read_bytes() for x in (seq / "docs").glob("*.md")} == \
+            {x.name: x.read_bytes() for x in (par / "docs").glob("*.md")}
+
+
+def test_stages_can_be_run_one_at_a_time(tmp_path, local_provider, capsys):
+    ref = _toml(tmp_path, "setT")
+    assert _set_run(tmp_path, ref, "--stage", "filter") == 2 and "run --stage write first" in capsys.readouterr().err
+    assert _set_run(tmp_path, ref, "--stage", "write") == 0
+    run = _run_dir(tmp_path, "setT")
+    assert (run / "write" / "pt" / "manifest.json").exists() and not (run / "filter").exists()
+    assert set(_models_of(local_provider)) == {"org/mistral-w"}
+    assert _set_run(tmp_path, ref, "--stage", "filter") == 0 and (run / "filter" / "en" / "manifest.json").exists()
+    assert not (run / "review").exists()
+    assert _set_run(tmp_path, ref, "--stage", "review") == 0 and (run / "review" / "REVIEW_pt.md").exists()
+
+
+def test_the_serve_plan_reads_a_model_set(tmp_path, capsys):
+    spec = importlib.util.spec_from_file_location("vllm_serve_plan_ms", Path(lc.__file__).with_name("vllm_serve_plan.py"))
+    plan = importlib.util.module_from_spec(spec)
+    sys.modules["vllm_serve_plan_ms"] = plan
+    spec.loader.exec_module(plan)
+    with pytest.raises(SystemExit, match="TODO"):
+        plan.main(["--model-set", _pending_toml(tmp_path)])
+    assert plan.main(["--model-set", "opcao1"]) == 0          # writer and filter are filled; the other roles are not served
+    shipped = capsys.readouterr().out
+    assert "generator: TODO, não servido" in shipped and "--host 127.0.0.1 --port 8003" in shipped \
+        and "--host 0.0.0.0 --port 8002" in shipped and "RTX 4090 24 GB (lab7)" in shipped
+    with pytest.raises(SystemExit, match="TODO"):
+        plan.main(["--model-set", "opcao1", "--roles", "writer", "generator"])
+    assert plan.main(["--model-set", _toml(tmp_path, "setV")]) == 0
+    out = capsys.readouterr().out
+    for needle in ("vllm serve org/mistral-w --revision wr1 --served-model-name org/mistral-w --max-model-len 16384", "--quantization awq",
+                   "--port 8003", "--port 8002", "## on lab3", "## on lab7", "--model-set setV"):
+        assert needle in out
+
+
+# --- review findings: where a server is, which key it gets, what a reused write must be, what a manifest says ------------
+
+def _role(tmp_path, **over):
+    path = Path(_toml(tmp_path, "r"))
+    text = path.read_text(encoding="utf-8")
+    for old, new in over.items():
+        text = text.replace(old, new, 1)
+    path.write_text(text, encoding="utf-8")
+    return str(path)
+
+
+def test_a_local_provider_pointed_at_a_public_url_is_refused_and_a_paid_role_is_not_local(tmp_path):
+    public = {"role": "writer", "provider": "vllm", "base_url": "https://api.openai.com/v1"}
+    assert not lc.role_is_local(public)
+    with pytest.raises(lc.ModelSetError, match="not on this machine or network"):
+        lc.load_model_set(_role(tmp_path, **{"http://lab3:8003/v1": "https://api.openai.com/v1"}))
+    ms = lc.load_model_set(_role(tmp_path))
+    with pytest.raises(lc.ModelSetError, match="not on this machine"):
+        lc.override_base_urls(ms, "http://134744072/v1", None)
+    lc.override_base_urls(ms, "http://10.1.2.3:8003/v1/", None)
+    assert ms["roles"]["writer"]["base_url"] == "http://10.1.2.3:8003/v1" and lc.role_is_local(ms["roles"]["writer"])
+
+
+def test_the_base_url_override_reaches_the_server_but_no_manifest(tmp_path, local_provider):
+    ref = _toml(tmp_path, "setO")
+    assert _set_run(tmp_path, ref, "--writer-base-url", "http://10.9.8.7:8003/v1", "--filter-base-url",
+                    "http://10.9.8.6:8002/v1") == 0
+    assert {u for u, _, _ in local_provider} == {"http://10.9.8.7:8003/v1/chat/completions",
+                                                 "http://10.9.8.6:8002/v1/chat/completions"}
+    for path in _run_dir(tmp_path, "setO").rglob("manifest.json"):
+        text = path.read_text(encoding="utf-8")
+        assert "10.9.8" not in text and "http://" not in text
+
+
+def test_manifests_name_the_lab_host_not_an_address(tmp_path, local_provider):
+    ref = _role(tmp_path, **{"seed = 20260915\n": 'seed = 20260915\ngpu = "RTX A4000 (lab3)"\n'})
+    assert _set_run(tmp_path, ref) == 0
+    text = (_run_dir(tmp_path, "r") / "write" / "pt" / "manifest.json").read_text(encoding="utf-8")
+    assert "RTX A4000 (lab3)" in text and "http" not in text and "8003" not in text
+
+
+def test_two_roles_on_one_server_must_name_one_checkpoint(tmp_path):
+    ref = _toml(tmp_path, "same-url", filt=("org/qwen-f", "fr1", "http://lab3:8003/v1", "qwen"))
+    with pytest.raises(lc.ModelSetError, match="share the server"):
+        lc.load_model_set(ref)
+
+
+def test_a_family_must_appear_in_the_checkpoint_name(tmp_path):
+    with pytest.raises(lc.ModelSetError, match="family 'mistral' appears neither"):
+        lc.load_model_set(_toml(tmp_path, "wrongfam", writer=("org/llama-w", "wr1", "http://lab3:8003/v1", "mistral")))
+    ok = lc.load_model_set(_toml(tmp_path, "okfam", writer=("cyankiwi/Ministral-3-14B", "wr1", "http://lab3:8003/v1", "Mistral"),
+                                 filt=("cyankiwi/Qwen3.8-27B-AWQ", "fr1", "http://lab7:8002/v1", "qwen3.8")))
+    assert ok["roles"]["writer"]["family"] == "mistral"
+
+
+def test_the_old_out_mode_refuses_the_writers_own_model_as_filter_unless_allowed(tmp_path, local_provider, capsys):
+    argv = ["--out", str(tmp_path / "o"), "--writer-model", _SPEC, "--writer-revision", "w1", "--limit", "1",
+            "--cache", str(tmp_path / "o.sqlite3")]
+    with pytest.raises(SystemExit) as e:
+        lc.main(argv)
+    assert e.value.code == 2 and "--allow-same-filter" in capsys.readouterr().err and local_provider == []
+    assert lc.main([*argv, "--allow-same-filter"]) == 0
+    manifest = json.loads((tmp_path / "o" / "pt" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["v1"]["allow_same_filter"] is True
+
+
+def test_a_local_server_never_gets_the_default_paid_key(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-real")
+    monkeypatch.setenv("LAB_KEY", "lab-secret")
+    assert llm_writer.ChatModel("m", base_url="http://lab7:8002/v1")._api_key() == "EMPTY"
+    assert llm_writer.ChatModel("m", base_url="http://lab7:8002/v1", api_key_env="LAB_KEY")._api_key() == "lab-secret"
+    assert llm_writer.ChatModel("m")._api_key() == "sk-real"
+
+
+def test_a_paid_role_hash_includes_its_endpoint_and_a_local_one_does_not():
+    paid = {**lc.DEFAULTS, "provider": "openai-compat", "model": "m", "base_url": "https://a.example/v1"}
+    assert lc.role_hash(paid) != lc.role_hash({**paid, "base_url": "https://b.example/v1"})
+    local = {**lc.DEFAULTS, "provider": "vllm", "model": "m", "base_url": "http://lab3:1/v1"}
+    assert lc.role_hash(local) == lc.role_hash({**local, "base_url": "http://10.0.0.5:1/v1"})
+
+
+def test_the_writer_name_carries_the_checkpoint_revision():
+    a = llm_writer.LLMWriter(llm_writer.ChatModel("m", base_url="http://lab3:1/v1", revision="aaaaaaaaaaaaaaaa")).name
+    b = llm_writer.LLMWriter(llm_writer.ChatModel("m", base_url="http://lab3:1/v1", revision="bbbbbbbbbbbbbbbb")).name
+    assert a != b and "[aaaaaaaaaaaa]" in a
+
+
+def test_a_reused_write_must_be_the_same_skeletons_and_its_units_are_rehashed(tmp_path, local_provider, capsys):
+    a = _toml(tmp_path, "setA")
+    assert _set_run(tmp_path, a) == 0
+    b = _toml(tmp_path, "setB", filt=("org/gemma-f2", "fr2", "http://lab8:8002/v1", "gemma"))
+    reuse = ["--reuse-write", str(_run_dir(tmp_path, "setA"))]
+    wm_path = _run_dir(tmp_path, "setA") / "write" / "pt" / "manifest.json"
+    manifest = json.loads(wm_path.read_text(encoding="utf-8"))
+    n = len(local_provider)
+    for key, bad in (("inputs_sha256", "0" * 64), ("page_words", 1), ("pages", 9), ("n", 7)):     # forged manifest fields
+        wm_path.write_text(json.dumps({**manifest, key: bad}), encoding="utf-8")
+        assert _set_run(tmp_path, b, *reuse) == 2 and "another corpus" in capsys.readouterr().err
+    wm_path.write_text(json.dumps({**manifest, "output_sha256": "0" * 64}), encoding="utf-8")      # a copied hash is not trusted
+    assert _set_run(tmp_path, b, *reuse) == 2 and "no longer hash" in capsys.readouterr().err
+    wm_path.write_text(json.dumps(manifest), encoding="utf-8")
+    unit = next((_run_dir(tmp_path, "setA") / "write" / "pt" / "units").glob("*.json"))
+    unit.write_text(unit.read_text(encoding="utf-8").replace("a", "b", 1), encoding="utf-8")     # edited units
+    assert _set_run(tmp_path, b, *reuse) == 2 and "no longer hash" in capsys.readouterr().err
+    assert len(local_provider) == n
+
+
+def test_the_review_key_follows_the_compared_manifest_not_its_path(tmp_path):
+    cmp_dir = tmp_path / "cmp"
+    cmp_dir.mkdir()
+    (cmp_dir / "manifest.json").write_text('{"a": 1}', encoding="utf-8")
+    first = lc.compare_manifest_sha(str(cmp_dir), ["pt"])
+    assert first == lc.compare_manifest_sha(str(cmp_dir), ["pt"]) and lc.compare_manifest_sha(None, ["pt"]) is None
+    (cmp_dir / "manifest.json").write_text('{"a": 2}', encoding="utf-8")
+    assert lc.compare_manifest_sha(str(cmp_dir), ["pt"]) != first
+
+
+def test_the_family_is_a_closed_set_matched_to_the_checkpoint_name(tmp_path):
+    for bad in ("3", "", "q", "zebra"):
+        with pytest.raises(lc.ModelSetError, match="not one of|is required"):
+            lc.load_model_set(_toml(tmp_path, "badfam", writer=("org/qwen-w", "wr1", "http://lab3:8003/v1", bad)))
+    with pytest.raises(lc.ModelSetError, match="appears neither"):      # a real family the name does not carry
+        lc.load_model_set(_toml(tmp_path, "nomatch", writer=("org/qwen-w", "wr1", "http://lab3:8003/v1", "gemma")))
+    with pytest.raises(lc.ModelSetError, match="both of family 'qwen'"):   # two Qwen models cannot pass as two families
+        lc.load_model_set(_toml(tmp_path, "twoqwen", writer=("org/Qwen3-w", "wr1", "http://lab3:8003/v1", "qwen"),
+                                filt=("org/qwen-f", "fr1", "http://lab7:8002/v1", "qwen")))
+    assert lc.families_of("cyankiwi/Ministral-3-14B", "x") == {"mistral"} and lc.families_of("phi-4", "philosophy") == {"phi"}
+
+
+def test_a_reused_write_is_refused_when_the_names_show_the_same_family(tmp_path, local_provider, capsys):
+    a = _toml(tmp_path, "setA")
+    assert _set_run(tmp_path, a) == 0
+    wm_path = _run_dir(tmp_path, "setA") / "write" / "pt" / "manifest.json"
+    manifest = json.loads(wm_path.read_text(encoding="utf-8"))
+    manifest["role"]["family"] = "gemma"                                 # a manifest that lies about the family
+    manifest["role"]["model"] = "org/qwen-w"
+    wm_path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert _set_run(tmp_path, _toml(tmp_path, "setB"), "--reuse-write", str(_run_dir(tmp_path, "setA"))) == 2
+    assert "same family" in capsys.readouterr().err
+
+
+def test_the_old_out_mode_checks_the_family_of_the_names(tmp_path, local_provider, capsys):
+    argv = ["--out", str(tmp_path / "o"), "--limit", "1", "--cache", str(tmp_path / "o.sqlite3"), "--writer-revision", "w1",
+            "--writer-model", "openai-compat:org/qwen-a@http://lab7:8001/v1",
+            "--filter-model", "openai-compat:org/qwen-b@http://lab7:8002/v1"]
+    with pytest.raises(SystemExit) as e:
+        lc.main(argv)
+    assert e.value.code == 2 and "inferable family" in capsys.readouterr().err and local_provider == []
+    assert lc.main([*argv, "--allow-same-filter"]) == 0
+    assert json.loads((tmp_path / "o" / "pt" / "manifest.json").read_text(encoding="utf-8"))["v1"]["allow_same_filter"]
+
+
+def test_an_override_that_makes_a_paid_role_local_needs_its_revision(tmp_path):
+    ms = lc.load_model_set("gemini-api")
+    assert not lc.role_is_local(ms["roles"]["writer"])
+    with pytest.raises(lc.ModelSetError, match="needs `revision`"):
+        lc.override_base_urls(ms, "http://10.1.2.3:8000/v1", None)
+
+
+def test_userinfo_in_a_base_url_is_refused_by_a_role_and_by_an_override(tmp_path):
+    with pytest.raises(lc.ModelSetError, match="user:password"):
+        lc.load_model_set(_role(tmp_path, **{"http://lab3:8003/v1": "http://u:p@lab3:8003/v1"}))
+    ms = lc.load_model_set(_role(tmp_path))
+    with pytest.raises(lc.ModelSetError, match="user:password"):
+        lc.override_base_urls(ms, "http://u:p@10.1.2.3:8003/v1", None)
+
+
+def test_the_review_key_hashes_the_compared_docs_and_a_missing_folder_is_refused(tmp_path, capsys):
+    cmp_dir = tmp_path / "cmp"
+    (cmp_dir / "pt" / "docs").mkdir(parents=True)
+    (cmp_dir / "pt" / "docs" / "a.md").write_text("one", encoding="utf-8")
+    first = lc.compare_manifest_sha(str(cmp_dir), ["pt"])
+    (cmp_dir / "pt" / "docs" / "a.md").write_text("two", encoding="utf-8")
+    assert lc.compare_manifest_sha(str(cmp_dir), ["pt"]) != first
+    (cmp_dir / "pt" / "filter_report.json").write_text("{}", encoding="utf-8")
+    assert lc.compare_manifest_sha(str(cmp_dir), ["pt"]) != first
+    with pytest.raises(lc.ModelSetError, match="no such folder"):
+        lc.compare_manifest_sha(str(tmp_path / "nope"), ["pt"])
+    with pytest.raises(SystemExit):
+        _set_run(tmp_path, _toml(tmp_path, "setC"), "--compare", str(tmp_path / "nope"))
+    assert "no such folder" in capsys.readouterr().err
+
+
+def test_families_are_found_as_a_prefix_of_a_name_token_and_openai_and_claude_are_known():
+    assert lc.families_of("org/QwenCoder-14B") == {"qwen"} and lc.families_of("PhiMini-4") == {"phi"}
+    assert lc.families_of("GPT-4o", "claude-4") == {"openai", "claude"}
+
+
+def test_the_old_out_mode_is_case_blind_and_refuses_names_with_no_family(tmp_path, local_provider, capsys):
+    base = ["--out", str(tmp_path / "o"), "--limit", "1", "--cache", str(tmp_path / "o.sqlite3"), "--writer-revision", "w1"]
+    for writer, filt in (("openai-compat:Org/Mistral-W@http://lab7:8001/v1", "openai-compat:org/mistral-w@http://lab7:8001/v1"),
+                         ("openai-compat:org/alpha@http://lab7:8001/v1", "openai-compat:org/beta@http://lab7:8002/v1")):
+        with pytest.raises(SystemExit) as e:
+            lc.main([*base, "--writer-model", writer, "--filter-model", filt])
+        assert e.value.code == 2 and "--allow-same-filter" in capsys.readouterr().err
+    assert local_provider == []
+
+
+def test_the_review_key_skips_nothing_and_survives_subfolders_of_the_compared_corpus(tmp_path):
+    cmp_dir = tmp_path / "cmp"
+    (cmp_dir / "pt" / "docs" / "nested").mkdir(parents=True)
+    (cmp_dir / "pt" / "docs" / "nested" / "b.md").write_text("x", encoding="utf-8")
+    assert lc.compare_manifest_sha(str(cmp_dir), ["pt"])

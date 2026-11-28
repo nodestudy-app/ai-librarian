@@ -1,0 +1,67 @@
+# Option 1: the writer on an A4000 (lab3), the filter on the RTX 4090 (lab7). Two machines, two families (decision 0010),
+# so `scripts/llm_corpus.py --model-set opcao1` runs writer and filter at the same time.
+# Every TODO is an id or a checkpoint hash another agent is confirming: a run refuses to start while one is left
+# in the writer or the filter (--dry-run still works). Serve with: python scripts/vllm_serve_plan.py --model-set opcao1
+name = "opcao1"
+description = "writer Ministral 3 14B (4 bits, A4000, lab3); filter Qwen3.8-27B (4 bits, RTX 4090, lab7)"
+
+[writer]
+provider = "vllm"
+hf_id = "cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit"   # third-party 4-bit; the official mistralai/Ministral-3-14B-Instruct-2512 is FP8
+revision = "99f3df6a39e89502e8323413d032822ff31e9dc4"        # checked 2026-11-28 (docs/fase-2/modelos-abertos.md)
+quantization = "awq"
+base_url = "http://127.0.0.1:8003/v1"   # llm_corpus.py runs on lab3, next to the writer
+family = "mistral"
+temperature = 0
+seed = 20260915
+max_model_len = 16384
+gpu = "RTX A4000 16 GB (lab3)"
+gpu_memory_utilization = 0.90
+extra_args = ["--max-num-seqs 8"]
+
+[filter]
+provider = "vllm"
+hf_id = "cyankiwi/Qwen3.8-27B-AWQ-INT4"   # third-party 4-bit; the official Qwen/Qwen3.8-27B is BF16
+revision = "e3a700906e6a73ba4290b1873dc2ba8198527ab5"   # checked 2026-11-28
+quantization = "awq"
+base_url = "http://lab7:8002/v1"   # lab7 on the lab network; --filter-base-url http://<ip>:8002/v1 if the name does not resolve
+family = "qwen"
+temperature = 0
+seed = 20260915
+max_model_len = 8192        # 21 GB of weights: 16k is estimated at 23-23.5 GB, past the 4090; fall back to 4096 if 8k does not fit
+gpu = "RTX 4090 24 GB (lab7)"
+gpu_memory_utilization = 0.93
+extra_args = ["--kv-cache-dtype fp8", "--max-num-seqs 8", "--language-model-only"]
+
+# Roles the factuality study and arm D will use (not read by llm_corpus.py). Generator and judge must differ in family.
+[generator]
+provider = "vllm"
+hf_id = "TODO"
+revision = "TODO"
+quantization = "awq"
+base_url = "http://lab7:8002/v1"
+family = "qwen"
+temperature = 0
+seed = 20260915
+max_model_len = 16384
+
+[judge]
+provider = "vllm"
+hf_id = "TODO"
+revision = "TODO"
+quantization = "awq"
+base_url = "http://lab3:8003/v1"
+family = "mistral"
+temperature = 0
+seed = 20260915
+max_model_len = 16384
+
+[context]                   # arm D's context model: the official Ministral 3 8B FP8 checkpoint (no --quantization)
+provider = "vllm"
+hf_id = "TODO"
+revision = "TODO"
+base_url = "http://lab0:8004/v1"
+family = "mistral"
+temperature = 0
+seed = 20260915
+max_model_len = 16384

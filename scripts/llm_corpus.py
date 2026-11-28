@@ -10,6 +10,19 @@ multi-hop rule of decision 0015, SQLite cache, manifest) once per language.
     python scripts/llm_corpus.py --out <dir> --n 40 --writer-model M --dry-run
     python scripts/llm_corpus.py --out <dir> --limit 5 --writer-model M --prices prices.json --max-usd 2 ...
 
+A model set (configs/llm_models/<name>.toml: one model per role, with its server, checkpoint and family) runs in
+separate, resumable stages instead, one directory each under runs/llm/<set>/<seed>/ (skeletons and the fact bank are
+shared, under runs/llm/_shared/<seed>/, since no model decides them):
+
+    python scripts/llm_corpus.py --model-set opcao1 --limit 5                   # write -> filter -> review
+    python scripts/llm_corpus.py --model-set opcao1 --stage write               # or one stage at a time
+    python scripts/llm_corpus.py --model-set outro --reuse-write runs/llm/opcao1/20260915   # only the filter changes
+    python scripts/llm_corpus.py --model-set opcao1 --sequential                # one GPU: all of write, then all of filter
+
+Each stage writes a manifest with the hash of the configuration of the roles that produced it and of its inputs; a
+stage whose hashes did not change is skipped (`--force` redoes it), and the SQLite cache makes a redone stage free
+for every call already made.
+
 `--dry-run` calls no provider and reads no key. It renders the REAL prompts (the writer's and the filter's own
 code, with a canned reply in place of the model, so the page the filter reads is as long as the writer is asked
 for) and prints calls and input and output tokens per document and in total, split into the writer (sections
@@ -28,18 +41,30 @@ does not score it.
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
+import importlib.util
 import json
+import queue
 import re
+import shutil
 import sys
+import threading
+import time
+import tomllib
+import urllib.parse
 from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 from ai_librarian import cli
-from ai_librarian.experiment import TOPIC_BANK, generate_skeleton, render_document
-from ai_librarian.experiment.llm_writer import ChatModel, LLMWriter, consistency_filter
-from ai_librarian.experiment.skeleton import bank_sha256, load_topic_bank
-from ai_librarian.experiment.synthetic import DEFAULT_MULTI_HOP_RULE
+from ai_librarian.experiment import (TOPIC_BANK, boundary_labels, derive_questions, generate_skeleton,
+                                     render_document)
+from ai_librarian.experiment.llm_writer import (LANGUAGE, MULTI_HOP_PROMPT, QUESTION_PROMPT, QUESTION_TOKENS, ChatModel,
+                                                LLMWriter, consistency_filter, filter_report, is_local_url,
+                                                prompts_sha256)
+from ai_librarian.experiment.skeleton import Skeleton, bank_sha256, load_topic_bank
+from ai_librarian.experiment.synthetic import DEFAULT_MULTI_HOP_RULE, StoredWriter
 from ai_librarian.retrieval.cache import DiskCache
 from ai_librarian.retrieval.config import RetrievalConfig
 
@@ -262,18 +287,713 @@ def page_stats(corpus: Path) -> dict:
             "chunk_size": CHUNK_SIZE, "pages_not_above_chunk": sum(s <= CHUNK_SIZE for s in sizes)}
 
 
-def corpus_args(a, language: str, out: Path, n: int) -> argparse.Namespace:
+PROVIDER_PREFIX = "openai-compat:"
+
+
+def parse_model_spec(spec: str | None) -> tuple[str | None, str | None]:
+    """(model, base_url) from `openai-compat:<model>@<base_url>`, e.g. `openai-compat:google/gemma-4-31b-it@http://lab7:8000/v1`
+    (the OpenAI-compatible server the arm D context model already accepts: vLLM, Ollama). A plain name is (name, None):
+    the model of the endpoint given by --llm-base-url, OpenAI's by default."""
+    if spec is None or not spec.startswith(PROVIDER_PREFIX):
+        return spec, None
+    model, sep, base_url = spec[len(PROVIDER_PREFIX):].partition("@")
+    if not (model and sep and base_url.startswith(("http://", "https://"))):
+        raise ValueError(f"expected {PROVIDER_PREFIX}<model>@<base_url> (a http(s) URL), got {spec!r}")
+    return model, base_url.rstrip("/")
+
+
+def revising_chat(revisions: dict, created: list):
+    """A stand-in for `cli.ChatModel` that gives each model the revision of the checkpoint it is served from and keeps
+    the instances, so the run can read their live-call log (seconds and tokens) once `cmd_corpus` is done."""
+    def make(model, **kw):
+        chat = ChatModel(model, revision=revisions.get(model), **kw)
+        created.append(chat)
+        return chat
+    return make
+
+
+def local_report(created: list, wall_seconds: float, revisions: dict, roles: list | None = None,
+                 hosts: dict | None = None) -> dict:
+    """What a local run costs instead of dollars: wall-clock time, input and output tokens of every live call, and the
+    mean throughput (output tokens over the seconds the live calls took; over the wall-clock time too). With one chat
+    for both roles the filter's calls are counted under "writer"."""
+    roles = roles or ["writer", "filter"][:len(created)]
+    hosts = hosts or {}                      # role -> lab host name (the `gpu` field); the URL stays in the local cache key
+    calls, totals = [], {}
+    for role, chat in zip(roles, created):
+        calls += [{"role": role, **c} for c in chat.call_log]
+        secs = sum(c["seconds"] for c in chat.call_log)
+        out = sum(c["completion_tokens"] for c in chat.call_log)
+        totals[role] = {"model": chat.model, "revision": revisions.get(chat.model), "host": hosts.get(role),
+                        "live_calls": len(chat.call_log), "cached_calls": chat.usage["cached"], "seconds": round(secs, 3),
+                        "prompt_tokens": sum(c["prompt_tokens"] for c in chat.call_log), "completion_tokens": out,
+                        "tokens_per_s": round(out / secs, 2) if secs else None}
+    secs = sum(c["seconds"] for c in calls)
+    out = sum(c["completion_tokens"] for c in calls)
+    return {"wall_seconds": round(wall_seconds, 3), "by_role": totals, "live_calls": len(calls),
+            "prompt_tokens": sum(c["prompt_tokens"] for c in calls), "completion_tokens": out,
+            "mean_tokens_per_s": round(out / secs, 2) if secs else None,
+            "wall_tokens_per_s": round(out / wall_seconds, 2) if wall_seconds and out else None, "calls": calls}
+
+
+def corpus_args(a, language: str, out: Path, n: int, *, writer_model, filter_model, llm_base_url, filter_base_url,
+                llm_seed) -> argparse.Namespace:
     return argparse.Namespace(
         out=str(out), n=n, seed=a.seed, language=language, density="mixed", pages=a.pages, bank=a.bank,
-        multi_hop_rule=DEFAULT_MULTI_HOP_RULE, writer="llm", writer_model=a.writer_model, llm_base_url=a.llm_base_url,
-        llm_key_env=a.llm_key_env, llm_token_field=a.llm_token_field, llm_seed=a.llm_seed, llm_effort=a.llm_effort,
-        filter_model=a.filter_model, filter_effort=a.filter_effort, filter_base_url=a.filter_base_url,
+        multi_hop_rule=DEFAULT_MULTI_HOP_RULE, writer="llm", writer_model=writer_model, llm_base_url=llm_base_url,
+        llm_key_env=a.llm_key_env, llm_token_field=a.llm_token_field, llm_seed=llm_seed, llm_effort=a.llm_effort,
+        filter_model=filter_model, filter_effort=a.filter_effort, filter_base_url=filter_base_url,
         filter_key_env=a.filter_key_env, cache=a.cache, no_cache=False, page_words=a.page_words)
+
+
+# --- model sets: one .toml per set of models, one role each -----------------------------------------
+
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs" / "llm_models"
+ROLES = ("writer", "filter", "generator", "judge", "context")
+USED = {"write": ("writer",), "filter": ("writer", "filter")}   # the filter stage also asks the questions: the writer's model
+PROVIDERS = ("vllm", "ollama", "openai-compat")
+LOCAL_PROVIDERS = ("vllm", "ollama")
+PENDING = "TODO"
+HASHED = ("provider", "model", "revision", "quantization", "temperature", "seed", "effort", "max_model_len",
+          "token_field")           # what changes the text a model writes; its host, key and GPU do not
+DEFAULTS = {"temperature": 0, "seed": None, "effort": None, "quantization": None, "revision": None, "max_model_len": None,
+            "token_field": "max_completion_tokens", "key_env": None, "hf_id": None, "gpu": None,
+            "gpu_memory_utilization": None, "tensor_parallel_size": None, "extra_args": ()}
+
+
+class ModelSetError(ValueError):
+    pass
+
+
+def _sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def role_is_local(role: dict) -> bool:
+    """Decided by where the server is, never by the provider's name: a `vllm` role pointed at api.openai.com is a paid one."""
+    return is_local_url(role["base_url"])
+
+
+def check_role_url(where: str, role: dict) -> None:
+    if role["provider"] in LOCAL_PROVIDERS and not is_local_url(role["base_url"]):
+        raise ModelSetError(f"{where}: provider {role['provider']!r} is a local server but base_url "
+                            f"{role['base_url']!r} is not on this machine or network")
+
+
+def _family_key(text: str) -> str:
+    """Lower case, without digits, dots and separators: `Qwen3.8` -> `qwen`."""
+    return re.sub(r"[\d.\-_ ]+", "", text.lower())
+
+
+FAMILY_NAMES = {"qwen": ("qwen",), "mistral": ("mistral", "ministral", "mixtral"), "gemma": ("gemma",),
+                "gemini": ("gemini",), "llama": ("llama",), "deepseek": ("deepseek",), "phi": ("phi",),
+                "olmo": ("olmo",), "openai": ("openai", "gpt"), "claude": ("claude",)}                    # the closed set: a family outside it is refused, not guessed
+FAMILY_OF = {alias: fam for fam, names in FAMILY_NAMES.items() for alias in names}
+
+
+def canonical_family(where: str, family: str) -> str:
+    fam = FAMILY_OF.get(_family_key(family))
+    if not fam:
+        raise ModelSetError(f"{where}: family {family!r} is not one of {sorted(FAMILY_NAMES)} (aliases "
+                            "ministral, mixtral -> mistral)")
+    return fam
+
+
+def families_of(*names) -> set[str]:
+    """The families whose name (or alias) is a word of the given model or checkpoint names: `cyankiwi/Qwen3.8-27B-AWQ` -> {qwen}."""
+    found = set()
+    for name in names:
+        for token in re.split(r"[^a-z]+", str(name or "").lower()):
+            found |= {FAMILY_OF[a] for a in FAMILY_OF if token.startswith(a)}     # `qwencoder` is qwen
+    return found
+
+
+def check_family(where: str, role: dict) -> None:
+    role["family"] = canonical_family(where, role["family"])
+    named = [role.get("hf_id"), role.get("model")]
+    if any(x == PENDING for x in named):
+        return
+    if role["family"] not in families_of(*named):
+        raise ModelSetError(f"{where}: family {role['family']!r} appears neither in hf_id {role.get('hf_id')!r} nor in "
+                            f"model {role.get('model')!r}: a wrong family would defeat decision 0010")
+
+
+def role_families(role: dict) -> set[str]:
+    return {role["family"]} | (set() if PENDING in (role.get("hf_id"), role.get("model"))
+                               else families_of(role.get("hf_id"), role.get("model")))
+
+
+def check_userinfo(where: str, url: str) -> None:
+    if "@" in urllib.parse.urlparse(url).netloc:
+        raise ModelSetError(f"{where}: base_url must not carry user:password@ (got {url!r})")
+
+
+def check_revision(where: str, role: dict) -> None:
+    if role_is_local(role) and not role["revision"]:
+        raise ModelSetError(f"{where}: a local server needs `revision` (the hash of the checkpoint it serves): it is "
+                            "part of the cache key and of the corpus")
+
+
+def _role(set_name: str, name: str, raw: dict) -> dict:
+    where = f"{set_name}.{name}"
+    unknown = set(raw) - set(DEFAULTS) - {"provider", "model", "base_url", "family"}
+    if unknown:
+        raise ModelSetError(f"{where}: unknown field(s) {sorted(unknown)}")
+    role = {**DEFAULTS, **raw, "role": name}
+    for key in ("provider", "base_url", "family"):
+        if not isinstance(role.get(key), str) or not role[key].strip():
+            raise ModelSetError(f"{where}: `{key}` is required")
+    if role["provider"] not in PROVIDERS:
+        raise ModelSetError(f"{where}: provider {role['provider']!r} is not one of {PROVIDERS}")
+    if not str(role["base_url"]).startswith(("http://", "https://")):
+        raise ModelSetError(f"{where}: base_url must be a http(s) URL, got {role['base_url']!r}")
+    check_userinfo(where, role["base_url"])
+    role["base_url"] = role["base_url"].rstrip("/")
+    role["model"] = role.get("model") or role["hf_id"]
+    if not role["model"]:
+        raise ModelSetError(f"{where}: `model` (the name the server answers to) or `hf_id` is required")
+    if role["temperature"] != 0:
+        raise ModelSetError(f"{where}: temperature must be 0 (every call of the pipeline is greedy)")
+    role["family"] = role["family"].strip().lower()
+    check_role_url(where, role)
+    check_family(where, role)
+    check_revision(where, role)
+    role["extra_args"] = tuple(role["extra_args"])
+    return role
+
+
+def load_model_set(ref: str) -> dict:
+    """A model set from `configs/llm_models/<ref>.toml` (or a path to a .toml): {name, path, description, roles}. Every
+    role present is validated; the writer and the filter are required, and must be of different families (decision
+    0010, a model does not grade what its own family wrote), as must be the generator and the judge."""
+    path = Path(ref) if ref.endswith(".toml") or Path(ref).is_file() else CONFIG_DIR / f"{ref}.toml"
+    if not path.is_file():
+        raise ModelSetError(f"no model set {ref!r}: {path} does not exist")
+    raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    name = raw.get("name") or path.stem
+    unknown = set(raw) - set(ROLES) - {"name", "description"}
+    if unknown:
+        raise ModelSetError(f"{name}: unknown table(s) {sorted(unknown)}; the roles are {ROLES}")
+    roles = {r: _role(name, r, raw[r]) for r in ROLES if r in raw}
+    for need in ("writer", "filter"):
+        if need not in roles:
+            raise ModelSetError(f"{name}: the [{need}] role is required")
+    for a, b in (("writer", "filter"), ("generator", "judge")):
+        if a in roles and b in roles and role_families(roles[a]) & role_families(roles[b]):
+            shared = sorted(role_families(roles[a]) & role_families(roles[b]))
+            raise ModelSetError(f"{name}: {a} and {b} are both of family {shared[0]!r}; they must differ "
+                                "(decision 0010)")
+    ms = {"name": name, "path": str(path), "description": raw.get("description", ""), "roles": roles}
+    check_shared_servers(ms)
+    return ms
+
+
+def check_shared_servers(ms: dict) -> None:
+    """Two roles on one base_url are one server: they must name the same checkpoint (id and revision)."""
+    seen: dict[str, tuple] = {}
+    for r, role in ms["roles"].items():
+        if pending_fields(role):
+            continue
+        what = (role["hf_id"] or role["model"], role["revision"], role["model"])
+        url = role["base_url"].lower()
+        if url in seen and seen[url][1] != what:
+            raise ModelSetError(f"{ms['name']}: {seen[url][0]} and {r} share the server {role['base_url']} but name "
+                                f"different checkpoints ({seen[url][1][:2]} vs {what[:2]}): one server serves one model")
+        seen.setdefault(url, (r, what))
+
+
+def override_base_urls(ms: dict, writer: str | None, filt: str | None) -> None:
+    """`--writer-base-url` / `--filter-base-url`: point a role at another address (an IP, when the lab name does not resolve).
+    The address goes into the cache key path as ever and into no manifest."""
+    for r, url in (("writer", writer), ("filter", filt)):
+        if not url:
+            continue
+        if not url.startswith(("http://", "https://")):
+            raise ModelSetError(f"--{r}-base-url must be a http(s) URL, got {url!r}")
+        ms["roles"][r]["base_url"] = url.rstrip("/")
+        check_userinfo(f"{ms['name']}.{r}", url)
+        check_role_url(f"{ms['name']}.{r}", ms["roles"][r])
+        check_revision(f"{ms['name']}.{r}", ms["roles"][r])      # a role made local by the override needs its revision
+    check_shared_servers(ms)
+
+
+def pending_fields(role: dict) -> list[str]:
+    return [k for k, v in role.items() if v == PENDING and not (k == "model" and role.get("hf_id") == PENDING)]
+
+
+def ensure_ready(ms: dict, roles: tuple[str, ...]) -> None:
+    bad = {r: pending_fields(ms["roles"][r]) for r in roles}
+    bad = {r: f for r, f in bad.items() if f}
+    if bad:
+        raise ModelSetError(f"{ms['name']}: still {PENDING} in " + "; ".join(f"{r}: {', '.join(f)}" for r, f in bad.items())
+                            + f" ({ms['path']})")
+
+
+def role_hash(role: dict) -> str:
+    """A paid role's endpoint is part of what it is (another base_url is another provider); a local one's is not."""
+    return _sha({**{k: role.get(k) for k in HASHED}, **({} if role_is_local(role) else {"base_url": role["base_url"]})})
+
+
+def public_role(role: dict, keys: tuple) -> dict:
+    """What a manifest says of a role: no address (the repo and the corpus may be published), the lab host's name instead."""
+    return {**{k: role[k] for k in keys}, "host": role["gpu"]}
+
+
+def make_chat(role: dict, cache) -> ChatModel:
+    return ChatModel(role["model"], base_url=role["base_url"], api_key_env=role.get("key_env"), token_field=role["token_field"],
+                     seed=role["seed"], effort=role["effort"], cache=cache, revision=role["revision"])
+
+
+def _read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def _sibling(name: str):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f"{name}.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# --- the stages ------------------------------------------------------------------------------------
+
+def shared_skeletons(shared: Path, languages, n: int, seed: int, pages: int, bank) -> dict[str, list[tuple[str, Skeleton]]]:
+    """The skeletons of the first n documents per language, under `shared`: nothing in them depends on a model, so
+    every model set reads the same files. A skeleton already there must be the one the bank and the code produce now."""
+    meta = {"seed": seed, "pages": pages, "bank_sha256": bank_sha256(bank)}
+    shared.mkdir(parents=True, exist_ok=True)
+    old = _read(shared / "shared.json")
+    if old and old != meta:
+        raise ModelSetError(f"{shared}: built with {old}, this run has {meta}: another bank or page count is another "
+                            "corpus, give it another --runs-dir")
+    (shared / "shared.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    (shared / "bank.json").write_text(json.dumps(bank, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    out = {}
+    for language in languages:
+        out[language] = []
+        (shared / "skeletons" / language).mkdir(parents=True, exist_ok=True)
+        for doc_id, density, sk_seed in _doc_plan(language, n, seed, pages, bank):
+            sk = generate_skeleton(doc_id=doc_id, seed=sk_seed, language=language, density=density, pages=pages, bank=bank)
+            path = shared / "skeletons" / language / f"{doc_id}.json"
+            if path.exists() and path.read_text(encoding="utf-8") != sk.to_json():
+                raise ModelSetError(f"{path} differs from the skeleton generated now (the bank or the generator changed)")
+            path.write_text(sk.to_json(), encoding="utf-8")
+            out[language].append((doc_id, sk))
+    return out
+
+
+class RunCtx(SimpleNamespace):
+    """What every stage reads: the set, the run directories, the corpus parameters, the shared cache."""
+
+    @property
+    def W(self):
+        return self.ms["roles"]["writer"]
+
+    @property
+    def F(self):
+        return self.ms["roles"]["filter"]
+
+    def sk_sha(self, language):
+        return _sha([sk.to_json() for _, sk in self.sks[language]])
+
+    def write_config(self):
+        return _sha({"writer": role_hash(self.W), "prompts": prompts_sha256()["write"], "page_words": self.page_words})
+
+    def filter_config(self):
+        p = prompts_sha256()
+        return _sha({"asker": role_hash(self.W), "filter": role_hash(self.F), "question": p["question"],
+                     "filter_prompts": p["filter"], "multi_hop": self.multi_hop})
+
+
+def write_is_fresh(rc, language) -> bool:
+    m = _read(rc.run / "write" / language / "manifest.json")
+    return bool(m) and not rc.force and m["config_hash"] == rc.write_config() and m["inputs_sha256"] == rc.sk_sha(language) \
+        and m["n"] == rc.n
+
+
+def load_docs(rc, language, write_dir: Path, writer_name: str) -> list:
+    units = {}
+    for doc_id, _ in rc.sks[language]:
+        units.update(json.loads((write_dir / "units" / f"{doc_id}.json").read_text(encoding="utf-8")))
+    return [render_document(sk, StoredWriter(units, writer_name)) for _, sk in rc.sks[language]]
+
+
+def write_stage(rc, language):
+    """Skeleton to text, one document at a time (a generator, so the filter can start on the first while the writer
+    model is still on the second). The manifest is written when the last document is, naming the role's config hash."""
+    wdir = rc.run / "write" / language
+    if wdir.exists():
+        shutil.rmtree(wdir)
+    (wdir / "docs").mkdir(parents=True)
+    (wdir / "units").mkdir()
+    chat = make_chat(rc.W, rc.cache)
+    writer = LLMWriter(chat, words=rc.page_words)
+    started = time.perf_counter()
+    for doc_id, sk in rc.sks[language]:
+        doc = render_document(sk, writer)
+        (wdir / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
+        (wdir / "units" / f"{doc_id}.json").write_text(
+            json.dumps({p.section_id: list(p.sentences) for p in doc.pages}, ensure_ascii=False, indent=0), encoding="utf-8")
+        yield doc
+    wall = time.perf_counter() - started
+    (wdir / "sections.json").write_text(json.dumps(writer.sections, ensure_ascii=False, indent=1), encoding="utf-8")
+    (wdir / "manifest.json").write_text(json.dumps({
+        "stage": "write", "set": rc.ms["name"], "language": language, "n": rc.n, "writer": writer.name,
+        "role": public_role(rc.W, ("model", "revision", "quantization", "family", "seed", "effort")),
+        "role_sha256": role_hash(rc.W), "config_hash": rc.write_config(), "inputs_sha256": rc.sk_sha(language),
+        "output_sha256": units_sha(rc, language, wdir),
+        "page_words": rc.page_words, "pages": rc.pages, "prompts_sha256": prompts_sha256()["write"],
+        "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "report": local_report([chat], wall, {chat.model: rc.W["revision"]}, ["writer"], {"writer": rc.W["gpu"]})}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+
+
+def _question_prompt(doc, q, facts):
+    pairs = [facts[i] for i in q.fact_id.split("+")]
+    language = LANGUAGE[doc.skeleton.language]
+    if len(pairs) == 1:
+        (s, f), = pairs
+        return QUESTION_PROMPT.format(language=language, title=s.title, fact=f.text)
+    (sa, fa), (sb, fb) = pairs
+    return MULTI_HOP_PROMPT.format(language=language, title_a=sa.title, fact_a=fa.text, title_b=sb.title, fact_b=fb.text)
+
+
+def ask_all_questions(doc, asker: ChatModel, multi_hop: str) -> None:
+    """Put every question of `doc` in the cache, calling only the asker (the writer's model). With one GPU the
+    writer's model is loaded for the whole of `write` and these calls, and the filter's for the judging after them:
+    `consistency_filter` then finds each question cached and calls only the answerer."""
+    facts = {f.id: (s, f) for s in doc.skeleton.sections for f in s.facts}
+    for q in derive_questions(doc, multi_hop):
+        asker.complete([{"role": "user", "content": _question_prompt(doc, q, facts)}], max_tokens=QUESTION_TOKENS)
+
+
+class FilterJob:
+    def __init__(self, rc):
+        self.asker, self.answerer = make_chat(rc.W, rc.cache), make_chat(rc.F, rc.cache)
+        self.started = time.perf_counter()
+
+
+def filter_source(rc, language):
+    """(write dir, its manifest) the filter of this run reads: `--reuse-write`'s, or this run's own."""
+    base = rc.reuse if rc.reuse else rc.run / "write"
+    return base / language, _read(base / language / "manifest.json")
+
+
+def units_sha(rc, language, wdir: Path) -> str:
+    """Hash of the units a write directory holds NOW, recomputed: a manifest's own `output_sha256` is never trusted."""
+    return _sha([_read(wdir / "units" / f"{d}.json") for d, _ in rc.sks[language]])
+
+
+def filter_inputs_sha(rc, language, wdir: Path) -> str:
+    return _sha({"write_output": units_sha(rc, language, wdir), "skeletons": rc.sk_sha(language), "n": rc.n})
+
+
+def check_reuse(rc, language, wdir: Path, wm: dict) -> None:
+    """A reused write must be of this run's skeletons, size and page length, and its units must be the ones it says."""
+    for key, want in (("inputs_sha256", rc.sk_sha(language)), ("n", rc.n), ("pages", rc.pages),
+                      ("page_words", rc.page_words)):
+        if wm.get(key) != want:
+            raise ModelSetError(f"--reuse-write {wdir}: {key} is {wm.get(key)!r}, this run needs {want!r}: it is "
+                                "another corpus")
+    if units_sha(rc, language, wdir) != wm.get("output_sha256"):
+        raise ModelSetError(f"--reuse-write {wdir}: units/ no longer hash to the manifest's output_sha256 (edited or "
+                            "incomplete)")
+
+
+def filter_is_fresh(rc, language) -> bool:
+    wdir, wm = filter_source(rc, language)
+    m = _read(rc.run / "filter" / language / "manifest.json")
+    return bool(m and wm) and not rc.force and m["config_hash"] == rc.filter_config() \
+        and m["inputs_sha256"] == filter_inputs_sha(rc, language, wdir)
+
+
+def check_families(rc, wm) -> None:
+    written = {wm["role"]["family"]} | families_of(wm["role"]["model"])
+    if written & role_families(rc.F):
+        raise ModelSetError(f"the pages were written by a {wm['role']['family']!r} model ({wm['role']['model']}) and the "
+                            f"filter {rc.F['model']} is of the same family: decision 0010 asks for different ones")
+
+
+def filter_stage(rc, language, docs, job: FilterJob):
+    """Questions and verdicts over `docs` (any iterable, a list or the writer's stream), into filter/<language>/, a
+    complete corpus directory (docs, skeletons, questions, oracle labels, filter report, manifest)."""
+    fdir = rc.run / "filter" / language
+    if fdir.exists():
+        shutil.rmtree(fdir)
+    for sub in ("docs", "skeletons", "units"):
+        (fdir / sub).mkdir(parents=True)
+    questions, labels, checked, entries = [], {}, [], []
+    for doc in docs:
+        (fdir / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
+        (fdir / "skeletons" / f"{doc.skeleton.doc_id}.json").write_text(doc.skeleton.to_json(), encoding="utf-8")
+        (fdir / "units" / f"{doc.skeleton.doc_id}.json").write_text(
+            json.dumps({p.section_id: list(p.sentences) for p in doc.pages}, ensure_ascii=False, indent=0), encoding="utf-8")
+        labels[doc.file] = boundary_labels(doc)
+        kept, rows = consistency_filter(doc, asker=job.asker, answerer=job.answerer, multi_hop=rc.multi_hop)
+        checked += rows
+        for q in kept:
+            questions.append({"id": q.id, "question": q.text, "expect_file": q.expect_file, "expect_pages": list(q.expect_pages),
+                              "page_tolerance": 0, "kind": q.kind, "fact_id": q.fact_id, "all_pages": q.kind == "multi_hop"})
+        entries.append({"file": doc.file, "pages": len(doc.pages), "topics": doc.skeleton.topics,
+                        "density": doc.skeleton.density, "sentences": len(doc.sentences)})
+    wall = time.perf_counter() - job.started
+    wdir, wm = filter_source(rc, language)                     # read now: a streamed write has finished by here
+    sections = _read(wdir / "sections.json") or {}
+    report = filter_report(checked, writer=SimpleNamespace(name=wm["writer"], sections=sections), asker=job.asker,
+                           answerer=job.answerer)
+    (fdir / "questions.jsonl").write_text("\n".join(json.dumps(q, ensure_ascii=False) for q in questions) + "\n",
+                                          encoding="utf-8")
+    (fdir / "oracle_labels.json").write_text(json.dumps(labels, indent=0), encoding="utf-8")
+    (fdir / "filter_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    revs = {rc.W["model"]: rc.W["revision"], rc.F["model"]: rc.F["revision"]}
+    now = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    (fdir / "manifest.json").write_text(json.dumps({
+        "stage": "filter", "set": rc.ms["name"], "seed": rc.seed, "n": rc.n, "language": language, "density": "mixed",
+        "pages": rc.pages, "page_words": rc.page_words, "writer": wm["writer"], "bank_sha256": bank_sha256(rc.bank),
+        "multi_hop_rule": rc.multi_hop, "docs": entries,
+        "config_hash": rc.filter_config(), "inputs_sha256": filter_inputs_sha(rc, language, wdir),
+        "write": {"dir": str(wdir), "set": wm["set"], "config_hash": wm["config_hash"], "role": wm["role"],
+                  "output_sha256": wm["output_sha256"], "report": wm["report"]},
+        "roles": {"asker": public_role(rc.W, ("model", "revision", "family")),
+                  "filter": public_role(rc.F, ("model", "revision", "quantization", "family", "seed", "effort")),
+                  "filter_sha256": role_hash(rc.F)},
+        "llm": {"writer_model": wm["role"]["model"], "writer_revision": wm["role"]["revision"],
+                "filter_model": rc.F["model"], "filter_revision": rc.F["revision"],
+                "hosts": sorted({str(rc.W["gpu"]), str(rc.F["gpu"])}), "temperature": 0, "seed": rc.F["seed"],
+                "prompts_sha256": prompts_sha256(), "date": now,
+                "system_fingerprints": sorted(job.asker.fingerprints | job.answerer.fingerprints),
+                "usage": {"asker": dict(sorted(job.asker.usage.items())), "filter": dict(sorted(job.answerer.usage.items()))},
+                "cache": rc.cache.stats(), "filter": report["overall"]},
+        "v1": {"script": "scripts/llm_corpus.py", "page_words": rc.page_words, "chunk_size": CHUNK_SIZE,
+               "page_chars": page_stats(fdir), "bank_sha256": bank_sha256(rc.bank),
+               "report": local_report([job.asker, job.answerer], wall, revs, ["asker", "filter"],
+                                         {"asker": rc.W["gpu"], "filter": rc.F["gpu"]}),
+               "billed_usd_upper_bound": round(rc.spent["usd"], 4) if rc.spent else None}},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{language}: filter {report['overall']['accepted']} of {report['overall']['questions']} questions kept -> {fdir}")
+
+
+def stream(gen):
+    """Run a generator in a thread and yield what it makes: two models, two servers, at the same time."""
+    q: queue.Queue = queue.Queue(maxsize=2)
+    done = object()
+
+    def pump():
+        try:
+            for item in gen:
+                q.put(item)
+            q.put(done)
+        except BaseException as e:               # handed to the consumer
+            q.put(e)
+    t = threading.Thread(target=pump, daemon=True)
+    t.start()
+    while True:
+        item = q.get()
+        if item is done:
+            break
+        if isinstance(item, BaseException):
+            raise item
+        yield item
+    t.join()
+
+
+def _tree_sha(base: Path) -> dict:
+    """Manifest, filter report and the bytes of docs/ and skeletons/ of one corpus folder."""
+    out = {}
+    for rel in ("manifest.json", "filter_report.json"):
+        if (base / rel).is_file():
+            out[rel] = hashlib.sha256((base / rel).read_bytes()).hexdigest()
+    for sub in ("docs", "skeletons"):
+        for f in sorted((base / sub).rglob("*")) if (base / sub).is_dir() else []:
+            if f.is_file():
+                out[f"{sub}/{f.relative_to(base / sub).as_posix()}"] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return out
+
+
+def compare_manifest_sha(compare, languages) -> str | None:
+    """The hash of the compared corpus: manifest, filter report, docs and skeletons, of the folder or of each language folder."""
+    if not compare:
+        return None
+    base = Path(compare)
+    if not base.is_dir():
+        raise ModelSetError(f"--compare {compare}: no such folder")
+    found = {"": _tree_sha(base)}
+    for lang in languages:
+        if (base / lang).is_dir():
+            found[lang] = _tree_sha(base / lang)
+    return _sha(found)
+
+
+def review_stage(rc, languages) -> None:
+    rdir = rc.run / "review"
+    filters = {lang: _read(rc.run / "filter" / lang / "manifest.json") for lang in languages}
+    if not all(filters.values()):
+        raise ModelSetError("review needs the filter stage first (no filter/<language>/manifest.json)")
+    compare_sha = compare_manifest_sha(rc.compare, languages)
+    key = _sha({"filters": {l: [m["config_hash"], m["inputs_sha256"], m["n"]] for l, m in filters.items()},
+                "compare": compare_sha})
+    old = _read(rdir / "manifest.json")
+    if old and old["key"] == key and not rc.force:
+        print(f"review: up to date ({rdir})")
+        return
+    rp = _sibling("llm_review_packet")
+    rdir.mkdir(parents=True, exist_ok=True)
+    packets = rp.language_packets(rc.run / "filter", Path(rc.compare) if rc.compare else None)
+    for language in languages:
+        (rdir / f"REVIEW_{language}.md").write_text(packets[language], encoding="utf-8")
+        print(f"review: {rdir / f'REVIEW_{language}.md'}")
+    (rdir / "manifest.json").write_text(json.dumps({"stage": "review", "set": rc.ms["name"], "key": key,
+                                                   "languages": list(languages), "compare": rc.compare,
+                                                   "compare_sha256": compare_sha}, indent=1),
+                                        encoding="utf-8")
+
+
+def run_set(rc) -> None:
+    """write -> filter -> review for the languages of `rc`, skipping every stage whose hashes did not change."""
+    L = rc.languages
+    do_write = rc.stage in ("write", "all") and not rc.reuse
+    do_filter = rc.stage in ("filter", "all")
+    streamed: set = set()
+    if rc.reuse:
+        for language in L:
+            _, wm = filter_source(rc, language)
+            if not wm:
+                raise ModelSetError(f"--reuse-write {rc.reuse}: no {language}/manifest.json there")
+            check_families(rc, wm)
+            check_reuse(rc, language, rc.reuse / language, wm)
+    if do_write:
+        for language in L:
+            if write_is_fresh(rc, language):
+                print(f"{language}: write is up to date ({rc.run / 'write' / language})")
+            elif rc.stage == "all" and not rc.sequential:
+                job = FilterJob(rc)
+                filter_stage(rc, language, stream(write_stage(rc, language)), job)    # writer and filter at once
+                streamed.add(language)
+            else:
+                for _ in write_stage(rc, language):
+                    pass
+                print(f"{language}: write -> {rc.run / 'write' / language}")
+    if do_filter:
+        todo = [lang for lang in L if lang not in streamed]
+        for language in todo:
+            if not rc.reuse and not write_is_fresh(rc, language):
+                raise ModelSetError(f"{language}: no up-to-date write stage in {rc.run / 'write'}; run --stage write first")
+        pending = []
+        for language in todo:
+            if filter_is_fresh(rc, language):
+                print(f"{language}: filter is up to date ({rc.run / 'filter' / language})")
+            else:
+                pending.append(language)
+        jobs, loaded = {}, {}
+        for language in pending:
+            wdir, wm = filter_source(rc, language)
+            loaded[language] = load_docs(rc, language, wdir, wm["writer"])
+            jobs[language] = FilterJob(rc)
+            if rc.sequential:                    # every question first (the writer's model), every verdict after
+                for doc in loaded[language]:
+                    ask_all_questions(doc, jobs[language].asker, rc.multi_hop)
+        for language in pending:
+            filter_stage(rc, language, loaded[language], jobs[language])
+    if rc.stage in ("review", "all"):
+        review_stage(rc, L)
+
+
+def stage_status(rc) -> list[str]:
+    lines = []
+    for language in rc.languages:
+        w = "reused from " + str(rc.reuse) if rc.reuse else ("up to date" if write_is_fresh(rc, language) else "to run")
+        _, wm = filter_source(rc, language)
+        f = "up to date" if wm and filter_is_fresh(rc, language) else "to run"
+        lines.append(f"  {language}: write {w}; filter {f}")
+    return lines
+
+
+def main_set(a, ap, n: int) -> int:
+    if a.out or a.writer_model or a.filter_model or a.writer_revision or a.filter_revision or a.llm_base_url:
+        ap.error("--model-set takes the models, servers and revisions from the .toml: drop --out, --writer-model, "
+                 "--filter-model and the revisions (the run goes to --runs-dir/<set>/<seed>)")
+    try:
+        ms = load_model_set(a.model_set)
+        override_base_urls(ms, a.writer_base_url, a.filter_base_url)
+    except ModelSetError as e:
+        ap.error(str(e))
+    W, F = ms["roles"]["writer"], ms["roles"]["filter"]
+    bank = load_topic_bank(a.bank) if a.bank else TOPIC_BANK
+    cpt = dict(zip(("pt", "en"), a.chars_per_token)) if a.chars_per_token else CHARS_PER_TOKEN
+    prices = load_prices(a.prices) if a.prices else None
+    runs = Path(a.runs_dir)
+    if a.compare and not Path(a.compare).is_dir():
+        ap.error(f"--compare {a.compare}: no such folder")
+    try:
+        sks = shared_skeletons(runs / "_shared" / str(a.seed), a.languages, n, a.seed, a.pages, bank)
+    except ModelSetError as e:
+        ap.error(str(e))
+    reuse = Path(a.reuse_write) if a.reuse_write else None
+    if reuse and (reuse / "write").is_dir():
+        reuse = reuse / "write"
+    rc = RunCtx(ms=ms, run=runs / ms["name"] / str(a.seed), seed=a.seed, n=n, pages=a.pages, page_words=a.page_words,
+                bank=bank, languages=list(a.languages), sks=sks, multi_hop=DEFAULT_MULTI_HOP_RULE, stage=a.stage,
+                reuse=reuse, sequential=a.sequential, force=a.force, compare=a.compare, cache=None, spent=None)
+    est = estimate(languages=a.languages, n=n, seed=a.seed, pages=a.pages, bank=bank, page_words=a.page_words,
+                   writer_model=W["model"], filter_model=F["model"], chars_per_token=cpt,
+                   reasoning_overhead=a.reasoning_overhead)
+    if a.dry_run:
+        print_estimate(est, prices, f"dry run of model set {ms['name']}: no provider called, no key read")
+        print(f"  writer {W['model']} ({W['family']}) at {W['base_url']}; filter {F['model']} ({F['family']}) at {F['base_url']}")
+        print("  stages, against what is on disk now:")
+        print("\n".join(stage_status(rc)))
+        for r in ("writer", "filter"):
+            if pending_fields(ms["roles"][r]):
+                print(f"  NOT READY: {r} still has {PENDING} in {', '.join(pending_fields(ms['roles'][r]))}")
+        return 0
+    try:
+        ensure_ready(ms, USED["write" if a.stage == "write" else "filter"])
+        local = role_is_local(W) and role_is_local(F)
+        cache_cls = DiskCache
+        if not local:
+            if not a.prices or a.max_usd is None:
+                print("refusing to call a provider without --prices and --max-usd", file=sys.stderr)
+                return 2
+            missing = {m for m in (W["model"], F["model"]) if m not in prices}
+            if missing:
+                print(f"the price table has no entry for {sorted(missing)}", file=sys.stderr)
+                return 2
+            projected = estimate_usd(est, prices)
+            print_estimate(est, prices, "estimate before the run")
+            if projected > a.max_usd:
+                print(f"abort: the estimate ${projected:.2f} passes --max-usd {a.max_usd}; nothing was sent", file=sys.stderr)
+                return 3
+            rc.spent = {"usd": 0.0}
+            cache_cls = guarded_cache(a.max_usd, {k: max(prices[m][k] for m in (W["model"], F["model"]))
+                                                  for k in ("input_usd_per_mtok", "output_usd_per_mtok")}, rc.spent)
+        else:
+            print_estimate(est, None, "estimate before the run (local servers: no price, no ceiling)")
+        if W["base_url"] == F["base_url"] and not a.sequential:
+            print("note: writer and filter share one server; with one GPU use --sequential", file=sys.stderr)
+        rc.cache = cache_cls(a.cache)
+        run_set(rc)
+    except ModelSetError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    except BudgetExceeded as e:
+        print(f"stopped: {e}; the cache keeps what was paid for", file=sys.stderr)
+        return 3
+    return 0
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out", required=True, help="writes <out>/pt and <out>/en")
+    ap.add_argument("--out", help="writes <out>/pt and <out>/en (not with --model-set)")
+    ap.add_argument("--model-set", help="a model set: configs/llm_models/<name>.toml or a path; runs write, filter and "
+                    "review as separate resumable stages under --runs-dir/<set>/<seed>/")
+    ap.add_argument("--runs-dir", default="runs/llm"); ap.add_argument("--stage", choices=("write", "filter", "review", "all"),
+                                                                       default="all")
+    ap.add_argument("--reuse-write", metavar="DIR", help="the run directory (runs/llm/<other-set>/<seed>) whose write "
+                    "stage this set's filter reads instead of writing its own")
+    ap.add_argument("--sequential", action="store_true", help="one GPU: all of write, then every question, then every "
+                    "verdict, never two models at once (default: writer and filter at the same time, on their own servers)")
+    ap.add_argument("--force", action="store_true", help="redo stages whose configuration and inputs did not change")
+    ap.add_argument("--compare", help="a corpus to put beside each review packet (default: none)")
     ap.add_argument("--languages", nargs="+", choices=("pt", "en"), default=["pt", "en"])
     ap.add_argument("--n", type=int, default=40, help="documents per language (default 40)")
     ap.add_argument("--limit", type=int, help="a test run of the first N (1 to 5) documents per language, for manual review")
@@ -282,16 +1002,24 @@ def main(argv=None) -> int:
     ap.add_argument("--page-words", type=int, default=PAGE_WORDS)
     ap.add_argument("--bank", help="a fact bank JSON (default: the built-in bank, 6 topics of 4 facts, which decision 0012 "
                                    "calls too small for the main corpus)")
-    ap.add_argument("--writer-model", help="the chat model that writes prose and questions (no default)")
-    ap.add_argument("--filter-model", help="the model that answers and judges (default: the writer model)")
-    ap.add_argument("--llm-base-url"); ap.add_argument("--llm-key-env", default="OPENAI_API_KEY")
+    ap.add_argument("--writer-model", help="the chat model that writes prose and questions (no default); a plain name, or "
+                    "openai-compat:<model>@<base_url> for a local vLLM server (no key, no price)")
+    ap.add_argument("--filter-model", help="the model that answers and judges (default: the writer model); same syntax")
+    ap.add_argument("--writer-revision", help="the hash of the checkpoint the writer server serves (required for "
+                    "openai-compat:; goes into the cache key and the manifest)")
+    ap.add_argument("--filter-revision", help="the same for the filter model (default: the writer's, if the model is the same)")
+    ap.add_argument("--llm-base-url"); ap.add_argument("--llm-key-env")
     ap.add_argument("--llm-token-field", default="max_completion_tokens"); ap.add_argument("--llm-seed", type=int)
-    ap.add_argument("--llm-effort"); ap.add_argument("--filter-effort"); ap.add_argument("--filter-base-url")
+    ap.add_argument("--llm-effort"); ap.add_argument("--filter-effort"); ap.add_argument("--filter-base-url", help="the filter's server (see --writer-base-url)")
     ap.add_argument("--filter-key-env")
+    ap.add_argument("--writer-base-url", help="the writer's server, over the .toml's (a model set) or --llm-base-url "
+                    "(the --out mode); it goes into the cache key and into no manifest")
+    ap.add_argument("--allow-same-filter", action="store_true", help="--out mode: let the filter be the writer's own model "
+                    "(decision 0010 asks for another family); recorded in the manifest")
     ap.add_argument("--cache", default="runs/cache/llm_corpus_v1.sqlite3")
     ap.add_argument("--dry-run", action="store_true", help="call no provider: print the estimate and stop")
-    ap.add_argument("--prices", help="JSON {model: {input_usd_per_mtok, output_usd_per_mtok}}")
-    ap.add_argument("--max-usd", type=float, help="the ceiling a run must stay under")
+    ap.add_argument("--prices", help="JSON {model: {input_usd_per_mtok, output_usd_per_mtok}} (not needed with local servers)")
+    ap.add_argument("--max-usd", type=float, help="the ceiling a run must stay under (not needed with local servers)")
     ap.add_argument("--chars-per-token", nargs=2, type=float, metavar=("PT", "EN"),
                     help=f"assumed characters per token (default {CHARS_PER_TOKEN['pt']} {CHARS_PER_TOKEN['en']})")
     ap.add_argument("--reasoning-overhead", type=int, default=0,
@@ -305,10 +1033,38 @@ def main(argv=None) -> int:
         if not 1 <= a.limit <= 5:
             ap.error("--limit is a test run of 1 to 5 documents")
         n = a.limit
+    if a.model_set:
+        return main_set(a, ap, n)
+    if not a.out:
+        ap.error("--out is required (or --model-set)")
     if not a.writer_model and not a.dry_run:
         ap.error("--writer-model is required: the model is part of the corpus, so there is no default")
-    writer_model = a.writer_model or "<writer-model>"
-    filter_model = a.filter_model or writer_model
+    try:
+        writer_model, writer_base = parse_model_spec(a.writer_model)
+        filter_model, filter_base = parse_model_spec(a.filter_model)
+    except ValueError as e:
+        ap.error(str(e))
+    writer_model = writer_model or "<writer-model>"
+    llm_base_url = writer_base or a.writer_base_url or a.llm_base_url
+    filter_base_url = filter_base or a.filter_base_url
+    other = filter_model or writer_model
+    same_filter = other.lower() == writer_model.lower() or not families_of(writer_model) or not families_of(other) \
+        or bool(families_of(writer_model) & families_of(other))       # no inferable family: only the flag lets it pass
+    if not a.dry_run and same_filter and not a.allow_same_filter:
+        ap.error("--filter-model must be another model, of another and inferable family, than the writer (decision 0010: a model does "
+                 "not grade what its own family wrote); pass --allow-same-filter to accept the same one, which the manifest records")
+    filter_model_arg = filter_model                   # None: `cmd_corpus` reuses the writer's chat for the filter
+    filter_model = filter_model or writer_model
+    eff_filter_base = filter_base_url or llm_base_url
+    local = bool(llm_base_url and eff_filter_base and is_local_url(llm_base_url) and is_local_url(eff_filter_base))
+    explicit = (a.writer_model or "").startswith(PROVIDER_PREFIX) or (a.filter_model or "").startswith(PROVIDER_PREFIX)
+    revisions = {writer_model: a.writer_revision}
+    if a.filter_revision or filter_model not in revisions:
+        revisions[filter_model] = a.filter_revision or a.writer_revision
+    if explicit and not a.dry_run and not all(revisions.get(m) for m in (writer_model, filter_model)):
+        ap.error("openai-compat: needs --writer-revision (and --filter-revision for another model): the hash of the "
+                 "served checkpoint is part of the corpus")
+    llm_seed = a.llm_seed if a.llm_seed is not None else (SEED if explicit else None)
     bank = load_topic_bank(a.bank) if a.bank else TOPIC_BANK
     cpt = dict(zip(("pt", "en"), a.chars_per_token)) if a.chars_per_token else CHARS_PER_TOKEN
     prices = load_prices(a.prices) if a.prices else None
@@ -324,42 +1080,67 @@ def main(argv=None) -> int:
               "answer (so the filter also reads each other page of its topic); one call per section (no second ask)")
         return 0
 
-    if not a.prices or a.max_usd is None:
-        print("refusing to call a provider without --prices and --max-usd", file=sys.stderr)
-        return 2
-    missing = {m for m in (writer_model, filter_model) if m not in prices}
-    if missing:
-        print(f"the price table has no entry for {sorted(missing)}", file=sys.stderr)
-        return 2
-    projected = estimate_usd(est, prices)
-    print_estimate(est, prices, "estimate before the run")
-    if projected > a.max_usd:
-        print(f"abort: the estimate ${projected:.2f} passes --max-usd {a.max_usd}; nothing was sent", file=sys.stderr)
-        return 3
+    projected, spent, price_cap = None, {"usd": 0.0}, None
+    if local:
+        print_estimate(est, None, "estimate before the run (local server: no price, no ceiling; the manifest records "
+                                  "wall-clock time, tokens per call and throughput)")
+    else:
+        if not a.prices or a.max_usd is None:
+            print("refusing to call a provider without --prices and --max-usd", file=sys.stderr)
+            return 2
+        missing = {m for m in (writer_model, filter_model) if m not in prices}
+        if missing:
+            print(f"the price table has no entry for {sorted(missing)}", file=sys.stderr)
+            return 2
+        projected = estimate_usd(est, prices)
+        print_estimate(est, prices, "estimate before the run")
+        if projected > a.max_usd:
+            print(f"abort: the estimate ${projected:.2f} passes --max-usd {a.max_usd}; nothing was sent", file=sys.stderr)
+            return 3
+        price_cap = {k: max(prices[m][k] for m in (writer_model, filter_model))
+                     for k in ("input_usd_per_mtok", "output_usd_per_mtok")}
 
-    price_cap = {k: max(prices[m][k] for m in (writer_model, filter_model)) for k in ("input_usd_per_mtok", "output_usd_per_mtok")}
-    spent = {"usd": 0.0}
     out = Path(a.out)
-    real_cache = cli.DiskCache
-    cli.DiskCache = guarded_cache(a.max_usd, price_cap, spent)
+    created: list = []
+    real_cache, real_chat = cli.DiskCache, cli.ChatModel
+    if not local:
+        cli.DiskCache = guarded_cache(a.max_usd, price_cap, spent)
+    cli.ChatModel = revising_chat(revisions, created)
     try:
         for language in a.languages:
-            cli.cmd_corpus(corpus_args(a, language, out / language, n))
+            created.clear()
+            started = time.perf_counter()
+            cli.cmd_corpus(corpus_args(a, language, out / language, n, writer_model=writer_model,
+                                       filter_model=filter_model_arg, llm_base_url=llm_base_url,
+                                       filter_base_url=filter_base_url, llm_seed=llm_seed))
+            wall = time.perf_counter() - started
             manifest_path = out / language / "manifest.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["llm"]["writer_revision"] = revisions.get(writer_model)
+            manifest["llm"]["filter_revision"] = revisions.get(filter_model)
             manifest["v1"] = {
                 "script": "scripts/llm_corpus.py", "limit": a.limit, "page_words": a.page_words,
                 "chunk_size": CHUNK_SIZE, "page_chars": page_stats(out / language),
-                "estimate_usd": round(projected, 4), "max_usd": a.max_usd, "billed_usd_upper_bound": round(spent["usd"], 4),
-                "prices_sha256": hashlib.sha256(Path(a.prices).read_bytes()).hexdigest(),
-                "bank": a.bank or "built-in", "bank_sha256": bank_sha256(bank)}
+                "bank": a.bank or "built-in", "bank_sha256": bank_sha256(bank),
+                "allow_same_filter": bool(a.allow_same_filter and same_filter)}
+            if local:
+                manifest["v1"]["local"] = local_report(created, wall, revisions)
+            else:
+                manifest["v1"].update({
+                    "estimate_usd": round(projected, 4), "max_usd": a.max_usd,
+                    "billed_usd_upper_bound": round(spent["usd"], 4),
+                    "prices_sha256": hashlib.sha256(Path(a.prices).read_bytes()).hexdigest()})
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{language}: pages {manifest['v1']['page_chars']}")
+            if local:
+                loc = manifest["v1"]["local"]
+                print(f"{language}: {loc['wall_seconds']}s wall, {loc['live_calls']} live calls, {loc['prompt_tokens']} in / "
+                      f"{loc['completion_tokens']} out tokens, {loc['mean_tokens_per_s']} tokens/s")
     except BudgetExceeded as e:
         print(f"stopped: {e}; the cache keeps what was paid for", file=sys.stderr)
         return 3
     finally:
-        cli.DiskCache = real_cache
+        cli.DiskCache, cli.ChatModel = real_cache, real_chat
     return 0
 
 
