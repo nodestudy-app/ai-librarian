@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_142",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101142,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_142:s00",
+   "topic": "grafos",
+   "title": "Grafos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_142:s00:f0",
+     "topic": "grafos",
+     "text": "Um grafo bipartido é aquele cujos vértices se dividem em dois grupos sem arestas internas a um grupo."
+    },
+    {
+     "id": "synth_pt_mixed_101_142:s00:f1",
+     "topic": "grafos",
+     "text": "Um grafo tem um circuito euleriano quando é conexo e todos os vértices têm grau par."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_142:s01",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_142:s01:f0",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_101_142:s01:f1",
+     "topic": "leis_newton",
+     "text": "A força de atrito cinético é o coeficiente de atrito vezes a força normal."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_142:s02",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_142:s02:f0",
+     "topic": "series_numericas",
+     "text": "A série harmônica alternada converge, embora não convirja absolutamente."
+    },
+    {
+     "id": "synth_pt_mixed_101_142:s02:f1",
+     "topic": "series_numericas",
+     "text": "Uma série converge quando a sequência de suas somas parciais tem limite finito."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_142:s03",
+   "topic": "grafos",
+   "title": "Grafos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_142:s03:f0",
+     "topic": "grafos",
+     "text": "Em qualquer grafo, a soma dos graus dos vértices é o dobro do número de arestas."
+    },
+    {
+     "id": "synth_pt_mixed_101_142:s03:f1",
+     "topic": "grafos",
+     "text": "A busca em largura encontra o caminho com menos arestas em um grafo não ponderado."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

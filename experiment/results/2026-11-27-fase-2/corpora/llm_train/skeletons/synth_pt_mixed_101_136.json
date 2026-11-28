@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_101_136",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101136,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_136:s00",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_136:s00:f0",
+     "topic": "limites",
+     "text": "O limite de f(x) quando x tende a a é L quando f(x) fica tão perto de L quanto se queira para x suficientemente perto de a, com x diferente de a."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s00:f1",
+     "topic": "limites",
+     "text": "Um limite existe quando os limites laterais à esquerda e à direita existem e são iguais."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_136:s01",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_136:s01:f0",
+     "topic": "estequiometria",
+     "text": "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s01:f1",
+     "topic": "estequiometria",
+     "text": "O rendimento percentual é o rendimento real dividido pelo teórico, vezes cem."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s01:f2",
+     "topic": "estequiometria",
+     "text": "Pela lei de Lavoisier, a massa total se conserva em uma reação química em sistema fechado."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_136:s02",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_136:s02:f0",
+     "topic": "juros_compostos",
+     "text": "A taxa anual equivalente a 1% ao mês em juros compostos é cerca de 12,68%."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s02:f1",
+     "topic": "juros_compostos",
+     "text": "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_136:s03",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_136:s03:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Em um teste diagnóstico, a sensibilidade é a probabilidade de resultado positivo dado que a pessoa tem a doença."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s03:f1",
+     "topic": "probabilidade_condicional",
+     "text": "Pela lei da probabilidade total, P(A) é a soma de P(A|Bi)·P(Bi) sobre uma partição de eventos Bi."
+    },
+    {
+     "id": "synth_pt_mixed_101_136:s03:f2",
+     "topic": "probabilidade_condicional",
+     "text": "O teorema de Bayes escreve P(A|B) como P(B|A)·P(A) dividido por P(B)."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

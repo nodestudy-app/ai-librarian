@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_101_134",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101134,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_134:s00",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_134:s00:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Dois laços aninhados sobre n elementos levam tempo O(n²)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_134:s01",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_134:s01:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Todas as bases de um espaço vetorial de dimensão finita têm o mesmo número de elementos, chamado dimensão."
+    },
+    {
+     "id": "synth_pt_mixed_101_134:s01:f1",
+     "topic": "espacos_vetoriais",
+     "text": "O núcleo de uma transformação linear é o conjunto dos vetores levados ao vetor nulo."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_134:s02",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_134:s02:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Constantes multiplicativas e termos de menor ordem são ignorados na notação assintótica."
+    },
+    {
+     "id": "synth_pt_mixed_101_134:s02:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "Acessar um elemento de um vetor pelo índice leva tempo constante, O(1)."
+    },
+    {
+     "id": "synth_pt_mixed_101_134:s02:f2",
+     "topic": "complexidade_algoritmos",
+     "text": "Um algoritmo O(n log n) é assintoticamente mais rápido que um O(n²)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_134:s03",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_134:s03:f0",
+     "topic": "regressao_linear",
+     "text": "Correlação entre duas variáveis não implica que uma cause a outra."
+    },
+    {
+     "id": "synth_pt_mixed_101_134:s03:f1",
+     "topic": "regressao_linear",
+     "text": "Multicolinearidade forte entre regressores aumenta a variância das estimativas dos coeficientes."
+    },
+    {
+     "id": "synth_pt_mixed_101_134:s03:f2",
+     "topic": "regressao_linear",
+     "text": "O método dos mínimos quadrados escolhe os coeficientes que minimizam a soma dos quadrados dos resíduos."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

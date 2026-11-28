@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_025",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20261121025,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_025:s00",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_025:s00:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A distribuição de Bernoulli é a binomial com n = 1."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_025:s01",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_025:s01:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A média de uma variável binomial é n·p."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_025:s01:f1",
+     "topic": "distribuicao_binomial",
+     "text": "A soma de binomiais independentes com o mesmo p é binomial, com n igual à soma dos n."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_025:s02",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_025:s02:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A variância da binomial é máxima quando p = 1/2."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_025:s02:f1",
+     "topic": "distribuicao_binomial",
+     "text": "A probabilidade de exatamente k sucessos na binomial é C(n, k)·p^k·(1 − p)^(n − k)."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_025:s02:f2",
+     "topic": "distribuicao_binomial",
+     "text": "Com n grande e p pequeno, a binomial é aproximada pela distribuição de Poisson de parâmetro n·p."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_025:s03",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_025:s03:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A variância de uma variável binomial é n·p·(1 − p)."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

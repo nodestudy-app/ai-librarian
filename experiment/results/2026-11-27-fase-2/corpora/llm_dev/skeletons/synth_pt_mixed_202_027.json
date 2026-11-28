@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_202_027",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202027,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_027:s00",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_027:s00:f0",
+     "topic": "trabalho_energia",
+     "text": "O trabalho de uma força constante é o produto da força pelo deslocamento e pelo cosseno do ângulo entre eles."
+    },
+    {
+     "id": "synth_pt_mixed_202_027:s00:f1",
+     "topic": "trabalho_energia",
+     "text": "Na ausência de forças dissipativas, a energia mecânica total se conserva."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_027:s01",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_027:s01:f0",
+     "topic": "trabalho_energia",
+     "text": "O teorema trabalho-energia diz que o trabalho da força resultante é igual à variação da energia cinética."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_027:s02",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_027:s02:f0",
+     "topic": "trabalho_energia",
+     "text": "A energia potencial gravitacional perto da superfície é massa vezes gravidade vezes altura."
+    },
+    {
+     "id": "synth_pt_mixed_202_027:s02:f1",
+     "topic": "trabalho_energia",
+     "text": "Potência é a taxa de realização de trabalho, medida em watts."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_027:s03",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_027:s03:f0",
+     "topic": "trabalho_energia",
+     "text": "A energia potencial elástica de uma mola ideal de constante k deformada de x é k·x²/2."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

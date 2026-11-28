@@ -1,0 +1,96 @@
+{
+ "doc_id": "synth_pt_mixed_101_176",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101176,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_176:s00",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_176:s00:f0",
+     "topic": "celula",
+     "text": "A membrana plasmática é formada por uma bicamada de fosfolipídios com proteínas inseridas."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s00:f1",
+     "topic": "celula",
+     "text": "A meiose produz quatro células com metade do número de cromossomos da célula original."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s00:f2",
+     "topic": "celula",
+     "text": "Na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_176:s01",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_176:s01:f0",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s01:f1",
+     "topic": "leis_newton",
+     "text": "Pela primeira lei de Newton, um corpo sem força resultante permanece em repouso ou em movimento retilíneo uniforme."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s01:f2",
+     "topic": "leis_newton",
+     "text": "As leis de Newton valem em referenciais inerciais."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_176:s02",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_176:s02:f0",
+     "topic": "celula",
+     "text": "Na mitose, uma célula se divide em duas células filhas com o mesmo número de cromossomos da célula original."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s02:f1",
+     "topic": "celula",
+     "text": "Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_176:s03",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_176:s03:f0",
+     "topic": "numeros_complexos",
+     "text": "Na forma polar, multiplicar números complexos multiplica os módulos e soma os argumentos."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s03:f1",
+     "topic": "numeros_complexos",
+     "text": "O conjugado de a + bi é a − bi."
+    },
+    {
+     "id": "synth_pt_mixed_101_176:s03:f2",
+     "topic": "numeros_complexos",
+     "text": "As raízes complexas não reais de um polinômio de coeficientes reais aparecem em pares conjugados."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

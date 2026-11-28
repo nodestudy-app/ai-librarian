@@ -1,0 +1,39 @@
+{
+ "signal": "s0",
+ "backbone": "convaiinnovations/laya:multilingual",
+ "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+ "question": "noul_same_en",
+ "window_size": 2,
+ "seed": 20260915,
+ "data": {
+  "dev": {
+   "source": "oracle labels",
+   "corpus": "tplv2_dev",
+   "seed": 202,
+   "n": 40,
+   "writer": "template-1",
+   "language": "pt",
+   "density": "mixed",
+   "pages": 4
+  },
+  "dev_windows": 589,
+  "dev_boundaries": 60
+ },
+ "hyper": {},
+ "compute": {
+  "device": "cpu",
+  "wall_seconds": 69.7,
+  "torch": "2.15.0+cpu"
+ },
+ "threshold": 0.6243,
+ "temperature": 2.393,
+ "calibration": {
+  "dev_ece_uncalibrated": 0.312,
+  "dev_ece": 0.3526,
+  "dev_nll_uncalibrated": 0.709,
+  "dev_nll": 0.6373,
+  "dev_auroc": 0.68
+ },
+ "trained_weights": null,
+ "created": "2026-11-27"
+}

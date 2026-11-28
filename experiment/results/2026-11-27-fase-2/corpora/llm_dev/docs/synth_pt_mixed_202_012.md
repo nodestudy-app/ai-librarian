@@ -1,0 +1,23 @@
+## A célula
+
+Para entender a importância da meiose, podemos acompanhar o comportamento do número de cromossomos ao longo do processo. Seja $n$ o número de cromossomos da célula original. A meiose consiste em duas divisões celulares sucessivas, de modo que o número de cromossomos é reduzido à metade na primeira divisão e permanece assim na segunda, enquanto as células se separam:
+
+$$n \xrightarrow{\text{1ª divisão}} \frac{n}{2} \xrightarrow{\text{2ª divisão}} 4 \times \frac{n}{2}$$
+
+Ao final do processo, portanto, a meiose produz quatro células com metade do número de cromossomos da célula original. Podemos verificar essa contagem observando que cada uma das quatro células resultantes possui $\frac{n}{2}$ cromossomos, exatamente a metade do valor inicial $n$. Assim, o resultado da meiose é coerente com a redução cromossômica que a caracteriza.
+
+## Grafos
+
+Um grafo é uma estrutura formada por vértices conectados por arestas, e seu estudo envolve tanto questões de percorrimento quanto de propriedades estruturais. Quando desejamos percorrer um grafo, uma das técnicas mais importantes é a busca em largura, que explora os vértices camada por camada a partir de uma origem. Essa técnica tem uma propriedade fundamental: a busca em largura encontra o caminho com menos arestas em um grafo não ponderado. Isso significa que, se todas as arestas têm o mesmo peso, o caminho retornado pela busca em largura é o mais curto possível em número de arestas. Já do ponto de vista estrutural, os graus dos vértices revelam informações importantes sobre a existência de certos percursos. Um grafo tem um circuito euleriano quando é conexo e todos os vértices têm grau par. Em outras palavras, para que seja possível passar por todas as arestas exatamente uma vez e retornar ao ponto de partida, o grafo precisa ser conexo e cada vértice deve ter grau par. Assim, a busca em largura responde a questões de caminhos mínimos, enquanto a condição de grau par em um grafo conexo caracteriza a existência de circuitos eulerianos, ilustrando como diferentes ferramentas da teoria dos grafos se complementam.
+
+## A célula
+
+A célula é a unidade básica dos seres vivos, e dois processos fundamentais ocorrem em seu interior: a divisão celular e a produção de energia. Para entender a mitose, podemos raciocinar em etapas. Primeiro, considere uma célula original com um número de cromossomos que chamaremos de $n$. Durante a mitose, essa célula se divide, e o resultado são duas células filhas. Cada célula filha recebe exatamente o mesmo número de cromossomos da célula original, ou seja, $n$ cromossomos. Podemos resumir esse processo da seguinte forma:
+
+$$1 \text{ célula com } n \text{ cromossomos} \;\longrightarrow\; 2 \text{ células com } n \text{ cromossomos cada}$$
+
+Assim, na mitose, uma célula se divide em duas células filhas com o mesmo número de cromossomos da célula original. Esse mecanismo garante que a informação genética seja mantida de geração em geração de células. Além da divisão, as células também realizam processos de produção de matéria e energia. Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese. Por meio desse processo, esses organismos conseguem produzir seu próprio alimento a partir de luz, o que os distingue dos seres que precisam obter alimento do ambiente. Portanto, a mitose assegura a continuidade do número de cromossomos entre as células, enquanto os cloroplastos permitem que plantas e algas realizem a fotossíntese, dois aspectos essenciais da vida celular.
+
+## Fotossíntese
+
+A fotossíntese é o processo pelo qual organismos produtores convertem energia luminosa em energia química, produzindo matéria orgânica a partir de substâncias inorgânicas. Esse processo envolve duas etapas complementares que atuam de forma integrada dentro da célula vegetal. As reações dependentes de luz ocorrem nos tilacoides do cloroplasto, estruturas membranosas que abrigam os pigmentos fotossintéticos. Nessas membranas, a energia da luz é captada e convertida em energia química, na forma de moléculas que serão utilizadas na etapa seguinte do processo. A etapa que não depende diretamente da luz corresponde à fixação do carbono, na qual o gás carbônico atmosférico é incorporado a compostos orgânicos. Nessa etapa, a enzima rubisco fixa o gás carbônico no ciclo de Calvin, catalisando a reação que dá início à sequência de transformações desse ciclo. Trata-se de uma etapa fundamental, pois é por meio dela que o carbono inorgânico passa a fazer parte da matéria orgânica produzida pela fotossíntese. Assim, as reações dos tilacoides fornecem a energia necessária para que o ciclo de Calvin, com a atuação da rubisco, promova a fixação do carbono, garantindo a continuidade do processo fotossintético como um todo.

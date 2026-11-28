@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_019",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101019,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_019:s00",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_019:s00:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Em uma reação exotérmica, aumentar a temperatura diminui a constante de equilíbrio."
+    },
+    {
+     "id": "synth_pt_mixed_101_019:s00:f1",
+     "topic": "equilibrio_quimico",
+     "text": "Um catalisador acelera a chegada ao equilíbrio sem alterar sua posição."
+    },
+    {
+     "id": "synth_pt_mixed_101_019:s00:f2",
+     "topic": "equilibrio_quimico",
+     "text": "No equilíbrio químico, as velocidades das reações direta e inversa são iguais."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_019:s01",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_019:s01:f0",
+     "topic": "equilibrio_quimico",
+     "text": "A constante de equilíbrio depende apenas da temperatura."
+    },
+    {
+     "id": "synth_pt_mixed_101_019:s01:f1",
+     "topic": "equilibrio_quimico",
+     "text": "A constante de equilíbrio da reação inversa é o inverso da constante da reação direta."
+    },
+    {
+     "id": "synth_pt_mixed_101_019:s01:f2",
+     "topic": "equilibrio_quimico",
+     "text": "Aumentar a concentração de um reagente desloca o equilíbrio no sentido dos produtos."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_019:s02",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_019:s02:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Pelo princípio de Le Chatelier, um sistema em equilíbrio perturbado se desloca para reduzir a perturbação."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_019:s03",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_019:s03:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Em reações gasosas, aumentar a pressão reduzindo o volume desloca o equilíbrio para o lado com menos mols de gás."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

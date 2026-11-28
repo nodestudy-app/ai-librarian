@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_118",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101118,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_118:s00",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_118:s00:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Pela lei da probabilidade total, P(A) é a soma de P(A|Bi)·P(Bi) sobre uma partição de eventos Bi."
+    },
+    {
+     "id": "synth_pt_mixed_101_118:s00:f1",
+     "topic": "probabilidade_condicional",
+     "text": "Dois eventos são independentes quando P(A e B) = P(A)·P(B)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_118:s01",
+   "topic": "concorrencia_perfeita",
+   "title": "Concorrência perfeita",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_118:s01:f0",
+     "topic": "concorrencia_perfeita",
+     "text": "No curto prazo, a empresa competitiva continua produzindo enquanto o preço cobre o custo variável médio."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_118:s02",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_118:s02:f0",
+     "topic": "fotossintese",
+     "text": "O ciclo de Calvin ocorre no estroma do cloroplasto."
+    },
+    {
+     "id": "synth_pt_mixed_101_118:s02:f1",
+     "topic": "fotossintese",
+     "text": "A enzima rubisco fixa o gás carbônico no ciclo de Calvin."
+    },
+    {
+     "id": "synth_pt_mixed_101_118:s02:f2",
+     "topic": "fotossintese",
+     "text": "O oxigênio liberado na fotossíntese vem da quebra da molécula de água."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_118:s03",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_118:s03:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Em um teste diagnóstico, a sensibilidade é a probabilidade de resultado positivo dado que a pessoa tem a doença."
+    },
+    {
+     "id": "synth_pt_mixed_101_118:s03:f1",
+     "topic": "probabilidade_condicional",
+     "text": "O teorema de Bayes escreve P(A|B) como P(B|A)·P(A) dividido por P(B)."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

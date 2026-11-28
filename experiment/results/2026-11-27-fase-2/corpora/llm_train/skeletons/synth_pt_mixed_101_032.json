@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_101_032",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101032,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_032:s00",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_032:s00:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "O teorema fundamental do cálculo liga a derivada e a integral como operações inversas."
+    },
+    {
+     "id": "synth_pt_mixed_101_032:s00:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Duas primitivas da mesma função em um intervalo diferem por uma constante."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_032:s01",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_032:s01:f0",
+     "topic": "estequiometria",
+     "text": "Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos."
+    },
+    {
+     "id": "synth_pt_mixed_101_032:s01:f1",
+     "topic": "estequiometria",
+     "text": "Um mol contém aproximadamente 6,022 × 10²³ entidades, o número de Avogadro."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_032:s02",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_032:s02:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Uma primitiva de 1/x para x positivo é o logaritmo natural de x."
+    },
+    {
+     "id": "synth_pt_mixed_101_032:s02:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Uma primitiva de f é qualquer função cuja derivada é f."
+    },
+    {
+     "id": "synth_pt_mixed_101_032:s02:f2",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Se f é contínua, a função F(x) definida como a integral de f de a até x é derivável e F′(x) = f(x)."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_032:s03",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_032:s03:f0",
+     "topic": "teoria_jogos",
+     "text": "No dilema dos prisioneiros, confessar é estratégia dominante para os dois jogadores, embora ambos ficassem melhor calando."
+    },
+    {
+     "id": "synth_pt_mixed_101_032:s03:f1",
+     "topic": "teoria_jogos",
+     "text": "Um equilíbrio de Nash é um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_029",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202029,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_029:s00",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_029:s00:f0",
+     "topic": "determinante",
+     "text": "Se uma matriz tem duas linhas iguais, seu determinante é zero."
+    },
+    {
+     "id": "synth_pt_mixed_202_029:s00:f1",
+     "topic": "determinante",
+     "text": "Uma matriz quadrada é invertível exatamente quando seu determinante é diferente de zero."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_029:s01",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_029:s01:f0",
+     "topic": "determinante",
+     "text": "Trocar duas linhas de uma matriz troca o sinal do determinante."
+    },
+    {
+     "id": "synth_pt_mixed_202_029:s01:f1",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz é igual ao determinante de sua transposta."
+    },
+    {
+     "id": "synth_pt_mixed_202_029:s01:f2",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz triangular é o produto dos elementos da diagonal."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_029:s02",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_029:s02:f0",
+     "topic": "determinante",
+     "text": "O determinante do produto de duas matrizes é o produto dos determinantes."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_029:s03",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_029:s03:f0",
+     "topic": "determinante",
+     "text": "Em módulo, o determinante de uma matriz 2×2 é a área do paralelogramo gerado por suas colunas."
+    },
+    {
+     "id": "synth_pt_mixed_202_029:s03:f1",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz 2×2 com linhas (a, b) e (c, d) é ad − bc."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+"synth_pt_mixed_101_038:s00": [
+"A inflação é um dos temas centrais da macroeconomia, e compreender seus efeitos exige atenção a dois conceitos fundamentais que veremos a seguir.",
+"- Deflação é a queda persistente do nível geral de preços.",
+"- Inflação inesperada transfere riqueza dos credores para os devedores.",
+"Observe que a deflação não se caracteriza por uma queda eventual ou passageira nos preços, mas por um movimento persistente do nível geral de preços para baixo.",
+"Essa persistência é o que distingue o fenômeno de flutuações ordinárias nos índices de preços.",
+"Já a inflação inesperada tem consequências distributivas importantes.",
+"Quando a inflação não é prevista pelos agentes econômicos, os contratos firmados com base em expectativas erradas produzem transferências de riqueza.",
+"Especificamente, a inflação inesperada transfere riqueza dos credores para os devedores, pois os valores pagos pelos devedores perdem poder de compra em relação ao que os credores antecipavam receber.",
+"Perceba a simetria entre os dois pontos: enquanto a deflação descreve um movimento do nível geral de preços, a inflação inesperada descreve um efeito redistributivo decorrente do erro de previsão.",
+"Ambos os conceitos serão retomados nos próximos capítulos, quando analisaremos as expectativas dos agentes e os contratos nominais da economia."
+],
+"synth_pt_mixed_101_038:s01": [
+"A política monetária expansionista, caracterizada pela redução da taxa de juros ou pelo aumento da oferta de moeda, tende a depreciar a moeda doméstica quando o país adota regime de câmbio flutuante.",
+"A razão desse resultado está no efeito combinado sobre os fluxos de capitais e sobre a demanda por moeda estrangeira.",
+"Quando a autoridade monetária expande a oferta de moeda, a taxa de juros interna cai, o que reduz a atratividade dos ativos denominados na moeda do país.",
+"Investidores buscam então aplicações em outras moedas, aumentando a demanda por divisas e a oferta de moeda doméstica no mercado cambial.",
+"Com câmbio flutuante, esse desequilíbrio é resolvido por meio de variação no preço da moeda, e não por intervenção do banco central.",
+"Assim, a depreciação cambial funciona como o canal pelo qual o estímulo monetário se transmite para a economia aberta, encarecendo importações e tornando as exportações mais competitivas."
+],
+"synth_pt_mixed_101_038:s02": [
+"Um grafo é formado por vértices conectados por arestas, e uma pergunta natural é como o grau dos vértices se relaciona com a quantidade de arestas.",
+"Cada aresta possui exatamente duas extremidades, de modo que, ao percorrer todas as arestas e contar as extremidades, cada aresta é contada duas vezes.",
+"Se somarmos os graus de todos os vértices, estamos contando justamente essas extremidades, aresta por aresta.",
+"$$\\sum_{v \\in V} d(v) = 2 \\, |E|$$",
+"Em qualquer grafo, portanto, a soma dos graus dos vértices é o dobro do número de arestas.",
+"Essa relação é útil como verificação rápida em exercícios e serve de base para raciocínios sobre a estrutura do grafo.",
+"Além de propriedades estruturais, os grafos dão origem a problemas de percurso, nos quais desejamos visitar vértices ou encontrar caminhos.",
+"Quando as arestas possuem pesos, um problema central é encontrar caminhos de custo mínimo entre vértices.",
+"O algoritmo de Dijkstra resolve exatamente esse problema: ele encontra caminhos mínimos em grafos com pesos não negativos.",
+"A restrição de pesos não negativos é essencial para a correção do método, pois o algoritmo constrói o caminho mínimo de forma incremental, fixando vértices em ordem crescente de distância.",
+"Já quando o grafo não é ponderado, o custo de um caminho é simplesmente o número de arestas que o compõem.",
+"Nesse cenário, a busca em largura é a ferramenta adequada: ela encontra o caminho com menos arestas em um grafo não ponderado.",
+"Isso acontece porque a busca em largura explora o grafo em camadas, visitando primeiro os vértices a uma aresta da origem, depois os a duas arestas, e assim por diante.",
+"Assim, quando um vértice é alcançado pela primeira vez, o caminho até ele já tem o menor número possível de arestas.",
+"Em resumo, a soma dos graus revela uma identidade fundamental, enquanto o algoritmo de Dijkstra e a busca em largura resolvem problemas de caminho mínimo em contextos distintos, conforme o grafo seja ponderado ou não."
+],
+"synth_pt_mixed_101_038:s03": [
+"A célula é a unidade básica dos seres vivos, e sua organização interna varia bastante entre os diferentes grupos de organismos.",
+"Uma das distinções mais importantes diz respeito à presença ou ausência de um núcleo delimitado por membrana.",
+"As células procarióticas não têm núcleo delimitado por membrana, o que significa que seu material genético fica disperso no citoplasma, sem um compartimento exclusivo para abrigá-lo.",
+"Além dessa diferença fundamental, as células apresentam estruturas especializadas chamadas organelas, cada uma com funções específicas.",
+"Os ribossomos são as estruturas que sintetizam proteínas, e por isso podem ser encontrados em praticamente todos os tipos celulares, pois toda célula precisa produzir proteínas para manter suas atividades.",
+"Essas estruturas atuam como o local onde os aminoácidos são unidos, seguindo as informações vindas do material genético, formando as proteínas que a célula necessita.",
+"Nas células de plantas e algas, existe uma organela de grande importância para esses organismos e para a vida na Terra de modo geral.",
+"Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese, processo pelo qual a energia luminosa é convertida em energia química, com a produção de compostos orgânicos a partir de substâncias inorgânicas.",
+"Graças a essa capacidade, os organismos que possuem cloroplastos conseguem produzir seu próprio alimento, servindo ainda de base para as cadeias alimentares.",
+"Portanto, ao estudar a célula, é essencial compreender que a ausência de núcleo delimitado por membrana caracteriza as células procarióticas, que os ribossomos são as estruturas que sintetizam proteínas e que os cloroplastos, presentes em plantas e algas, realizam a fotossíntese."
+]
+}

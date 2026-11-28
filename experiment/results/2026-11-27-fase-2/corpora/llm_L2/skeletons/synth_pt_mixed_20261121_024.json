@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_024",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121024,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_024:s00",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_024:s00:f0",
+     "topic": "series_numericas",
+     "text": "Se uma série converge, seu termo geral tende a zero, mas o termo geral tender a zero não garante a convergência."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_024:s00:f1",
+     "topic": "series_numericas",
+     "text": "Toda série absolutamente convergente é convergente."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_024:s01",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_024:s01:f0",
+     "topic": "celula",
+     "text": "Na mitose, uma célula se divide em duas células filhas com o mesmo número de cromossomos da célula original."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_024:s01:f1",
+     "topic": "celula",
+     "text": "Na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_024:s02",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_024:s02:f0",
+     "topic": "series_numericas",
+     "text": "A série harmônica alternada converge, embora não convirja absolutamente."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_024:s02:f1",
+     "topic": "series_numericas",
+     "text": "O teste da razão garante convergência quando o limite de |a(n+1)/a(n)| é menor que 1."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_024:s03",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_024:s03:f0",
+     "topic": "teste_hipoteses",
+     "text": "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_024:s03:f1",
+     "topic": "teste_hipoteses",
+     "text": "O poder de um teste é a probabilidade de rejeitar a hipótese nula quando ela é falsa."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

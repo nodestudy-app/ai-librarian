@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_000",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202000,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_000:s00",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_000:s00:f0",
+     "topic": "teste_hipoteses",
+     "text": "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite."
+    },
+    {
+     "id": "synth_pt_mixed_202_000:s00:f1",
+     "topic": "teste_hipoteses",
+     "text": "O poder de um teste é a probabilidade de rejeitar a hipótese nula quando ela é falsa."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_000:s01",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_000:s01:f0",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz triangular é o produto dos elementos da diagonal."
+    },
+    {
+     "id": "synth_pt_mixed_202_000:s01:f1",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz é igual ao determinante de sua transposta."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_000:s02",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_000:s02:f0",
+     "topic": "limites",
+     "text": "O limite da soma de duas funções é a soma dos limites, quando ambos existem."
+    },
+    {
+     "id": "synth_pt_mixed_202_000:s02:f1",
+     "topic": "limites",
+     "text": "Um limite existe quando os limites laterais à esquerda e à direita existem e são iguais."
+    },
+    {
+     "id": "synth_pt_mixed_202_000:s02:f2",
+     "topic": "limites",
+     "text": "Pelo teorema do confronto, se g(x) ≤ f(x) ≤ h(x) e g e h tendem ao mesmo limite L, então f também tende a L."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_000:s03",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_000:s03:f0",
+     "topic": "determinante",
+     "text": "Trocar duas linhas de uma matriz troca o sinal do determinante."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_034",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915034,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_034:s00",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s00:f0",
+     "topic": "trabalho_energia",
+     "text": "A energia potencial gravitacional perto da superfície é massa vezes gravidade vezes altura."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s01",
+   "topic": "polinomio_taylor",
+   "title": "Polinômio de Taylor",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f0",
+     "topic": "polinomio_taylor",
+     "text": "O polinômio de Taylor de grau n de f em torno de a tem o mesmo valor e as mesmas derivadas até a ordem n que f no ponto a."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f1",
+     "topic": "polinomio_taylor",
+     "text": "O resto de Lagrange estima o erro da aproximação de Taylor pela derivada de ordem n + 1 em algum ponto intermediário."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f2",
+     "topic": "polinomio_taylor",
+     "text": "O polinômio de Taylor de grau 1 é a reta tangente ao gráfico de f no ponto a."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s02",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f0",
+     "topic": "trabalho_energia",
+     "text": "Potência é a taxa de realização de trabalho, medida em watts."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f1",
+     "topic": "trabalho_energia",
+     "text": "A energia potencial elástica de uma mola ideal de constante k deformada de x é k·x²/2."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s03",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f0",
+     "topic": "integral_definida",
+     "text": "Para f não negativa, a integral definida entre a e b é a área sob o gráfico de f nesse intervalo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f1",
+     "topic": "integral_definida",
+     "text": "Inverter os limites de integração troca o sinal da integral definida."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f2",
+     "topic": "integral_definida",
+     "text": "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

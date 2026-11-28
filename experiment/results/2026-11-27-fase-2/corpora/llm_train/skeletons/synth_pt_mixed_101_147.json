@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_101_147",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101147,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_147:s00",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_147:s00:f0",
+     "topic": "fotossintese",
+     "text": "A enzima rubisco fixa o gás carbônico no ciclo de Calvin."
+    },
+    {
+     "id": "synth_pt_mixed_101_147:s00:f1",
+     "topic": "fotossintese",
+     "text": "O ciclo de Calvin ocorre no estroma do cloroplasto."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_147:s01",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_147:s01:f0",
+     "topic": "fotossintese",
+     "text": "As reações dependentes de luz produzem ATP e NADPH, que o ciclo de Calvin consome."
+    },
+    {
+     "id": "synth_pt_mixed_101_147:s01:f1",
+     "topic": "fotossintese",
+     "text": "A clorofila absorve principalmente luz azul e vermelha e reflete a verde."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_147:s02",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_147:s02:f0",
+     "topic": "fotossintese",
+     "text": "A fotossíntese converte gás carbônico e água em glicose e oxigênio usando a energia da luz."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_147:s03",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_147:s03:f0",
+     "topic": "fotossintese",
+     "text": "Plantas C4 concentram gás carbônico para reduzir a fotorrespiração."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

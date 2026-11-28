@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_101_108",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101108,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_108:s00",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_108:s00:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O passivo reúne as obrigações da empresa com terceiros."
+    },
+    {
+     "id": "synth_pt_mixed_101_108:s00:f1",
+     "topic": "balanco_patrimonial",
+     "text": "O ativo reúne os bens e direitos da empresa."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_108:s01",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_108:s01:f0",
+     "topic": "teorema_central_limite",
+     "text": "Quanto mais assimétrica a distribuição original, maior o n necessário para a aproximação normal ser boa."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_108:s02",
+   "topic": "pib",
+   "title": "Produto interno bruto",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_108:s02:f0",
+     "topic": "pib",
+     "text": "O PIB é o valor de mercado de todos os bens e serviços finais produzidos em um país em um período."
+    },
+    {
+     "id": "synth_pt_mixed_101_108:s02:f1",
+     "topic": "pib",
+     "text": "Bens intermediários não entram diretamente no PIB, para não contar a mesma produção duas vezes."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_108:s03",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_108:s03:f0",
+     "topic": "teorema_central_limite",
+     "text": "A lei dos grandes números diz que a média amostral converge para a média populacional, enquanto o teorema central do limite descreve a forma da flutuação em torno dela."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

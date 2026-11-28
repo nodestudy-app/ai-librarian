@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_020",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101020,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_020:s00",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_020:s00:f0",
+     "topic": "regressao_linear",
+     "text": "Na regressão simples, o R² é o quadrado do coeficiente de correlação entre x e y."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_020:s01",
+   "topic": "logica_proposicional",
+   "title": "Lógica proposicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_020:s01:f0",
+     "topic": "logica_proposicional",
+     "text": "A negação de \"para todo x, P(x)\" é \"existe x tal que não P(x)\"."
+    },
+    {
+     "id": "synth_pt_mixed_101_020:s01:f1",
+     "topic": "logica_proposicional",
+     "text": "Uma tautologia é uma fórmula verdadeira para qualquer valoração de suas variáveis."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_020:s02",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_020:s02:f0",
+     "topic": "regressao_linear",
+     "text": "Na regressão simples por mínimos quadrados, a reta ajustada passa pelo ponto das médias de x e de y."
+    },
+    {
+     "id": "synth_pt_mixed_101_020:s02:f1",
+     "topic": "regressao_linear",
+     "text": "Multicolinearidade forte entre regressores aumenta a variância das estimativas dos coeficientes."
+    },
+    {
+     "id": "synth_pt_mixed_101_020:s02:f2",
+     "topic": "regressao_linear",
+     "text": "O método dos mínimos quadrados escolhe os coeficientes que minimizam a soma dos quadrados dos resíduos."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_020:s03",
+   "topic": "logica_proposicional",
+   "title": "Lógica proposicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_020:s03:f0",
+     "topic": "logica_proposicional",
+     "text": "Uma prova por absurdo supõe a negação da afirmação e chega a uma contradição."
+    },
+    {
+     "id": "synth_pt_mixed_101_020:s03:f1",
+     "topic": "logica_proposicional",
+     "text": "Pelas leis de De Morgan, ¬(p ∧ q) equivale a ¬p ∨ ¬q."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

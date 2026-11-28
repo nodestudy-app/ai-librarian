@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_202_018",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202018,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_018:s00",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_018:s00:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A média de uma variável binomial é n·p."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s00:f1",
+     "topic": "distribuicao_binomial",
+     "text": "Com n grande e p pequeno, a binomial é aproximada pela distribuição de Poisson de parâmetro n·p."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s00:f2",
+     "topic": "distribuicao_binomial",
+     "text": "A soma de binomiais independentes com o mesmo p é binomial, com n igual à soma dos n."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_018:s01",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_018:s01:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Uma primitiva de f é qualquer função cuja derivada é f."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_018:s02",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_018:s02:f0",
+     "topic": "integral_definida",
+     "text": "O valor médio de f em [a, b] é a integral de f nesse intervalo dividida por b − a."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s02:f1",
+     "topic": "integral_definida",
+     "text": "Inverter os limites de integração troca o sinal da integral definida."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s02:f2",
+     "topic": "integral_definida",
+     "text": "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_018:s03",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_018:s03:f0",
+     "topic": "celula",
+     "text": "Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s03:f1",
+     "topic": "celula",
+     "text": "Na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto."
+    },
+    {
+     "id": "synth_pt_mixed_202_018:s03:f2",
+     "topic": "celula",
+     "text": "Células procarióticas não têm núcleo delimitado por membrana."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

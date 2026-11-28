@@ -1,0 +1,130 @@
+{
+ "model": "chat:accounts/fireworks/models/deepseek-v4p1-flash@none",
+ "model_seed": null,
+ "workload": {
+  "corpus": "runs/llm_L1",
+  "seed": 20260915,
+  "n": 40,
+  "writer": "llm:accounts/fireworks/models/glm-5p3-flash@low#2706cbf73814",
+  "bank_sha256": "d3cb41371bfa6e3273fba9c1ff290b601ca37b53b86ec385dfb0c111ac68ca5a",
+  "density": "mixed",
+  "language": "pt"
+ },
+ "code_commit": "5e6c4eda96d946ebf53b5571449bf8b012404f5d",
+ "passages": {
+  "B": "3e371847f3d4c1fdfb99abab921cd3ccecea428784516cf77856f2eae9dcaa79",
+  "F": "c6daadc0ce565edd97617cc4ee1408583498a54b682e8d185edd9d015a9c9ab9",
+  "A": "e51758f3fbe7072cde829452bef07c7ffa7d36fe31db0265073dd8f18fa0ef61",
+  "A+": "653ccf10cf0dd20285f35f079c50198a187970deaeb09f42c42ff9fdf18cab8b",
+  "C": "ccc4da1d45a0f27cb51f37a8ba06cdcade45e51fc594d147235f0f079663e045",
+  "D": "4748ed89a31ddcf0bda1f4f86ab741efe9d7aa580b41b640c6e116b254c8b240"
+ },
+ "margin": 0.02,
+ "boot_seed": 20260915,
+ "n_boot": 10000,
+ "aggregates": {
+  "B": {
+   "n": 293,
+   "factuality": 0.7031,
+   "mean_sent_words": 1476.2,
+   "verdicts": {
+    "ACCEPT": 206,
+    "INSUFFICIENT": 87
+   },
+   "compression_vs_A+": 1.35
+  },
+  "F": {
+   "n": 293,
+   "factuality": 0.7543,
+   "mean_sent_words": 1376.5,
+   "verdicts": {
+    "ACCEPT": 221,
+    "INSUFFICIENT": 72
+   }
+  },
+  "A": {
+   "n": 293,
+   "factuality": 0.942,
+   "mean_sent_words": 1005.9,
+   "verdicts": {
+    "ACCEPT": 276,
+    "INSUFFICIENT": 17
+   }
+  },
+  "A+": {
+   "n": 293,
+   "factuality": 0.9795,
+   "mean_sent_words": 1990.2,
+   "verdicts": {
+    "ACCEPT": 287,
+    "INSUFFICIENT": 6
+   }
+  },
+  "C": {
+   "n": 293,
+   "factuality": 0.8942,
+   "mean_sent_words": 1366.4,
+   "verdicts": {
+    "ACCEPT": 262,
+    "INSUFFICIENT": 31
+   }
+  },
+  "D": {
+   "n": 293,
+   "factuality": 0.959,
+   "mean_sent_words": 997.3,
+   "verdicts": {
+    "ACCEPT": 281,
+    "INSUFFICIENT": 12
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "a": "B",
+   "b": "A+",
+   "reading": "qualidade tolerada",
+   "n": 293,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.2765,
+   "low": -0.3588,
+   "high": -0.1993,
+   "by_item": {
+    "low": -0.3276,
+    "high": -0.2253
+   },
+   "within_margin": false
+  },
+  {
+   "a": "B",
+   "b": "C",
+   "reading": "orçamento fixo",
+   "n": 293,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.1911,
+   "low": -0.2578,
+   "high": -0.129,
+   "by_item": {
+    "low": -0.2423,
+    "high": -0.1433
+   }
+  },
+  {
+   "a": "B",
+   "b": "F",
+   "reading": "orçamento fixo",
+   "n": 293,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.0512,
+   "low": -0.0887,
+   "high": -0.0147,
+   "by_item": {
+    "low": -0.0922,
+    "high": -0.0102
+   }
+  }
+ ]
+}

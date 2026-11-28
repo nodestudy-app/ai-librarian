@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_101_064",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101064,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_064:s00",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_064:s00:f0",
+     "topic": "espacos_vetoriais",
+     "text": "O núcleo de uma transformação linear é o conjunto dos vetores levados ao vetor nulo."
+    },
+    {
+     "id": "synth_pt_mixed_101_064:s00:f1",
+     "topic": "espacos_vetoriais",
+     "text": "Todas as bases de um espaço vetorial de dimensão finita têm o mesmo número de elementos, chamado dimensão."
+    },
+    {
+     "id": "synth_pt_mixed_101_064:s00:f2",
+     "topic": "espacos_vetoriais",
+     "text": "Um conjunto de vetores é linearmente independente quando a única combinação linear deles que dá o vetor nulo tem todos os coeficientes nulos."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_064:s01",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_064:s01:f0",
+     "topic": "teoria_jogos",
+     "text": "Uma ameaça não crível é aquela que o jogador não teria interesse em cumprir chegada a hora."
+    },
+    {
+     "id": "synth_pt_mixed_101_064:s01:f1",
+     "topic": "teoria_jogos",
+     "text": "Uma estratégia é estritamente dominante quando rende mais que qualquer outra, seja qual for a escolha dos demais."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_064:s02",
+   "topic": "acidos_bases",
+   "title": "Ácidos e bases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_064:s02:f0",
+     "topic": "acidos_bases",
+     "text": "O pH é o logaritmo negativo, na base dez, da concentração de íons H⁺."
+    },
+    {
+     "id": "synth_pt_mixed_101_064:s02:f1",
+     "topic": "acidos_bases",
+     "text": "A 25 °C, a soma do pH e do pOH de uma solução aquosa é 14."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_064:s03",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_064:s03:f0",
+     "topic": "espacos_vetoriais",
+     "text": "O teorema do núcleo e da imagem diz que a dimensão do domínio é a soma das dimensões do núcleo e da imagem."
+    },
+    {
+     "id": "synth_pt_mixed_101_064:s03:f1",
+     "topic": "espacos_vetoriais",
+     "text": "O posto de uma matriz é o número máximo de colunas linearmente independentes."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

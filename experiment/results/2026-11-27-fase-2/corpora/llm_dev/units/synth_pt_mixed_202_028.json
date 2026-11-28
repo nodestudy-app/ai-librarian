@@ -1,0 +1,47 @@
+{
+"synth_pt_mixed_202_028:s00": [
+"A regressão linear é uma técnica que busca descrever a relação entre uma variável resposta $y$ e uma ou mais variáveis explicativas por meio de uma função linear.",
+"Na forma mais simples, ajusta-se uma reta aos dados pelo método dos mínimos quadrados, que escolhe os coeficientes que minimizam a soma dos desvios ao quadrado entre os valores observados e os valores previstos.",
+"Uma propriedade notável desse ajuste é que a reta resultante passa necessariamente pelo ponto $(\\bar{x}, \\bar{y})$, ou seja, pelo ponto formado pelas médias de $x$ e de $y$.",
+"Isso significa que, quando avaliamos a reta ajustada na média das variáveis explicativas, obtemos exatamente a média da variável resposta.",
+"Para avaliar a qualidade do ajuste, utiliza-se o coeficiente de determinação, denotado por $R^2$.",
+"O $R^2$ representa a fração da variância de $y$ que é explicada pelo modelo.",
+"Assim, um valor próximo de $1$ indica que o modelo consegue explicar quase toda a variabilidade observada em $y$, enquanto um valor próximo de $0$ indica que o modelo explica pouca parte dessa variabilidade.",
+"Em conjunto, essas duas ideias ajudam a interpretar tanto a geometria do ajuste quanto o seu poder explicativo."
+],
+"synth_pt_mixed_202_028:s01": [
+"A genética mendeliana fornece as bases para prever os resultados dos cruzamentos entre organismos.",
+"Quando analisamos um cruzamento entre dois indivíduos heterozigotos, com genótipo $Aa$, cada um produz gametas contendo o alelo $A$ ou o alelo $a$ com igual probabilidade.",
+"No cruzamento de dois heterozigotos $Aa$, a proporção fenotípica esperada é 3 dominantes para 1 recessivo, ou seja, três partes da prole exibem o fenótipo dominante para cada uma parte que exibe o fenótipo recessivo.",
+"Os pontos essenciais deste conteúdo são:",
+"- No cruzamento de dois heterozigotos $Aa$, a proporção fenotípica esperada é 3 dominantes para 1 recessivo.",
+"- Pela segunda lei de Mendel, genes em cromossomos diferentes se distribuem independentemente nos gametas.",
+"A segunda lei de Mendel amplia a análise para situações em que dois ou mais genes estão envolvidos.",
+"Pela segunda lei de Mendel, genes em cromossomos diferentes se distribuem independentemente nos gametas, o que significa que a herança de um gene não influencia a herança de outro quando eles estão localizados em cromossomos distintos.",
+"Essa independência na formação dos gametas permite combinar as proporções de cada caráter separadamente, conectando os resultados de cruzamentos diíbridos às proporções obtidas em cruzamentos mon híbridos como o dos heterozigotos $Aa$."
+],
+"synth_pt_mixed_202_028:s02": [
+"A lógica proposicional oferece ferramentas importantes para a construção e a verificação de argumentos matemáticos, e entre essas ferramentas destaca-se a prova por absurdo.",
+"Nesse método de demonstração, supõe-se a negação da afirmação que se deseja provar e, a partir dessa hipótese, desenvolve-se um raciocínio que chega a uma contradição.",
+"Quando a contradição é alcançada, conclui-se que a suposição inicial era impossível, o que garante a validade da afirmação original.",
+"Para conduzir esse tipo de argumento com segurança, é essencial saber manipular corretamente as negações de proposições compostas.",
+"É aqui que entram as leis de De Morgan, que descrevem como negar uma conjunção.",
+"Pelas leis de De Morgan, a negação de uma conjunção se transforma em uma disjunção de negações, ou seja, $\\neg(p \\land q)$ equivale a $\\neg p \\lor \\neg q$.",
+"Esse resultado é muito útil em provas por absurdo, pois frequentemente a hipótese assumida envolve a negação de uma proposição formada por várias partes conectadas por \"e\" ou por \"ou\".",
+"Além das proposições simples, a lógica também trata de afirmações quantificadas, isto é, afirmações que envolvem quantificadores como \"para todo\" e \"existe\".",
+"Saber negar tais afirmações é indispensável, sobretudo quando a hipótese de um absurdo contém um quantificador.",
+"A regra fundamental é a seguinte: a negação de \"para todo $x$, $P(x)$\" é \"existe $x$ tal que não $P(x)$\".",
+"Em outras palavras, para negar uma afirmação universal, basta exibir um contraexemplo, isto é, um objeto para o qual a propriedade falha.",
+"Combinando a estratégia da prova por absurdo com as leis de De Morgan e a correta negação de quantificadores, o estudante dispõe de um conjunto coerente de recursos para organizar demonstrações e evitar erros comuns de negação."
+],
+"synth_pt_mixed_202_028:s03": [
+"Os números complexos formam um conjunto no qual a álgebra ganha pleno poder de resolução de equações polinomiais.",
+"O ponto de partida é a unidade imaginária, denotada por $i$, que satisfaz a relação $i^2 = -1$.",
+"Essa propriedade é o que permite trabalhar com raízes quadradas de números negativos de maneira consistente.",
+"A importância dos números complexos fica evidente no resultado central da teoria, resumido na tabela a seguir.",
+"| Elemento | Enunciado | Papel no estudo |\n| --- | --- | --- |\n| Unidade imaginária | $i^2 = -1$ | Fundamenta a construção dos números complexos |\n| Teorema fundamental da álgebra | Todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa | Garante que equações polinomiais sempre possuem solução |",
+"O teorema fundamental da álgebra assegura que, ao considerar polinômios com coeficientes complexos, nenhum polinômio não constante fica sem raiz.",
+"Em outras palavras, todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa.",
+"Assim, a relação $i^2 = -1$ fornece o alicerce do sistema, enquanto o teorema fundamental da álgebra revela a consequência mais profunda desse alicerce: a completude dos números complexos para a resolução de equações polinomiais."
+]
+}

@@ -1,0 +1,48 @@
+{
+"synth_pt_mixed_101_118:s00": [
+"A probabilidade condicional permite calcular a chance de um evento ocorrer sabendo que outro evento já aconteceu.",
+"A partir desse conceito, dois resultados importantes se destacam: a lei da probabilidade total e a noção de independência entre eventos.",
+"A tabela a seguir organiza esses dois resultados e o que cada um afirma.",
+"| Resultado | Enunciado | O que expressa |\n| --- | --- | --- |\n| Lei da probabilidade total | $P(A)$ é a soma de $P(A \\mid B_i) \\cdot P(B_i)$ sobre uma partição de eventos $B_i$ | Permite obter a probabilidade de $A$ combinando as probabilidades condicionais de $A$ dado cada evento da partição, ponderadas pelas probabilidades dos eventos $B_i$ |\n| Independência de eventos | Dois eventos são independentes quando $P(A \\text{ e } B) = P(A) \\cdot P(B)$ | Caracteriza a situação em que a ocorrência conjunta de dois eventos tem probabilidade igual ao produto das probabilidades individuais |",
+"A lei da probabilidade total é especialmente útil quando o espaço amostral é dividido por uma partição de eventos $B_i$, pois a probabilidade de $A$ passa a ser calculada como a soma dos termos $P(A \\mid B_i) \\cdot P(B_i)$.",
+"Já a independência fornece um critério preciso: basta verificar se a probabilidade da interseção, $P(A \\text{ e } B)$, coincide com o produto $P(A) \\cdot P(B)$."
+],
+"synth_pt_mixed_101_118:s01": [
+"A concorrência perfeita é uma estrutura de mercado em que existem muitos compradores e vendedores, todos tomadores de preço, e o produto é homogêneo.",
+"Nesse ambiente, a empresa individual não tem poder para influenciar o preço de mercado, que é determinado pela oferta e pela demanda agregadas.",
+"A decisão de produção da empresa competitiva depende da comparação entre o preço e seus custos.",
+"No curto prazo, a empresa continua produzindo enquanto o preço cobre o custo variável médio, ou seja, enquanto $P \\geq CVMe$.",
+"Se o preço estiver acima do custo variável médio, a receita obtida com a produção é suficiente para pagar os custos variáveis e ainda contribui, ainda que parcialmente, para cobrir os custos fixos, que são incorridos de qualquer maneira no curto prazo.",
+"Por isso, produzir é melhor do que encerrar a atividade temporariamente.",
+"Caso o preço caia abaixo do custo variável médio, a empresa não consegue sequer cobrir seus custos variáveis, e a escolha racional é suspender a produção."
+],
+"synth_pt_mixed_101_118:s02": [
+"A fotossíntese compreende etapas que se articulam para transformar energia e matéria dentro da planta.",
+"Uma dessas etapas é o ciclo de Calvin, que ocorre no estroma do cloroplasto.",
+"Essa localização no estroma é essencial para que as reações desse ciclo se desenrolem adequadamente.",
+"No interior do ciclo de Calvin, acontece a incorporação do carbono inorgânico à matéria orgânica.",
+"Essa fixação do gás carbônico é realizada pela enzima rubisco.",
+"A rubisco, portanto, desempenha papel central no ciclo de Calvin, pois é ela que promove a fixação do $CO_2$.",
+"Sem a ação dessa enzima, o carbono do gás carbônico não seria incorporado às moléculas orgânicas em formação.",
+"O ciclo de Calvin, assim, depende diretamente da atividade da rubisco para prosseguir.",
+"Além das reações do ciclo de Calvin, a fotossíntese envolve também etapas em que a energia luminosa é utilizada.",
+"Nessas etapas, ocorre a quebra da molécula de água.",
+"É justamente dessa quebra da molécula de água que vem o oxigênio liberado na fotossíntese.",
+"O oxigênio que a planta devolve ao ambiente, portanto, tem origem na água e não no gás carbônico.",
+"Essa distinção é importante para compreender corretamente a origem do $O_2$ liberado.",
+"Podemos, então, reunir os três pontos centrais deste texto.",
+"O ciclo de Calvin ocorre no estroma do cloroplasto.",
+"A enzima rubisco fixa o gás carbônico no ciclo de Calvin.",
+"O oxigênio liberado na fotossíntese vem da quebra da molécula de água.",
+"Compreender esses três pontos permite acompanhar como as diferentes etapas da fotossíntese se conectam entre si."
+],
+"synth_pt_mixed_101_118:s03": [
+"A probabilidade condicional aparece com frequência em situações práticas, e um exemplo importante é o dos testes diagnósticos.",
+"Em um teste diagnóstico, a sensibilidade é a probabilidade de resultado positivo dado que a pessoa tem a doença, ou seja, é a quantidade $P(\\text{positivo} \\mid \\text{doença})$.",
+"Esse tipo de probabilidade condicional está no centro de um dos resultados mais úteis da teoria das probabilidades, o teorema de Bayes.",
+"O teorema de Bayes escreve $P(A|B)$ como $P(B|A) \\cdot P(A)$ dividido por $P(B)$, permitindo inverter a direção do condicionamento quando conhecemos as probabilidades no sentido contrário.",
+"No contexto dos testes diagnósticos, essa inversão é exatamente o que se deseja fazer: a sensibilidade nos dá a probabilidade de um positivo quando a pessoa tem a doença, mas o interesse prático costuma estar na probabilidade de a pessoa ter a doença dado que o teste foi positivo.",
+"O teorema de Bayes fornece a ferramenta para relacionar essas duas probabilidades condicionais, expressando uma em termos da outra por meio das probabilidades $P(B|A)$, $P(A)$ e $P(B)$.",
+"Assim, a noção de probabilidade condicional e o teorema de Bayes se conectam de maneira natural, e o exemplo dos testes diagnósticos ilustra bem essa relação."
+]
+}

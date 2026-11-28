@@ -1,0 +1,23 @@
+## Produto interno bruto
+
+O Produto Interno Bruto mede o valor de todos os bens e serviços finais produzidos em um território durante um determinado período. Um ponto essencial é que os bens intermediários não entram diretamente no PIB, para não contar a mesma produção duas vezes. Isso ocorre porque o valor de um bem intermediário já está incorporado ao valor do bem final no qual ele foi utilizado. Se somássemos também o valor dos bens intermediários, estaríamos duplicando parte da produção. Para obter o PIB per capita, dividimos o PIB pela população do lugar considerado. Em símbolos, se $Y$ é o PIB e $N$ é a população, temos:
+
+$$\text{PIB per capita} = \frac{Y}{N}$$
+
+Esse indicador expressa, em média, quanto do produto gerado corresponde a cada habitante. Assim, enquanto o PIB total informa o tamanho da economia, o PIB per capita permite comparar o produto em relação ao número de pessoas que vivem no território.
+
+## Produto interno bruto
+
+O Produto Interno Bruto (PIB) é o valor de mercado de todos os bens e serviços finais produzidos em um país em um período. Essa medida permite acompanhar a atividade econômica de uma nação ao longo do tempo, pois resume em um único número o resultado da produção realizada dentro de suas fronteiras. É importante distinguir o PIB de outra medida relacionada, o Produto Nacional Bruto (PNB). O PIB conta a produção dentro do território, enquanto o PNB conta a produção dos residentes do país onde quer que ocorra. Assim, a diferença entre os dois conceitos está no critério adotado: o PIB considera o local onde a produção acontece, e o PNB considera quem realiza essa produção, independentemente de estar ou não no território nacional. Além da distinção entre PIB e PNB, o estudo do PIB envolve a comparação entre valores nominais e valores reais. O PIB nominal é medido a preços correntes, enquanto o PIB real é medido a preços constantes, o que permite eliminar o efeito das variações de preços. Para fazer essa conversão, utiliza-se o deflator do PIB, que é a razão entre o PIB nominal e o PIB real, multiplicada por cem, ou seja, $ \text{Deflator} = \frac{\text{PIB nominal}}{\text{PIB real}} \times 100 $. Com esse instrumento, é possível avaliar se o crescimento observado no PIB nominal decorre de aumento efetivo na produção ou apenas da elevação dos preços. O deflator funciona, portanto, como a ponte entre as duas formas de medir o produto do país, garantindo que as comparações ao longo do tempo reflitam variações reais da economia.
+
+## Produto interno bruto
+
+O Produto Interno Bruto (PIB) é uma medida da atividade econômica de um país que merece atenção quanto ao que efetivamente contabiliza. Um ponto importante é que o PIB não inclui a venda de bens usados produzidos em períodos anteriores, pois esses bens já foram computados no PIB do período em que foram produzidos, e incluí-los novamente significaria dupla contagem. Para compreender como o PIB é calculado, é útil considerar a ótica da despesa. Pela ótica da despesa, o PIB é a soma de consumo, investimento, gastos do governo e exportações líquidas. Em termos formais, pode-se escrever $PIB = C + I + G + X - M$, em que $C$ representa o consumo das famílias, $I$ o investimento, $G$ os gastos do governo e $X - M$ as exportações líquidas, ou seja, a diferença entre exportações e importações. Essa composição do PIB pela ótica da despesa ajuda a entender por que bens usados ficam de fora: uma venda desse tipo é apenas uma transferência de propriedade de um bem já existente, sem correspondência com as categorias de consumo, investimento, gastos do governo ou exportações líquidas que compõem o cálculo. Assim, apenas a produção corrente do período é capturada pela soma desses componentes.
+
+## Produto interno bruto
+
+O Produto Interno Bruto pode ser medido de duas formas distintas, dependendo do tipo de preço utilizado no cálculo. No PIB nominal, os bens e serviços produzidos são avaliados aos preços correntes, ou seja, aos preços vigentes no período em que a produção ocorre. Já no PIB real, os mesmos bens e serviços são avaliados aos preços de um ano base, o que permite comparar a produção entre períodos diferentes sem a interferência das variações de preços. A relação entre essas duas medidas pode ser expressa por:
+
+$$\text{PIB real} = \frac{\text{PIB nominal}}{\text{deflator}} \times 100$$
+
+em que o deflator é um índice de preços que relaciona os preços correntes aos preços do ano base. Assim, enquanto o PIB nominal reflete tanto as variações da produção quanto as dos preços, o PIB real isola o comportamento dos preços de um ano base, mantendo-os fixos para capturar apenas as mudanças no volume produzido.

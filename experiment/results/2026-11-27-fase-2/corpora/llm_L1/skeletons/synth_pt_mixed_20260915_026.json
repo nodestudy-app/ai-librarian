@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_026",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915026,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_026:s00",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_026:s00:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em paralelo, a tensão é a mesma em todos os ramos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_026:s00:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_026:s01",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_026:s01:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Quando a doença é rara, até um teste com alta sensibilidade e especificidade pode ter a maioria dos positivos falsos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_026:s01:f1",
+     "topic": "probabilidade_condicional",
+     "text": "O teorema de Bayes escreve P(A|B) como P(B|A)·P(A) dividido por P(B)."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_026:s01:f2",
+     "topic": "probabilidade_condicional",
+     "text": "Dois eventos são independentes quando P(A e B) = P(A)·P(B)."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_026:s02",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_026:s02:f0",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_026:s02:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em série, a corrente é a mesma em todos os elementos."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_026:s03",
+   "topic": "elasticidade",
+   "title": "Elasticidade",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_026:s03:f0",
+     "topic": "elasticidade",
+     "text": "Quando a demanda é inelástica, um aumento de preço aumenta a receita total."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_026:s03:f1",
+     "topic": "elasticidade",
+     "text": "Bens de luxo têm elasticidade-renda maior que um."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

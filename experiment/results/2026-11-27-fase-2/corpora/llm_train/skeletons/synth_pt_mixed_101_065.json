@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_065",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101065,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_065:s00",
+   "topic": "termodinamica",
+   "title": "Termodinâmica",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_065:s00:f0",
+     "topic": "termodinamica",
+     "text": "Nenhuma máquina térmica operando entre duas temperaturas tem rendimento maior que o da máquina de Carnot."
+    },
+    {
+     "id": "synth_pt_mixed_101_065:s00:f1",
+     "topic": "termodinamica",
+     "text": "O calor flui espontaneamente do corpo mais quente para o mais frio."
+    },
+    {
+     "id": "synth_pt_mixed_101_065:s00:f2",
+     "topic": "termodinamica",
+     "text": "Em uma transformação adiabática não há troca de calor com o ambiente."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_065:s01",
+   "topic": "termodinamica",
+   "title": "Termodinâmica",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_065:s01:f0",
+     "topic": "termodinamica",
+     "text": "Em uma transformação isotérmica de um gás ideal, a energia interna não varia."
+    },
+    {
+     "id": "synth_pt_mixed_101_065:s01:f1",
+     "topic": "termodinamica",
+     "text": "O zero absoluto corresponde a 0 kelvin, ou −273,15 graus Celsius."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_065:s02",
+   "topic": "termodinamica",
+   "title": "Termodinâmica",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_065:s02:f0",
+     "topic": "termodinamica",
+     "text": "A primeira lei da termodinâmica diz que a variação da energia interna é o calor recebido menos o trabalho realizado pelo sistema."
+    },
+    {
+     "id": "synth_pt_mixed_101_065:s02:f1",
+     "topic": "termodinamica",
+     "text": "O rendimento de Carnot é 1 menos a razão entre a temperatura fria e a quente, em kelvin."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_065:s03",
+   "topic": "termodinamica",
+   "title": "Termodinâmica",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_065:s03:f0",
+     "topic": "termodinamica",
+     "text": "A segunda lei diz que a entropia de um sistema isolado nunca diminui."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

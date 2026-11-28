@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_032",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121032,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_032:s00",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_032:s00:f0",
+     "topic": "derivada",
+     "text": "A derivada de e elevado a x é a própria função e elevado a x."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_032:s00:f1",
+     "topic": "derivada",
+     "text": "A regra da cadeia diz que a derivada de f(g(x)) é f′(g(x))·g′(x)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_032:s01",
+   "topic": "acidos_bases",
+   "title": "Ácidos e bases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_032:s01:f0",
+     "topic": "acidos_bases",
+     "text": "A 25 °C, a soma do pH e do pOH de uma solução aquosa é 14."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_032:s01:f1",
+     "topic": "acidos_bases",
+     "text": "A equação de Henderson-Hasselbalch dá o pH de um tampão como pKa mais o logaritmo da razão entre base conjugada e ácido."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_032:s02",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_032:s02:f0",
+     "topic": "derivada",
+     "text": "Em um ponto de máximo ou mínimo local no interior do domínio de uma função derivável, a derivada é zero."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_032:s03",
+   "topic": "acidos_bases",
+   "title": "Ácidos e bases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_032:s03:f0",
+     "topic": "acidos_bases",
+     "text": "Um ácido forte se ioniza quase completamente em água."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_032:s03:f1",
+     "topic": "acidos_bases",
+     "text": "A 25 °C, uma solução neutra tem pH 7."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

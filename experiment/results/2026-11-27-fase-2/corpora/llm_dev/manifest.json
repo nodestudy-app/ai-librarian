@@ -1,0 +1,466 @@
+{
+ "seed": 202,
+ "n": 40,
+ "language": "pt",
+ "density": "mixed",
+ "pages": 4,
+ "writer": "llm:accounts/fireworks/models/glm-5p3-flash@low#2706cbf73814",
+ "bank_sha256": "d3cb41371bfa6e3273fba9c1ff290b601ca37b53b86ec385dfb0c111ac68ca5a",
+ "multi_hop_rule": "unique-topics",
+ "docs": [
+  {
+   "file": "synth_pt_mixed_202_000.md",
+   "pages": 4,
+   "topics": [
+    "determinante",
+    "limites",
+    "teste_hipoteses"
+   ],
+   "density": "dense",
+   "sentences": 33
+  },
+  {
+   "file": "synth_pt_mixed_202_001.md",
+   "pages": 4,
+   "topics": [
+    "inflacao"
+   ],
+   "density": "shallow",
+   "sentences": 32
+  },
+  {
+   "file": "synth_pt_mixed_202_002.md",
+   "pages": 4,
+   "topics": [
+    "leis_newton",
+    "monopolio",
+    "teoria_jogos"
+   ],
+   "density": "dense",
+   "sentences": 42
+  },
+  {
+   "file": "synth_pt_mixed_202_003.md",
+   "pages": 4,
+   "topics": [
+    "grafos"
+   ],
+   "density": "shallow",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_004.md",
+   "pages": 4,
+   "topics": [
+    "genetica_mendeliana",
+    "inducao_matematica",
+    "numeros_complexos"
+   ],
+   "density": "dense",
+   "sentences": 40
+  },
+  {
+   "file": "synth_pt_mixed_202_005.md",
+   "pages": 4,
+   "topics": [
+    "integral_definida"
+   ],
+   "density": "shallow",
+   "sentences": 30
+  },
+  {
+   "file": "synth_pt_mixed_202_006.md",
+   "pages": 4,
+   "topics": [
+    "derivada",
+    "leis_newton",
+    "logica_proposicional"
+   ],
+   "density": "dense",
+   "sentences": 40
+  },
+  {
+   "file": "synth_pt_mixed_202_007.md",
+   "pages": 4,
+   "topics": [
+    "series_numericas"
+   ],
+   "density": "shallow",
+   "sentences": 31
+  },
+  {
+   "file": "synth_pt_mixed_202_008.md",
+   "pages": 4,
+   "topics": [
+    "determinante",
+    "grafos",
+    "politica_monetaria"
+   ],
+   "density": "dense",
+   "sentences": 39
+  },
+  {
+   "file": "synth_pt_mixed_202_009.md",
+   "pages": 4,
+   "topics": [
+    "polinomio_taylor"
+   ],
+   "density": "shallow",
+   "sentences": 40
+  },
+  {
+   "file": "synth_pt_mixed_202_010.md",
+   "pages": 4,
+   "topics": [
+    "espacos_vetoriais",
+    "limites",
+    "termodinamica"
+   ],
+   "density": "dense",
+   "sentences": 35
+  },
+  {
+   "file": "synth_pt_mixed_202_011.md",
+   "pages": 4,
+   "topics": [
+    "ordenacao"
+   ],
+   "density": "shallow",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_012.md",
+   "pages": 4,
+   "topics": [
+    "celula",
+    "fotossintese",
+    "grafos"
+   ],
+   "density": "dense",
+   "sentences": 36
+  },
+  {
+   "file": "synth_pt_mixed_202_013.md",
+   "pages": 4,
+   "topics": [
+    "teste_hipoteses"
+   ],
+   "density": "shallow",
+   "sentences": 40
+  },
+  {
+   "file": "synth_pt_mixed_202_014.md",
+   "pages": 4,
+   "topics": [
+    "complexidade_algoritmos",
+    "custos_producao",
+    "juros_compostos"
+   ],
+   "density": "dense",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_015.md",
+   "pages": 4,
+   "topics": [
+    "teste_hipoteses"
+   ],
+   "density": "shallow",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_016.md",
+   "pages": 4,
+   "topics": [
+    "circuitos_eletricos",
+    "ordenacao",
+    "teste_hipoteses"
+   ],
+   "density": "dense",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_017.md",
+   "pages": 4,
+   "topics": [
+    "juros_compostos"
+   ],
+   "density": "shallow",
+   "sentences": 36
+  },
+  {
+   "file": "synth_pt_mixed_202_018.md",
+   "pages": 4,
+   "topics": [
+    "celula",
+    "distribuicao_binomial",
+    "integral_definida",
+    "teorema_fundamental_calculo"
+   ],
+   "density": "dense",
+   "sentences": 42
+  },
+  {
+   "file": "synth_pt_mixed_202_019.md",
+   "pages": 4,
+   "topics": [
+    "acidos_bases"
+   ],
+   "density": "shallow",
+   "sentences": 34
+  },
+  {
+   "file": "synth_pt_mixed_202_020.md",
+   "pages": 4,
+   "topics": [
+    "determinante",
+    "integral_definida",
+    "intervalo_confianca"
+   ],
+   "density": "dense",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_021.md",
+   "pages": 4,
+   "topics": [
+    "valor_presente"
+   ],
+   "density": "shallow",
+   "sentences": 35
+  },
+  {
+   "file": "synth_pt_mixed_202_022.md",
+   "pages": 4,
+   "topics": [
+    "balanco_patrimonial",
+    "equilibrio_quimico",
+    "inflacao",
+    "polinomio_taylor"
+   ],
+   "density": "dense",
+   "sentences": 31
+  },
+  {
+   "file": "synth_pt_mixed_202_023.md",
+   "pages": 4,
+   "topics": [
+    "balanco_patrimonial"
+   ],
+   "density": "shallow",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_024.md",
+   "pages": 4,
+   "topics": [
+    "derivada",
+    "fotossintese",
+    "monopolio",
+    "valor_presente"
+   ],
+   "density": "dense",
+   "sentences": 43
+  },
+  {
+   "file": "synth_pt_mixed_202_025.md",
+   "pages": 4,
+   "topics": [
+    "oferta_demanda"
+   ],
+   "density": "shallow",
+   "sentences": 31
+  },
+  {
+   "file": "synth_pt_mixed_202_026.md",
+   "pages": 4,
+   "topics": [
+    "autovalores",
+    "espacos_vetoriais",
+    "teorema_central_limite"
+   ],
+   "density": "dense",
+   "sentences": 30
+  },
+  {
+   "file": "synth_pt_mixed_202_027.md",
+   "pages": 4,
+   "topics": [
+    "trabalho_energia"
+   ],
+   "density": "shallow",
+   "sentences": 31
+  },
+  {
+   "file": "synth_pt_mixed_202_028.md",
+   "pages": 4,
+   "topics": [
+    "genetica_mendeliana",
+    "logica_proposicional",
+    "numeros_complexos",
+    "regressao_linear"
+   ],
+   "density": "dense",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_029.md",
+   "pages": 4,
+   "topics": [
+    "determinante"
+   ],
+   "density": "shallow",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_030.md",
+   "pages": 4,
+   "topics": [
+    "intervalo_confianca",
+    "leis_newton",
+    "teorema_fundamental_calculo"
+   ],
+   "density": "dense",
+   "sentences": 34
+  },
+  {
+   "file": "synth_pt_mixed_202_031.md",
+   "pages": 4,
+   "topics": [
+    "series_numericas"
+   ],
+   "density": "shallow",
+   "sentences": 37
+  },
+  {
+   "file": "synth_pt_mixed_202_032.md",
+   "pages": 4,
+   "topics": [
+    "complexidade_algoritmos",
+    "distribuicao_binomial",
+    "series_numericas"
+   ],
+   "density": "dense",
+   "sentences": 33
+  },
+  {
+   "file": "synth_pt_mixed_202_033.md",
+   "pages": 4,
+   "topics": [
+    "concorrencia_perfeita"
+   ],
+   "density": "shallow",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_034.md",
+   "pages": 4,
+   "topics": [
+    "integral_definida",
+    "teorema_central_limite"
+   ],
+   "density": "dense",
+   "sentences": 29
+  },
+  {
+   "file": "synth_pt_mixed_202_035.md",
+   "pages": 4,
+   "topics": [
+    "oferta_demanda"
+   ],
+   "density": "shallow",
+   "sentences": 31
+  },
+  {
+   "file": "synth_pt_mixed_202_036.md",
+   "pages": 4,
+   "topics": [
+    "autovalores",
+    "distribuicao_binomial",
+    "juros_compostos"
+   ],
+   "density": "dense",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_037.md",
+   "pages": 4,
+   "topics": [
+    "fotossintese"
+   ],
+   "density": "shallow",
+   "sentences": 38
+  },
+  {
+   "file": "synth_pt_mixed_202_038.md",
+   "pages": 4,
+   "topics": [
+    "custos_producao",
+    "inducao_matematica",
+    "ordenacao"
+   ],
+   "density": "dense",
+   "sentences": 47
+  },
+  {
+   "file": "synth_pt_mixed_202_039.md",
+   "pages": 4,
+   "topics": [
+    "balanco_patrimonial"
+   ],
+   "density": "shallow",
+   "sentences": 37
+  }
+ ],
+ "llm": {
+  "writer_model": "accounts/fireworks/models/glm-5p3-flash",
+  "writer_effort": "low",
+  "filter_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "filter_effort": "none",
+  "endpoints": [
+   "https://api.fireworks.ai/inference/v1"
+  ],
+  "temperature": 0,
+  "seed": null,
+  "prompts_sha256": {
+   "write": "2706cbf7381481b59196ae107cd762075da18c59fea500601f083d2858784860",
+   "question": "36ff3fe4be079ae2da9964ba536b2dca0dba7f006d8f34f3651912cb40e8d54c",
+   "filter": "5ee319084758d0d7756cc206e922e90c0ca991b436d242f46bc5f94604b1a3ac"
+  },
+  "date": "2026-11-27",
+  "system_fingerprints": [],
+  "usage": {
+   "writer": {
+    "cached": 89,
+    "calls": 407,
+    "completion_tokens": 61318,
+    "prompt_tokens": 77274
+   },
+   "filter": {
+    "calls": 1186,
+    "completion_tokens": 16278,
+    "prompt_tokens": 536483
+   }
+  },
+  "cache": {
+   "path": "runs/cache/llm2_dev.sqlite3",
+   "hits": {
+    "chat": 89
+   },
+   "misses": {
+    "chat": 1593
+   }
+  },
+  "filter": {
+   "questions": 326,
+   "accepted": 294,
+   "rejected": 32,
+   "rejection_rate": 0.0982,
+   "verdicts": {
+    "ACCEPT": 294,
+    "ANSWERED_ELSEWHERE": 22,
+    "INSUFFICIENT": 10
+   }
+  }
+ }
+}

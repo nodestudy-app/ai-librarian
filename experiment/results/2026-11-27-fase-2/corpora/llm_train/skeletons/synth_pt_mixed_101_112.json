@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_112",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101112,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_112:s00",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_112:s00:f0",
+     "topic": "juros_compostos",
+     "text": "Pela regra do 72, o tempo para dobrar o capital é aproximadamente 72 dividido pela taxa percentual por período."
+    },
+    {
+     "id": "synth_pt_mixed_101_112:s00:f1",
+     "topic": "juros_compostos",
+     "text": "O montante a juros compostos é o capital vezes (1 + i) elevado ao número de períodos."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_112:s01",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_112:s01:f0",
+     "topic": "teoria_jogos",
+     "text": "Todo jogo finito admite pelo menos um equilíbrio de Nash, possivelmente em estratégias mistas."
+    },
+    {
+     "id": "synth_pt_mixed_101_112:s01:f1",
+     "topic": "teoria_jogos",
+     "text": "No dilema dos prisioneiros, confessar é estratégia dominante para os dois jogadores, embora ambos ficassem melhor calando."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_112:s02",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_112:s02:f0",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite diz que a média de muitas variáveis independentes e identicamente distribuídas tem distribuição aproximadamente normal."
+    },
+    {
+     "id": "synth_pt_mixed_101_112:s02:f1",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite exige que as variáveis tenham variância finita."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_112:s03",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_112:s03:f0",
+     "topic": "juros_compostos",
+     "text": "Na capitalização contínua, o montante é o capital vezes e elevado a taxa vezes tempo."
+    },
+    {
+     "id": "synth_pt_mixed_101_112:s03:f1",
+     "topic": "juros_compostos",
+     "text": "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

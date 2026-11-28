@@ -1,0 +1,66 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_036",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915036,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_036:s00",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_036:s00:f0",
+     "topic": "juros_compostos",
+     "text": "Na capitalização contínua, o montante é o capital vezes e elevado a taxa vezes tempo."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_036:s01",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_036:s01:f0",
+     "topic": "determinante",
+     "text": "Se uma matriz tem duas linhas iguais, seu determinante é zero."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_036:s01:f1",
+     "topic": "determinante",
+     "text": "O determinante do produto de duas matrizes é o produto dos determinantes."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_036:s02",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_036:s02:f0",
+     "topic": "integral_definida",
+     "text": "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_036:s03",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_036:s03:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

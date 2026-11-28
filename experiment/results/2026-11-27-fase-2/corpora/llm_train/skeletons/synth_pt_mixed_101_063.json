@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_101_063",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101063,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_063:s00",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_063:s00:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Constantes multiplicativas e termos de menor ordem são ignorados na notação assintótica."
+    },
+    {
+     "id": "synth_pt_mixed_101_063:s00:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "Dois laços aninhados sobre n elementos levam tempo O(n²)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_063:s01",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_063:s01:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Acessar um elemento de um vetor pelo índice leva tempo constante, O(1)."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_063:s02",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_063:s02:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Um algoritmo O(n log n) é assintoticamente mais rápido que um O(n²)."
+    },
+    {
+     "id": "synth_pt_mixed_101_063:s02:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "A busca binária em um vetor ordenado leva tempo O(log n)."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_063:s03",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_063:s03:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "A notação O grande descreve um limite superior assintótico para o crescimento do custo de um algoritmo."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

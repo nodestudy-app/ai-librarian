@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_189",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101189,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_189:s00",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_189:s00:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "A notação O grande descreve um limite superior assintótico para o crescimento do custo de um algoritmo."
+    },
+    {
+     "id": "synth_pt_mixed_101_189:s00:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "Constantes multiplicativas e termos de menor ordem são ignorados na notação assintótica."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_189:s01",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_189:s01:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Um algoritmo O(n log n) é assintoticamente mais rápido que um O(n²)."
+    },
+    {
+     "id": "synth_pt_mixed_101_189:s01:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "A complexidade de pior caso considera a entrada mais desfavorável de cada tamanho."
+    },
+    {
+     "id": "synth_pt_mixed_101_189:s01:f2",
+     "topic": "complexidade_algoritmos",
+     "text": "Acessar um elemento de um vetor pelo índice leva tempo constante, O(1)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_189:s02",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_189:s02:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "A busca binária em um vetor ordenado leva tempo O(log n)."
+    },
+    {
+     "id": "synth_pt_mixed_101_189:s02:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "Dois laços aninhados sobre n elementos levam tempo O(n²)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_189:s03",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_189:s03:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Percorrer uma lista de n elementos uma vez leva tempo O(n)."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

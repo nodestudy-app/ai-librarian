@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_036",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101036,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_036:s00",
+   "topic": "logica_proposicional",
+   "title": "Lógica proposicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_036:s00:f0",
+     "topic": "logica_proposicional",
+     "text": "A negação de \"para todo x, P(x)\" é \"existe x tal que não P(x)\"."
+    },
+    {
+     "id": "synth_pt_mixed_101_036:s00:f1",
+     "topic": "logica_proposicional",
+     "text": "O modus ponens deduz q a partir de p e de p → q."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_036:s01",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_036:s01:f0",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_101_036:s01:f1",
+     "topic": "leis_newton",
+     "text": "A segunda lei de Newton diz que a força resultante é igual à massa vezes a aceleração."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_036:s02",
+   "topic": "acidos_bases",
+   "title": "Ácidos e bases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_036:s02:f0",
+     "topic": "acidos_bases",
+     "text": "Uma solução tampão resiste a variações de pH quando se adiciona um pouco de ácido ou de base."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_036:s03",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_036:s03:f0",
+     "topic": "leis_newton",
+     "text": "As leis de Newton valem em referenciais inerciais."
+    },
+    {
+     "id": "synth_pt_mixed_101_036:s03:f1",
+     "topic": "leis_newton",
+     "text": "No Sistema Internacional, a força é medida em newtons, e um newton é um kg·m/s²."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

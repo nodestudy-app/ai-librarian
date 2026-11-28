@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_053",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101053,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_053:s00",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_053:s00:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Pela lei dos nós de Kirchhoff, a soma das correntes que chegam a um nó é igual à soma das que saem."
+    },
+    {
+     "id": "synth_pt_mixed_101_053:s00:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    },
+    {
+     "id": "synth_pt_mixed_101_053:s00:f2",
+     "topic": "circuitos_eletricos",
+     "text": "Pela lei das malhas de Kirchhoff, a soma das tensões ao longo de uma malha fechada é zero."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_053:s01",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_053:s01:f0",
+     "topic": "circuitos_eletricos",
+     "text": "A potência dissipada em um resistor é a tensão vezes a corrente."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_053:s02",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_053:s02:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em série, a corrente é a mesma em todos os elementos."
+    },
+    {
+     "id": "synth_pt_mixed_101_053:s02:f1",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_053:s03",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_053:s03:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Em paralelo, o inverso da resistência equivalente é a soma dos inversos das resistências."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

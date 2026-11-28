@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_198",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101198,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_198:s00",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_198:s00:f0",
+     "topic": "monopolio",
+     "text": "O peso morto do monopólio é o excedente perdido pelas trocas que deixam de acontecer."
+    },
+    {
+     "id": "synth_pt_mixed_101_198:s00:f1",
+     "topic": "monopolio",
+     "text": "Para um monopolista diante de demanda linear, a receita marginal é menor que o preço."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_198:s01",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_198:s01:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_198:s02",
+   "topic": "termodinamica",
+   "title": "Termodinâmica",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_198:s02:f0",
+     "topic": "termodinamica",
+     "text": "Em uma transformação isotérmica de um gás ideal, a energia interna não varia."
+    },
+    {
+     "id": "synth_pt_mixed_101_198:s02:f1",
+     "topic": "termodinamica",
+     "text": "A primeira lei da termodinâmica diz que a variação da energia interna é o calor recebido menos o trabalho realizado pelo sistema."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_198:s03",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_198:s03:f0",
+     "topic": "monopolio",
+     "text": "Um monopolista nunca opera no trecho inelástico da curva de demanda."
+    },
+    {
+     "id": "synth_pt_mixed_101_198:s03:f1",
+     "topic": "monopolio",
+     "text": "O índice de Lerner mede o poder de mercado como (P − CMg)/P."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

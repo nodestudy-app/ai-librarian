@@ -1,0 +1,23 @@
+## Oferta e demanda
+
+Em um mercado, a interação entre compradores e vendedores determina o preço pelo qual as trocas efetivamente ocorrem. O conceito central para entender essa dinâmica é o de equilíbrio de mercado, que surge quando as forças da oferta e da demanda se compensam mutuamente. O preço de equilíbrio é aquele em que a quantidade ofertada é igual à quantidade demandada. Em termos matemáticos, se $Q_o$ representa a quantidade ofertada e $Q_d$ representa a quantidade demandada, o equilíbrio ocorre quando $Q_o = Q_d$. Nesse ponto, não há pressões para que o preço se altere, pois o que os vendedores desejam vender coincide exatamente com o que os compradores desejam comprar. O mercado se encontra, assim, em uma situação de harmonia entre as duas forças que o compõem, e a quantidade trocada corresponde tanto à oferta quanto à demanda naquele preço.
+
+## Oferta e demanda
+
+A oferta e a demanda são os dois pilares fundamentais da análise de mercados, e a relação entre elas determina os preços e as quantidades de equilíbrio. A lei da demanda estabelece que, tudo o mais constante, a quantidade demandada de um bem cai quando o seu preço sobe. Em termos formais, se a demanda é representada por $Q_d(p)$, então $\frac{dQ_d}{dp} < 0$. Essa relação inversa entre preço e quantidade reflete o comportamento típico dos consumidores diante de variações de custo. A demanda por um bem também depende dos preços de outros bens, e é aqui que entra o conceito de elasticidade-preço cruzada da demanda, definida como $E_{xy} = \frac{\Delta Q_x / Q_x}{\Delta p_y / p_y}$, que mede a sensibilidade da quantidade demandada do bem $x$ a variações no preço do bem $y$. Quando dois bens são complementares, sua elasticidade-preço cruzada da demanda é negativa. Isso significa que o aumento no preço de um deles reduz a quantidade demandada do outro, pois os dois bens tendem a ser consumidos em conjunto. Assim, a lei da demanda descreve a reação dos consumidores ao preço do próprio bem, enquanto a elasticidade cruzada negativa dos complementares mostra como essa mesma lógica se estende às relações entre bens distintos no mercado.
+
+## Oferta e demanda
+
+O modelo de oferta e demanda permite analisar os efeitos de intervenções no mercado. Quando o governo fixa um preço máximo abaixo do preço de equilíbrio, o resultado é a escassez, pois a quantidade demandada passa a exceder a quantidade ofertada. Esse tipo de controle de preços impede que o mercado alcance o ponto em que as curvas de oferta e demanda se cruzam, gerando desequilíbrio persistente. Outro conceito importante é o deslocamento da curva de demanda. Um aumento de renda desloca a curva de demanda de um bem normal para a direita, o que significa que, a cada nível de preço, os consumidores passam a demandar uma quantidade maior do bem. Assim, a renda funciona como um fator que altera a posição da curva de demanda, e não como um movimento ao longo dela.
+
+## Oferta e demanda
+
+A interação entre oferta, demanda e intervenções de preço pode ser organizada em torno de três resultados fundamentais que o estudante deve dominar. Cada um deles envolve uma ferramenta distinta da microeconomia: o equilíbrio de mercado, os deslocamentos das curvas e as elasticidades. A tabela a seguir resume os três resultados e o conceito associado a cada um.
+
+| Resultado | Conceito central | Interpretação |
+| --- | --- | --- |
+| Um preço mínimo fixado acima do equilíbrio gera excedente | Intervenção governamental no preço | A quantidade ofertada supera a quantidade demandada |
+| A queda no preço de um insumo desloca a curva de oferta para a direita | Deslocamento da oferta | A produção se torna mais barata e a oferta aumenta |
+| Bens substitutos têm elasticidade-preço cruzada da demanda positiva | Elasticidade-preço cruzada | A demanda por um bem sobe quando o preço do substituto sobe |
+
+O primeiro resultado trata de controles de preços. Quando o governo estabelece um preço mínimo fixado acima do equilíbrio, o mercado não consegue mais se ajustar livremente, e o resultado é um excedente do bem. O segundo resultado mostra como a oferta reage a mudanças nos custos de produção. Uma queda no preço de um insumo reduz os custos do produtor, o que desloca a curva de oferta para a direita. O terceiro resultado conecta bens diferentes por meio da elasticidade-preço cruzada da demanda. Bens substitutos têm elasticidade-preço cruzada positiva, de modo que a demanda por um deles responde na mesma direção ao preço do outro. Observe que os três resultados se complementam: o primeiro depende da posição do equilíbrio, o segundo altera essa posição por meio do deslocamento da oferta, e o terceiro mede relações entre mercados distintos.

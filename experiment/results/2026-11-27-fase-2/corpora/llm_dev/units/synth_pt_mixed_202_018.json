@@ -1,0 +1,52 @@
+{
+"synth_pt_mixed_202_018:s00": [
+"A distribuição binomial descreve o número de sucessos em $n$ provas independentes, cada uma com probabilidade de sucesso $p$.",
+"Entre suas propriedades, destaca-se o comportamento da média: a média de uma variável binomial é $n \\cdot p$, ou seja, o número esperado de sucessos é obtido simplesmente multiplicando o número de provas pela probabilidade de sucesso em cada uma delas.",
+"Essa fórmula é intuitiva, pois se repetimos um experimento $n$ vezes e cada repetição produz sucesso com frequência $p$, esperamos, em média, $n \\cdot p$ sucessos.",
+"Essa média também ajuda a entender uma aproximação muito útil na prática.",
+"Quando $n$ é grande e $p$ é pequeno, a binomial é aproximada pela distribuição de Poisson de parâmetro $n \\cdot p$.",
+"Em outras palavras, se temos muitas provas, cada uma com chance pequena de sucesso, o número total de sucessos se comporta quase como uma variável de Poisson cujo parâmetro coincide justamente com a média da binomial.",
+"Isso é conveniente porque o cálculo com a distribuição de Poisson costuma ser mais simples do que o cálculo direto com a binomial nesses casos.",
+"Outra propriedade importante diz respeito à combinação de variáveis binomiais.",
+"A soma de binomiais independentes com o mesmo $p$ é binomial, com $n$ igual à soma dos $n$.",
+"Assim, se somamos duas variáveis binomiais independentes que compartilham a mesma probabilidade de sucesso, o resultado é novamente uma binomial, cujo número de provas é a soma dos números de provas das variáveis originais.",
+"Essa propriedade de fechamento sob a soma reforça o papel central da distribuição binomial no estudo de contagens de sucessos."
+],
+"synth_pt_mixed_202_018:s01": [
+"O teorema fundamental do cálculo estabelece a conexão entre os dois grandes ramos do cálculo: a derivada e a integral.",
+"Para compreender essa conexão, é essencial partir de uma noção central, apresentada nos itens a seguir.",
+"- Uma primitiva de $f$ é qualquer função cuja derivada é $f$.",
+"- Em símbolos, uma função $F$ é primitiva de $f$ quando $F'(x) = f(x)$ para os valores de $x$ em questão.",
+"Em outras palavras, basta que a derivada de $F$ seja $f$ para que $F$ mereça o nome de primitiva de $f$.",
+"Note que a definição não exige unicidade: qualquer função cuja derivada seja $f$ cumpre esse papel.",
+"Essa noção é o ponto de partida do teorema fundamental do cálculo, pois permite relacionar o problema de integrar uma função com o de encontrar uma função que, ao ser derivada, retorna a original.",
+"Assim, o conceito de primitiva serve como ponte entre o cálculo diferencial e o cálculo integral."
+],
+"synth_pt_mixed_202_018:s02": [
+"A integral definida de uma função $f$ em um intervalo $[a, b]$ possui propriedades fundamentais que facilitam seu cálculo e interpretação, e é sobre elas que trataremos nesta seção.",
+"A primeira delas diz respeito à interpretação geométrica da integral como uma média.",
+"O valor médio de $f$ em $[a, b]$ é obtido dividindo-se a integral de $f$ nesse intervalo pela medida do intervalo, ou seja, por $b - a$.",
+"Em símbolos, esse valor médio é dado por $\\frac{1}{b-a}\\int_a^b f(x)\\,dx$.",
+"Intuitivamente, esse número representa a altura de um retângulo de base $b - a$ cuja área coincide com a área sob o gráfico de $f$ entre $a$ e $b$, o que dá um sentido concreto à noção de \"valor típico\" da função no intervalo.",
+"A segunda propriedade envolve a orientação do intervalo de integração.",
+"Inverter os limites de integração troca o sinal da integral definida, de modo que $\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx$.",
+"Essa propriedade é consequência natural da convenção de que percorrer o intervalo no sentido contrário inverte a orientação da acumulação, e ela será útil em diversos cálculos, sobretudo quando quisermos reordenar limites em integrais encadeadas.",
+"A terceira propriedade é a linearidade.",
+"A integral definida é linear no sentido de que a integral de uma combinação linear das funções $f$ e $g$, isto é, de $af + bg$, em que $a$ e $b$ são constantes, é igual a $a$ vezes a integral de $f$ mais $b$ vezes a integral de $g$.",
+"Em símbolos, $\\int_a^b (af(x) + bg(x))\\,dx = a\\int_a^b f(x)\\,dx + b\\int_a^b g(x)\\,dx$.",
+"Essa propriedade permite decompor integrais de expressões complicadas em partes mais simples, o que a torna uma das ferramentas mais empregadas no cálculo de integrais definidas."
+],
+"synth_pt_mixed_202_018:s03": [
+"A célula pode ser estudada por meio de estruturas e processos fundamentais que organizam seu funcionamento.",
+"| Estrutura ou processo | Onde ocorre | O que caracteriza |\n|---|---|---|\n| Cloroplastos | Plantas e algas | Realizam a fotossíntese |\n| Osmose | Através de uma membrana semipermeável | A água se desloca em direção ao meio mais concentrado em soluto |\n| Célula procariótica | Organismos procarióticos | Não têm núcleo delimitado por membrana |",
+"Os cloroplastos são estruturas presentes em plantas e algas, e é neles que ocorre a fotossíntese.",
+"Esse processo permite que esses organismos produzam seu próprio alimento a partir de energia luminosa.",
+"Já a osmose é um processo de transporte pelo qual a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto.",
+"Esse movimento acontece justamente porque a membrana permite a passagem da água, mas restringe a passagem do soluto.",
+"Dessa forma, a água tende a se deslocar para o lado em que há maior concentração de soluto, buscando equilibrar as concentrações entre os dois meios separados pela membrana.",
+"Quanto à organização celular, as células procarióticas se distinguem por não possuírem núcleo delimitado por membrana.",
+"Isso significa que o material genético dessas células não fica isolado em um compartimento próprio.",
+"Em resumo, a tabela organiza três informações essenciais: os cloroplastos, presentes em plantas e algas, realizam a fotossíntese; na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto; e as células procarióticas não têm núcleo delimitado por membrana.",
+"Compreender esses três pontos é fundamental para avançar no estudo da citologia."
+]
+}

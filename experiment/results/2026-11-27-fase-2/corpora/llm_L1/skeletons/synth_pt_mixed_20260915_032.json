@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_032",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915032,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_032:s00",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_032:s00:f0",
+     "topic": "intervalo_confianca",
+     "text": "Para reduzir pela metade a largura do intervalo é preciso quadruplicar o tamanho da amostra."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s00:f1",
+     "topic": "intervalo_confianca",
+     "text": "A margem de erro de um intervalo de confiança é metade de sua largura."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_032:s01",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_032:s01:f0",
+     "topic": "estequiometria",
+     "text": "Nas condições normais de temperatura e pressão, um mol de gás ideal ocupa cerca de 22,4 litros."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s01:f1",
+     "topic": "estequiometria",
+     "text": "Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s01:f2",
+     "topic": "estequiometria",
+     "text": "Um mol contém aproximadamente 6,022 × 10²³ entidades, o número de Avogadro."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_032:s02",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_032:s02:f0",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s02:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em série, a corrente é a mesma em todos os elementos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s02:f2",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em paralelo, a tensão é a mesma em todos os ramos."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_032:s03",
+   "topic": "grafos",
+   "title": "Grafos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_032:s03:f0",
+     "topic": "grafos",
+     "text": "O algoritmo de Dijkstra encontra caminhos mínimos em grafos com pesos não negativos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_032:s03:f1",
+     "topic": "grafos",
+     "text": "Um grafo é formado por um conjunto de vértices e um conjunto de arestas que ligam pares de vértices."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

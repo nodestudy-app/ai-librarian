@@ -1,0 +1,42 @@
+{
+ "signal": "s0",
+ "backbone": "jhu-clsp/mmBERT-base",
+ "revision": "c5955035435e2bf121cde7f3c8863ef52ff35d82",
+ "question": "embedding-similarity",
+ "window_size": 2,
+ "seed": 20260915,
+ "data": {
+  "dev": {
+   "source": "oracle labels",
+   "corpus": "dev",
+   "seed": 202,
+   "n": 40,
+   "writer": "template-1",
+   "language": "pt",
+   "density": "mixed",
+   "pages": 4
+  },
+  "dev_windows": 509,
+  "dev_boundaries": 60
+ },
+ "hyper": {
+  "scorer": "mean-pooled encoder embeddings; margin = -cosine(left, right); no training",
+  "max_len": 256
+ },
+ "compute": {
+  "device": "cpu",
+  "wall_seconds": 45.0,
+  "torch": "2.15.0+cpu"
+ },
+ "threshold": 0.114,
+ "temperature": 0.4518,
+ "calibration": {
+  "dev_ece_uncalibrated": 0.17,
+  "dev_ece": 0.0199,
+  "dev_nll_uncalibrated": 0.447,
+  "dev_nll": 0.3644,
+  "dev_auroc": 0.5078
+ },
+ "trained_weights": null,
+ "created": "2026-11-27"
+}

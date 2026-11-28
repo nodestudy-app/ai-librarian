@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_006",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101006,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_006:s00",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_006:s00:f0",
+     "topic": "regressao_linear",
+     "text": "Na regressão simples por mínimos quadrados, a reta ajustada passa pelo ponto das médias de x e de y."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_006:s01",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_006:s01:f0",
+     "topic": "valor_presente",
+     "text": "Projetos com fluxos que trocam de sinal mais de uma vez podem ter mais de uma taxa interna de retorno."
+    },
+    {
+     "id": "synth_pt_mixed_101_006:s01:f1",
+     "topic": "valor_presente",
+     "text": "O payback ignora os fluxos que ocorrem depois da recuperação do investimento."
+    },
+    {
+     "id": "synth_pt_mixed_101_006:s01:f2",
+     "topic": "valor_presente",
+     "text": "O valor presente líquido de um projeto é a soma dos fluxos descontados menos o investimento inicial."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_006:s02",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_006:s02:f0",
+     "topic": "celula",
+     "text": "A membrana plasmática é formada por uma bicamada de fosfolipídios com proteínas inseridas."
+    },
+    {
+     "id": "synth_pt_mixed_101_006:s02:f1",
+     "topic": "celula",
+     "text": "Células procarióticas não têm núcleo delimitado por membrana."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_006:s03",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_006:s03:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Genes ligados no mesmo cromossomo tendem a ir juntos para os gametas e não se distribuem independentemente, como prevê a segunda lei de Mendel."
+    },
+    {
+     "id": "synth_pt_mixed_101_006:s03:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

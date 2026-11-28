@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_011",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101011,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_011:s00",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_011:s00:f0",
+     "topic": "genetica_mendeliana",
+     "text": "O cruzamento-teste com um homozigoto recessivo revela se um indivíduo dominante é homozigoto ou heterozigoto."
+    },
+    {
+     "id": "synth_pt_mixed_101_011:s00:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Pela segunda lei de Mendel, genes em cromossomos diferentes se distribuem independentemente nos gametas."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_011:s01",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_011:s01:f0",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção genotípica esperada é 1 AA, 2 Aa e 1 aa."
+    },
+    {
+     "id": "synth_pt_mixed_101_011:s01:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Genes ligados no mesmo cromossomo tendem a ir juntos para os gametas e não se distribuem independentemente, como prevê a segunda lei de Mendel."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_011:s02",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_011:s02:f0",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção fenotípica esperada é 3 dominantes para 1 recessivo."
+    },
+    {
+     "id": "synth_pt_mixed_101_011:s02:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Um alelo dominante se manifesta mesmo em heterozigose."
+    },
+    {
+     "id": "synth_pt_mixed_101_011:s02:f2",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois duplo-heterozigotos com genes independentes, a proporção fenotípica é 9:3:3:1."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_011:s03",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_011:s03:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

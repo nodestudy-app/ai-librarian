@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_101_114",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101114,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_114:s00",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_114:s00:f0",
+     "topic": "celula",
+     "text": "Células procarióticas não têm núcleo delimitado por membrana."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s00:f1",
+     "topic": "celula",
+     "text": "Os ribossomos são as estruturas que sintetizam proteínas."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s00:f2",
+     "topic": "celula",
+     "text": "Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_114:s01",
+   "topic": "distribuicao_binomial",
+   "title": "Distribuição binomial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_114:s01:f0",
+     "topic": "distribuicao_binomial",
+     "text": "A soma de binomiais independentes com o mesmo p é binomial, com n igual à soma dos n."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s01:f1",
+     "topic": "distribuicao_binomial",
+     "text": "A variância de uma variável binomial é n·p·(1 − p)."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s01:f2",
+     "topic": "distribuicao_binomial",
+     "text": "A probabilidade de exatamente k sucessos na binomial é C(n, k)·p^k·(1 − p)^(n − k)."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_114:s02",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_114:s02:f0",
+     "topic": "celula",
+     "text": "Na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s02:f1",
+     "topic": "celula",
+     "text": "Nas células eucarióticas, o ciclo de Krebs e a cadeia respiratória ocorrem nas mitocôndrias."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_114:s03",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_114:s03:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Um algoritmo O(n log n) é assintoticamente mais rápido que um O(n²)."
+    },
+    {
+     "id": "synth_pt_mixed_101_114:s03:f1",
+     "topic": "complexidade_algoritmos",
+     "text": "Acessar um elemento de um vetor pelo índice leva tempo constante, O(1)."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

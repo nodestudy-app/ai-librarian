@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_022",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202022,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_022:s00",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_022:s00:f0",
+     "topic": "inflacao",
+     "text": "O IPCA é o índice oficial usado para a meta de inflação no Brasil."
+    },
+    {
+     "id": "synth_pt_mixed_202_022:s00:f1",
+     "topic": "inflacao",
+     "text": "Inflação inesperada transfere riqueza dos credores para os devedores."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_022:s01",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_022:s01:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O ativo reúne os bens e direitos da empresa."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_022:s02",
+   "topic": "polinomio_taylor",
+   "title": "Polinômio de Taylor",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_022:s02:f0",
+     "topic": "polinomio_taylor",
+     "text": "O coeficiente do termo de grau k no polinômio de Taylor é a k-ésima derivada em a dividida por k fatorial."
+    },
+    {
+     "id": "synth_pt_mixed_202_022:s02:f1",
+     "topic": "polinomio_taylor",
+     "text": "Perto do ponto a, o erro de um polinômio de Taylor de grau n é muito menor que |x − a| elevado a n."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_022:s03",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_022:s03:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Aumentar a concentração de um reagente desloca o equilíbrio no sentido dos produtos."
+    },
+    {
+     "id": "synth_pt_mixed_202_022:s03:f1",
+     "topic": "equilibrio_quimico",
+     "text": "A constante de equilíbrio da reação inversa é o inverso da constante da reação direta."
+    },
+    {
+     "id": "synth_pt_mixed_202_022:s03:f2",
+     "topic": "equilibrio_quimico",
+     "text": "Um catalisador acelera a chegada ao equilíbrio sem alterar sua posição."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

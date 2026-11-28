@@ -1,0 +1,26 @@
+## Teorema fundamental do cálculo
+
+O teorema fundamental do cálculo é o resultado que liga a derivada e a integral como operações inversas. Isso significa que, sob condições apropriadas, aplicar a integral e depois derivar devolve a função original, e derivar uma função e depois integrar também a recupera, a menos de uma constante. Esse vínculo entre os dois processos é o que dá unidade ao cálculo, pois mostra que o problema de calcular áreas está profundamente conectado ao problema de encontrar taxas de variação. Uma consequência importante desse teorema aparece no estudo das primitivas. Se duas funções são primitivas de uma mesma função em um intervalo, então elas diferem por uma constante. Em outras palavras, se $F'(x) = G'(x)$ para todo $x$ do intervalo, então existe uma constante $C$ tal que $F(x) = G(x) + C$. Por isso, ao encontrar uma primitiva, obtemos na verdade toda uma família de funções que diferem apenas por constantes aditivas, e é comum escrever o resultado com a constante $C$ incorporada à expressão. Essa observação complementa o teorema fundamental do cálculo, pois esclarece até que ponto a integral recupera a função original a partir de sua derivada.
+
+## Estequiometria
+
+A estequiometria é a parte da química que permite relacionar as quantidades de substâncias que participam de uma reação. Para fazer essas relações, o ponto de partida é sempre a equação química balanceada, pois é ela que traduz, em termos quantitativos, o que ocorre com os reagentes e com os produtos.
+
+- Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos.
+- Um mol contém aproximadamente $6{,}022 \times 10^{23}$ entidades, o número de Avogadro.
+
+A primeira informação é a base de todos os cálculos estequiométricos: como os coeficientes indicam a proporção em mols, basta conhecê-los para saber quantos mols de um produto se formam a partir de uma quantidade de reagente, ou quantos mols de outro reagente são necessários. Assim, a proporção em mols funciona como uma "receita" que a equação fornece. A segunda informação conecta o mundo microscópico ao macroscópico: quando um cálculo fornece um número de mols, multiplicar pelo número de Avogadro, $6{,}022 \times 10^{23}$, revela quantas entidades — átomos, moléculas ou íons — estão realmente presentes. Dessa forma, os coeficientes da equação balanceada, interpretados em mols, e o número de Avogadro permitem passar da proporção da reação até a contagem das entidades envolvidas.
+
+## Teorema fundamental do cálculo
+
+O teorema fundamental do cálculo estabelece a conexão central entre derivadas e integrais, mostrando que esses dois operadores são, em certo sentido, processos inversos um do outro. Para compreender bem esse resultado, é útil começar pelo conceito de primitiva. Uma primitiva de uma função $f$ é qualquer função cuja derivada é $f$. Em outras palavras, encontrar uma primitiva de $f$ significa procurar uma função $F$ tal que $F'(x) = f(x)$ para todo $x$ do domínio considerado. Note que essa definição não exige que a primitiva seja única: se uma função derivada coincide com $f$, ela é uma primitiva de $f$. Um exemplo importante e muito útil é o da função $1/x$, definida para $x$ positivo. Uma primitiva de $1/x$ para $x$ positivo é o logaritmo natural de $x$, ou seja, $\ln(x)$. Isso acontece porque a derivada de $\ln(x)$ é exatamente $1/x$ quando $x > 0$, o que se verifica diretamente pela definição de primitiva apresentada acima. Com esse vocabulário em mãos, podemos enunciar a primeira parte do teorema fundamental do cálculo. Se $f$ é contínua, a função $F(x)$ definida como a integral de $f$ de $a$ até $x$ é derivável e $F'(x) = f(x)$.
+
+- O teorema mostra que a integral acumulada de uma função contínua produz uma primitiva dessa função.
+- A derivada da função $F(x) = \int_a^x f(t)\,dt$ recupera a função original $f$.
+- Isso garante que toda função contínua possui primitiva, construída justamente por integração.
+
+Assim, o teorema fundamental do cálculo justifica o uso de primitivas para avaliar integrais, unindo o estudo de derivadas e o de integrais em um único quadro teórico.
+
+## Teoria dos jogos
+
+A teoria dos jogos estuda situações em que o resultado para cada participante depende das escolhas de todos. Um exemplo clássico é o dilema dos prisioneiros, em que dois suspeitos devem decidir, sem se comunicar, entre confessar ou calar. Nesse jogo, confessar é estratégia dominante para os dois jogadores, pois, qualquer que seja a escolha do outro, confessar produz um resultado melhor para quem decide. O aspecto paradoxal é que ambos ficariam melhor calando, de modo que a busca individual pelo interesse próprio leva a um desfecho pior para os dois. Para analisar situações desse tipo, um conceito central é o equilíbrio de Nash, definido como um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia. No dilema dos prisioneiros, o par de estratégias em que os dois confessam tem exatamente essa propriedade: como confessar é estratégia dominante para cada um, nenhum dos jogadores tem incentivo para alterar sua decisão unilateralmente. Assim, o equilíbrio de Nash descreve um ponto em que as escolhas se estabilizam, ainda que, como o dilema dos prisioneiros mostra, esse ponto de estabilidade não precise coincidir com o melhor resultado coletivo possível.

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_167",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101167,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_167:s00",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_167:s00:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Se f é contínua e g é derivável, a derivada da integral de f de a até g(x) é f(g(x))·g′(x)."
+    },
+    {
+     "id": "synth_pt_mixed_101_167:s00:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Uma primitiva de 1/x para x positivo é o logaritmo natural de x."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_167:s01",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_167:s01:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Se f é contínua em [a, b] e F é uma primitiva de f, a integral de f entre a e b é F(b) − F(a)."
+    },
+    {
+     "id": "synth_pt_mixed_101_167:s01:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Uma primitiva de f é qualquer função cuja derivada é f."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_167:s02",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_167:s02:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Se f é contínua, a função F(x) definida como a integral de f de a até x é derivável e F′(x) = f(x)."
+    },
+    {
+     "id": "synth_pt_mixed_101_167:s02:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "O teorema fundamental do cálculo liga a derivada e a integral como operações inversas."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_167:s03",
+   "topic": "teorema_fundamental_calculo",
+   "title": "Teorema fundamental do cálculo",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_167:s03:f0",
+     "topic": "teorema_fundamental_calculo",
+     "text": "Duas primitivas da mesma função em um intervalo diferem por uma constante."
+    },
+    {
+     "id": "synth_pt_mixed_101_167:s03:f1",
+     "topic": "teorema_fundamental_calculo",
+     "text": "A integral indefinida de f representa a família de todas as primitivas de f."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

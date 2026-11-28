@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_035",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101035,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_035:s00",
+   "topic": "oferta_demanda",
+   "title": "Oferta e demanda",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_035:s00:f0",
+     "topic": "oferta_demanda",
+     "text": "A lei da demanda diz que, tudo o mais constante, a quantidade demandada cai quando o preço sobe."
+    },
+    {
+     "id": "synth_pt_mixed_101_035:s00:f1",
+     "topic": "oferta_demanda",
+     "text": "Bens complementares têm elasticidade-preço cruzada da demanda negativa."
+    },
+    {
+     "id": "synth_pt_mixed_101_035:s00:f2",
+     "topic": "oferta_demanda",
+     "text": "Um aumento de renda desloca a curva de demanda de um bem normal para a direita."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_035:s01",
+   "topic": "oferta_demanda",
+   "title": "Oferta e demanda",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_035:s01:f0",
+     "topic": "oferta_demanda",
+     "text": "Um preço mínimo fixado acima do equilíbrio gera excedente."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_035:s02",
+   "topic": "oferta_demanda",
+   "title": "Oferta e demanda",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_035:s02:f0",
+     "topic": "oferta_demanda",
+     "text": "A queda no preço de um insumo desloca a curva de oferta para a direita."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_035:s03",
+   "topic": "oferta_demanda",
+   "title": "Oferta e demanda",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_035:s03:f0",
+     "topic": "oferta_demanda",
+     "text": "Um preço máximo fixado abaixo do equilíbrio gera escassez."
+    },
+    {
+     "id": "synth_pt_mixed_101_035:s03:f1",
+     "topic": "oferta_demanda",
+     "text": "O preço de equilíbrio é aquele em que a quantidade ofertada é igual à quantidade demandada."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

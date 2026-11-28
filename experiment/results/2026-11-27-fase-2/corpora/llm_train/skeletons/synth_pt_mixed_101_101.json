@@ -1,0 +1,66 @@
+{
+ "doc_id": "synth_pt_mixed_101_101",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101101,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_101:s00",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_101:s00:f0",
+     "topic": "juros_compostos",
+     "text": "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial."
+    },
+    {
+     "id": "synth_pt_mixed_101_101:s00:f1",
+     "topic": "juros_compostos",
+     "text": "Na capitalização contínua, o montante é o capital vezes e elevado a taxa vezes tempo."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_101:s01",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_101:s01:f0",
+     "topic": "juros_compostos",
+     "text": "Nos juros compostos, os juros de cada período são incorporados ao capital e passam a render juros."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_101:s02",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_101:s02:f0",
+     "topic": "juros_compostos",
+     "text": "Pela regra do 72, o tempo para dobrar o capital é aproximadamente 72 dividido pela taxa percentual por período."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_101:s03",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_101:s03:f0",
+     "topic": "juros_compostos",
+     "text": "A taxa efetiva é maior que a taxa nominal quando a capitalização ocorre mais de uma vez por período."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

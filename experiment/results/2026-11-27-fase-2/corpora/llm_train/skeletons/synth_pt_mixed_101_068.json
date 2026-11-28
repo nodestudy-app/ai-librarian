@@ -1,0 +1,96 @@
+{
+ "doc_id": "synth_pt_mixed_101_068",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101068,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_068:s00",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_068:s00:f0",
+     "topic": "leis_newton",
+     "text": "A força de atrito cinético é o coeficiente de atrito vezes a força normal."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s00:f1",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s00:f2",
+     "topic": "leis_newton",
+     "text": "Em um movimento circular uniforme, a força resultante aponta para o centro da trajetória."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_068:s01",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_068:s01:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Em geral P(A|B) é diferente de P(B|A), e confundir as duas é a falácia do promotor."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s01:f1",
+     "topic": "probabilidade_condicional",
+     "text": "Eventos mutuamente exclusivos com probabilidade positiva nunca são independentes."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_068:s02",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_068:s02:f0",
+     "topic": "monopolio",
+     "text": "O monopólio produz menos e cobra mais que o mercado competitivo com os mesmos custos."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s02:f1",
+     "topic": "monopolio",
+     "text": "Na discriminação perfeita de preços, o monopolista cobra de cada consumidor sua disposição a pagar e não há peso morto."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s02:f2",
+     "topic": "monopolio",
+     "text": "O índice de Lerner mede o poder de mercado como (P − CMg)/P."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_068:s03",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_068:s03:f0",
+     "topic": "fotossintese",
+     "text": "A enzima rubisco fixa o gás carbônico no ciclo de Calvin."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s03:f1",
+     "topic": "fotossintese",
+     "text": "O ciclo de Calvin ocorre no estroma do cloroplasto."
+    },
+    {
+     "id": "synth_pt_mixed_101_068:s03:f2",
+     "topic": "fotossintese",
+     "text": "As reações dependentes de luz ocorrem nos tilacoides do cloroplasto."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

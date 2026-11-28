@@ -1,0 +1,40 @@
+{
+"synth_pt_mixed_20261121_003:s00": [
+"Em mercados perfeitamente competitivos, a empresa é tomadora de preços, ou seja, aceita o preço de mercado como dado e decide apenas quanto produzir.",
+"A regra fundamental de decisão pode ser resumida nos seguintes pontos:",
+"- Uma empresa em concorrência perfeita maximiza o lucro produzindo onde o preço é igual ao custo marginal, isto é, quando $P = CMg$.",
+"- Enquanto o preço exceder o custo marginal, produzir uma unidade adicional aumenta o lucro, pois a receita extra supera o custo extra.",
+"- Se o custo marginal for maior que o preço, a última unidade produzida reduz o lucro, e vale a pena diminuir a produção.",
+"Portanto, o nível de produção que iguala $P$ e $CMg$ é o ponto em que não há ganho possível com ajustes, caracterizando o ótimo da empresa.",
+"Essa condição de otimização é a base para derivar a curva de oferta da empresa competitiva."
+],
+"synth_pt_mixed_20261121_003:s01": [
+"A concorrência perfeita é a estrutura de mercado em que muitas empresas vendem um produto homogêneo e nenhuma delas tem poder para influenciar o preço, que é tomado como dado.",
+"No curto prazo, a decisão de produzir depende da comparação entre o preço de mercado e os custos da empresa.",
+"A empresa competitiva continua produzindo enquanto o preço cobre o custo variável médio, ou seja, enquanto $P \\geq CVMe$.",
+"Se o preço ficar abaixo desse nível, é preferível suspender a produção, pois cada unidade vendida não cobre sequer os custos variáveis incorridos para produzi-la.",
+"No longo prazo, a análise muda porque todas as empresas podem entrar ou sair do mercado.",
+"A livre entrada leva o lucro econômico das empresas competitivas a zero.",
+"Quando existe lucro econômico positivo, novas empresas entram, aumentando a oferta e reduzindo o preço até que esse lucro desapareça.",
+"De modo análogo, prejuízos fazem empresas saírem, o que eleva o preço até que o prejuízo seja eliminado.",
+"Assim, o curto prazo determina se a empresa opera ou fecha temporariamente, enquanto o longo prazo garante que a entrada e a saída livres conduzam o mercado ao lucro econômico nulo."
+],
+"synth_pt_mixed_20261121_003:s02": [
+"A concorrência perfeita é uma estrutura de mercado em que as empresas vendem produtos homogêneos, ou seja, os bens ofertados por diferentes vendedores são idênticos aos olhos dos consumidores, sem qualquer diferenciação entre eles.",
+"Essa homogeneidade faz com que nenhum vendedor tenha poder para fixar seu próprio preço, pois o comprador sempre pode recorrer a outro que oferece exatamente o mesmo produto.",
+"Quando analisamos o comportamento do mercado no longo prazo, um resultado importante emerge: no equilíbrio de longo prazo da concorrência perfeita, o preço é igual ao mínimo do custo médio, isto é, $P = \\text{CMe}_{\\min}$.",
+"Esse resultado tem uma interpretação econômica clara: as empresas produzem ao menor custo unitário possível, e o consumidor paga exatamente esse valor, sem que haja lucro extraordinário no longo prazo.",
+"A combinação dessas duas características, produtos homogêneos e preço igual ao mínimo do custo médio no equilíbrio de longo prazo, ajuda a explicar por que a concorrência perfeita é frequentemente tomada como referência de eficiência na teoria econômica."
+],
+"synth_pt_mixed_20261121_003:s03": [
+"Em concorrência perfeita, cada empresa é tomadora de preço e enfrenta uma demanda horizontal.",
+"Isso ocorre porque a empresa individual é tão pequena em relação ao mercado que suas decisões de produção não afetam o preço de equilíbrio, de modo que ela pode vender qualquer quantidade ao preço vigente, o que torna a curva de demanda que ela enfrenta uma reta horizontal ao nível desse preço.",
+"Nesse ambiente, o lucro econômico de longo prazo tende a zero, e é importante entender o que isso significa: lucro econômico zero significa que a empresa cobre todos os seus custos, inclusive o custo de oportunidade do capital.",
+"Em outras palavras, os proprietários da empresa recebem exatamente o retorno que obteriam aplicando seus recursos na melhor alternativa disponível, de forma que o lucro contábil pode ser positivo mesmo quando o lucro econômico é nulo.",
+"Essa característica não indica que a situação da empresa é ruim, mas sim que ela não há incentivo para entrada ou saída de empresas no mercado, pois ninguém consegue obter retornos superiores aos de suas alternativas.",
+"Além disso, o equilíbrio competitivo maximiza o excedente total quando não há externalidades.",
+"A razão é que, na ausência de externalidades, o preço de mercado reflete integralmente os custos e benefícios sociais da produção e do consumo, de modo que todas as unidades cujo benefício marginal supera o custo marginal são efetivamente transacionadas.",
+"Assim, a soma do excedente do consumidor e do excedente do produtor atinge seu valor máximo, e não existe nenhuma realocação de recursos que possa melhorar o bem-estar combinado de consumidores e produtores.",
+"Portanto, a tomada de preço pela empresa, a demanda horizontal que ela enfrenta, o lucro econômico nulo de longo prazo e a maximização do excedente total estão intimamente conectados na caracterização do equilíbrio competitivo."
+]
+}
