@@ -249,8 +249,11 @@ class LLMWriter:
     """One chat call per section, and one more when the structure request is missing. What each
     section got is kept in `sections` for the filter report."""
 
-    def __init__(self, chat: ChatModel):
+    def __init__(self, chat: ChatModel, *, words: int | None = None):
+        """`words`: one fixed length target per section (the long-page corpus, `scripts/llm_corpus.py`);
+        None keeps the first corpus's 80 + 60 per fact, which writes pages shorter than a chunk."""
         self.chat = chat
+        self.words = words
         self.name = f"llm:{chat.name.removeprefix('chat:')}#{prompts_sha256()['write'][:12]}"
         self.sections: dict[str, dict] = {}
 
@@ -258,7 +261,7 @@ class LLMWriter:
         facts = "\n".join(f"{k}. {f.text}" for k, f in enumerate(section.facts, start=1))
         prompt = WRITE_PROMPT.format(language=LANGUAGE[language], title=section.title, facts=facts,
                                      structure=STRUCTURE_REQUEST[section.structure],
-                                     words=80 + 60 * len(section.facts))
+                                     words=self.words or 80 + 60 * len(section.facts))
         messages = [{"role": "user", "content": prompt}]
         body = self.chat.complete(messages, max_tokens=WRITE_TOKENS)
         units, dropped = split_units(body)
