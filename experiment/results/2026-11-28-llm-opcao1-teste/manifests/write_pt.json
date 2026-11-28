@@ -1,0 +1,83 @@
+{
+ "stage": "write",
+ "set": "opcao1",
+ "language": "pt",
+ "n": 5,
+ "writer": "llm:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit[99f3df6a39e8]#2706cbf73814",
+ "role": {
+  "model": "cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+  "revision": "99f3df6a39e89502e8323413d032822ff31e9dc4",
+  "quantization": "awq",
+  "family": "mistral",
+  "seed": 20260915,
+  "effort": null,
+  "host": "RTX A4000 16 GB (lab3)"
+ },
+ "role_sha256": "db7220247da206e0cc2eeba0cd4ce63bbac9a2a4290a65d5c4b2c6b9c590ff12",
+ "config_hash": "4ae673e8d1000f7f5462cb3290a2fc624caa066208c9f0cc9d3ddb2a6b513f84",
+ "inputs_sha256": "4f3e810452166bd8fdb1c0560d1c6099de6cd068ee1cebf04176ff04e60189d5",
+ "output_sha256": "9f9aaaa703fe6bcb28768fddaf33f862a8e73b029c7930b697bcf486da4a4c68",
+ "page_words": 500,
+ "pages": 4,
+ "prompts_sha256": "2706cbf7381481b59196ae107cd762075da18c59fea500601f083d2858784860",
+ "date": "2026-11-28",
+ "report": {
+  "wall_seconds": 78.286,
+  "by_role": {
+   "writer": {
+    "model": "cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+    "revision": "99f3df6a39e89502e8323413d032822ff31e9dc4",
+    "host": "RTX A4000 16 GB (lab3)",
+    "live_calls": 6,
+    "cached_calls": 17,
+    "seconds": 69.465,
+    "prompt_tokens": 2082,
+    "completion_tokens": 3004,
+    "tokens_per_s": 43.24
+   }
+  },
+  "live_calls": 6,
+  "prompt_tokens": 2082,
+  "completion_tokens": 3004,
+  "mean_tokens_per_s": 43.24,
+  "wall_tokens_per_s": 38.37,
+  "calls": [
+   {
+    "role": "writer",
+    "seconds": 12.2014,
+    "prompt_tokens": 240,
+    "completion_tokens": 530
+   },
+   {
+    "role": "writer",
+    "seconds": 11.0422,
+    "prompt_tokens": 804,
+    "completion_tokens": 476
+   },
+   {
+    "role": "writer",
+    "seconds": 7.0511,
+    "prompt_tokens": 248,
+    "completion_tokens": 309
+   },
+   {
+    "role": "writer",
+    "seconds": 15.1982,
+    "prompt_tokens": 260,
+    "completion_tokens": 666
+   },
+   {
+    "role": "writer",
+    "seconds": 11.7675,
+    "prompt_tokens": 262,
+    "completion_tokens": 505
+   },
+   {
+    "role": "writer",
+    "seconds": 12.205,
+    "prompt_tokens": 268,
+    "completion_tokens": 518
+   }
+  ]
+ }
+}

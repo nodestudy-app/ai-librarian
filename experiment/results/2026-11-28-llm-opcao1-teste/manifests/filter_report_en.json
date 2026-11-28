@@ -1,0 +1,912 @@
+{
+ "writer": "llm:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit[99f3df6a39e8]#2706cbf73814",
+ "question_model": "chat:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+ "filter_model": "chat:cyankiwi/Qwen3.8-27B-AWQ-INT4@none",
+ "prompts_sha256": {
+  "write": "2706cbf7381481b59196ae107cd762075da18c59fea500601f083d2858784860",
+  "question": "36ff3fe4be079ae2da9964ba536b2dca0dba7f006d8f34f3651912cb40e8d54c",
+  "filter": "5ee319084758d0d7756cc206e922e90c0ca991b436d242f46bc5f94604b1a3ac"
+ },
+ "overall": {
+  "questions": 41,
+  "accepted": 20,
+  "rejected": 21,
+  "rejection_rate": 0.5122,
+  "verdicts": {
+   "ACCEPT": 20,
+   "ANSWERED_ELSEWHERE": 3,
+   "INSUFFICIENT": 17,
+   "NO_QUESTION": 1
+  }
+ },
+ "by_topic": {
+  "cauchy_sequences": {
+   "questions": 11,
+   "accepted": 3,
+   "rejected": 8,
+   "rejection_rate": 0.7273,
+   "verdicts": {
+    "ACCEPT": 3,
+    "ANSWERED_ELSEWHERE": 1,
+    "INSUFFICIENT": 7
+   }
+  },
+  "estimators": {
+   "questions": 2,
+   "accepted": 2,
+   "rejected": 0,
+   "rejection_rate": 0.0,
+   "verdicts": {
+    "ACCEPT": 2
+   }
+  },
+  "expectation": {
+   "questions": 7,
+   "accepted": 3,
+   "rejected": 4,
+   "rejection_rate": 0.5714,
+   "verdicts": {
+    "ACCEPT": 3,
+    "INSUFFICIENT": 4
+   }
+  },
+  "gas_laws": {
+   "questions": 10,
+   "accepted": 8,
+   "rejected": 2,
+   "rejection_rate": 0.2,
+   "verdicts": {
+    "ACCEPT": 8,
+    "ANSWERED_ELSEWHERE": 2
+   }
+  },
+  "supremum": {
+   "questions": 5,
+   "accepted": 4,
+   "rejected": 1,
+   "rejection_rate": 0.2,
+   "verdicts": {
+    "ACCEPT": 4,
+    "INSUFFICIENT": 1
+   }
+  }
+ },
+ "by_kind": {
+  "factual": {
+   "questions": 35,
+   "accepted": 20,
+   "rejected": 15,
+   "rejection_rate": 0.4286,
+   "verdicts": {
+    "ACCEPT": 20,
+    "ANSWERED_ELSEWHERE": 3,
+    "INSUFFICIENT": 12
+   }
+  },
+  "multi_hop": {
+   "questions": 6,
+   "accepted": 0,
+   "rejected": 6,
+   "rejection_rate": 1.0,
+   "verdicts": {
+    "INSUFFICIENT": 5,
+    "NO_QUESTION": 1
+   }
+  }
+ },
+ "structure": {
+  "derivation": {
+   "sections": 7,
+   "honoured": 7,
+   "asked_twice": 0
+  },
+  "list": {
+   "sections": 5,
+   "honoured": 4,
+   "asked_twice": 3
+  },
+  "prose": {
+   "sections": 3,
+   "honoured": 3,
+   "asked_twice": 0
+  },
+  "table": {
+   "sections": 5,
+   "honoured": 5,
+   "asked_twice": 0
+  }
+ },
+ "sections": {
+  "synth_en_mixed_20260915_000:s00": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 2,
+   "honoured": true,
+   "units": 6,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s01": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s02": {
+   "topic": "supremum",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 20,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_000:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 16,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 20,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s02": {
+   "topic": "cauchy_sequences",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_001:s03": {
+   "topic": "cauchy_sequences",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s00": {
+   "topic": "cauchy_sequences",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 11,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s01": {
+   "topic": "expectation",
+   "structure": "list",
+   "asks": 2,
+   "honoured": false,
+   "units": 9,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s02": {
+   "topic": "supremum",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 20,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_002:s03": {
+   "topic": "estimators",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s00": {
+   "topic": "gas_laws",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 14,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s01": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 19,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s02": {
+   "topic": "gas_laws",
+   "structure": "list",
+   "asks": 2,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_003:s03": {
+   "topic": "gas_laws",
+   "structure": "list",
+   "asks": 1,
+   "honoured": true,
+   "units": 25,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s00": {
+   "topic": "gas_laws",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 14,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s01": {
+   "topic": "cauchy_sequences",
+   "structure": "table",
+   "asks": 1,
+   "honoured": true,
+   "units": 15,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s02": {
+   "topic": "gas_laws",
+   "structure": "derivation",
+   "asks": 1,
+   "honoured": true,
+   "units": 27,
+   "dropped_lines": 0
+  },
+  "synth_en_mixed_20260915_004:s03": {
+   "topic": "expectation",
+   "structure": "prose",
+   "asks": 1,
+   "honoured": true,
+   "units": 13,
+   "dropped_lines": 0
+  }
+ },
+ "items": [
+  {
+   "id": "synth_en_mixed_20260915_000:s00:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    1
+   ],
+   "question": "**\"How do you calculate the expected value of a discrete random variable using its possible outcomes and their probabilities?\"**",
+   "answer": "To calculate the expected value of a discrete random variable, you sum all possible values, each multiplied by its probability of occurrence. Specifically, if a random variable \\( X \\) takes values \\( x_1, x_2, \\dots, x_n \\) with probabilities \\( P(X = x_i) \\), its expectation \\( E[X] \\) is computed as \\( E[X] = \\sum_{i} x_i \\cdot P(X = x_i) \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s00:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f1",
+   "fact": "Independent variables have zero covariance, but zero covariance does not imply independence.",
+   "pages": [
+    1
+   ],
+   "question": "**\"Why does having no covariance between two independent variables not automatically mean those variables are independent of each other?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    2
+   ],
+   "question": "**\"How do the variables of pressure, volume, temperature, and the amount of gas in a system all connect mathematically in the ideal gas model?\"**",
+   "answer": "The variables of pressure ($P$), volume ($V$), amount of substance ($n$), and absolute temperature ($T$) are connected mathematically by the equation $PV = nRT$, where $R$ is the universal gas constant.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f1",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    2
+   ],
+   "question": "**\"How do we determine the contribution of a single gas to the total pressure in a mixture when the volume and temperature stay the same?\"**",
+   "answer": "According to the text, the contribution of a single gas to the total pressure in a mixture is called its **partial pressure**. This is determined by calculating the pressure the gas would exert if it alone occupied the same volume at the same temperature. The total pressure is then the sum of the individual partial pressures of each gas in the mixture, expressed as $P_{\\text{total}} = \\sum P_i$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f0",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    3
+   ],
+   "question": "What exactly does it mean for a number to be called an *upper bound* of a set *A*?",
+   "answer": "An upper bound of a set \\( A \\) is any number that is greater than or equal to every element in \\( A \\).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f1",
+   "fact": "The supremum of A is the least of the upper bounds of A.",
+   "pages": [
+    3
+   ],
+   "question": "**\"What exactly does it mean for the *supremum* of a set *A* to be the *least* among its *upper bounds*?\"**",
+   "answer": "Based on the text, for the supremum of a set \\( A \\) to be the *least* among its *upper bounds* means that it is the **smallest number** that still satisfies the condition of being an upper bound. Specifically, it is the smallest number \\( M \\) such that for all \\( x \\in A \\), \\( x \\leq M \\). This implies that while there may be other upper bounds (numbers greater than or equal to every element in \\( A \\)), the supremum is the minimum value within the set of all possible upper bounds.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    4
+   ],
+   "question": "**\"Why do some sequences in the rational numbers that get arbitrarily close to a limit (like decimal approximations of √2) fail to actually reach that limit within the rationals?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f1",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    4
+   ],
+   "question": "Why does the real number system ℝ have the property that every Cauchy sequence within it must converge to a limit in ℝ, and how is this property directly tied to the idea of ℝ being a *complete* metric space?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s03:f2:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s03:f2",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    4
+   ],
+   "question": "**\"How can we formally define what it means for a sequence to be *Cauchy* in terms of the distance between its terms and a given positive number *ε*?\"**",
+   "answer": "A sequence in a metric space is called *Cauchy* if for every positive number $\\epsilon$, there exists an index $N$ such that for all $m, n \\geq N$, the distance between the $m$-th and $n$-th terms is less than $\\epsilon$. In symbols, this is expressed as:\n\n$$\n\\forall \\epsilon > 0, \\exists N \\in \\mathbb{N} \\text{ such that } \\forall m, n \\geq N, |x_m - x_n| < \\epsilon.\n$$",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s00+synth_en_mixed_20260915_000:s01:q",
+   "kind": "multi_hop",
+   "topic": "expectation+gas_laws",
+   "fact_id": "synth_en_mixed_20260915_000:s00:f0+synth_en_mixed_20260915_000:s01:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities. The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "How can the concept of **expectation** (as defined in probability) be applied to model the **behavior of gases** under the ideal gas law, and what would the expected value of a gas’s temperature or pressure represent in a probabilistic context?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s01+synth_en_mixed_20260915_000:s02:q",
+   "kind": "multi_hop",
+   "topic": "gas_laws+supremum",
+   "fact_id": "synth_en_mixed_20260915_000:s01:f0+synth_en_mixed_20260915_000:s02:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT. An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "How can the concept of an **upper bound (supremum)** in mathematics be applied to analyze the behavior of a **real gas** (not ideal) when its pressure, volume, and temperature are measured under extreme conditions? Specifically:",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_000:s02+synth_en_mixed_20260915_000:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_000:s02:f0+synth_en_mixed_20260915_000:s03:f0",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A. In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "",
+   "answer": "",
+   "verdict": "NO_QUESTION",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s00:f0",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    1
+   ],
+   "question": "**\"How can we formally define what it means for a sequence to be *Cauchy* in terms of the distance between its terms and a given positive number *ε*?\"**",
+   "answer": "To formally define what it means for a sequence to be Cauchy, consider a sequence $(x_n)$ in a metric space $(X, d)$. For every $\\epsilon > 0$, there must exist an integer $N$ such that for all $m, n \\geq N$, the distance between $x_m$ and $x_n$ satisfies $d(x_m, x_n) < \\epsilon$. This is expressed mathematically as:\n\n$$\n\\forall \\epsilon > 0, \\exists N \\in \\mathbb{N} \\text{ such that } \\forall m, n \\geq N, d(x_m, x_n) < \\epsilon.\n$$",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s01:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    2
+   ],
+   "question": "**\"Why do some sequences in the rational numbers that get arbitrarily close to a limit (like decimal approximations of √2) fail to actually reach that limit within the rationals?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s02:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s02:f0",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    3
+   ],
+   "question": "Why does the real number system ℝ have the property that every Cauchy sequence within it must converge to a limit in ℝ, and how is this property directly tied to the idea of ℝ being a *complete* metric space?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_001:s03:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_001:s03:f0",
+   "fact": "Every convergent sequence in R is Cauchy.",
+   "pages": [
+    4
+   ],
+   "question": "**\"If a sequence in ℝ converges to some limit, why must it also satisfy the Cauchy condition (i.e., its terms get arbitrarily close to each other as *n* increases)?\"**",
+   "answer": "To establish that a convergent sequence in \\(\\mathbb{R}\\) is Cauchy, we rely on the definitions of convergence and the triangle inequality.\n\n1.  **Definition of Convergence**: If a sequence \\((x_n)\\) converges to a limit \\(L\\), then for any \\(\\epsilon > 0\\), there exists an integer \\(N\\) such that for all \\(n \\geq N\\), the distance \\(|x_n - L| < \\epsilon/2\\).\n\n2.  **Applying the Triangle Inequality**: Consider two indices \\(m, n \\geq N\\). The distance between the terms \\(x_m\\) and \\(x_n\\) can be bounded using the triangle inequality:\n    $$\n    |x_m - x_n| \\leq |x_m - L| + |L - x_n|\n    $$\n\n3.  **Substituting the Bound**: Since both \\(m\\) and \\(n\\) are greater than or equal to \\(N\\), both \\(|x_m - L|\\) and \\(|x_n - L|\\) are less than \\(\\epsilon/2\\). Therefore:\n    $$\n    |x_m - x_n| < \\frac{\\epsilon}{2} + \\frac{\\epsilon}{2} = \\epsilon\n    $$\n\nThis demonstrates that for any \\(\\epsilon > 0\\), there exists an \\(N\\) such that for all \\(m, n \\geq N\\), \\(|x_m - x_n| < \\epsilon\\), which is the definition of a Cauchy sequence. The text notes that no additional structure or property of \\(\\mathbb{R}\\) beyond the triangle inequality is needed to establish this result.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+   "pages": [
+    1
+   ],
+   "question": "**\"Why do some sequences in the rational numbers that get arbitrarily close to a limit (like decimal approximations of √2) fail to actually reach that limit within the rationals?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f1",
+   "fact": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+   "pages": [
+    1
+   ],
+   "question": "**\"How can we formally define what it means for a sequence to be *Cauchy* in terms of the distance between its terms and a given positive number *ε*?\"**",
+   "answer": "A sequence is said to be Cauchy when, for any given positive number $\\epsilon$, there exists an index $N$ such that for all $m, n \\geq N$, the distance between the $m$-th and $n$-th terms of the sequence is less than $\\epsilon$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    2
+   ],
+   "question": "**\"How do you calculate the expected value of a discrete random variable using its possible outcomes and their probabilities?\"**",
+   "answer": "To calculate the expected value of a discrete random variable, you calculate the sum of all possible values, each multiplied by its probability of occurrence. For a discrete random variable \\( X \\) with possible values \\( x_i \\) and corresponding probabilities \\( p_i \\), the expectation \\( E[X] \\) is given by the formula:\n\n\\[\nE[X] = \\sum x_i \\cdot p_i.\n\\]",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f1",
+   "fact": "The variance is the expectation of the squared deviation from the mean.",
+   "pages": [
+    2
+   ],
+   "question": "**\"How do you mathematically define the variance of a dataset in terms of its average (mean) and the spread of its values?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f0:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f0",
+   "fact": "The completeness axiom states that every non-empty set bounded above has a supremum in R.",
+   "pages": [
+    3
+   ],
+   "question": "**\"Why does the real number system guarantee that any set with an upper bound—no matter how it’s defined—must have a least upper bound (supremum) in ℝ?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f1:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f1",
+   "fact": "The supremum of A is the least of the upper bounds of A.",
+   "pages": [
+    3
+   ],
+   "question": "**\"What exactly does it mean for the *supremum* of a set *A* to be the *least* among its *upper bounds*?\"**",
+   "answer": "Based on the text, for the supremum of a set *A* to be the *least* among its *upper bounds* means that it is the **smallest number** that satisfies the condition of being an upper bound. Specifically, if \\( \\alpha \\) is the supremum, then \\( \\alpha \\leq M \\) for any other upper bound \\( M \\). This ensures that no smaller number can serve as an upper bound.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02:f2:q",
+   "kind": "factual",
+   "topic": "supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f2",
+   "fact": "An upper bound of a set A is a number greater than or equal to every element of A.",
+   "pages": [
+    3
+   ],
+   "question": "What exactly does it mean for a number to be called an *upper bound* of a set *A*?",
+   "answer": "According to the text, an upper bound of a set *A* is a number \\( M \\) such that for every \\( x \\in A \\), \\( x \\leq M \\). In other words, \\( M \\) is greater than or equal to every element of the set.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f0:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s03:f0",
+   "fact": "The sample mean is an unbiased estimator of the population mean.",
+   "pages": [
+    4
+   ],
+   "question": "**\"If we use the sample mean to estimate the population mean, why does it not systematically overestimate or underestimate the true value on average?\"**",
+   "answer": "Based on the text, the sample mean does not systematically overestimate or underestimate the true value on average because it is an **unbiased** estimator. This property holds because the expected value of the average of $n$ independent and identically distributed (i.i.d.) observations is exactly the population mean, $\\mu$.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s03:f1:q",
+   "kind": "factual",
+   "topic": "estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s03:f1",
+   "fact": "Consistency means the estimator converges in probability to the parameter as n grows.",
+   "pages": [
+    4
+   ],
+   "question": "What does it mean for an estimator to be *consistent* in the context of statistical estimation?",
+   "answer": "Based on the text, an estimator is consistent if it converges in probability to the true parameter as the sample size $n$ approaches infinity.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s00+synth_en_mixed_20260915_002:s01:q",
+   "kind": "multi_hop",
+   "topic": "cauchy_sequences+expectation",
+   "fact_id": "synth_en_mixed_20260915_002:s00:f0+synth_en_mixed_20260915_002:s01:f0",
+   "fact": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2. The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    1,
+    2
+   ],
+   "question": "How can the concept of **Cauchy sequences** (and their behavior in the rationals) be used to explain why the **expectation of a discrete random variable** might not always be achievable as a value within the same probability space—especially when dealing with irrational outcomes (like √2) in a rational framework? Break this into two parts:",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s01+synth_en_mixed_20260915_002:s02:q",
+   "kind": "multi_hop",
+   "topic": "expectation+supremum",
+   "fact_id": "synth_en_mixed_20260915_002:s01:f0+synth_en_mixed_20260915_002:s02:f0",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities. The completeness axiom states that every non-empty set bounded above has a supremum in R.",
+   "pages": [
+    2,
+    3
+   ],
+   "question": "**In English:**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_002:s02+synth_en_mixed_20260915_002:s03:q",
+   "kind": "multi_hop",
+   "topic": "supremum+estimators",
+   "fact_id": "synth_en_mixed_20260915_002:s02:f0+synth_en_mixed_20260915_002:s03:f0",
+   "fact": "The completeness axiom states that every non-empty set bounded above has a supremum in R. The sample mean is an unbiased estimator of the population mean.",
+   "pages": [
+    3,
+    4
+   ],
+   "question": "How can the concept of a **supremum** (as defined by the completeness axiom in real analysis) be applied to justify why the **sample mean** is an unbiased estimator of the population mean? Specifically:",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s00:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "**\"How do the variables of pressure, volume, temperature, and the amount of gas in a system all connect mathematically in the ideal gas model?\"**",
+   "answer": "The variables of pressure, volume, temperature, and the amount of gas are connected mathematically by the ideal gas law equation: $PV = nRT$. In this equation, $P$ represents pressure, $V$ represents volume, $n$ represents the amount of substance, $T$ represents temperature, and $R$ is the universal gas constant.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    2
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s01:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s01:f0",
+   "fact": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "pages": [
+    2
+   ],
+   "question": "**\"Why do real gases stop following the predictions of ideal gas laws when conditions like high pressure or very low temperatures are present?\"**",
+   "answer": "Real gases stop following the predictions of ideal gas laws under high pressure or very low temperatures because the ideal gas law ignores two key factors: the finite size of gas molecules and the attractive or repulsive interactions between them.\n\nSpecifically:\n*   **At high pressures:** The volume occupied by the gas molecules themselves becomes significant compared to the total volume of the gas. This reduces the available space for movement, causing the ideal gas law to overestimate the volume available to the gas.\n*   **At low temperatures:** The kinetic energy of the molecules decreases, allowing intermolecular attractions (such as van der Waals forces) to dominate. These attractions reduce the effective pressure exerted by the gas on its container because some of the molecules’ momentum is lost to cohesive forces rather than contributing to collisions with the walls.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s02:f0",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    3
+   ],
+   "question": "**\"Why does the ideal gas equation require temperature to be measured in kelvin rather than Celsius or another scale?\"**",
+   "answer": "The ideal gas equation requires temperature to be measured in kelvin because gas laws rely on proportional relationships that only hold true when temperature is expressed in this unit. Kelvin is an absolute temperature scale that begins at absolute zero ($0\\,K$), the point where all molecular motion theoretically stops, ensuring that temperature values correspond directly to measurable energy changes and the average kinetic energy of gas molecules. In contrast, scales like Celsius or Fahrenheit can produce negative values and do not account for the direct relationship between temperature and molecular kinetic energy, which would yield incorrect results if substituted into the ideal gas equation ($PV = nRT$).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_003:s03:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_003:s03:f0",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    4
+   ],
+   "question": "**\"How do we determine the contribution of a single gas to the total pressure in a mixture when the volume and temperature stay the same?\"**",
+   "answer": "To determine the contribution of a single gas to the total pressure in a mixture when the volume and temperature stay the same, you calculate its **partial pressure**. This is done by multiplying the **total pressure** by the gas's **mole fraction** (the ratio of the moles of that gas to the total moles of all gases in the mixture).",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s00:f0",
+   "fact": "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+   "pages": [
+    1
+   ],
+   "question": "**\"How do the variables of pressure, volume, temperature, and the amount of gas in a system all connect mathematically in the ideal gas model?\"**",
+   "answer": "The variables connect mathematically through the ideal gas law, which is expressed as $PV = nRT$. In this equation, $P$ represents the pressure of the gas, $V$ its volume, $n$ the number of moles of the gas, $R$ the universal gas constant, and $T$ the absolute temperature in Kelvin.",
+   "verdict": "ANSWERED_ELSEWHERE",
+   "accepted": false,
+   "answered_elsewhere_by": [
+    3
+   ]
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s00:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s00:f1",
+   "fact": "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+   "pages": [
+    1
+   ],
+   "question": "**\"Why do real gases stop following the predictions of ideal gas laws when conditions like high pressure or very low temperatures are present?\"**",
+   "answer": "According to the text, real gases stop following the predictions of ideal gas laws under these conditions because the assumptions underlying the ideal gas law break down. Specifically:\n\n1.  **At high pressures:** The volume occupied by gas molecules becomes significant relative to the total volume of the container.\n2.  **At low temperatures:** Intermolecular forces, such as van der Waals forces, become more pronounced.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f0:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_004:s01:f0",
+   "fact": "Every convergent sequence in R is Cauchy.",
+   "pages": [
+    2
+   ],
+   "question": "**\"If a sequence in ℝ converges to some limit, why must it also satisfy the Cauchy condition (i.e., its terms get arbitrarily close to each other as *n* increases)?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s01:f1:q",
+   "kind": "factual",
+   "topic": "cauchy_sequences",
+   "fact_id": "synth_en_mixed_20260915_004:s01:f1",
+   "fact": "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+   "pages": [
+    2
+   ],
+   "question": "Why does the real number system ℝ have the property that every Cauchy sequence within it must converge to a limit in ℝ, and how is this property directly tied to the idea of ℝ being a *complete* metric space?",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f0:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s02:f0",
+   "fact": "The temperature in the ideal gas equation is always absolute, in kelvin.",
+   "pages": [
+    3
+   ],
+   "question": "**\"Why does the ideal gas equation require temperature to be measured in kelvin rather than Celsius or another scale?\"**",
+   "answer": "The text states that the temperature \\(T\\) must be measured in kelvin because the kinetic energy of gas molecules is directly proportional to the absolute temperature, not to the temperature in Celsius or Fahrenheit. If temperature were expressed in Celsius, the equation would not accurately reflect the physical behavior of the gas, as the zero point in Celsius does not correspond to the absence of thermal motion. Using absolute temperature ensures that the equation remains dimensionally consistent and physically meaningful.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s02:f1:q",
+   "kind": "factual",
+   "topic": "gas_laws",
+   "fact_id": "synth_en_mixed_20260915_004:s02:f1",
+   "fact": "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+   "pages": [
+    3
+   ],
+   "question": "**\"How do we determine the contribution of a single gas to the total pressure in a mixture when the volume and temperature stay the same?\"**",
+   "answer": "To determine the contribution of a single gas to the total pressure in a mixture when the volume and temperature stay the same, you calculate its partial pressure. The partial pressure of a gas in a mixture is defined as the pressure that the gas would exert if it occupied the same volume alone at the same temperature. Mathematically, for a gas \\(A\\) with \\(n_A\\) moles, its partial pressure \\(P_A\\) is expressed as:\n\n$$\nP_A V = n_A RT\n$$\n\nThis equation shows that the partial pressure depends only on the amount of gas \\(A\\), the temperature, and the volume, not on the presence of other gases.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f0:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f0",
+   "fact": "The variance is the expectation of the squared deviation from the mean.",
+   "pages": [
+    4
+   ],
+   "question": "**\"How do you mathematically define the variance of a dataset in terms of its average (mean) and the spread of its values?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f1:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f1",
+   "fact": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+   "pages": [
+    4
+   ],
+   "question": "**\"How do you calculate the expected value of a discrete random variable using its possible outcomes and their probabilities?\"**",
+   "answer": "The expected value of a discrete random variable is calculated as the sum of all possible values, each multiplied by its corresponding probability.",
+   "verdict": "ACCEPT",
+   "accepted": true,
+   "answered_elsewhere_by": []
+  },
+  {
+   "id": "synth_en_mixed_20260915_004:s03:f2:q",
+   "kind": "factual",
+   "topic": "expectation",
+   "fact_id": "synth_en_mixed_20260915_004:s03:f2",
+   "fact": "Independent variables have zero covariance, but zero covariance does not imply independence.",
+   "pages": [
+    4
+   ],
+   "question": "**\"Why does having no covariance between two independent variables not automatically mean those variables are independent of each other?\"**",
+   "answer": "INSUFFICIENT",
+   "verdict": "INSUFFICIENT",
+   "accepted": false,
+   "answered_elsewhere_by": []
+  }
+ ]
+}
