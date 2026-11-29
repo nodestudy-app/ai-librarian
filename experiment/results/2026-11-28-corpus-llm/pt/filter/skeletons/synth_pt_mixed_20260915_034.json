@@ -1,0 +1,111 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_034",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915034,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_034:s00",
+   "topic": "gas_laws",
+   "title": "Leis dos gases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s00:f0",
+     "topic": "gas_laws",
+     "text": "O fator de compressibilidade Z = PV/(nRT) vale 1 para um gás ideal, e o seu afastamento de 1 mede o desvio de um gás real do comportamento ideal."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s00:f1",
+     "topic": "gas_laws",
+     "text": "A constante dos gases R vale aproximadamente 8,314 J por mol por kelvin."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s00:f2",
+     "topic": "gas_laws",
+     "text": "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s01",
+   "topic": "limiting_reagent",
+   "title": "Reagente limitante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f0",
+     "topic": "limiting_reagent",
+     "text": "Qual reagente é o limitante depende das quantidades misturadas, e não da identidade das substâncias, de modo que a mesma reação pode ter limitantes diferentes em experimentos diferentes."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f1",
+     "topic": "limiting_reagent",
+     "text": "O rendimento real costuma ficar abaixo do teórico por causa de reações incompletas, reações paralelas e perdas na separação do produto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s01:f2",
+     "topic": "limiting_reagent",
+     "text": "O reagente presente em menor massa não é necessariamente o reagente limitante."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s02",
+   "topic": "expectation",
+   "title": "Esperança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f0",
+     "topic": "expectation",
+     "text": "A variância é a esperança do quadrado do desvio em relação à média."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f1",
+     "topic": "expectation",
+     "text": "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f2",
+     "topic": "expectation",
+     "text": "A variância de uma soma é Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s02:f3",
+     "topic": "expectation",
+     "text": "Para constantes a e b, Var(aX + b) = a² Var(X), de modo que somar uma constante não muda a variância."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_034:s03",
+   "topic": "limiting_reagent",
+   "title": "Reagente limitante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f0",
+     "topic": "limiting_reagent",
+     "text": "A quantidade de matéria de uma amostra, em mols, é a sua massa dividida pela massa molar da substância."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f1",
+     "topic": "limiting_reagent",
+     "text": "A quantidade que sobra do reagente em excesso é a quantidade inicial dele menos a que reage com todo o reagente limitante."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f2",
+     "topic": "limiting_reagent",
+     "text": "Num sistema fechado, pela conservação da massa, a massa dos produtos formados mais a do reagente que sobrou é igual à massa total dos reagentes iniciais."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_034:s03:f3",
+     "topic": "limiting_reagent",
+     "text": "Para identificar o limitante, dividem-se os mols de cada reagente pelo respectivo coeficiente estequiométrico."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

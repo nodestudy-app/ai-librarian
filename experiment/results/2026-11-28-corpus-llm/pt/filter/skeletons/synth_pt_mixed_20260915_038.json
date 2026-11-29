@@ -1,0 +1,111 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_038",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915038,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_038:s00",
+   "topic": "limiting_reagent",
+   "title": "Reagente limitante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s00:f0",
+     "topic": "limiting_reagent",
+     "text": "A quantidade de matéria de uma amostra, em mols, é a sua massa dividida pela massa molar da substância."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s00:f1",
+     "topic": "limiting_reagent",
+     "text": "O rendimento percentual é o rendimento real dividido pelo rendimento teórico, multiplicado por 100."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s00:f2",
+     "topic": "limiting_reagent",
+     "text": "A quantidade que sobra do reagente em excesso é a quantidade inicial dele menos a que reage com todo o reagente limitante."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s01",
+   "topic": "estimators",
+   "title": "Estimadores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s01:f0",
+     "topic": "estimators",
+     "text": "A variância da média amostral de n observações independentes e identicamente distribuídas com variância sigma² é sigma² dividido por n."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s01:f1",
+     "topic": "estimators",
+     "text": "Um estimador é não viesado quando sua esperança é igual ao parâmetro estimado."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s01:f2",
+     "topic": "estimators",
+     "text": "O desvio-padrão amostral, raiz quadrada da variância amostral com denominador n menos 1, é um estimador viesado do desvio-padrão populacional."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s02",
+   "topic": "limiting_reagent",
+   "title": "Reagente limitante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s02:f0",
+     "topic": "limiting_reagent",
+     "text": "O rendimento real costuma ficar abaixo do teórico por causa de reações incompletas, reações paralelas e perdas na separação do produto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s02:f1",
+     "topic": "limiting_reagent",
+     "text": "A quantidade de matéria de um soluto em solução é o produto da sua concentração em quantidade de matéria pelo volume da solução."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s02:f2",
+     "topic": "limiting_reagent",
+     "text": "Num sistema fechado, pela conservação da massa, a massa dos produtos formados mais a do reagente que sobrou é igual à massa total dos reagentes iniciais."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s02:f3",
+     "topic": "limiting_reagent",
+     "text": "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s03",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "Todo subconjunto fechado de um espaço métrico completo é, com a mesma métrica, um espaço completo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "Pelo critério de Cauchy para convergência uniforme, uma sequência de funções converge uniformemente num conjunto se e somente se, para todo epsilon positivo, existe um índice a partir do qual |f_n(x) − f_m(x)| < epsilon para todo x do conjunto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f3",
+     "topic": "cauchy_sequences",
+     "text": "A diferença entre termos consecutivos tender a zero não basta para uma sequência ser de Cauchy; as somas parciais da série harmônica são um contraexemplo."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

@@ -1,0 +1,560 @@
+{
+ "stage": "write",
+ "set": "agy-hydrogen-codex",
+ "language": "en",
+ "n": 5,
+ "writer": "llm:agy:gemini-4-hydrogen-low#d308a43913c5",
+ "role": {
+  "model": "gemini-4-hydrogen-low",
+  "revision": null,
+  "quantization": null,
+  "family": "gemini",
+  "effort": null,
+  "host": "agy CLI (local subscription)",
+  "provider": "agy",
+  "cli_version": "1.5.19",
+  "temperature_controllable": false,
+  "seed_controllable": false,
+  "date": "2026-11-28",
+  "family_declared": true,
+  "family_in_model_name": true
+ },
+ "role_sha256": "c21afe908ad935d36b872330086a4218032c5afecd22dead9f13f71071201d3c",
+ "config_hash": "ba7ccb548a96beb612467f0c811b16b4d06f1eeb557daffeaaa1bf46948eef86",
+ "inputs_sha256": "0d3ac0284582ff19f4b5d9f9479387b97def65bf5af8d3cf4560b88861c6ecfd",
+ "output_sha256": "ad444a65754981e9ac614aa09e0168a844d4011685ac798756d55a1b8b1bc1ad",
+ "page_words": 500,
+ "pages": 4,
+ "prompts_sha256": "d308a43913c51b7943afba3a7f86b164dcce61d5c9520602abe6c02ab1661f94",
+ "rule2": {
+  "checker": {
+   "model": "gpt-6-luna",
+   "revision": null,
+   "quantization": null,
+   "family": "openai",
+   "effort": null,
+   "host": "codex CLI (local subscription)",
+   "provider": "codex",
+   "cli_version": "codex-cli 0.172.0",
+   "temperature_controllable": false,
+   "seed_controllable": false,
+   "date": "2026-11-28",
+   "family_declared": true,
+   "family_in_model_name": true
+  },
+  "checker_sha256": "31b89ead31974889292c429f73037e0479442b4981d11f4819fa5d4b9968d18e",
+  "prompts_sha256": "c08a93264c6ee7c1705c35e743f655ca345cc0e235fa9c5848fbd038e47d2a67",
+  "summary": {
+   "pages_checked": 20,
+   "pass_first_time": 8,
+   "failed_first_time": 12,
+   "rewritten": 12,
+   "passed_after_rewrite": 11,
+   "excluded_pages": [
+    "synth_en_mixed_20260915_003:s01"
+   ],
+   "excluded_documents": [
+    "synth_en_mixed_20260915_003"
+   ]
+  },
+  "excluded": [
+   {
+    "doc": "synth_en_mixed_20260915_003",
+    "section": "synth_en_mixed_20260915_003:s01",
+    "title": "Gas laws",
+    "reason": "rule 2: 1 proposition(s) beyond the facts still after one rewrite",
+    "propositions": [
+     "$$\\text"
+    ],
+    "first_propositions": [
+     "a fundamental distinction exists",
+     "high pressure and low temperature} \\implies \\text{deviation from ideal behaviour"
+    ],
+    "page": "Real gases deviate from ideal behaviour at high pressure and low temperature. Under conditions of high pressure and low temperature, the behaviour of real gases does not match ideal behaviour:\n\n$$\n\\text{real gas behaviour} \\neq \\text{ideal behaviour}\n$$\n\nTherefore, when a real gas is at high pressure and low temperature, it deviates from ideal behaviour."
+   }
+  ]
+ },
+ "date": "2026-11-28",
+ "report": {
+  "wall_seconds": 676.567,
+  "by_role": {
+   "writer": {
+    "model": "gemini-4-hydrogen-low",
+    "revision": null,
+    "host": "agy CLI (local subscription)",
+    "live_calls": 32,
+    "cached_calls": 0,
+    "seconds": 299.392,
+    "prompt_tokens": 649836,
+    "completion_tokens": 43283,
+    "tokens_per_s": 144.57
+   },
+   "rule2": {
+    "model": "gpt-6-luna",
+    "revision": null,
+    "host": "codex CLI (local subscription)",
+    "live_calls": 32,
+    "cached_calls": 0,
+    "seconds": 376.789,
+    "prompt_tokens": 521883,
+    "completion_tokens": 26875,
+    "tokens_per_s": 71.33
+   }
+  },
+  "live_calls": 64,
+  "prompt_tokens": 1171719,
+  "completion_tokens": 70158,
+  "mean_tokens_per_s": 103.76,
+  "wall_tokens_per_s": 103.7,
+  "calls": [
+   {
+    "role": "writer",
+    "seconds": 8.348,
+    "prompt_tokens": 20773,
+    "completion_tokens": 942,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.0916,
+    "prompt_tokens": 21023,
+    "completion_tokens": 523,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.1457,
+    "prompt_tokens": 20800,
+    "completion_tokens": 1668,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.206,
+    "prompt_tokens": 21052,
+    "completion_tokens": 869,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.97,
+    "prompt_tokens": 20784,
+    "completion_tokens": 1424,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.8003,
+    "prompt_tokens": 20821,
+    "completion_tokens": 1442,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.8365,
+    "prompt_tokens": 20769,
+    "completion_tokens": 1240,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.732,
+    "prompt_tokens": 21197,
+    "completion_tokens": 1919,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.8822,
+    "prompt_tokens": 20779,
+    "completion_tokens": 2035,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.0608,
+    "prompt_tokens": 20760,
+    "completion_tokens": 1314,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.991,
+    "prompt_tokens": 20754,
+    "completion_tokens": 2657,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.1619,
+    "prompt_tokens": 21384,
+    "completion_tokens": 1912,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.096,
+    "prompt_tokens": 20785,
+    "completion_tokens": 1215,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.5232,
+    "prompt_tokens": 21004,
+    "completion_tokens": 1466,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.8334,
+    "prompt_tokens": 20774,
+    "completion_tokens": 1774,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.9073,
+    "prompt_tokens": 20977,
+    "completion_tokens": 568,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.9917,
+    "prompt_tokens": 20817,
+    "completion_tokens": 1227,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.8485,
+    "prompt_tokens": 21233,
+    "completion_tokens": 974,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.677,
+    "prompt_tokens": 20777,
+    "completion_tokens": 1454,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.1628,
+    "prompt_tokens": 21187,
+    "completion_tokens": 1449,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.8021,
+    "prompt_tokens": 20774,
+    "completion_tokens": 850,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.7596,
+    "prompt_tokens": 20757,
+    "completion_tokens": 1387,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.294,
+    "prompt_tokens": 2190,
+    "completion_tokens": 2095,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.146,
+    "prompt_tokens": 20754,
+    "completion_tokens": 938,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.578,
+    "prompt_tokens": 20922,
+    "completion_tokens": 971,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.0085,
+    "prompt_tokens": 20767,
+    "completion_tokens": 1511,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.6211,
+    "prompt_tokens": 20772,
+    "completion_tokens": 1429,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.0303,
+    "prompt_tokens": 20785,
+    "completion_tokens": 1172,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.7135,
+    "prompt_tokens": 20786,
+    "completion_tokens": 1177,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.4977,
+    "prompt_tokens": 21103,
+    "completion_tokens": 1544,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.2673,
+    "prompt_tokens": 20780,
+    "completion_tokens": 1510,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.4082,
+    "prompt_tokens": 20996,
+    "completion_tokens": 627,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 10.2465,
+    "prompt_tokens": 16292,
+    "completion_tokens": 577,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 7.5581,
+    "prompt_tokens": 16274,
+    "completion_tokens": 276,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 14.083,
+    "prompt_tokens": 16309,
+    "completion_tokens": 1141,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 5.125,
+    "prompt_tokens": 16284,
+    "completion_tokens": 148,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 7.3038,
+    "prompt_tokens": 16471,
+    "completion_tokens": 386,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 23.4031,
+    "prompt_tokens": 16495,
+    "completion_tokens": 2134,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 22.8254,
+    "prompt_tokens": 16450,
+    "completion_tokens": 2050,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 13.675,
+    "prompt_tokens": 16272,
+    "completion_tokens": 1048,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 5.8891,
+    "prompt_tokens": 16292,
+    "completion_tokens": 202,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 5.1899,
+    "prompt_tokens": 16261,
+    "completion_tokens": 154,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 48.6526,
+    "prompt_tokens": 16449,
+    "completion_tokens": 4686,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 6.1314,
+    "prompt_tokens": 16249,
+    "completion_tokens": 170,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 13.8622,
+    "prompt_tokens": 16306,
+    "completion_tokens": 1001,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 5.6856,
+    "prompt_tokens": 16284,
+    "completion_tokens": 238,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 6.6497,
+    "prompt_tokens": 16253,
+    "completion_tokens": 320,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 5.7734,
+    "prompt_tokens": 16231,
+    "completion_tokens": 144,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 8.7414,
+    "prompt_tokens": 16483,
+    "completion_tokens": 491,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 9.1043,
+    "prompt_tokens": 16463,
+    "completion_tokens": 604,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 31.7538,
+    "prompt_tokens": 16387,
+    "completion_tokens": 2969,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 12.0753,
+    "prompt_tokens": 16243,
+    "completion_tokens": 928,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 10.4627,
+    "prompt_tokens": 16259,
+    "completion_tokens": 718,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 10.4534,
+    "prompt_tokens": 16227,
+    "completion_tokens": 701,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 6.2649,
+    "prompt_tokens": 16194,
+    "completion_tokens": 267,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 8.2435,
+    "prompt_tokens": 16178,
+    "completion_tokens": 481,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 9.7713,
+    "prompt_tokens": 16173,
+    "completion_tokens": 688,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 7.2575,
+    "prompt_tokens": 16239,
+    "completion_tokens": 292,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 7.8132,
+    "prompt_tokens": 16236,
+    "completion_tokens": 448,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 9.4199,
+    "prompt_tokens": 16446,
+    "completion_tokens": 574,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 14.9884,
+    "prompt_tokens": 16350,
+    "completion_tokens": 1195,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 12.7829,
+    "prompt_tokens": 16365,
+    "completion_tokens": 1006,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 11.0174,
+    "prompt_tokens": 16267,
+    "completion_tokens": 760,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 4.5858,
+    "prompt_tokens": 16201,
+    "completion_tokens": 78,
+    "turns": 1
+   }
+  ]
+ }
+}

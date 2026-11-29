@@ -10,11 +10,12 @@ report, so the satellite is asked one yes/no per candidate and never picks from 
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from typing import Protocol, Sequence
 
 from ..retrieval.chunking import chunk_document, read_markdown
 from ..retrieval.config import RetrievalConfig
-from .catalogue import Catalogue, CatalogueEntry, select
+from .catalogue import Catalogue, CatalogueEntry, select, tie_key
 
 #: How many candidates the floor hands the selector. Fixed for both arms; a change is a change of instrument.
 CANDIDATE_K = 20
@@ -69,29 +70,76 @@ class RerankerSelector:
     """A reranker over the floor's candidates: what decision 0007 compares the satellite against, on equal
     candidates, and what replaces it in both arms if it loses."""
 
+    #: Equal scores are ordered by `tie_key` (decision 0016), not by the floor's order.
+    tie_break = True
+
     def __init__(self, reranker):
         self.reranker = reranker
         self.name = reranker.name
+        self.scored = 0
+        self.truncated = 0
+        self.truncated_sent = 0
+
+    def _model(self):
+        inner = getattr(self.reranker, "inner", self.reranker)
+        return getattr(inner, "_model", None)
+
+    def _limits(self):
+        """(tokenizer, max_length) of an open cross-encoder, or (None, None) for a reranker without one."""
+        model = self._model()
+        tok, limit = getattr(model, "tokenizer", None), getattr(model, "max_seq_length", None)
+        return (tok, int(limit)) if tok is not None and limit else (None, None)
 
     def describe(self) -> dict:
-        return {"name": self.name}
+        out = {"name": self.name}
+        if self.name.startswith("ce:"):
+            model, _, revision = self.name[3:].partition("@")
+            out.update({"model": model, "revision": revision or "main", "max_length": self._limits()[1]})
+        return out
+
+    def stats(self) -> dict:
+        """Counters of this selector's run, kept out of `describe` so B's and F's selectors still compare equal."""
+        return {"scored": self.scored, "truncated": self.truncated, "truncated_sent": self.truncated_sent}
+
+    def _over(self, question: str, text: str) -> bool:
+        tok, limit = self._limits()
+        return tok is not None and len(tok(question, " ".join((text or "").split()), add_special_tokens=True)["input_ids"]) > limit
+
+    def note_sent(self, question: str, passages: Sequence[dict]) -> None:
+        """Count, among the units that were sent, those whose pair the model had to cut at max_length."""
+        self.truncated_sent += sum(self._over(question, p.get("text")) for p in passages)
 
     def scores(self, question: str, passages: Sequence[dict]) -> list[float]:
-        by_index = self.reranker.scores(question, [" ".join((p.get("text") or "").split()) for p in passages])
+        texts = [" ".join((p.get("text") or "").split()) for p in passages]
+        tok, limit = self._limits()
+        if tok is not None:
+            for t in texts:     # the pair the model reads, cut by the tokenizer at max_length
+                self.truncated += int(len(tok(question, t, add_special_tokens=True)["input_ids"]) > limit)
+        self.scored += len(texts)
+        by_index = self.reranker.scores(question, texts)
         return [float(by_index.get(i, float("-inf"))) for i in range(len(passages))]
 
 
-def make_selector(spec: str, *, device: str | None = None) -> Selector:
-    """`lexical` | `laya` | `laya:<question id>` | `ce:<hub id>[@revision]` | `overlap`"""
+_RERANKERS: dict = {}
+
+
+def make_selector(spec: str, *, device: str | None = None, cache=None) -> Selector:
+    """`lexical` | `laya` | `laya:<question id>` | `ce:<hub id>[@revision]` | `overlap`. `cache` is a `DiskCache`
+    shared with the providers of arm C; a model is loaded once per process however many selectors ask for it."""
     kind, _, rest = spec.partition(":")
     if spec == "lexical":
         return LexicalSelector()
     if kind == "laya":
         return LayaSelector(rest or "noul_answers_en", device=device)
     if kind == "ce" or spec == "overlap":
-        from ..retrieval.providers import make_reranker
+        from ..retrieval.providers import CachedReranker, make_reranker
 
-        return RerankerSelector(make_reranker(spec))
+        if kind == "ce" and "@" not in rest:
+            raise ValueError(f"selector {spec!r} has no revision: write ce:<hub id>@<revision> (the pin is mandatory)")
+        if spec not in _RERANKERS:
+            _RERANKERS[spec] = make_reranker(spec)
+        reranker = _RERANKERS[spec]
+        return RerankerSelector(CachedReranker(reranker, cache) if cache is not None else reranker)
     raise ValueError(f"unknown selector {spec!r}; have lexical, laya, laya:<question id>, ce:<hub id>[@rev], overlap")
 
 
@@ -102,7 +150,11 @@ def select_with(selector: Selector, question: str, catalogue: Catalogue, *,
     if not candidates:
         return []
     scores = selector.scores(question, candidates)
-    order = sorted(range(len(candidates)), key=lambda i: -scores[i])
+    if getattr(selector, "tie_break", False):
+        keys = [tie_key(SimpleNamespace(file=c["file"], pages=c["pages"], text=c["text"])) for c in candidates]
+        order = sorted(range(len(candidates)), key=lambda i: (-scores[i], keys[i]))
+    else:
+        order = sorted(range(len(candidates)), key=lambda i: -scores[i])
     return [{**candidates[i], "score": float(scores[i])} for i in order]
 
 

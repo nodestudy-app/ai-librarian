@@ -1,0 +1,639 @@
+{
+ "stage": "write",
+ "set": "agy-hydrogen-codex",
+ "language": "en",
+ "n": 5,
+ "writer": "llm:agy:gemini-4-hydrogen-low#0da5626820ad",
+ "role": {
+  "model": "gemini-4-hydrogen-low",
+  "revision": null,
+  "quantization": null,
+  "family": "gemini",
+  "effort": null,
+  "host": "agy CLI (local subscription)",
+  "provider": "agy",
+  "cli_version": "1.5.19",
+  "temperature_controllable": false,
+  "seed_controllable": false,
+  "date": "2026-11-28",
+  "family_declared": true,
+  "family_in_model_name": true
+ },
+ "role_sha256": "c21afe908ad935d36b872330086a4218032c5afecd22dead9f13f71071201d3c",
+ "config_hash": "8bdd1adf01ee9bcc420fff43b65288b437429c05a957929d4c86f714e533c939",
+ "inputs_sha256": "4b1dafc7e52c34525bc79258505cf4ef1bb5f2f2a38175fd6d53e6d3517f1b51",
+ "output_sha256": "200b8225a9ff82a8ade0588a3f7e6eab751d578b02cbb477a5700a1dec6d6721",
+ "words_per_fact": 120,
+ "pages": 4,
+ "prompts_sha256": "0da5626820ad3d9dc1ca01c1573643a9dcdbabad16b18fa1cea7f41e4607c306",
+ "facts_per_page": [
+  3,
+  4
+ ],
+ "rule2": {
+  "checker": {
+   "model": "gpt-6-luna",
+   "revision": null,
+   "quantization": null,
+   "family": "openai",
+   "effort": null,
+   "host": "codex CLI (local subscription)",
+   "provider": "codex",
+   "cli_version": "codex-cli 0.172.0",
+   "temperature_controllable": false,
+   "seed_controllable": false,
+   "date": "2026-11-28",
+   "family_declared": true,
+   "family_in_model_name": true
+  },
+  "checker_sha256": "31b89ead31974889292c429f73037e0479442b4981d11f4819fa5d4b9968d18e",
+  "prompts_sha256": "69379f715b48aed3316f6682c91d3cc178835fefa44bbf9ba5236b8fe348dcc7",
+  "repair_prompts_sha256": "53f8afbdc02e5d78916c787fc5a963db2be7e0d5abc0628753d4d25260de7573",
+  "summary": {
+   "pages_checked": 20,
+   "pass_first_time": 12,
+   "failed_first_time": 8,
+   "rewritten": 8,
+   "repaired": 7,
+   "redone": 1,
+   "passed_after_rewrite": 7,
+   "excluded_pages": [
+    "synth_en_mixed_20260915_000:s01"
+   ],
+   "excluded_documents": [
+    "synth_en_mixed_20260915_000"
+   ]
+  },
+  "excluded": [
+   {
+    "doc": "synth_en_mixed_20260915_000",
+    "section": "synth_en_mixed_20260915_000:s01",
+    "title": "Gas laws",
+    "reason": "rule 2: 1 sentence(s) beyond the facts still after 2 repair(s)",
+    "propositions": [
+     "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses."
+    ],
+    "first_propositions": [
+     "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+     "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+     "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+     "This molecular perspective also frames how gases escape through a small opening."
+    ],
+    "missing_facts": [],
+    "history": [
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       10,
+       11,
+       12,
+       20
+      ],
+      "missing": [],
+      "parsed": true
+     },
+     {
+      "event": "repair",
+      "attempt": 1,
+      "sentences": [
+       {
+        "n": 10,
+        "text": "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 11,
+        "text": "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 12,
+        "text": "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 20,
+        "text": "This molecular perspective also frames how gases escape through a small opening.",
+        "action": "rewrite",
+        "replacement": "This molecular perspective also leads to a relation for the rate of effusion of a gas."
+       }
+      ],
+      "raw": "10 | REMOVE\n11 | REMOVE\n12 | REMOVE\n20 | REWRITE | This molecular perspective also leads to a relation for the rate of effusion of a gas."
+     },
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       3,
+       4,
+       17,
+       23
+      ],
+      "missing": [],
+      "parsed": true
+     },
+     {
+      "event": "repair",
+      "attempt": 2,
+      "sentences": [
+       {
+        "n": 3,
+        "text": "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 4,
+        "text": "To account for this behaviour, a more accurate description is needed.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 17,
+        "text": "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+        "action": "rewrite",
+        "replacement": "Another relation concerns the rate of effusion of a gas."
+       },
+       {
+        "n": 23,
+        "text": "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.",
+        "action": "remove",
+        "replacement": null
+       }
+      ],
+      "raw": "3 | REMOVE\n4 | REMOVE\n17 | REWRITE | Another relation concerns the rate of effusion of a gas.\n23 | REMOVE"
+     },
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       19
+      ],
+      "missing": [],
+      "parsed": true
+     }
+    ],
+    "page": "Ideal gas behaviour provides a useful baseline, yet real gases depart from this model under certain conditions. Real gases deviate from ideal behaviour at high pressure and low temperature. The van der Waals equation corrects the ideal gas law with one term for the attractions between molecules and another for the volume the molecules themselves occupy. This correction modifies both the pressure and the volume in the ideal gas relation. In formal notation, the van der Waals equation is written as follows.\n\n$$\n\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT\n$$\n\nHere, the term $\\frac{an^2}{V^2}$ accounts for intermolecular attractions, while the term $nb$ accounts for the volume occupied by the molecules themselves. While the van der Waals equation describes macroscopic deviations, the kinetic theory of gases connects temperature to molecular motion. According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant. This relationship can be expressed in formal notation as a direct proportionality to the absolute temperature $T$.\n\n$$\n\\bar{E}_k = \\frac{3}{2} k T\n$$\n\nIn this expression, $\\bar{E}_k$ denotes the mean translational kinetic energy of a single molecule. Because $k$ is a constant, the mean translational kinetic energy depends solely on the absolute temperature $T$. Consequently, at a given temperature, molecules of different gases share the same mean translational kinetic energy. Another relation concerns the rate of effusion of a gas. By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass. In formal notation, if $r$ represents the rate of effusion and $M$ represents the molar mass, this relationship is written as follows.\n\n$$\nr \\propto \\frac{1}{\\sqrt{M}}\n$$\n\nEquivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.\n\n$$\n\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}\n$$"
+   }
+  ]
+ },
+ "date": "2026-11-28",
+ "report": {
+  "wall_seconds": 1160.639,
+  "by_role": {
+   "writer": {
+    "model": "gemini-4-hydrogen-low",
+    "revision": null,
+    "host": "agy CLI (local subscription)",
+    "live_calls": 30,
+    "cached_calls": 0,
+    "seconds": 335.141,
+    "prompt_tokens": 597782,
+    "completion_tokens": 59259,
+    "tokens_per_s": 176.82
+   },
+   "rule2": {
+    "model": "gpt-6-luna",
+    "revision": null,
+    "host": "codex CLI (local subscription)",
+    "live_calls": 30,
+    "cached_calls": 0,
+    "seconds": 825.181,
+    "prompt_tokens": 515684,
+    "completion_tokens": 75456,
+    "tokens_per_s": 91.44
+   }
+  },
+  "live_calls": 60,
+  "prompt_tokens": 1113466,
+  "completion_tokens": 134715,
+  "mean_tokens_per_s": 116.1,
+  "wall_tokens_per_s": 116.07,
+  "calls": [
+   {
+    "role": "writer",
+    "seconds": 14.2992,
+    "prompt_tokens": 21052,
+    "completion_tokens": 3392,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.3671,
+    "prompt_tokens": 21031,
+    "completion_tokens": 1927,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.358,
+    "prompt_tokens": 21716,
+    "completion_tokens": 1572,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.6256,
+    "prompt_tokens": 21610,
+    "completion_tokens": 1114,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.3633,
+    "prompt_tokens": 21024,
+    "completion_tokens": 1641,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.2416,
+    "prompt_tokens": 21012,
+    "completion_tokens": 1598,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.9711,
+    "prompt_tokens": 21035,
+    "completion_tokens": 1817,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 6.9739,
+    "prompt_tokens": 21622,
+    "completion_tokens": 538,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.0707,
+    "prompt_tokens": 21027,
+    "completion_tokens": 1526,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.3492,
+    "prompt_tokens": 21603,
+    "completion_tokens": 377,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 14.8944,
+    "prompt_tokens": 21061,
+    "completion_tokens": 3525,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 13.9937,
+    "prompt_tokens": 20965,
+    "completion_tokens": 3101,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.9999,
+    "prompt_tokens": 21019,
+    "completion_tokens": 2820,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.1982,
+    "prompt_tokens": 21029,
+    "completion_tokens": 1828,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 13.965,
+    "prompt_tokens": 21031,
+    "completion_tokens": 2764,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.081,
+    "prompt_tokens": 21573,
+    "completion_tokens": 403,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 14.3961,
+    "prompt_tokens": 21027,
+    "completion_tokens": 3145,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 14.43,
+    "prompt_tokens": 21014,
+    "completion_tokens": 3671,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.6121,
+    "prompt_tokens": 2086,
+    "completion_tokens": 895,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.7988,
+    "prompt_tokens": 21010,
+    "completion_tokens": 1701,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.4966,
+    "prompt_tokens": 21006,
+    "completion_tokens": 1626,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 6.8224,
+    "prompt_tokens": 21535,
+    "completion_tokens": 221,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 15.1637,
+    "prompt_tokens": 2504,
+    "completion_tokens": 3382,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 13.5448,
+    "prompt_tokens": 21003,
+    "completion_tokens": 2793,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.6202,
+    "prompt_tokens": 21025,
+    "completion_tokens": 1547,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 6.9628,
+    "prompt_tokens": 21532,
+    "completion_tokens": 653,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.6624,
+    "prompt_tokens": 21028,
+    "completion_tokens": 2818,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 13.8742,
+    "prompt_tokens": 21020,
+    "completion_tokens": 3585,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.4802,
+    "prompt_tokens": 21601,
+    "completion_tokens": 791,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.5252,
+    "prompt_tokens": 20981,
+    "completion_tokens": 2488,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 10.9877,
+    "prompt_tokens": 17331,
+    "completion_tokens": 699,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 65.3781,
+    "prompt_tokens": 17304,
+    "completion_tokens": 6621,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 75.9963,
+    "prompt_tokens": 17219,
+    "completion_tokens": 7836,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 61.3782,
+    "prompt_tokens": 17152,
+    "completion_tokens": 6257,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 16.0968,
+    "prompt_tokens": 17069,
+    "completion_tokens": 1251,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 19.9852,
+    "prompt_tokens": 17168,
+    "completion_tokens": 1563,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 24.9316,
+    "prompt_tokens": 17305,
+    "completion_tokens": 2220,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 21.2065,
+    "prompt_tokens": 17294,
+    "completion_tokens": 1805,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 33.1738,
+    "prompt_tokens": 17155,
+    "completion_tokens": 3144,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 10.1242,
+    "prompt_tokens": 16978,
+    "completion_tokens": 635,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 13.7994,
+    "prompt_tokens": 17176,
+    "completion_tokens": 1035,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 23.2245,
+    "prompt_tokens": 16942,
+    "completion_tokens": 2099,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 18.4455,
+    "prompt_tokens": 17066,
+    "completion_tokens": 1573,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 17.1803,
+    "prompt_tokens": 17288,
+    "completion_tokens": 1411,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 21.7118,
+    "prompt_tokens": 17201,
+    "completion_tokens": 1843,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 19.0938,
+    "prompt_tokens": 17181,
+    "completion_tokens": 1587,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 49.1775,
+    "prompt_tokens": 17308,
+    "completion_tokens": 4943,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 34.7698,
+    "prompt_tokens": 17266,
+    "completion_tokens": 3259,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 11.7656,
+    "prompt_tokens": 17222,
+    "completion_tokens": 781,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 47.7319,
+    "prompt_tokens": 17317,
+    "completion_tokens": 4769,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 22.3809,
+    "prompt_tokens": 17189,
+    "completion_tokens": 1903,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 16.8625,
+    "prompt_tokens": 17159,
+    "completion_tokens": 1351,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 14.4762,
+    "prompt_tokens": 17189,
+    "completion_tokens": 1095,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 13.1461,
+    "prompt_tokens": 17078,
+    "completion_tokens": 993,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 40.5943,
+    "prompt_tokens": 17194,
+    "completion_tokens": 3964,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 23.7953,
+    "prompt_tokens": 17186,
+    "completion_tokens": 2143,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 24.5161,
+    "prompt_tokens": 17298,
+    "completion_tokens": 2193,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 35.1966,
+    "prompt_tokens": 17227,
+    "completion_tokens": 3283,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 23.8671,
+    "prompt_tokens": 17185,
+    "completion_tokens": 2137,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 14.1872,
+    "prompt_tokens": 17037,
+    "completion_tokens": 1063,
+    "turns": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "doc_id": "synth_en_mixed_20260915_024",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915024,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_024:s00",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_024:s00:f0",
+     "topic": "expectation",
+     "text": "The variance of a sum is Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s00:f1",
+     "topic": "expectation",
+     "text": "The expectation of a continuous random variable is the integral over the whole real line of x times the probability density."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s00:f2",
+     "topic": "expectation",
+     "text": "Independent variables have zero covariance, but zero covariance does not imply independence."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_en_mixed_20260915_024:s01",
+   "topic": "supremum",
+   "title": "Supremum",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_024:s01:f0",
+     "topic": "supremum",
+     "text": "A set has at most one supremum."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s01:f1",
+     "topic": "supremum",
+     "text": "The rationals lack the least-upper-bound property: there are non-empty subsets of Q bounded above that have no supremum in Q."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s01:f2",
+     "topic": "supremum",
+     "text": "For a non-empty set A bounded below, the infimum of A equals minus the supremum of the set formed by the negatives of the elements of A."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s01:f3",
+     "topic": "supremum",
+     "text": "The infimum of A is the greatest of the lower bounds of A, that is, of the numbers less than or equal to every element of A."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_024:s02",
+   "topic": "limiting_reagent",
+   "title": "Limiting reagent",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_024:s02:f0",
+     "topic": "limiting_reagent",
+     "text": "The amount of a solute in solution is the product of its molar concentration and the volume of the solution."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s02:f1",
+     "topic": "limiting_reagent",
+     "text": "In a closed system, by conservation of mass, the mass of the products formed plus that of the leftover reagent equals the total mass of the initial reagents."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s02:f2",
+     "topic": "limiting_reagent",
+     "text": "The excess reagent remains at the end of the reaction, which explains leftover material in the vessel."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s02:f3",
+     "topic": "limiting_reagent",
+     "text": "Which reagent is limiting depends on the amounts mixed, not on the identity of the substances, so the same reaction can have different limiting reagents in different experiments."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_en_mixed_20260915_024:s03",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_024:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for uniform convergence, a sequence of functions converges uniformly on a set if and only if, for every positive epsilon, there is an index beyond which |f_n(x) − f_m(x)| < epsilon for every x in the set."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "In R every Cauchy sequence converges; this is equivalent to the completeness of R."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon."
+    },
+    {
+     "id": "synth_en_mixed_20260915_024:s03:f3",
+     "topic": "cauchy_sequences",
+     "text": "Every convergent sequence in R is Cauchy."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

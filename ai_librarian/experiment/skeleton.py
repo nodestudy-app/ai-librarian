@@ -118,6 +118,10 @@ TOPIC_BANK: dict[str, dict] = {
 
 STRUCTURES = ("prose", "derivation", "table", "list")
 
+# The number of facts a section declares is drawn from this tuple (repeats weight the draw); the default is
+# the rule the first corpora were generated with, so they regenerate byte for byte.
+DEFAULT_FACTS_PER_PAGE: tuple[int, ...] = (1, 2, 2, 3)
+
 
 @dataclass(frozen=True)
 class Fact:
@@ -162,25 +166,93 @@ class Skeleton:
                         pages=d["pages"], seed=d["seed"], sections=sections)
 
 
+# Keys a topic may carry besides its languages and "title": per-fact ids and sources, parallel to the fact
+# lists, and "conflicts", pairs of ids that must not share a document (see `generate_skeleton`).
+_TOPIC_META = ("ids", "sources", "conflicts")
+
+
 def load_topic_bank(path: str) -> dict[str, dict]:
     """A larger bank in the same shape as TOPIC_BANK: {topic: {lang: [fact, ...], "title": {lang: str}}}.
-    "title" is optional per topic and per language; a missing one falls back to the topic key."""
+    "title" is optional per topic and per language; a missing one falls back to the topic key.
+
+    A version 2 file wraps the topics as {"version": 2, "review": {...}, "topics": {...}} (see
+    `load_bank_review`); a topic there may also carry "ids" and "sources" (one per fact, in the order of the
+    fact lists, shared by both languages) and "conflicts" (pairs of ids that never share a document)."""
     with open(path, encoding="utf-8") as f:
         bank = json.load(f)
+    if isinstance(bank.get("topics"), dict):
+        bank = bank["topics"]
     for topic, by_lang in bank.items():
         for lang, facts in by_lang.items():
             if lang == "title":
                 if not isinstance(facts, dict) or not all(isinstance(x, str) and x.strip() for x in facts.values()):
                     raise ValueError(f"topic bank: {topic}/title must map a language to a non-empty string")
+            elif lang == "conflicts":
+                if not all(isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) for x in p) for p in facts):
+                    raise ValueError(f"topic bank: {topic}/conflicts must be a list of id pairs")
             elif not isinstance(facts, list) or not all(isinstance(x, str) and x.strip() for x in facts):
                 raise ValueError(f"topic bank: {topic}/{lang} must be a list of non-empty strings")
+        if "ids" in by_lang:
+            n = {len(v) for k, v in by_lang.items() if k not in ("title", "conflicts")}
+            if n != {len(by_lang["ids"])} or len(set(by_lang["ids"])) != len(by_lang["ids"]):
+                raise ValueError(f"topic bank: {topic}: ids must be unique and as many as the facts of every language")
+            unknown = {x for p in by_lang.get("conflicts", []) for x in p} - set(by_lang["ids"])
+            if unknown:
+                raise ValueError(f"topic bank: {topic}/conflicts names unknown ids {sorted(unknown)}")
+        elif by_lang.get("conflicts"):
+            raise ValueError(f"topic bank: {topic}/conflicts needs ids")
     return bank
+
+
+def load_bank_review(path: str) -> dict | None:
+    """The `review` block of a version 2 bank file (what was reviewed, what was left out), None for a bare bank."""
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    return doc.get("review") if isinstance(doc.get("topics"), dict) else None
+
+
+def parse_facts_per_page(text: str) -> tuple[int, ...]:
+    """"3,4" -> (3, 4): the numbers one page's fact count is drawn from, with repeats weighting the draw."""
+    try:
+        values = tuple(int(x) for x in text.split(","))
+    except ValueError:
+        raise ValueError(f"facts per page must be positive integers separated by commas, got {text!r}") from None
+    if not values or min(values) < 1:
+        raise ValueError(f"facts per page must be positive integers separated by commas, got {text!r}")
+    return values
 
 
 def bank_sha256(bank: dict[str, dict]) -> str:
     """The bank's identity for a corpus manifest: the same facts hash the same however the JSON file
     was formatted, and any changed, added or reordered fact changes the hash."""
     return hashlib.sha256(json.dumps(bank, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _independent_size(n: int, edges: list[tuple[int, int]]) -> int:
+    """The size of the largest set of n facts with no conflicting pair (exact; the conflict graphs are small)."""
+    def best(nodes: frozenset[int]) -> int:
+        live = [e for e in edges if e[0] in nodes and e[1] in nodes]
+        if not live:
+            return len(nodes)
+        v = max(nodes, key=lambda x: sum(x in e for e in live))
+        drop = {w for e in live if v in e for w in e}
+        return max(best(nodes - {v}), 1 + best(nodes - drop))
+    return best(frozenset(range(n)))
+
+
+def _conflict_edges(bank: dict[str, dict], topic: str) -> list[tuple[int, int]]:
+    ids = bank[topic].get("ids", [])
+    return [(ids.index(a), ids.index(b)) for a, b in bank[topic].get("conflicts", [])]
+
+
+def _conflict_free(order: list[int], edges: list[tuple[int, int]], texts: list[str]) -> list[str]:
+    """The facts in `order`, leaving out any that conflicts with one already kept, so that a document drawing
+    from the result never declares both facts of a pair."""
+    kept: list[int] = []
+    for i in order:
+        if not any((i, j) in edges or (j, i) in edges for j in kept):
+            kept.append(i)
+    return [texts[i] for i in kept]
 
 
 def _title(bank: dict[str, dict], topic: str, language: str) -> str:
@@ -192,7 +264,8 @@ def _title(bank: dict[str, dict], topic: str, language: str) -> str:
 def generate_skeleton(*, doc_id: str, seed: int, language: str = "pt", density: str = "dense",
                       pages: int = 4, structures: tuple[str, ...] = STRUCTURES,
                       bank: dict[str, dict] | None = None,
-                      sections_per_page: int = 1) -> Skeleton:
+                      sections_per_page: int = 1,
+                      facts_per_page: tuple[int, ...] = DEFAULT_FACTS_PER_PAGE) -> Skeleton:
     """A deterministic skeleton: `pages * sections_per_page` sections.
 
     density="shallow": every section draws from ONE topic (the proposal's one-topic-per-document
@@ -206,6 +279,10 @@ def generate_skeleton(*, doc_id: str, seed: int, language: str = "pt", density: 
     section's draw of 1..3 is capped so the topic's later sections still get one each, and a dense
     document never picks a topic whose facts are all promised. A document that needs more sections
     of one topic than the bank has facts for it is refused; pass a larger `bank`.
+
+    `facts_per_page` is the tuple a section's fact count is drawn from, and every page keeps at least its
+    smallest value, so the topic capacity is counted in facts, not pages. A bank topic with "conflicts"
+    (pairs of fact ids) never declares both facts of a pair in one document.
     """
     if language not in ("pt", "en"):
         raise ValueError("language must be 'pt' or 'en'")
@@ -217,30 +294,40 @@ def generate_skeleton(*, doc_id: str, seed: int, language: str = "pt", density: 
     rng = random.Random(seed)
     topics = sorted(bank)
     n_sections = pages * sections_per_page
-    capacity = {t: len(bank[t][language]) for t in topics}
+    facts_per_page = tuple(facts_per_page)
+    if not facts_per_page or min(facts_per_page) < 1:
+        raise ValueError("facts_per_page must hold positive integers")
+    min_k = min(facts_per_page)
+    # What a document can use of a topic: its facts, less the ones a conflict pair rules out.
+    capacity = {t: _independent_size(len(bank[t][language]), _conflict_edges(bank, t)) for t in topics}
     if density == "shallow":
-        chosen = [rng.choice(topics)] * n_sections
+        # A topic that cannot give every page its minimum is not a candidate (a no-op for the default rule).
+        fits = [t for t in topics if capacity[t] >= n_sections * min_k]
+        chosen = [rng.choice(fits or topics)] * n_sections
     else:
         k = min(len(topics), max(2, n_sections))
         pool = rng.sample(topics, k)
         chosen = []
         for _ in range(n_sections):
-            candidates = [t for t in pool if (not chosen or t != chosen[-1]) and chosen.count(t) < capacity[t]]
+            candidates = [t for t in pool if (not chosen or t != chosen[-1]) and (chosen.count(t) + 1) * min_k <= capacity[t]]
             if not candidates:
                 raise ValueError(f"the topic bank has too few facts for {n_sections} dense sections; pass a larger bank")
             chosen.append(rng.choice(candidates))
     for topic in set(chosen):
-        if chosen.count(topic) > capacity[topic]:
-            raise ValueError(f"{chosen.count(topic)} sections of {topic!r} need more than the bank's "
-                             f"{capacity[topic]} {language} facts; pass a larger bank")
+        if chosen.count(topic) * min_k > capacity[topic]:
+            raise ValueError(f"{chosen.count(topic)} sections of {topic!r} need at least {min_k} facts each, more than "
+                             f"the bank's {capacity[topic]} usable {language} facts; pass a larger bank")
     cursors: dict[str, list[str]] = {}
     sections = []
     for i, topic in enumerate(chosen):
         if topic not in cursors:
-            cursors[topic] = rng.sample(bank[topic][language], capacity[topic])
+            texts = bank[topic][language]
+            cursors[topic] = _conflict_free(rng.sample(range(len(texts)), len(texts)), _conflict_edges(bank, topic), texts)
         facts_avail = cursors[topic]
         later = chosen[i + 1:].count(topic)
-        n_facts = min(len(facts_avail) - later, rng.choice((1, 2, 2, 3)))
+        n_facts = min(len(facts_avail) - min_k * later, rng.choice(facts_per_page))
+        if n_facts < 1:
+            raise ValueError(f"the conflicts of {topic!r} leave too few {language} facts for {chosen.count(topic)} sections")
         picked = [facts_avail.pop(0) for _ in range(n_facts)]
         sec_id = f"{doc_id}:s{i:02d}"
         sections.append(Section(

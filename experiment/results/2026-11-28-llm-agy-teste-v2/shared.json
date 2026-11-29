@@ -1,0 +1,9 @@
+{
+ "seed": 20260915,
+ "pages": 4,
+ "bank_sha256": "99f08e941beee5a8524cac8b79e2a197a37b6d9c89c9e4a975205c419d5b3891",
+ "facts_per_page": [
+  3,
+  4
+ ]
+}

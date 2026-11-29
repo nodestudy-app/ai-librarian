@@ -1,0 +1,464 @@
+{
+ "version": 2,
+ "review": {
+  "status": "rascunho redigido por modelo, não revisado pelo autor; fatos com ⚠ excluídos",
+  "date": "2026-11-28",
+  "draft": "docs/fase-2/banco-fatos-rascunho.md",
+  "excluded": [
+   "cauchy_sequences.07",
+   "cauchy_sequences.12",
+   "supremum.06",
+   "supremum.15",
+   "expectation.06",
+   "expectation.07",
+   "expectation.09",
+   "expectation.16",
+   "estimators.06",
+   "estimators.12",
+   "limiting_reagent.07",
+   "limiting_reagent.14",
+   "limiting_reagent.15",
+   "gas_laws.05",
+   "gas_laws.06",
+   "gas_laws.08",
+   "gas_laws.10",
+   "gas_laws.16"
+  ]
+ },
+ "topics": {
+  "cauchy_sequences": {
+   "title": {
+    "pt": "Sequências de Cauchy",
+    "en": "Cauchy sequences"
+   },
+   "pt": [
+    "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon.",
+    "Toda sequência convergente em R é de Cauchy.",
+    "Em R, toda sequência de Cauchy converge; isso equivale à completude de R.",
+    "Nos racionais existem sequências de Cauchy que não convergem em Q, como as aproximações decimais de raiz de 2.",
+    "Toda sequência de Cauchy de números reais é limitada.",
+    "Se uma sequência de Cauchy tem uma subsequência convergente, então a sequência inteira converge para o mesmo limite.",
+    "Pelo critério de Cauchy para séries, uma série converge se e somente se, para todo epsilon positivo, existe um índice a partir do qual qualquer soma de termos consecutivos tem módulo menor que epsilon.",
+    "Uma sequência contrativa, em que a distância entre termos consecutivos encolhe pelo menos por um fator fixo menor que 1 a cada passo, é de Cauchy.",
+    "Todo subconjunto fechado de um espaço métrico completo é, com a mesma métrica, um espaço completo.",
+    "A diferença entre termos consecutivos tender a zero não basta para uma sequência ser de Cauchy; as somas parciais da série harmônica são um contraexemplo.",
+    "Pelo critério de Cauchy para convergência uniforme, uma sequência de funções converge uniformemente num conjunto se e somente se, para todo epsilon positivo, existe um índice a partir do qual |f_n(x) − f_m(x)| < epsilon para todo x do conjunto.",
+    "Os números reais podem ser construídos como classes de sequências de Cauchy de racionais, em que duas sequências são equivalentes quando a diferença entre elas tende a zero.",
+    "Pelo teorema do ponto fixo de Banach, toda contração de um espaço métrico completo e não vazio em si mesmo tem exatamente um ponto fixo.",
+    "O produto de duas sequências de Cauchy de números reais é uma sequência de Cauchy."
+   ],
+   "en": [
+    "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+    "Every convergent sequence in R is Cauchy.",
+    "In R every Cauchy sequence converges; this is equivalent to the completeness of R.",
+    "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2.",
+    "Every Cauchy sequence of real numbers is bounded.",
+    "If a Cauchy sequence has a convergent subsequence, then the whole sequence converges to the same limit.",
+    "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon.",
+    "A contractive sequence, in which the distance between consecutive terms shrinks by at least a fixed factor less than 1 at each step, is Cauchy.",
+    "Every closed subset of a complete metric space is itself complete with the same metric.",
+    "Consecutive differences tending to zero is not enough for a sequence to be Cauchy; the partial sums of the harmonic series are a counterexample.",
+    "By the Cauchy criterion for uniform convergence, a sequence of functions converges uniformly on a set if and only if, for every positive epsilon, there is an index beyond which |f_n(x) − f_m(x)| < epsilon for every x in the set.",
+    "The real numbers can be constructed as classes of Cauchy sequences of rationals, where two sequences are equivalent when their difference tends to zero.",
+    "By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point.",
+    "The product of two Cauchy sequences of real numbers is a Cauchy sequence."
+   ],
+   "ids": [
+    "cauchy_sequences.01",
+    "cauchy_sequences.02",
+    "cauchy_sequences.03",
+    "cauchy_sequences.04",
+    "cauchy_sequences.05",
+    "cauchy_sequences.06",
+    "cauchy_sequences.08",
+    "cauchy_sequences.09",
+    "cauchy_sequences.10",
+    "cauchy_sequences.11",
+    "cauchy_sequences.13",
+    "cauchy_sequences.14",
+    "cauchy_sequences.15",
+    "cauchy_sequences.16"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Abbott, Understanding Analysis, Lema 2.6.3; Bartle e Sherbert, Introduction to Real Analysis, Lema 3.5.4.",
+    "Bartle e Sherbert, seção 3.5 (prova do critério de Cauchy); Kreyszig, Introductory Functional Analysis with Applications, seção 1.4.",
+    "Rudin, Teorema 3.22; Abbott, Teorema 2.7.2.",
+    "Bartle e Sherbert, Definição 3.5.7 e Teorema 3.5.8.",
+    "Kreyszig, Teorema 1.4-7.",
+    "Bartle e Sherbert, seção 3.5; Abbott, seção 2.4 (divergência da série harmônica).",
+    "Rudin, Teorema 7.8.",
+    "Tao, Analysis I, capítulo 5; Rudin, exercício 3.24.",
+    "Rudin, Teorema 9.23; Kreyszig, Teorema 5.1-2.",
+    "Tao, Analysis I, seção 5.3."
+   ],
+   "conflicts": [
+    [
+     "cauchy_sequences.04",
+     "cauchy_sequences.14"
+    ]
+   ]
+  },
+  "supremum": {
+   "title": {
+    "pt": "Supremo",
+    "en": "Supremum"
+   },
+   "pt": [
+    "Uma cota superior de um conjunto A é um número maior ou igual a todo elemento de A.",
+    "O supremo de A é a menor das cotas superiores de A.",
+    "O axioma da completude afirma que todo conjunto não vazio e limitado superiormente possui supremo em R.",
+    "O supremo de um conjunto não precisa pertencer ao conjunto; o intervalo aberto (0, 1) tem supremo 1.",
+    "O ínfimo de A é a maior das cotas inferiores de A, isto é, dos números menores ou iguais a todo elemento de A.",
+    "Quando o supremo de um conjunto pertence a ele, o supremo é o máximo do conjunto.",
+    "Um conjunto tem no máximo um supremo.",
+    "Para um conjunto A não vazio e limitado inferiormente, o ínfimo de A é igual a menos o supremo do conjunto formado pelos opostos dos elementos de A.",
+    "Toda sequência crescente e limitada superiormente converge para o supremo do conjunto de seus termos.",
+    "A propriedade arquimediana, consequência do axioma da completude, diz que o conjunto dos números naturais não é limitado superiormente em R.",
+    "Os racionais não têm a propriedade do supremo: existem subconjuntos de Q não vazios e limitados superiormente que não têm supremo em Q.",
+    "Para conjuntos A e B não vazios e limitados superiormente, o supremo do conjunto das somas a + b é a soma dos supremos de A e de B.",
+    "Se A é não vazio, está contido em B e B é limitado superiormente, então o supremo de A é menor ou igual ao supremo de B.",
+    "O limite superior de uma sequência limitada é o limite, quando n cresce, do supremo dos termos de índice maior ou igual a n."
+   ],
+   "en": [
+    "An upper bound of a set A is a number greater than or equal to every element of A.",
+    "The supremum of A is the least of the upper bounds of A.",
+    "The completeness axiom states that every non-empty set bounded above has a supremum in R.",
+    "The supremum of a set need not belong to the set; the open interval (0, 1) has supremum 1.",
+    "The infimum of A is the greatest of the lower bounds of A, that is, of the numbers less than or equal to every element of A.",
+    "When the supremum of a set belongs to it, the supremum is the maximum of the set.",
+    "A set has at most one supremum.",
+    "For a non-empty set A bounded below, the infimum of A equals minus the supremum of the set formed by the negatives of the elements of A.",
+    "Every increasing sequence that is bounded above converges to the supremum of the set of its terms.",
+    "The Archimedean property, a consequence of the completeness axiom, says that the set of natural numbers is not bounded above in R.",
+    "The rationals lack the least-upper-bound property: there are non-empty subsets of Q bounded above that have no supremum in Q.",
+    "For non-empty sets A and B bounded above, the supremum of the set of sums a + b is the sum of the suprema of A and B.",
+    "If A is non-empty, contained in B and B is bounded above, then the supremum of A is less than or equal to the supremum of B.",
+    "The limit superior of a bounded sequence is the limit, as n grows, of the supremum of the terms with index at least n."
+   ],
+   "ids": [
+    "supremum.01",
+    "supremum.02",
+    "supremum.03",
+    "supremum.04",
+    "supremum.05",
+    "supremum.07",
+    "supremum.08",
+    "supremum.09",
+    "supremum.10",
+    "supremum.11",
+    "supremum.12",
+    "supremum.13",
+    "supremum.14",
+    "supremum.16"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Rudin, Definição 1.8; Abbott, Definição 1.3.3.",
+    "Abbott, seção 1.3; Bartle e Sherbert, seção 2.3.",
+    "Bartle e Sherbert, seção 2.3; Abbott, seção 1.3.",
+    "Rudin, Teorema 1.11; Bartle e Sherbert, seção 2.4.",
+    "Abbott, Teorema 2.4.2; Rudin, Teorema 3.14.",
+    "Rudin, Teorema 1.20(a); Abbott, Teorema 1.4.2.",
+    "Rudin, Exemplos 1.1 e 1.9.",
+    "Abbott, exercício 1.3.6; Bartle e Sherbert, seção 2.4.",
+    "Bartle e Sherbert, seção 2.4; Abbott, exercício 1.3.",
+    "Bartle e Sherbert, seção 3.4 (Definição 3.4.10 e Teorema 3.4.11); Rudin, Definição 3.16 (define pelo supremo dos limites subsequenciais, equivalente)."
+   ],
+   "conflicts": [
+    [
+     "supremum.04",
+     "supremum.07"
+    ],
+    [
+     "supremum.03",
+     "supremum.12"
+    ]
+   ]
+  },
+  "expectation": {
+   "title": {
+    "pt": "Esperança",
+    "en": "Expectation"
+   },
+   "pt": [
+    "A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.",
+    "A esperança é linear: E[aX + bY] = aE[X] + bE[Y] para quaisquer constantes a e b.",
+    "A variância é a esperança do quadrado do desvio em relação à média.",
+    "Variáveis independentes têm covariância zero, mas covariância zero não implica independência.",
+    "A esperança de uma variável aleatória contínua é a integral, em toda a reta, de x multiplicado pela densidade de probabilidade.",
+    "Para constantes a e b, Var(aX + b) = a² Var(X), de modo que somar uma constante não muda a variância.",
+    "A variância de uma soma é Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y).",
+    "A covariância de X e Y é a esperança do produto dos desvios de cada variável em relação à sua média.",
+    "O coeficiente de correlação é a covariância dividida pelo produto dos desvios-padrão e sempre fica entre −1 e 1.",
+    "Pela desigualdade de Jensen, para toda função convexa g vale g(E[X]) ≤ E[g(X)].",
+    "Pela desigualdade de Chebyshev, a probabilidade de X se afastar da média por pelo menos t, com t positivo, é no máximo Var(X) dividido por t².",
+    "Pela lei da esperança total, a esperança de X é a esperança da esperança condicional de X dado Y: E[X] = E[E[X | Y]]."
+   ],
+   "en": [
+    "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.",
+    "Expectation is linear: E[aX + bY] = aE[X] + bE[Y] for any constants a and b.",
+    "The variance is the expectation of the squared deviation from the mean.",
+    "Independent variables have zero covariance, but zero covariance does not imply independence.",
+    "The expectation of a continuous random variable is the integral over the whole real line of x times the probability density.",
+    "For constants a and b, Var(aX + b) = a² Var(X), so adding a constant does not change the variance.",
+    "The variance of a sum is Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y).",
+    "The covariance of X and Y is the expectation of the product of each variable's deviation from its mean.",
+    "The correlation coefficient is the covariance divided by the product of the standard deviations, and it always lies between −1 and 1.",
+    "By Jensen's inequality, for every convex function g, g(E[X]) ≤ E[g(X)].",
+    "By Chebyshev's inequality, the probability that X deviates from its mean by at least t, for positive t, is at most Var(X) divided by t².",
+    "By the law of total expectation, the expectation of X is the expectation of the conditional expectation of X given Y: E[X] = E[E[X | Y]]."
+   ],
+   "ids": [
+    "expectation.01",
+    "expectation.02",
+    "expectation.03",
+    "expectation.04",
+    "expectation.05",
+    "expectation.08",
+    "expectation.10",
+    "expectation.11",
+    "expectation.12",
+    "expectation.13",
+    "expectation.14",
+    "expectation.15"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Casella e Berger, Statistical Inference, Definição 2.2.1; DeGroot e Schervish, Probability and Statistics, seção 4.1.",
+    "Casella e Berger, Teorema 2.3.4; DeGroot e Schervish, seção 4.3.",
+    "Casella e Berger, Teorema 4.5.6; DeGroot e Schervish, Teorema 4.6.6.",
+    "Casella e Berger, Definição 4.5.1; DeGroot e Schervish, seção 4.6.",
+    "Casella e Berger, Definição 4.5.2 e Teorema 4.5.7; DeGroot e Schervish, seção 4.6.",
+    "Casella e Berger, Teorema 4.7.7; DeGroot e Schervish, seção 4.2.",
+    "DeGroot e Schervish, Teorema 6.2.2; Casella e Berger, Teorema 3.6.1.",
+    "Casella e Berger, Teorema 4.4.3; DeGroot e Schervish, Teorema 4.7.1."
+   ]
+  },
+  "estimators": {
+   "title": {
+    "pt": "Estimadores",
+    "en": "Estimators"
+   },
+   "pt": [
+    "Um estimador é não viesado quando sua esperança é igual ao parâmetro estimado.",
+    "A média amostral é um estimador não viesado da média populacional.",
+    "A variância amostral com denominador n menos 1 é não viesada; com denominador n, é viesada para baixo.",
+    "Consistência significa que o estimador converge em probabilidade para o parâmetro quando n cresce.",
+    "O erro quadrático médio de um estimador é a esperança do quadrado da diferença entre o estimador e o parâmetro.",
+    "O erro-padrão de um estimador é o desvio-padrão da sua distribuição amostral.",
+    "A variância da média amostral de n observações independentes e identicamente distribuídas com variância sigma² é sigma² dividido por n.",
+    "O estimador de máxima verossimilhança é o valor do parâmetro que maximiza a função de verossimilhança dos dados observados.",
+    "Pela invariância da máxima verossimilhança, se theta-chapéu é o estimador de máxima verossimilhança de theta, então g(theta-chapéu) é o estimador de máxima verossimilhança de g(theta).",
+    "O método dos momentos estima os parâmetros igualando os momentos amostrais aos momentos populacionais correspondentes e resolvendo as equações.",
+    "Pelo teorema de Rao-Blackwell, a esperança condicional de um estimador não viesado dada uma estatística suficiente é um estimador não viesado com variância menor ou igual.",
+    "Uma estatística é suficiente para um parâmetro quando a distribuição condicional da amostra, dada a estatística, não depende do parâmetro.",
+    "Um estimador cujo erro quadrático médio tende a zero quando o tamanho da amostra cresce é consistente.",
+    "O desvio-padrão amostral, raiz quadrada da variância amostral com denominador n menos 1, é um estimador viesado do desvio-padrão populacional."
+   ],
+   "en": [
+    "An estimator is unbiased when its expectation equals the parameter being estimated.",
+    "The sample mean is an unbiased estimator of the population mean.",
+    "The sample variance with denominator n minus 1 is unbiased; with denominator n it is biased downward.",
+    "Consistency means the estimator converges in probability to the parameter as n grows.",
+    "The mean squared error of an estimator is the expectation of the squared difference between the estimator and the parameter.",
+    "The standard error of an estimator is the standard deviation of its sampling distribution.",
+    "The variance of the sample mean of n independent and identically distributed observations with variance sigma² is sigma² divided by n.",
+    "The maximum likelihood estimator is the parameter value that maximizes the likelihood function of the observed data.",
+    "By the invariance of maximum likelihood, if theta-hat is the maximum likelihood estimator of theta, then g(theta-hat) is the maximum likelihood estimator of g(theta).",
+    "The method of moments estimates the parameters by equating the sample moments to the corresponding population moments and solving the equations.",
+    "By the Rao-Blackwell theorem, the conditional expectation of an unbiased estimator given a sufficient statistic is an unbiased estimator with smaller or equal variance.",
+    "A statistic is sufficient for a parameter when the conditional distribution of the sample, given the statistic, does not depend on the parameter.",
+    "An estimator whose mean squared error tends to zero as the sample size grows is consistent.",
+    "The sample standard deviation, the square root of the sample variance with denominator n minus 1, is a biased estimator of the population standard deviation."
+   ],
+   "ids": [
+    "estimators.01",
+    "estimators.02",
+    "estimators.03",
+    "estimators.04",
+    "estimators.05",
+    "estimators.07",
+    "estimators.08",
+    "estimators.09",
+    "estimators.10",
+    "estimators.11",
+    "estimators.13",
+    "estimators.14",
+    "estimators.15",
+    "estimators.16"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Casella e Berger, Definição 7.3.1.",
+    "Wasserman, All of Statistics, seção 6.3; Casella e Berger, seção 5.2.",
+    "Casella e Berger, Teorema 5.2.6.",
+    "Casella e Berger, Definição 7.2.4; DeGroot e Schervish, seção 7.5.",
+    "Casella e Berger, Teorema 7.2.10; DeGroot e Schervish, Teorema 7.6.1.",
+    "Casella e Berger, seção 7.2.1; DeGroot e Schervish, seção 7.6.",
+    "Casella e Berger, Teorema 7.3.17; DeGroot e Schervish, seção 7.9.",
+    "Casella e Berger, Definição 6.2.1; DeGroot e Schervish, seção 7.7.",
+    "Casella e Berger, Teorema 10.1.3.",
+    "DeGroot e Schervish, seção 8.7; segue de Jensen (expectation.13)."
+   ],
+   "conflicts": [
+    [
+     "estimators.04",
+     "estimators.15"
+    ]
+   ]
+  },
+  "limiting_reagent": {
+   "title": {
+    "pt": "Reagente limitante",
+    "en": "Limiting reagent"
+   },
+   "pt": [
+    "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto.",
+    "O reagente em excesso sobra ao final da reação, o que explica material remanescente no recipiente.",
+    "Para identificar o limitante, dividem-se os mols de cada reagente pelo respectivo coeficiente estequiométrico.",
+    "O rendimento teórico é calculado a partir do reagente limitante, nunca do reagente em excesso.",
+    "O rendimento percentual é o rendimento real dividido pelo rendimento teórico, multiplicado por 100.",
+    "O rendimento real costuma ficar abaixo do teórico por causa de reações incompletas, reações paralelas e perdas na separação do produto.",
+    "O reagente presente em menor massa não é necessariamente o reagente limitante.",
+    "Os coeficientes de uma equação química balanceada dão a razão entre as quantidades de matéria de reagentes e produtos, e não entre suas massas.",
+    "A quantidade de matéria de uma amostra, em mols, é a sua massa dividida pela massa molar da substância.",
+    "A quantidade de matéria de um soluto em solução é o produto da sua concentração em quantidade de matéria pelo volume da solução.",
+    "A quantidade que sobra do reagente em excesso é a quantidade inicial dele menos a que reage com todo o reagente limitante.",
+    "Qual reagente é o limitante depende das quantidades misturadas, e não da identidade das substâncias, de modo que a mesma reação pode ter limitantes diferentes em experimentos diferentes.",
+    "Num sistema fechado, pela conservação da massa, a massa dos produtos formados mais a do reagente que sobrou é igual à massa total dos reagentes iniciais."
+   ],
+   "en": [
+    "The limiting reagent is the one consumed first and it sets the maximum amount of product.",
+    "The excess reagent remains at the end of the reaction, which explains leftover material in the vessel.",
+    "To identify the limiting reagent, divide the moles of each reagent by its stoichiometric coefficient.",
+    "The theoretical yield is computed from the limiting reagent, never from the reagent in excess.",
+    "The percent yield is the actual yield divided by the theoretical yield, multiplied by 100.",
+    "The actual yield usually falls below the theoretical yield because of incomplete reactions, side reactions and losses while isolating the product.",
+    "The reagent present in the smaller mass is not necessarily the limiting reagent.",
+    "The coefficients of a balanced chemical equation give the ratio between the amounts of substance of reagents and products, not between their masses.",
+    "The amount of substance in a sample, in moles, is its mass divided by the molar mass of the substance.",
+    "The amount of a solute in solution is the product of its molar concentration and the volume of the solution.",
+    "The amount of excess reagent left over is its initial amount minus the amount that reacts with all of the limiting reagent.",
+    "Which reagent is limiting depends on the amounts mixed, not on the identity of the substances, so the same reaction can have different limiting reagents in different experiments.",
+    "In a closed system, by conservation of mass, the mass of the products formed plus that of the leftover reagent equals the total mass of the initial reagents."
+   ],
+   "ids": [
+    "limiting_reagent.01",
+    "limiting_reagent.02",
+    "limiting_reagent.03",
+    "limiting_reagent.04",
+    "limiting_reagent.05",
+    "limiting_reagent.06",
+    "limiting_reagent.08",
+    "limiting_reagent.09",
+    "limiting_reagent.10",
+    "limiting_reagent.11",
+    "limiting_reagent.12",
+    "limiting_reagent.13",
+    "limiting_reagent.16"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Brown et al., Chemistry: The Central Science, seção 3.7; Atkins e Jones, Chemical Principles, Fundamentos M.",
+    "Brown et al., seção 3.7; Atkins e Jones, Fundamentos M.",
+    "Brown et al., seção 3.7.",
+    "Brown et al., seção 3.6; Atkins e Jones, Fundamentos L.",
+    "Brown et al., seção 3.4; Atkins e Jones, Fundamentos E.",
+    "Brown et al., seção 4.5; Atkins e Jones, Fundamentos G.",
+    "Brown et al., seção 3.7.",
+    "Atkins e Jones, Fundamentos M; Brown et al., seção 3.7.",
+    "Brown et al., seção 3.1; Atkins e Jones, Fundamentos A."
+   ],
+   "conflicts": [
+    [
+     "limiting_reagent.02",
+     "limiting_reagent.12"
+    ],
+    [
+     "limiting_reagent.08",
+     "limiting_reagent.09"
+    ]
+   ]
+  },
+  "gas_laws": {
+   "title": {
+    "pt": "Leis dos gases",
+    "en": "Gas laws"
+   },
+   "pt": [
+    "A lei dos gases ideais relaciona pressão, volume, quantidade de matéria e temperatura por PV = nRT.",
+    "A pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.",
+    "A temperatura na equação dos gases ideais é sempre absoluta, em kelvin.",
+    "Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura.",
+    "Pela lei de Dalton, a pressão total de uma mistura de gases ideais é a soma das pressões parciais dos componentes.",
+    "A constante dos gases R vale aproximadamente 8,314 J por mol por kelvin.",
+    "A equação de van der Waals corrige a lei dos gases ideais com um termo para as atrações entre as moléculas e outro para o volume que as próprias moléculas ocupam.",
+    "O fator de compressibilidade Z = PV/(nRT) vale 1 para um gás ideal, e o seu afastamento de 1 mede o desvio de um gás real do comportamento ideal.",
+    "Pela teoria cinética dos gases, a energia cinética média de translação de uma molécula é três meios de k vezes a temperatura absoluta, em que k é a constante de Boltzmann.",
+    "A velocidade quadrática média das moléculas de um gás é a raiz quadrada de 3RT dividido pela massa molar.",
+    "Pela lei de Graham, a taxa de efusão de um gás é inversamente proporcional à raiz quadrada da sua massa molar."
+   ],
+   "en": [
+    "The ideal gas law relates pressure, volume, amount of substance and temperature through PV = nRT.",
+    "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+    "The temperature in the ideal gas equation is always absolute, in kelvin.",
+    "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+    "By Dalton's law, the total pressure of a mixture of ideal gases is the sum of the partial pressures of its components.",
+    "The gas constant R is approximately 8.314 J per mole per kelvin.",
+    "The van der Waals equation corrects the ideal gas law with one term for the attractions between molecules and another for the volume the molecules themselves occupy.",
+    "The compressibility factor Z = PV/(nRT) equals 1 for an ideal gas, and its departure from 1 measures how far a real gas deviates from ideal behaviour.",
+    "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of k times the absolute temperature, where k is the Boltzmann constant.",
+    "The root-mean-square speed of the molecules of a gas is the square root of 3RT divided by the molar mass.",
+    "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass."
+   ],
+   "ids": [
+    "gas_laws.01",
+    "gas_laws.02",
+    "gas_laws.03",
+    "gas_laws.04",
+    "gas_laws.07",
+    "gas_laws.09",
+    "gas_laws.11",
+    "gas_laws.12",
+    "gas_laws.13",
+    "gas_laws.14",
+    "gas_laws.15"
+   ],
+   "sources": [
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "banco embutido (TOPIC_BANK)",
+    "Atkins, Tópico 1A.",
+    "Atkins, Tópico 1A e tabela de constantes fundamentais.",
+    "Atkins, Tópico 1C.2.",
+    "Atkins, Tópico 1C.1.",
+    "Atkins, Tópico 1B.1.",
+    "Atkins, Tópico 1B.1 (equação 1B.3).",
+    "Atkins, Tópico 1B.2; Atkins e Jones, seção 4."
+   ],
+   "conflicts": [
+    [
+     "gas_laws.01",
+     "gas_laws.12"
+    ]
+   ]
+  }
+ }
+}

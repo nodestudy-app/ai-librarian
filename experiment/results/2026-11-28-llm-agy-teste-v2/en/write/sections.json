@@ -1,0 +1,6658 @@
+{
+ "synth_en_mixed_20260915_000:s00": {
+  "topic": "expectation",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 18,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:3\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:4\n15 | fact:4\n16 | fact:4\n17 | fact:4\n18 | fact:4",
+     "units": [
+      "By the law of total expectation, the expectation of $X$ is the expectation of the conditional expectation of $X$ given $Y$, which is written as $E[X] = E[E[X \\mid Y]]$.",
+      "In other words, taking the expectation of the conditional expectation of $X$ given $Y$ recovers the unconditional expectation of $X$.",
+      "This relation expresses $E[X]$ as the outer expectation of the inner conditional expectation $E[X \\mid Y]$.",
+      "Thus, the law of total expectation connects the overall expectation of $X$ to its conditional expectation given another random variable $Y$.",
+      "Expectation is also linear, meaning that $E[aX + bY] = aE[X] + bE[Y]$ for any constants $a$ and $b$.",
+      "Equivalently, the expectation of a linear combination of $X$ and $Y$ equals the same linear combination of their individual expectations.",
+      "When $b = 0$, this property gives $E[aX] = aE[X]$, and when $a = 1$ and $b = 1$, it gives $E[X + Y] = E[X] + E[Y]$.",
+      "Linearity therefore allows constants to be pulled out of an expectation and sums inside an expectation to be split apart.",
+      "Moving from expectations to deviations from the mean, Chebyshev's inequality bounds the probability of large deviations using the variance.",
+      "By Chebyshev's inequality, the probability that $X$ deviates from its mean by at least $t$, for positive $t$, is at most $\\operatorname{Var}(X)$ divided by $t^2$.",
+      "In symbols, this states that for any $t > 0$, the probability that $|X - E[X]| \\ge t$ is at most $\\operatorname{Var}(X) / t^2$.",
+      "This bound depends only on the variance $\\operatorname{Var}(X)$ and the positive threshold $t$.",
+      "As a result, Chebyshev's inequality provides an upper bound on how likely $X$ is to lie at distance at least $t$ from its mean.",
+      "Finally, variance transforms in a specific way under scaling and shifting by constants.",
+      "For constants $a$ and $b$, $\\operatorname{Var}(aX + b) = a^2 \\operatorname{Var}(X)$, so adding a constant does not change the variance.",
+      "In particular, setting $a = 1$ shows that $\\operatorname{Var}(X + b) = \\operatorname{Var}(X)$, confirming that shifting $X$ by $b$ leaves the variance unchanged.",
+      "On the other hand, setting $b = 0$ gives $\\operatorname{Var}(aX) = a^2 \\operatorname{Var}(X)$, which shows that scaling $X$ by $a$ multiplies the variance by $a^2$.",
+      "Together, these two effects explain why $\\operatorname{Var}(aX + b)$ depends on $a^2$ and $\\operatorname{Var}(X)$, while $b$ drops out completely."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_000:s01": {
+  "topic": "gas_laws",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 20,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+    "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+    "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+    "This molecular perspective also frames how gases escape through a small opening."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 2,
+   "redone": false,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses."
+   ],
+   "final_missing": [],
+   "excluded": true,
+   "reason": "1 sentence(s) beyond the facts still after 2 repair(s)",
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "new",
+       "facts": [],
+       "quote": "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "new",
+       "facts": [],
+       "quote": "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "new",
+       "facts": [],
+       "quote": "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "new",
+       "facts": [],
+       "quote": "This molecular perspective also frames how gases escape through a small opening.",
+       "unlabeled": false
+      },
+      {
+       "n": 21,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 22,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 23,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 24,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 25,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 26,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 10,
+       "quote": "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+       "text": "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "quote": "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+       "text": "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "quote": "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+       "text": "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "quote": "This molecular perspective also frames how gases escape through a small opening.",
+       "text": "This molecular perspective also frames how gases escape through a small opening.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+      "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+      "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "This molecular perspective also frames how gases escape through a small opening."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:2\n2 | fact:2\n3 | fact:2\n4 | link\n5 | fact:1\n6 | fact:1\n7 | link\n8 | fact:1\n9 | fact:1\n10 | new | \"When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.\"\n11 | new | \"When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.\"\n12 | new | \"Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.\"\n13 | link\n14 | fact:3\n15 | fact:3\n16 | fact:3\n17 | fact:3\n18 | fact:3\n19 | fact:3\n20 | new | \"This molecular perspective also frames how gases escape through a small opening.\"\n21 | fact:4\n22 | fact:4\n23 | fact:4\n24 | fact:4\n25 | fact:4\n26 | link",
+     "units": [
+      "Ideal gas behaviour provides a useful baseline, yet real gases depart from this model under certain conditions.",
+      "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+      "To account for this behaviour, a more accurate description is needed.",
+      "The van der Waals equation corrects the ideal gas law with one term for the attractions between molecules and another for the volume the molecules themselves occupy.",
+      "This correction modifies both the pressure and the volume in the ideal gas relation.",
+      "In formal notation, the van der Waals equation is written as follows.",
+      "$$\n\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT\n$$",
+      "Here, the term $\\frac{an^2}{V^2}$ accounts for intermolecular attractions, while the term $nb$ accounts for the volume occupied by the molecules themselves.",
+      "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+      "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+      "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "While the van der Waals equation describes macroscopic deviations, the kinetic theory of gases connects temperature to molecular motion.",
+      "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant.",
+      "This relationship can be expressed in formal notation as a direct proportionality to the absolute temperature $T$.",
+      "$$\n\\bar{E}_k = \\frac{3}{2} k T\n$$",
+      "In this expression, $\\bar{E}_k$ denotes the mean translational kinetic energy of a single molecule.",
+      "Because $k$ is a constant, the mean translational kinetic energy depends solely on the absolute temperature $T$.",
+      "Consequently, at a given temperature, molecules of different gases share the same mean translational kinetic energy.",
+      "This molecular perspective also frames how gases escape through a small opening.",
+      "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass.",
+      "In formal notation, if $r$ represents the rate of effusion and $M$ represents the molar mass, this relationship is written as follows.",
+      "$$\nr \\propto \\frac{1}{\\sqrt{M}}\n$$",
+      "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+      "$$\n\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}\n$$",
+      "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "new",
+       "facts": [],
+       "quote": "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "new",
+       "facts": [],
+       "quote": "To account for this behaviour, a more accurate description is needed.",
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "new",
+       "facts": [],
+       "quote": "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 21,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 22,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 23,
+       "label": "new",
+       "facts": [],
+       "quote": "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.",
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 3,
+       "quote": "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+       "text": "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "quote": "To account for this behaviour, a more accurate description is needed.",
+       "text": "To account for this behaviour, a more accurate description is needed.",
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "quote": "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+       "text": "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+       "unlabeled": false
+      },
+      {
+       "n": 23,
+       "quote": "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.",
+       "text": "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+      "To account for this behaviour, a more accurate description is needed.",
+      "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+      "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:2\n2 | fact:2\n3 | new | \"Under these conditions, the assumptions of the ideal gas model no longer hold.\"\n4 | new | \"To account for this behaviour, a more accurate description is needed.\"\n5 | fact:1\n6 | fact:1\n7 | link\n8 | fact:1\n9 | fact:1\n10 | fact:1,3\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | fact:3\n16 | fact:3\n17 | new | \"This molecular perspective also leads to a relation for the rate of effusion of a gas.\"\n18 | fact:4\n19 | fact:4\n20 | fact:4\n21 | fact:4\n22 | fact:4\n23 | new | \"Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.\"",
+     "units": [
+      "Ideal gas behaviour provides a useful baseline, yet real gases depart from this model under certain conditions.",
+      "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+      "To account for this behaviour, a more accurate description is needed.",
+      "The van der Waals equation corrects the ideal gas law with one term for the attractions between molecules and another for the volume the molecules themselves occupy.",
+      "This correction modifies both the pressure and the volume in the ideal gas relation.",
+      "In formal notation, the van der Waals equation is written as follows.",
+      "$$\n\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT\n$$",
+      "Here, the term $\\frac{an^2}{V^2}$ accounts for intermolecular attractions, while the term $nb$ accounts for the volume occupied by the molecules themselves.",
+      "While the van der Waals equation describes macroscopic deviations, the kinetic theory of gases connects temperature to molecular motion.",
+      "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant.",
+      "This relationship can be expressed in formal notation as a direct proportionality to the absolute temperature $T$.",
+      "$$\n\\bar{E}_k = \\frac{3}{2} k T\n$$",
+      "In this expression, $\\bar{E}_k$ denotes the mean translational kinetic energy of a single molecule.",
+      "Because $k$ is a constant, the mean translational kinetic energy depends solely on the absolute temperature $T$.",
+      "Consequently, at a given temperature, molecules of different gases share the same mean translational kinetic energy.",
+      "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+      "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass.",
+      "In formal notation, if $r$ represents the rate of effusion and $M$ represents the molar mass, this relationship is written as follows.",
+      "$$\nr \\propto \\frac{1}{\\sqrt{M}}\n$$",
+      "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+      "$$\n\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}\n$$",
+      "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "new",
+       "facts": [],
+       "quote": "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 19,
+       "quote": "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+       "text": "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:2\n2 | fact:2\n3 | fact:1\n4 | fact:1\n5 | link\n6 | fact:1\n7 | fact:1\n8 | fact:1,2,3\n9 | fact:3\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | link\n16 | fact:4\n17 | fact:4\n18 | fact:4\n19 | new | \"Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.\"\n20 | fact:4",
+     "units": [
+      "Ideal gas behaviour provides a useful baseline, yet real gases depart from this model under certain conditions.",
+      "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "The van der Waals equation corrects the ideal gas law with one term for the attractions between molecules and another for the volume the molecules themselves occupy.",
+      "This correction modifies both the pressure and the volume in the ideal gas relation.",
+      "In formal notation, the van der Waals equation is written as follows.",
+      "$$\n\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT\n$$",
+      "Here, the term $\\frac{an^2}{V^2}$ accounts for intermolecular attractions, while the term $nb$ accounts for the volume occupied by the molecules themselves.",
+      "While the van der Waals equation describes macroscopic deviations, the kinetic theory of gases connects temperature to molecular motion.",
+      "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant.",
+      "This relationship can be expressed in formal notation as a direct proportionality to the absolute temperature $T$.",
+      "$$\n\\bar{E}_k = \\frac{3}{2} k T\n$$",
+      "In this expression, $\\bar{E}_k$ denotes the mean translational kinetic energy of a single molecule.",
+      "Because $k$ is a constant, the mean translational kinetic energy depends solely on the absolute temperature $T$.",
+      "Consequently, at a given temperature, molecules of different gases share the same mean translational kinetic energy.",
+      "Another relation concerns the rate of effusion of a gas.",
+      "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass.",
+      "In formal notation, if $r$ represents the rate of effusion and $M$ represents the molar mass, this relationship is written as follows.",
+      "$$\nr \\propto \\frac{1}{\\sqrt{M}}\n$$",
+      "Equivalently, for two gases at the same temperature, the ratio of their effusion rates equals the square root of the inverse ratio of their molar masses.",
+      "$$\n\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}\n$$"
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      10,
+      11,
+      12,
+      20
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 10,
+       "text": "When the pressure is high, the volume $V$ becomes small, so the excluded volume $nb$ is no longer negligible.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 11,
+       "text": "When the temperature is low, the attractions between molecules become more significant, making the pressure correction $\\frac{an^2}{V^2}$ important.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 12,
+       "text": "Thus, the van der Waals equation explains why real gases deviate from ideal behaviour at high pressure and low temperature.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 20,
+       "text": "This molecular perspective also frames how gases escape through a small opening.",
+       "action": "rewrite",
+       "replacement": "This molecular perspective also leads to a relation for the rate of effusion of a gas."
+      }
+     ],
+     "raw": "10 | REMOVE\n11 | REMOVE\n12 | REMOVE\n20 | REWRITE | This molecular perspective also leads to a relation for the rate of effusion of a gas."
+    },
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      3,
+      4,
+      17,
+      23
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 2,
+     "sentences": [
+      {
+       "n": 3,
+       "text": "Under these conditions, the assumptions of the ideal gas model no longer hold.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 4,
+       "text": "To account for this behaviour, a more accurate description is needed.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 17,
+       "text": "This molecular perspective also leads to a relation for the rate of effusion of a gas.",
+       "action": "rewrite",
+       "replacement": "Another relation concerns the rate of effusion of a gas."
+      },
+      {
+       "n": 23,
+       "text": "Together, these relations connect the macroscopic behaviour of real gases to the kinetic energy and molar mass of their molecules.",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "3 | REMOVE\n4 | REMOVE\n17 | REWRITE | Another relation concerns the rate of effusion of a gas.\n23 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      19
+     ],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_000:s02": {
+  "topic": "supremum",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 13,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | link\n2 | fact:1\n3 | fact:2\n4 | fact:3\n5 | fact:1\n6 | fact:1\n7 | fact:1\n8 | fact:2\n9 | fact:2\n10 | fact:2\n11 | fact:3\n12 | fact:3\n13 | fact:3",
+     "units": [
+      "The study of bounds on sets of numbers reveals important structural properties of number systems and set operations.",
+      "- The rational numbers $\\mathbb{Q}$ lack the least-upper-bound property, meaning that there exist non-empty subsets of $\\mathbb{Q}$ that are bounded above yet have no supremum in $\\mathbb{Q}$.",
+      "- For any two non-empty sets $A$ and $B$ that are bounded above, the supremum of the set of sums $\\{a + b : a \\in A, b \\in B\\}$ is equal to $\\sup A + \\sup B$.",
+      "- The infimum of a set $A$ is the greatest of the lower bounds of $A$, which are the numbers less than or equal to every element of $A$.",
+      "The first property shows that being non-empty and bounded above is not enough to guarantee the existence of a least upper bound within the rationals.",
+      "Specifically, one can find a non-empty subset of $\\mathbb{Q}$ that has an upper bound in $\\mathbb{Q}$, while no rational number serves as its least upper bound.",
+      "Thus, the least-upper-bound property fails to hold in $\\mathbb{Q}$.",
+      "When suprema do exist for two non-empty sets $A$ and $B$ that are bounded above, they interact predictably with addition.",
+      "If we form the sumset $A + B = \\{a + b : a \\in A, b \\in B\\}$, its supremum satisfies $\\sup(A + B) = \\sup A + \\sup B$.",
+      "In other words, taking the supremum of the pairwise sums of elements from $A$ and $B$ yields the exact same value as adding the supremum of $A$ and the supremum of $B$.",
+      "Alongside the supremum, the infimum provides the corresponding concept for lower bounds.",
+      "A number is a lower bound of $A$ if it is less than or equal to every element of $A$.",
+      "Among all such lower bounds of $A$, the infimum of $A$, denoted $\\inf A$, is the greatest one."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_000:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 12,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | link\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:3\n9 | fact:3\n10 | fact:3\n11 | fact:1,2,3\n12 | link",
+     "units": [
+      "Cauchy sequences play a central role in analysis, linking the structure of metric spaces, the construction of the real numbers, and the convergence of series.",
+      "Every closed subset of a complete metric space is itself complete with the same metric.",
+      "If $(X, d)$ is a complete metric space and $F \\subseteq X$ is closed, then $(F, d)$ is also a complete metric space.",
+      "In other words, completeness is preserved when passing from a complete metric space to any of its closed subsets without changing the metric.",
+      "The real numbers can be constructed as classes of Cauchy sequences of rationals, where two sequences are equivalent when their difference tends to zero.",
+      "More precisely, two Cauchy sequences $(a_n)$ and $(b_n)$ of rational numbers belong to the same equivalence class if and only if $a_n - b_n \\to 0$.",
+      "Each such equivalence class represents a real number, so the set of real numbers arises directly from Cauchy sequences of rationals under this equivalence relation.",
+      "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon.",
+      "Equivalently, a series $\\sum a_k$ converges if and only if for every $\\varepsilon > 0$ there exists an index $N$ such that $|\\sum_{k=m}^{n} a_k| < \\varepsilon$ whenever $n \\ge m > N$.",
+      "This criterion characterizes the convergence of a series solely through the behaviour of its finite sums of consecutive terms.",
+      "| Topic | Core Statement | Formal Expression |\n| --- | --- | --- |\n| Closed subsets | A closed subset of a complete metric space is complete with the same metric. | If $(X, d)$ is complete and $F \\subseteq X$ is closed, then $(F, d)$ is complete. |\n| Real numbers | Real numbers are equivalence classes of rational Cauchy sequences whose difference tends to zero. | $(a_n) \\sim (b_n) \\iff a_n - b_n \\to 0$. |\n| Series convergence | A series converges iff beyond some index any sum of consecutive terms has absolute value less than $\\varepsilon$. | $\\forall \\varepsilon > 0,\\ \\exists N:\\ n \\ge m > N \\implies \\left|\\sum_{k=m}^{n} a_k\\right| < \\varepsilon$. |",
+      "Together, these three results show how Cauchy sequences govern completeness in metric spaces, the construction of the real numbers, and the convergence of series."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_001:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 16,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1,
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "new",
+       "facts": [],
+       "quote": "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.",
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        1,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 7,
+       "quote": "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.",
+       "text": "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:1,2\n7 | new | \"Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.\"\n8 | fact:2\n9 | fact:1,2,3,4\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:4\n14 | fact:4\n15 | fact:1,4\n16 | fact:1,2,3,4",
+     "units": [
+      "A sequence is Cauchy when, for every positive $\\varepsilon$, there is an index beyond which any two terms are less than $\\varepsilon$ apart.",
+      "In other words, given any $\\varepsilon > 0$, one can find an index $N$ such that for all indices $m, n > N$, the distance between the terms $x_m$ and $x_n$ satisfies $|x_m - x_n| < \\varepsilon$.",
+      "This condition captures the idea that the terms of the sequence become arbitrarily close to one another as the index grows.",
+      "Rather than comparing terms to a external limit, the criterion compares terms of the sequence directly to each other.",
+      "In the rationals, there are Cauchy sequences that do not converge in $\\mathbb{Q}$, such as the decimal approximations of $\\sqrt{2}$.",
+      "Each decimal approximation of $\\sqrt{2}$ is a rational number, and the successive approximations form a sequence in $\\mathbb{Q}$ whose terms get arbitrarily close to one another.",
+      "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.",
+      "Thus, being a Cauchy sequence in $\\mathbb{Q}$ does not guarantee convergence in $\\mathbb{Q}$.",
+      "| Fact | Setting | Key Statement |\n| --- | --- | --- |\n| Cauchy criterion | Sequence | For every $\\varepsilon > 0$, terms beyond some index are less than $\\varepsilon$ apart |\n| Non-convergence in $\\mathbb{Q}$ | Rational numbers | Decimal approximations of $\\sqrt{2}$ form a Cauchy sequence that does not converge in $\\mathbb{Q}$ |\n| Banach fixed-point theorem | Non-empty complete metric space | Every contraction into itself has exactly one fixed point |\n| Product closure | Real numbers | The product of two Cauchy sequences is a Cauchy sequence |",
+      "By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point.",
+      "If $X$ is a non-empty complete metric space and $T: X \\to X$ is a contraction, then there exists a unique point $x \\in X$ such that $T(x) = x$.",
+      "This result guarantees both the existence and the uniqueness of a fixed point under a contraction on a non-empty complete metric space.",
+      "Finally, the product of two Cauchy sequences of real numbers is a Cauchy sequence.",
+      "If $(a_n)$ and $(b_n)$ are both Cauchy sequences of real numbers, then the sequence $(a_n b_n)$ formed by multiplying their corresponding terms is also Cauchy.",
+      "For any $\\varepsilon > 0$, there is therefore an index beyond which any two terms $a_m b_m$ and $a_n b_n$ are less than $\\varepsilon$ apart.",
+      "Together, these facts summarize the definition of Cauchy sequences, their behavior in $\\mathbb{Q}$, their algebraic closure under multiplication in the reals, and the fixed-point guarantee of the Banach fixed-point theorem."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        1,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:1,2,3,4\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:4\n14 | fact:4\n15 | fact:1,4\n16 | fact:1,2,3,4",
+     "units": [
+      "A sequence is Cauchy when, for every positive $\\varepsilon$, there is an index beyond which any two terms are less than $\\varepsilon$ apart.",
+      "In other words, given any $\\varepsilon > 0$, one can find an index $N$ such that for all indices $m, n > N$, the distance between the terms $x_m$ and $x_n$ satisfies $|x_m - x_n| < \\varepsilon$.",
+      "This condition captures the idea that the terms of the sequence become arbitrarily close to one another as the index grows.",
+      "Rather than comparing terms to a external limit, the criterion compares terms of the sequence directly to each other.",
+      "In the rationals, there are Cauchy sequences that do not converge in $\\mathbb{Q}$, such as the decimal approximations of $\\sqrt{2}$.",
+      "Each decimal approximation of $\\sqrt{2}$ is a rational number, and the successive approximations form a sequence in $\\mathbb{Q}$ whose terms get arbitrarily close to one another.",
+      "This sequence satisfies the Cauchy condition, yet it does not converge to a limit within $\\mathbb{Q}$.",
+      "Thus, being a Cauchy sequence in $\\mathbb{Q}$ does not guarantee convergence in $\\mathbb{Q}$.",
+      "| Fact | Setting | Key Statement |\n| --- | --- | --- |\n| Cauchy criterion | Sequence | For every $\\varepsilon > 0$, terms beyond some index are less than $\\varepsilon$ apart |\n| Non-convergence in $\\mathbb{Q}$ | Rational numbers | Decimal approximations of $\\sqrt{2}$ form a Cauchy sequence that does not converge in $\\mathbb{Q}$ |\n| Banach fixed-point theorem | Non-empty complete metric space | Every contraction into itself has exactly one fixed point |\n| Product closure | Real numbers | The product of two Cauchy sequences is a Cauchy sequence |",
+      "By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point.",
+      "If $X$ is a non-empty complete metric space and $T: X \\to X$ is a contraction, then there exists a unique point $x \\in X$ such that $T(x) = x$.",
+      "This result guarantees both the existence and the uniqueness of a fixed point under a contraction on a non-empty complete metric space.",
+      "Finally, the product of two Cauchy sequences of real numbers is a Cauchy sequence.",
+      "If $(a_n)$ and $(b_n)$ are both Cauchy sequences of real numbers, then the sequence $(a_n b_n)$ formed by multiplying their corresponding terms is also Cauchy.",
+      "For any $\\varepsilon > 0$, there is therefore an index beyond which any two terms $a_m b_m$ and $a_n b_n$ are less than $\\varepsilon$ apart.",
+      "Together, these facts summarize the definition of Cauchy sequences, their behavior in $\\mathbb{Q}$, their algebraic closure under multiplication in the reals, and the fixed-point guarantee of the Banach fixed-point theorem."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      7
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 7,
+       "text": "Because $\\sqrt{2}$ is not a rational number, this sequence has no limit within $\\mathbb{Q}$ itself, even though it satisfies the Cauchy condition.",
+       "action": "rewrite",
+       "replacement": "This sequence satisfies the Cauchy condition, yet it does not converge to a limit within $\\mathbb{Q}$."
+      }
+     ],
+     "raw": "7 | REWRITE | This sequence satisfies the Cauchy condition, yet it does not converge to a limit within $\\mathbb{Q}$."
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_001:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 2,
+  "honoured": true,
+  "units": 14,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "| Statement | Condition | Conclusion |\n| :--- | :--- | :--- |\n| Subsequence convergence | A Cauchy sequence $(a_n)$ has a subsequence converging to $L$ | The whole sequence $(a_n)$ converges to $L$ |\n| Consecutive differences | Consecutive differences $a_{n+1} - a_n$ tend to $0$ | Not enough to be Cauchy; partial sums of the harmonic series are a counterexample |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$ | The series $\\sum x_k$ converges if and only if this holds |"
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 0,
+   "redone": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "new",
+       "facts": [],
+       "quote": "For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$",
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 8,
+       "quote": "For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$",
+       "text": "| Statement | Condition | Conclusion |\n| :--- | :--- | :--- |\n| Subsequence convergence | A Cauchy sequence $(a_n)$ has a subsequence converging to $L$ | The whole sequence $(a_n)$ converges to $L$ |\n| Consecutive differences | Consecutive differences $a_{n+1} - a_n$ tend to $0$ | Not enough to be Cauchy; partial sums of the harmonic series are a counterexample |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$ | The series $\\sum x_k$ converges if and only if this holds |",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "| Statement | Condition | Conclusion |\n| :--- | :--- | :--- |\n| Subsequence convergence | A Cauchy sequence $(a_n)$ has a subsequence converging to $L$ | The whole sequence $(a_n)$ converges to $L$ |\n| Consecutive differences | Consecutive differences $a_{n+1} - a_n$ tend to $0$ | Not enough to be Cauchy; partial sums of the harmonic series are a counterexample |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$ | The series $\\sum x_k$ converges if and only if this holds |"
+     ],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | link\n4 | fact:2\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | new | \"For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$\"\n9 | fact:3\n10 | fact:3\n11 | fact:3\n12 | fact:3",
+     "units": [
+      "If a Cauchy sequence $(a_n)$ has a convergent subsequence $(a_{n_k})$ with limit $L$, then the whole sequence $(a_n)$ converges to $L$.",
+      "In other words, once a subsequence of a Cauchy sequence settles toward a limit $L$, the entire sequence must approach that same limit $L$.",
+      "This property links the behavior of a subsequence to the convergence of the full sequence.",
+      "However, a weaker condition on consecutive terms does not guarantee that a sequence is Cauchy.",
+      "Specifically, having consecutive differences $a_{n+1} - a_n$ tend to zero as $n$ grows is not enough for $(a_n)$ to be a Cauchy sequence.",
+      "The partial sums of the harmonic series provide a counterexample to this condition.",
+      "Even though the consecutive differences of those partial sums tend to zero, the sequence of partial sums itself fails to be Cauchy.",
+      "| Statement | Condition | Conclusion |\n| :--- | :--- | :--- |\n| Subsequence convergence | A Cauchy sequence $(a_n)$ has a subsequence converging to $L$ | The whole sequence $(a_n)$ converges to $L$ |\n| Consecutive differences | Consecutive differences $a_{n+1} - a_n$ tend to $0$ | Not enough to be Cauchy; partial sums of the harmonic series are a counterexample |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$ | The series $\\sum x_k$ converges if and only if this holds |",
+      "For series, the Cauchy criterion characterizes convergence directly in terms of finite sums of consecutive terms.",
+      "By the Cauchy criterion for series, a series $\\sum x_k$ converges if and only if, for every $\\varepsilon > 0$, there is an index $N$ beyond which any sum of consecutive terms has absolute value less than $\\varepsilon$.",
+      "Equivalently, for every $\\varepsilon > 0$, there exists $N$ such that whenever $n \\ge m > N$, we have $\\left|\\sum_{k=m}^{n} x_k\\right| < \\varepsilon$.",
+      "Because this is an if-and-only-if statement, convergence of the series both implies and follows from this bound on sums of consecutive terms."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:2\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:3\n9 | fact:3\n10 | fact:3\n11 | fact:3",
+     "units": [
+      "If a Cauchy sequence $(a_n)$ has a convergent subsequence $(a_{n_k})$ with limit $L$, then the whole sequence $(a_n)$ converges to $L$.",
+      "In other words, once a subsequence of a Cauchy sequence settles toward a limit $L$, the entire sequence must approach that same limit $L$.",
+      "This property links the behavior of a subsequence to the convergence of the full sequence.",
+      "However, a weaker condition on consecutive terms does not guarantee that a sequence is Cauchy.",
+      "Specifically, having consecutive differences $a_{n+1} - a_n$ tend to zero as $n$ grows is not enough for $(a_n)$ to be a Cauchy sequence.",
+      "The partial sums of the harmonic series provide a counterexample to this condition.",
+      "Even though the consecutive differences of those partial sums tend to zero, the sequence of partial sums itself fails to be Cauchy.",
+      "For series, the Cauchy criterion characterizes convergence directly in terms of finite sums of consecutive terms.",
+      "By the Cauchy criterion for series, a series $\\sum x_k$ converges if and only if, for every $\\varepsilon > 0$, there is an index $N$ beyond which any sum of consecutive terms has absolute value less than $\\varepsilon$.",
+      "Equivalently, for every $\\varepsilon > 0$, there exists $N$ such that whenever $n \\ge m > N$, we have $\\left|\\sum_{k=m}^{n} x_k\\right| < \\varepsilon$.",
+      "Because this is an if-and-only-if statement, convergence of the series both implies and follows from this bound on sums of consecutive terms."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | link\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:3\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:1,2,3\n14 | link",
+     "units": [
+      "The study of Cauchy sequences reveals how convergence behaves through subsequences, consecutive differences, and infinite series.",
+      "If a Cauchy sequence has a convergent subsequence, then the whole sequence converges to the same limit.",
+      "In formal notation, if $(x_n)$ is a Cauchy sequence and a subsequence $(x_{n_k})$ converges to a limit $L$, then the entire sequence $(x_n)$ converges to $L$ as well.",
+      "Restated, the existence of a single convergent subsequence is enough to force every term of a Cauchy sequence toward that same limit.",
+      "However, a weaker condition on adjacent terms does not guarantee the Cauchy property.",
+      "Consecutive differences tending to zero is not enough for a sequence to be Cauchy; the partial sums of the harmonic series are a counterexample.",
+      "That is, having $|x_{n+1} - x_n|$ approach zero does not ensure that $(x_n)$ is a Cauchy sequence.",
+      "The sequence of partial sums of the harmonic series demonstrates this gap, since its consecutive differences tend to zero even though the sequence of partial sums fails to be Cauchy.",
+      "When we turn from general sequences to infinite series, a direct equivalence characterizes convergence.",
+      "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon.",
+      "In symbols, a series $\\sum a_k$ converges if and only if for every $\\varepsilon > 0$, there exists an index $N$ such that $|\\sum_{k=m}^{n} a_k| < \\varepsilon$ whenever $n \\ge m > N$.",
+      "Thus, convergence of a series holds precisely when every finite block of consecutive terms beyond a suitable index has absolute value smaller than any prescribed $\\varepsilon > 0$.",
+      "| Result | Condition | Conclusion |\n| --- | --- | --- |\n| Subsequence convergence | A Cauchy sequence has a convergent subsequence | The whole sequence converges to the same limit |\n| Consecutive differences | Consecutive differences tend to zero | Not enough to be Cauchy, as shown by the partial sums of the harmonic series |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, an index bounds all later consecutive sums below $\\varepsilon$ in absolute value | Holds if and only if the series converges |",
+      "Together, these three facts summarize how Cauchy sequences interact with subsequences, consecutive differences, and the convergence of series."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      8
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 8,
+       "text": "| Statement | Condition | Conclusion |\n| :--- | :--- | :--- |\n| Subsequence convergence | A Cauchy sequence $(a_n)$ has a subsequence converging to $L$ | The whole sequence $(a_n)$ converges to $L$ |\n| Consecutive differences | Consecutive differences $a_{n+1} - a_n$ tend to $0$ | Not enough to be Cauchy; partial sums of the harmonic series are a counterexample |\n| Cauchy criterion for series | For every $\\varepsilon > 0$, there is $N$ such that $\\left\\|\\sum_{k=m}^{n} x_k\\right\\| < \\varepsilon$ for $n \\ge m > N$ | The series $\\sum x_k$ converges if and only if this holds |",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "8 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "redo",
+     "reason": "structure lost",
+     "missing": []
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_001:s02": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 15,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        1,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | link\n7 | fact:2\n8 | fact:2\n9 | fact:2\n10 | fact:2\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | fact:1,3",
+     "units": [
+      "In $\\mathbb{R}$, every Cauchy sequence converges.",
+      "This property is equivalent to the completeness of $\\mathbb{R}$.",
+      "That is, if $(x_n)$ is a Cauchy sequence in $\\mathbb{R}$, then there exists a limit $x \\in \\mathbb{R}$ to which the sequence converges.",
+      "$$\n\\lim_{n \\to \\infty} x_n = x \\in \\mathbb{R}\n$$",
+      "Conversely, the completeness of $\\mathbb{R}$ means that no Cauchy sequence of real numbers fails to converge in $\\mathbb{R}$.",
+      "A corresponding completeness property holds in general metric spaces.",
+      "Every closed subset of a complete metric space is itself complete with the same metric.",
+      "Let $(X, d)$ be a complete metric space and let $F \\subseteq X$ be a closed subset.",
+      "When $F$ is equipped with the same metric $d$, the resulting metric space $(F, d)$ is complete.",
+      "Any Cauchy sequence in $F$ is also a Cauchy sequence in $X$, so it converges to a limit in $X$, and since $F$ is closed, that limit lies in $F$.",
+      "Returning to real sequences, every Cauchy sequence of real numbers is bounded.",
+      "If $(x_n)$ is a Cauchy sequence in $\\mathbb{R}$, its terms remain within a bounded range.",
+      "There exists a bound $M$ such that every term of the sequence satisfies the following inequality.",
+      "$$\n|x_n| \\le M\n$$",
+      "Thus, every Cauchy sequence in $\\mathbb{R}$ is both bounded and convergent."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_001:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 13,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | link\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:2\n10 | fact:3\n11 | fact:3\n12 | fact:3\n13 | fact:3",
+     "units": [
+      "Every convergent sequence in $\\mathbb{R}$ is Cauchy.",
+      "In other words, if a sequence of real numbers converges, it must satisfy the Cauchy property.",
+      "This fundamental relationship connects the convergence of a sequence in $\\mathbb{R}$ directly to its Cauchy behavior.",
+      "Whenever a sequence in $\\mathbb{R}$ is known to converge, we can immediately conclude that it is a Cauchy sequence.",
+      "Understanding this connection is central to the study of sequences.",
+      "The Cauchy property also extends to sequences of functions through the Cauchy criterion for uniform convergence.",
+      "By the Cauchy criterion for uniform convergence, a sequence of functions converges uniformly on a set if and only if, for every $\\epsilon > 0$, there is an index beyond which $|f_n(x) - f_m(x)| < \\epsilon$ for every $x$ in the set.",
+      "Equivalently, uniform convergence of a sequence of functions $(f_n)$ on a set holds precisely when, given any positive $\\epsilon$, one can find an index $N$ such that for all $n, m \\ge N$ and all $x$ in the set, $|f_n(x) - f_m(x)| < \\epsilon$.",
+      "This equivalence means that the condition $|f_n(x) - f_m(x)| < \\epsilon$ holding uniformly for all $x$ in the set beyond some index is both necessary and sufficient for uniform convergence on that set.",
+      "Beyond convergent sequences and sequences of functions, another important class of sequences is also guaranteed to be Cauchy.",
+      "A contractive sequence, in which the distance between consecutive terms shrinks by at least a fixed factor less than $1$ at each step, is Cauchy.",
+      "That is, if there is a fixed factor less than $1$ such that the distance between each pair of consecutive terms is at most that factor times the distance between the preceding pair of consecutive terms, then the sequence is a Cauchy sequence.",
+      "Thus, the contractive condition alone ensures that the sequence is Cauchy."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_002:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 17,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:3\n2 | fact:3\n3 | fact:3\n4 | fact:2\n5 | fact:2\n6 | fact:1\n7 | fact:1\n8 | fact:1\n9 | fact:1\n10 | fact:3\n11 | fact:2\n12 | fact:1\n13 | fact:4\n14 | link\n15 | fact:4\n16 | fact:4\n17 | fact:1,2,3,4",
+     "units": [
+      "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart.",
+      "In formal notation, a sequence $(a_n)$ is Cauchy if for every $\\varepsilon > 0$ there exists an index $N$ such that $|a_m - a_n| < \\varepsilon$ whenever $m, n > N$.",
+      "This condition captures the idea that the terms of the sequence eventually become arbitrarily close to one another.",
+      "Every convergent sequence in $\\mathbb{R}$ is Cauchy.",
+      "In other words, if a real sequence $(a_n)$ converges, then for every $\\varepsilon > 0$ there is an index $N$ beyond which any two terms $a_m$ and $a_n$ satisfy $|a_m - a_n| < \\varepsilon$.",
+      "The Cauchy property also characterizes the convergence of series.",
+      "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon.",
+      "Writing the series as $\\sum a_k$, this means that the series converges if and only if for every $\\varepsilon > 0$ there exists an index $N$ such that $\\left|\\sum_{k=m}^{n} a_k\\right| < \\varepsilon$ for all $n \\ge m > N$.",
+      "Equivalently, the condition holds in both directions: convergence of the series guarantees arbitrarily small consecutive finite sums beyond some index, and arbitrarily small consecutive finite sums beyond some index guarantee convergence.",
+      "- A sequence $(a_n)$ is Cauchy if for every $\\varepsilon > 0$ there is an index $N$ such that $|a_m - a_n| < \\varepsilon$ for all $m, n > N$.",
+      "- Every convergent sequence in $\\mathbb{R}$ is Cauchy.",
+      "- By the Cauchy criterion for series, $\\sum a_k$ converges if and only if for every $\\varepsilon > 0$ there is an index $N$ such that $\\left|\\sum_{k=m}^{n} a_k\\right| < \\varepsilon$ for all $n \\ge m > N$.",
+      "- By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point.",
+      "Finally, a central result in complete metric spaces is the Banach fixed-point theorem.",
+      "By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point.",
+      "That is, if $T: X \\to X$ is a contraction on a non-empty complete metric space $X$, then there exists a unique point $x \\in X$ such that $T(x) = x$.",
+      "Together, these results summarize the core conditions for Cauchy sequences, the Cauchy criterion for series, and the uniqueness and existence of fixed points for contractions."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_002:s01": {
+  "topic": "expectation",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 21,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Taking the expectation of their product gives a measure of how the two variables vary together."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "new",
+       "facts": [],
+       "quote": "Taking the expectation of their product gives a measure of how the two variables vary together.",
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 21,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 22,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 5,
+       "quote": "Taking the expectation of their product gives a measure of how the two variables vary together.",
+       "text": "Taking the expectation of their product gives a measure of how the two variables vary together.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "Taking the expectation of their product gives a measure of how the two variables vary together."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:3\n2 | fact:3\n3 | fact:3\n4 | fact:3\n5 | new | \"Taking the expectation of their product gives a measure of how the two variables vary together.\"\n6 | link\n7 | fact:1\n8 | fact:1\n9 | fact:1\n10 | fact:1\n11 | fact:2\n12 | fact:2\n13 | fact:2\n14 | fact:2\n15 | fact:2\n16 | fact:2\n17 | fact:4\n18 | fact:4\n19 | fact:4\n20 | fact:4\n21 | fact:4\n22 | link",
+     "units": [
+      "The covariance of $X$ and $Y$ is the expectation of the product of each variable's deviation from its mean.",
+      "In formal notation, this quantity is written as follows:",
+      "$$\n\\text{Cov}(X, Y) = E[(X - E[X])(Y - E[Y])]\n$$",
+      "Here, $X - E[X]$ represents the deviation of $X$ from its mean $E[X]$, and $Y - E[Y]$ represents the deviation of $Y$ from its mean $E[Y]$.",
+      "Taking the expectation of their product gives a measure of how the two variables vary together.",
+      "This relationship between two variables connects directly to the concept of independence.",
+      "Independent variables have zero covariance, but zero covariance does not imply independence.",
+      "In other words, if $X$ and $Y$ are independent, then $\\text{Cov}(X, Y) = 0$.",
+      "However, finding that $E[(X - E[X])(Y - E[Y])] = 0$ does not allow us to conclude that $X$ and $Y$ are independent.",
+      "Zero covariance is therefore a necessary condition for independence, rather than a sufficient one.",
+      "Beyond relationships between pairs of variables, we can also bound how far a single variable $X$ deviates from its mean.",
+      "By Chebyshev's inequality, the probability that $X$ deviates from its mean by at least $t$, for positive $t$, is at most $\\text{Var}(X)$ divided by $t^2$.",
+      "For any $t > 0$, this bound is expressed formally as:",
+      "$$\nP(|X - E[X]| \\ge t) \\le \\frac{\\text{Var}(X)}{t^2}\n$$",
+      "The event $|X - E[X]| \\ge t$ captures all outcomes where the distance between $X$ and its mean $E[X]$ is at least $t$.",
+      "Chebyshev's inequality guarantees that the probability of this event cannot exceed the ratio of $\\text{Var}(X)$ to $t^2$.",
+      "Another fundamental bound involving expectation applies when a convex function acts on a random variable.",
+      "By Jensen's inequality, for every convex function $g$, $g(E[X]) \\le E[g(X)]$.",
+      "We can state this inequality in display form as:",
+      "$$\ng(E[X]) \\le E[g(X)]\n$$",
+      "Restated in words, evaluating a convex function $g$ at the expectation of $X$ produces a value that is at most the expectation of $g(X)$.",
+      "Together, these results describe key properties of expectation, covariance, and deviation bounds."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 21,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:3\n2 | fact:3\n3 | fact:3\n4 | fact:3\n5 | link\n6 | fact:1\n7 | fact:1\n8 | fact:1\n9 | fact:1\n10 | link\n11 | fact:2\n12 | fact:2\n13 | fact:2\n14 | fact:2\n15 | fact:2\n16 | link\n17 | fact:4\n18 | fact:4\n19 | fact:4\n20 | fact:4\n21 | link",
+     "units": [
+      "The covariance of $X$ and $Y$ is the expectation of the product of each variable's deviation from its mean.",
+      "In formal notation, this quantity is written as follows:",
+      "$$\n\\text{Cov}(X, Y) = E[(X - E[X])(Y - E[Y])]\n$$",
+      "Here, $X - E[X]$ represents the deviation of $X$ from its mean $E[X]$, and $Y - E[Y]$ represents the deviation of $Y$ from its mean $E[Y]$.",
+      "This relationship between two variables connects directly to the concept of independence.",
+      "Independent variables have zero covariance, but zero covariance does not imply independence.",
+      "In other words, if $X$ and $Y$ are independent, then $\\text{Cov}(X, Y) = 0$.",
+      "However, finding that $E[(X - E[X])(Y - E[Y])] = 0$ does not allow us to conclude that $X$ and $Y$ are independent.",
+      "Zero covariance is therefore a necessary condition for independence, rather than a sufficient one.",
+      "Beyond relationships between pairs of variables, we can also bound how far a single variable $X$ deviates from its mean.",
+      "By Chebyshev's inequality, the probability that $X$ deviates from its mean by at least $t$, for positive $t$, is at most $\\text{Var}(X)$ divided by $t^2$.",
+      "For any $t > 0$, this bound is expressed formally as:",
+      "$$\nP(|X - E[X]| \\ge t) \\le \\frac{\\text{Var}(X)}{t^2}\n$$",
+      "The event $|X - E[X]| \\ge t$ captures all outcomes where the distance between $X$ and its mean $E[X]$ is at least $t$.",
+      "Chebyshev's inequality guarantees that the probability of this event cannot exceed the ratio of $\\text{Var}(X)$ to $t^2$.",
+      "Another fundamental bound involving expectation applies when a convex function acts on a random variable.",
+      "By Jensen's inequality, for every convex function $g$, $g(E[X]) \\le E[g(X)]$.",
+      "We can state this inequality in display form as:",
+      "$$\ng(E[X]) \\le E[g(X)]\n$$",
+      "Restated in words, evaluating a convex function $g$ at the expectation of $X$ produces a value that is at most the expectation of $g(X)$.",
+      "Together, these results describe key properties of expectation, covariance, and deviation bounds."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      5
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 5,
+       "text": "Taking the expectation of their product gives a measure of how the two variables vary together.",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "5 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_002:s02": {
+  "topic": "supremum",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 21,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 21,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:3\n6 | fact:3\n7 | fact:3\n8 | link\n9 | fact:4\n10 | fact:4\n11 | fact:4\n12 | link\n13 | fact:1\n14 | fact:4\n15 | fact:4\n16 | fact:4\n17 | link\n18 | fact:2\n19 | fact:2\n20 | fact:2\n21 | fact:2",
+     "units": [
+      "An upper bound of a set $A$ is a number greater than or equal to every element of $A$.",
+      "In symbols, a number $u$ is an upper bound of $A$ when $a \\le u$ for all $a \\in A$.",
+      "This condition means that no element of the set $A$ can exceed the number $u$.",
+      "Every element of $A$ lies at or below $u$, so $u$ bounds the entire set from above.",
+      "When the supremum of a set belongs to it, the supremum is the maximum of the set.",
+      "If we write $\\sup A$ for the supremum of $A$, then the condition $\\sup A \\in A$ means that $\\sup A$ is the maximum of $A$.",
+      "In that case, the supremum is not merely associated with the set from outside, but is itself an element of $A$.",
+      "Next, consider two non-empty sets $A$ and $B$ that are both bounded above.",
+      "For non-empty sets $A$ and $B$ bounded above, the supremum of the set of sums $a + b$ is the sum of the suprema of $A$ and $B$.",
+      "Writing $A + B = \\{a + b : a \\in A, b \\in B\\}$ for the set of all such sums, this identity takes the following form.",
+      "$$\n\\sup(A + B) = \\sup A + \\sup B\n$$",
+      "We can see how upper bounds behave under this addition.",
+      "If $u$ is an upper bound of $A$ and $v$ is an upper bound of $B$, then $a \\le u$ for every $a \\in A$ and $b \\le v$ for every $b \\in B$.",
+      "Adding these two inequalities gives $a + b \\le u + v$ for every $a \\in A$ and $b \\in B$.",
+      "Thus, $u + v$ is greater than or equal to every element of $A + B$, so $u + v$ is an upper bound of $A + B$.",
+      "The supremum of the sum set $A + B$ matches the sum of the individual suprema, $\\sup A + \\sup B$.",
+      "Finally, the supremum also appears in the study of sequences.",
+      "The limit superior of a bounded sequence is the limit, as $n$ grows, of the supremum of the terms with index at least $n$.",
+      "For a bounded sequence $(x_k)$, we first take the supremum of the terms $x_k$ with $k \\ge n$, and then take the limit as $n$ grows.",
+      "$$\n\\limsup_{n \\to \\infty} x_n = \\lim_{n \\to \\infty} \\sup_{k \\ge n} x_k\n$$",
+      "As $n$ increases, the collection of terms with index at least $n$ is evaluated through its supremum, and the limit of these suprema as $n$ grows defines the limit superior of the bounded sequence."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_002:s03": {
+  "topic": "estimators",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 17,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+    "Finally, not every common estimator shares the unbiasedness of the sample mean."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "new",
+       "facts": [],
+       "quote": "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "new",
+       "facts": [],
+       "quote": "Finally, not every common estimator shares the unbiasedness of the sample mean.",
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 12,
+       "quote": "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+       "text": "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "quote": "Finally, not every common estimator shares the unbiasedness of the sample mean.",
+       "text": "Finally, not every common estimator shares the unbiasedness of the sample mean.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+      "Finally, not every common estimator shares the unbiasedness of the sample mean."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:1\n9 | fact:2\n10 | fact:3\n11 | fact:4\n12 | new | \"While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.\"\n13 | fact:3\n14 | fact:3\n15 | fact:3\n16 | new | \"Finally, not every common estimator shares the unbiasedness of the sample mean.\"\n17 | fact:4\n18 | fact:4\n19 | fact:4",
+     "units": [
+      "The sample mean is an unbiased estimator of the population mean.",
+      "In formal notation, if $\\bar{X}$ denotes the sample mean and $\\mu$ denotes the population mean, this property states that $\\mathbb{E}[\\bar{X}] = \\mu$.",
+      "That is, the expected value of the sample mean equals the population mean it estimates.",
+      "This relationship holds regardless of the specific value of $\\mu$, making the sample mean a central estimator in statistical analysis.",
+      "Moving from expectation to information, a statistic is sufficient for a parameter when the conditional distribution of the sample, given the statistic, does not depend on the parameter.",
+      "If $X$ represents the sample, $T(X)$ is a statistic, and $\\theta$ is the parameter, then $T(X)$ is sufficient for $\\theta$ when the conditional distribution of $X$ given $T(X)$ is free of $\\theta$.",
+      "In other words, once the value of the statistic $T(X)$ is known, the distribution of the sample $X$ carries no further dependence on $\\theta$.",
+      "- The sample mean $\\bar{X}$ is an unbiased estimator of the population mean $\\mu$, meaning $\\mathbb{E}[\\bar{X}] = \\mu$.",
+      "- A statistic $T(X)$ is sufficient for a parameter $\\theta$ when the conditional distribution of the sample $X$ given $T(X)$ does not depend on $\\theta$.",
+      "- Consistency means that an estimator $\\hat{\\theta}_n$ converges in probability to the parameter $\\theta$ as the sample size $n$ grows.",
+      "- The sample standard deviation $S$, defined as the square root of the sample variance with denominator $n - 1$, is a biased estimator of the population standard deviation $\\sigma$.",
+      "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+      "Consistency means the estimator converges in probability to the parameter as $n$ grows.",
+      "Writing $\\hat{\\theta}_n$ for an estimator based on a sample of size $n$ and $\\theta$ for the parameter, consistency means that $\\hat{\\theta}_n \\xrightarrow{p} \\theta$ as $n \\to \\infty$.",
+      "Equivalently, as $n$ increases, the estimator $\\hat{\\theta}_n$ gets arbitrarily close to $\\theta$ in probability.",
+      "Finally, not every common estimator shares the unbiasedness of the sample mean.",
+      "The sample standard deviation, the square root of the sample variance with denominator $n - 1$, is a biased estimator of the population standard deviation.",
+      "Specifically, if $S = \\sqrt{S^2}$ denotes the sample standard deviation obtained from the sample variance $S^2$ with denominator $n - 1$, and $\\sigma$ denotes the population standard deviation, then $\\mathbb{E}[S] \\neq \\sigma$ in general.",
+      "Thus, taking the square root of the sample variance with denominator $n - 1$ yields a biased estimator of $\\sigma$."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2\n7 | fact:2\n8 | fact:1\n9 | fact:2\n10 | fact:3\n11 | fact:4\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | fact:4\n16 | fact:4\n17 | fact:4",
+     "units": [
+      "The sample mean is an unbiased estimator of the population mean.",
+      "In formal notation, if $\\bar{X}$ denotes the sample mean and $\\mu$ denotes the population mean, this property states that $\\mathbb{E}[\\bar{X}] = \\mu$.",
+      "That is, the expected value of the sample mean equals the population mean it estimates.",
+      "This relationship holds regardless of the specific value of $\\mu$, making the sample mean a central estimator in statistical analysis.",
+      "Moving from expectation to information, a statistic is sufficient for a parameter when the conditional distribution of the sample, given the statistic, does not depend on the parameter.",
+      "If $X$ represents the sample, $T(X)$ is a statistic, and $\\theta$ is the parameter, then $T(X)$ is sufficient for $\\theta$ when the conditional distribution of $X$ given $T(X)$ is free of $\\theta$.",
+      "In other words, once the value of the statistic $T(X)$ is known, the distribution of the sample $X$ carries no further dependence on $\\theta$.",
+      "- The sample mean $\\bar{X}$ is an unbiased estimator of the population mean $\\mu$, meaning $\\mathbb{E}[\\bar{X}] = \\mu$.",
+      "- A statistic $T(X)$ is sufficient for a parameter $\\theta$ when the conditional distribution of the sample $X$ given $T(X)$ does not depend on $\\theta$.",
+      "- Consistency means that an estimator $\\hat{\\theta}_n$ converges in probability to the parameter $\\theta$ as the sample size $n$ grows.",
+      "- The sample standard deviation $S$, defined as the square root of the sample variance with denominator $n - 1$, is a biased estimator of the population standard deviation $\\sigma$.",
+      "Consistency means the estimator converges in probability to the parameter as $n$ grows.",
+      "Writing $\\hat{\\theta}_n$ for an estimator based on a sample of size $n$ and $\\theta$ for the parameter, consistency means that $\\hat{\\theta}_n \\xrightarrow{p} \\theta$ as $n \\to \\infty$.",
+      "Equivalently, as $n$ increases, the estimator $\\hat{\\theta}_n$ gets arbitrarily close to $\\theta$ in probability.",
+      "The sample standard deviation, the square root of the sample variance with denominator $n - 1$, is a biased estimator of the population standard deviation.",
+      "Specifically, if $S = \\sqrt{S^2}$ denotes the sample standard deviation obtained from the sample variance $S^2$ with denominator $n - 1$, and $\\sigma$ denotes the population standard deviation, then $\\mathbb{E}[S] \\neq \\sigma$ in general.",
+      "Thus, taking the square root of the sample variance with denominator $n - 1$ yields a biased estimator of $\\sigma$."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      12,
+      16
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 12,
+       "text": "While unbiasedness and sufficiency concern finite samples, consistency describes the behavior of an estimator as more data become available.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 16,
+       "text": "Finally, not every common estimator shares the unbiasedness of the sample mean.",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "12 | REMOVE\n16 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_003:s00": {
+  "topic": "supremum",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 19,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | fact:1\n7 | fact:1\n8 | link\n9 | fact:2\n10 | fact:2\n11 | fact:2\n12 | fact:2\n13 | fact:2\n14 | fact:3\n15 | fact:3\n16 | fact:3\n17 | fact:3\n18 | fact:3\n19 | fact:3",
+     "units": [
+      "For non-empty sets $A$ and $B$ that are bounded above, the supremum of the set of sums $a + b$ is the sum of the suprema of $A$ and $B$.",
+      "If we denote the set of all such sums by $A + B = \\{a + b : a \\in A, b \\in B\\}$, this property can be written in formal notation.",
+      "$$\n\\sup(A + B) = \\sup A + \\sup B\n$$",
+      "In other words, taking the supremum of a sum of two bounded-above, non-empty sets gives the exact same value as adding their individual suprema together.",
+      "Since $A$ and $B$ are both non-empty and bounded above, $\\sup A$ and $\\sup B$ both exist, and their sum $\\sup A + \\sup B$ is therefore well-defined.",
+      "For any $a \\in A$ and $b \\in B$, we have $a \\le \\sup A$ and $b \\le \\sup B$, so $a + b \\le \\sup A + \\sup B$, which shows that $\\sup A + \\sup B$ is an upper bound for $A + B$.",
+      "Conversely, because $\\sup(A + B)$ is the least upper bound of $A + B$, it follows that $\\sup(A + B) \\le \\sup A + \\sup B$, and the reverse inequality $\\sup A + \\sup B \\le \\sup(A + B)$ establishes the equality.",
+      "The notion of supremum also governs the convergence of monotone sequences.",
+      "Every increasing sequence that is bounded above converges to the supremum of the set of its terms.",
+      "If $(x_n)$ is an increasing sequence bounded above and $S = \\{x_n : n \\in \\mathbb{N}\\}$ is the set of its terms, then the limit of $(x_n)$ is $\\sup S$.",
+      "$$\n\\lim_{n \\to \\infty} x_n = \\sup \\{x_n : n \\in \\mathbb{N}\\}\n$$",
+      "Restated, an increasing sequence cannot fail to converge as long as its terms remain below some upper bound, and its limit is precisely the least upper bound of those terms.",
+      "Because the sequence is increasing and bounded above, the set of its terms is non-empty and bounded above, so $\\sup S$ exists and the sequence approaches it.",
+      "Finally, the completeness of the real numbers yields a fundamental property of the natural numbers.",
+      "The Archimedean property, a consequence of the completeness axiom, says that the set of natural numbers is not bounded above in $\\mathbb{R}$.",
+      "In other words, there is no real number $M$ such that $n \\le M$ for every $n \\in \\mathbb{N}$.",
+      "$$\n\\forall M \\in \\mathbb{R}, \\ \\exists n \\in \\mathbb{N} \\text{ such that } n > M\n$$",
+      "Equivalently, no matter how large a real number is chosen, one can always find a natural number that exceeds it.",
+      "This property follows directly from the completeness axiom and confirms that $\\mathbb{N}$ has no upper bound in $\\mathbb{R}$."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_003:s01": {
+  "topic": "supremum",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 15,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "new",
+       "facts": [],
+       "quote": "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.",
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 8,
+       "quote": "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.",
+       "text": "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$."
+     ],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | fact:2\n7 | fact:2\n8 | new | \"Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.\"\n9 | fact:2\n10 | fact:1,2,3\n11 | link\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | fact:2,3\n16 | fact:3",
+     "units": [
+      "The supremum of a set $A$ is the least of the upper bounds of $A$.",
+      "In other words, if we consider all upper bounds of $A$, the supremum $\\sup A$ is the smallest among them.",
+      "Any number that is an upper bound of $A$ is therefore at least as large as $\\sup A$.",
+      "At the same time, $\\sup A$ itself is an upper bound of $A$, so no element of $A$ exceeds $\\sup A$.",
+      "This single value captures the tightest possible upper bound for the set $A$.",
+      "The completeness axiom states that every non-empty set bounded above has a supremum in $\\mathbb{R}$.",
+      "Whenever a subset $A$ of $\\mathbb{R}$ is non-empty and possesses at least one upper bound, the axiom guarantees that $\\sup A$ exists as a real number.",
+      "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.",
+      "Thus, the completeness axiom ensures that the process of taking the supremum of a non-empty, bounded-above set always yields a well-defined element of $\\mathbb{R}$.",
+      "| Concept | Statement | Notation |\n| --- | --- | --- |\n| Supremum of $A$ | The least of the upper bounds of $A$ | $\\sup A$ |\n| Completeness axiom | Every non-empty set bounded above has a supremum in $\\mathbb{R}$ | $\\sup A \\in \\mathbb{R}$ |\n| Limit superior | The limit, as $n$ grows, of the supremum of terms with index at least $n$ | $\\limsup_{n \\to \\infty} a_n$ |",
+      "Building on the notion of a supremum, we can describe the long-term upper behavior of a bounded sequence $(a_n)$.",
+      "The limit superior of a bounded sequence is the limit, as $n$ grows, of the supremum of the terms with index at least $n$.",
+      "In notation, this is written as $\\limsup_{n \\to \\infty} a_n = \\lim_{n \\to \\infty} \\sup_{k \\ge n} a_k$.",
+      "For each $n$, the expression $\\sup_{k \\ge n} a_k$ takes the least upper bound of the tail consisting of all terms $a_k$ with $k \\ge n$.",
+      "Because the sequence $(a_n)$ is bounded, each tail set is non-empty and bounded above, so by the completeness axiom its supremum $\\sup_{k \\ge n} a_k$ exists in $\\mathbb{R}$.",
+      "Taking the limit of these tail suprema as $n$ grows then produces the limit superior of the sequence."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:1,2,3\n10 | link\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:2,3\n15 | fact:3",
+     "units": [
+      "The supremum of a set $A$ is the least of the upper bounds of $A$.",
+      "In other words, if we consider all upper bounds of $A$, the supremum $\\sup A$ is the smallest among them.",
+      "Any number that is an upper bound of $A$ is therefore at least as large as $\\sup A$.",
+      "At the same time, $\\sup A$ itself is an upper bound of $A$, so no element of $A$ exceeds $\\sup A$.",
+      "This single value captures the tightest possible upper bound for the set $A$.",
+      "The completeness axiom states that every non-empty set bounded above has a supremum in $\\mathbb{R}$.",
+      "Whenever a subset $A$ of $\\mathbb{R}$ is non-empty and possesses at least one upper bound, the axiom guarantees that $\\sup A$ exists as a real number.",
+      "Thus, the completeness axiom ensures that the process of taking the supremum of a non-empty, bounded-above set always yields a well-defined element of $\\mathbb{R}$.",
+      "| Concept | Statement | Notation |\n| --- | --- | --- |\n| Supremum of $A$ | The least of the upper bounds of $A$ | $\\sup A$ |\n| Completeness axiom | Every non-empty set bounded above has a supremum in $\\mathbb{R}$ | $\\sup A \\in \\mathbb{R}$ |\n| Limit superior | The limit, as $n$ grows, of the supremum of terms with index at least $n$ | $\\limsup_{n \\to \\infty} a_n$ |",
+      "Building on the notion of a supremum, we can describe the long-term upper behavior of a bounded sequence $(a_n)$.",
+      "The limit superior of a bounded sequence is the limit, as $n$ grows, of the supremum of the terms with index at least $n$.",
+      "In notation, this is written as $\\limsup_{n \\to \\infty} a_n = \\lim_{n \\to \\infty} \\sup_{k \\ge n} a_k$.",
+      "For each $n$, the expression $\\sup_{k \\ge n} a_k$ takes the least upper bound of the tail consisting of all terms $a_k$ with $k \\ge n$.",
+      "Because the sequence $(a_n)$ is bounded, each tail set is non-empty and bounded above, so by the completeness axiom its supremum $\\sup_{k \\ge n} a_k$ exists in $\\mathbb{R}$.",
+      "Taking the limit of these tail suprema as $n$ grows then produces the limit superior of the sequence."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      8
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 8,
+       "text": "Without this axiom, a non-empty set bounded above might fail to have a least upper bound in $\\mathbb{R}$.",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "8 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_003:s02": {
+  "topic": "supremum",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 16,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:2\n10 | fact:2\n11 | fact:3\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | fact:1,2,3\n16 | link",
+     "units": [
+      "For a non-empty set $A$ bounded below, the infimum of $A$ equals minus the supremum of the set formed by the negatives of the elements of $A$.",
+      "In symbols, if $-A = \\{-x : x \\in A\\}$, then $\\inf A = -\\sup(-A)$.",
+      "This relationship connects the infimum of $A$ directly to the supremum of $-A$.",
+      "Because $A$ is non-empty and bounded below, the infimum of $A$ is obtained by negating the supremum of the negated set $-A$.",
+      "Thus, the infimum of a non-empty set bounded below can always be expressed in terms of a supremum.",
+      "The supremum of a set need not belong to the set itself.",
+      "For instance, the open interval $(0, 1)$ has supremum $1$, even though $1$ is not an element of $(0, 1)$.",
+      "In notation, $\\sup(0, 1) = 1$ while $1 \\notin (0, 1)$.",
+      "This example shows that the supremum of a set can lie outside the set.",
+      "Consequently, belonging to the set is not a requirement for a number to be its supremum.",
+      "If $A$ is non-empty, contained in $B$, and $B$ is bounded above, then the supremum of $A$ is less than or equal to the supremum of $B$.",
+      "Formally, when $A \\neq \\emptyset$, $A \\subseteq B$, and $B$ is bounded above, we have $\\sup A \\leq \\sup B$.",
+      "In other words, enlarging a bounded-above set cannot decrease its supremum, and passing to a non-empty subset cannot increase it.",
+      "This property compares the suprema of two sets whenever one non-empty set is contained in another set that is bounded above.",
+      "| Property | Condition | Result |\n| --- | --- | --- |\n| Infimum via supremum | $A \\neq \\emptyset$, $A$ bounded below | $\\inf A = -\\sup(-A)$ |\n| Membership of supremum | Open interval $(0, 1)$ | $\\sup(0, 1) = 1$ and $1 \\notin (0, 1)$ |\n| Monotonicity of supremum | $A \\neq \\emptyset$, $A \\subseteq B$, $B$ bounded above | $\\sup A \\leq \\sup B$ |",
+      "Together, these three facts summarize how the supremum relates to the infimum, to set membership, and to set inclusion."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_003:s03": {
+  "topic": "supremum",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 14,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:3\n2 | fact:3\n3 | fact:3\n4 | fact:3\n5 | fact:1\n6 | fact:1\n7 | fact:1\n8 | link\n9 | fact:2\n10 | fact:2\n11 | fact:2\n12 | fact:2\n13 | fact:1,2,3\n14 | link",
+     "units": [
+      "An upper bound of a set $A$ is a number greater than or equal to every element of $A$.",
+      "In other words, a number $u$ is an upper bound of $A$ if $x \\le u$ for all $x \\in A$.",
+      "Every element of $A$ lies at or below any upper bound of $A$.",
+      "This condition characterizes what it means for a number to bound $A$ from above.",
+      "A set has at most one supremum.",
+      "That is, if a set $A$ has a supremum, that supremum is unique, so there cannot be two distinct suprema of $A$.",
+      "In formal terms, if both $s_1$ and $s_2$ are suprema of $A$, then $s_1 = s_2$.",
+      "The uniqueness of the supremum is a fundamental property for the study of bounded sets.",
+      "The infimum of $A$ is the greatest of the lower bounds of $A$, that is, of the numbers less than or equal to every element of $A$.",
+      "A lower bound of $A$ is a number $l$ such that $l \\le x$ for all $x \\in A$.",
+      "Among all such numbers $l$ that are less than or equal to every element of $A$, the infimum of $A$ is the greatest one.",
+      "Thus, if $m$ is the infimum of $A$, then $m \\le x$ for all $x \\in A$, and $l \\le m$ for every lower bound $l$ of $A$.",
+      "| Concept | Characterization | Key Property |\n| --- | --- | --- |\n| Upper bound of $A$ | A number $u$ with $x \\le u$ for all $x \\in A$ | Bounds $A$ from above |\n| Supremum of $A$ | — | At most one exists for a given set |\n| Infimum of $A$ | The greatest number $m$ with $m \\le x$ for all $x \\in A$ | Greatest of the lower bounds of $A$ |",
+      "Together, these facts describe upper bounds, the uniqueness of the supremum, and the infimum as the greatest lower bound of a set $A$."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_004:s00": {
+  "topic": "gas_laws",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 17,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "new",
+       "facts": [],
+       "quote": "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.",
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 8,
+       "quote": "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.",
+       "text": "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | link\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | link\n7 | fact:2\n8 | new | \"In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.\"\n9 | fact:2\n10 | fact:1,2,3,4\n11 | fact:4\n12 | fact:4\n13 | fact:4\n14 | fact:3\n15 | fact:3\n16 | fact:3\n17 | link",
+     "units": [
+      "The study of gases relies on fundamental relationships that describe how macroscopic properties behave and interact.",
+      "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass.",
+      "In formal notation, if $r$ represents the rate of effusion and $M$ denotes the molar mass, this relationship is written as $r \\propto 1/\\sqrt{M}$.",
+      "Consequently, a gas with a smaller molar mass has a higher rate of effusion than a gas with a larger molar mass.",
+      "Because the proportionality involves the square root of the molar mass, any change in $M$ affects the effusion rate $r$ inversely through $\\sqrt{M}$.",
+      "While Graham's law addresses effusion, the state of a gas is described by another central relationship.",
+      "The ideal gas law relates pressure, volume, amount of substance, and temperature through the equation $PV = nRT$.",
+      "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.",
+      "The equation $PV = nRT$ binds these four state variables together into a single mathematical statement.",
+      "| Law or Concept | Key Variables | Mathematical Expression or Condition |\n| :--- | :--- | :--- |\n| Graham's law | Rate of effusion ($r$), molar mass ($M$) | $r \\propto 1/\\sqrt{M}$ |\n| Ideal gas law | Pressure ($P$), volume ($V$), amount of substance ($n$), temperature ($T$) | $PV = nRT$ |\n| Temperature scale | Absolute temperature ($T$) | Always in kelvin |\n| Partial pressure | Pressure of a component in a mixture | Pressure exerted alone at the same $V$ and $T$ |",
+      "When using the ideal gas law, the scale chosen for temperature is strictly fixed.",
+      "The temperature in the ideal gas equation is always absolute, in kelvin.",
+      "Therefore, the variable $T$ in $PV = nRT$ must always be expressed as an absolute temperature in kelvin rather than on any other scale.",
+      "When multiple gases are present together, pressure is considered for each individual component.",
+      "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+      "This means that to determine the partial pressure of one gas in a mixture, one considers only that gas occupying the identical volume $V$ at the identical temperature $T$.",
+      "Together, these four principles provide a coherent framework for describing gas effusion, state variables, temperature requirements, and gas mixtures."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | link\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | link\n7 | fact:2\n8 | fact:2\n9 | fact:2\n10 | fact:1,2,3,4\n11 | fact:4\n12 | fact:4\n13 | fact:4\n14 | fact:3\n15 | fact:3\n16 | fact:3\n17 | link",
+     "units": [
+      "The study of gases relies on fundamental relationships that describe how macroscopic properties behave and interact.",
+      "By Graham's law, the rate of effusion of a gas is inversely proportional to the square root of its molar mass.",
+      "In formal notation, if $r$ represents the rate of effusion and $M$ denotes the molar mass, this relationship is written as $r \\propto 1/\\sqrt{M}$.",
+      "Consequently, a gas with a smaller molar mass has a higher rate of effusion than a gas with a larger molar mass.",
+      "Because the proportionality involves the square root of the molar mass, any change in $M$ affects the effusion rate $r$ inversely through $\\sqrt{M}$.",
+      "While Graham's law addresses effusion, the state of a gas is described by another central relationship.",
+      "The ideal gas law relates pressure, volume, amount of substance, and temperature through the equation $PV = nRT$.",
+      "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, and $T$ stands for temperature.",
+      "The equation $PV = nRT$ binds these four state variables together into a single mathematical statement.",
+      "| Law or Concept | Key Variables | Mathematical Expression or Condition |\n| :--- | :--- | :--- |\n| Graham's law | Rate of effusion ($r$), molar mass ($M$) | $r \\propto 1/\\sqrt{M}$ |\n| Ideal gas law | Pressure ($P$), volume ($V$), amount of substance ($n$), temperature ($T$) | $PV = nRT$ |\n| Temperature scale | Absolute temperature ($T$) | Always in kelvin |\n| Partial pressure | Pressure of a component in a mixture | Pressure exerted alone at the same $V$ and $T$ |",
+      "When using the ideal gas law, the scale chosen for temperature is strictly fixed.",
+      "The temperature in the ideal gas equation is always absolute, in kelvin.",
+      "Therefore, the variable $T$ in $PV = nRT$ must always be expressed as an absolute temperature in kelvin rather than on any other scale.",
+      "When multiple gases are present together, pressure is considered for each individual component.",
+      "The partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.",
+      "This means that to determine the partial pressure of one gas in a mixture, one considers only that gas occupying the identical volume $V$ at the identical temperature $T$.",
+      "Together, these four principles provide a coherent framework for describing gas effusion, state variables, temperature requirements, and gas mixtures."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      8
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 8,
+       "text": "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, $R$ is the gas constant, and $T$ stands for temperature.",
+       "action": "rewrite",
+       "replacement": "In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, and $T$ stands for temperature."
+      }
+     ],
+     "raw": "8 | REWRITE | In this expression, $P$ stands for pressure, $V$ stands for volume, $n$ stands for the amount of substance, and $T$ stands for temperature."
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_004:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 17,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:4\n2 | fact:4\n3 | fact:4\n4 | fact:3,4\n5 | fact:3\n6 | fact:3\n7 | fact:3,4\n8 | fact:2,4\n9 | fact:2\n10 | fact:2\n11 | fact:2\n12 | fact:1,2,3,4\n13 | fact:1,2,3,4\n14 | fact:1\n15 | fact:1\n16 | fact:1\n17 | fact:1",
+     "units": [
+      "Every convergent sequence in $\\mathbb{R}$ is Cauchy.",
+      "In other words, if a sequence of real numbers converges, then it necessarily satisfies the Cauchy property.",
+      "This gives a direct link between convergence and the Cauchy condition for real sequences.",
+      "Alongside convergence, boundedness is another property shared by all such sequences in the real numbers.",
+      "Every Cauchy sequence of real numbers is bounded.",
+      "Thus, no Cauchy sequence in $\\mathbb{R}$ can be unbounded.",
+      "Together, these two facts show that any convergent sequence in $\\mathbb{R}$ is Cauchy and that every Cauchy sequence of real numbers is bounded.",
+      "The situation in the rational numbers $\\mathbb{Q}$ is different with respect to convergence.",
+      "In the rationals there are Cauchy sequences that do not converge in $\\mathbb{Q}$, such as the decimal approximations of $\\sqrt{2}$.",
+      "Even though those decimal approximations of the square root of $2$ form a Cauchy sequence in $\\mathbb{Q}$, they do not have a limit in $\\mathbb{Q}$.",
+      "This contrast highlights that being a Cauchy sequence in $\\mathbb{Q}$ does not guarantee convergence within $\\mathbb{Q}$.",
+      "| Setting or object | Property stated |\n| :--- | :--- |\n| Convergent sequence in $\\mathbb{R}$ | Every convergent sequence in $\\mathbb{R}$ is Cauchy |\n| Cauchy sequence of real numbers | Every Cauchy sequence of real numbers is bounded |\n| Cauchy sequence in $\\mathbb{Q}$ | Some Cauchy sequences in $\\mathbb{Q}$, such as the decimal approximations of $\\sqrt{2}$, do not converge in $\\mathbb{Q}$ |\n| Series | Converges if and only if for every $\\varepsilon > 0$ there is an index beyond which any sum of consecutive terms has absolute value less than $\\varepsilon$ |",
+      "The table above summarises the properties of Cauchy sequences in $\\mathbb{R}$ and $\\mathbb{Q}$ alongside the corresponding criterion for series.",
+      "By the Cauchy criterion for series, a series converges if and only if, for every positive $\\varepsilon$, there is an index beyond which any sum of consecutive terms has absolute value less than $\\varepsilon$.",
+      "Formally, for a series $\\sum a_k$, convergence holds if and only if for every $\\varepsilon > 0$ there exists an index $N$ such that for all $n \\ge m > N$, the finite sum of consecutive terms satisfies $|a_m + a_{m+1} + \\dots + a_n| < \\varepsilon$.",
+      "Equivalently, a series fails to converge if and only if there is some $\\varepsilon > 0$ for which arbitrarily far along the series one can find a block of consecutive terms whose sum has absolute value at least $\\varepsilon$.",
+      "This criterion gives both a necessary and a sufficient condition for the convergence of a series in terms of its finite blocks of consecutive terms."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_004:s02": {
+  "topic": "gas_laws",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 18,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "The study of gas laws examines how gases behave under different physical conditions.",
+    "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+    "To describe the motion of individual molecules, we turn to the kinetic theory of gases."
+   ],
+   "missing": [],
+   "rewritten": true,
+   "repair_attempts": 1,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "new",
+       "facts": [],
+       "quote": "The study of gas laws examines how gases behave under different physical conditions.",
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "new",
+       "facts": [],
+       "quote": "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "new",
+       "facts": [],
+       "quote": "To describe the motion of individual molecules, we turn to the kinetic theory of gases.",
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 19,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 20,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "FAIL",
+     "new": [
+      {
+       "n": 1,
+       "quote": "The study of gas laws examines how gases behave under different physical conditions.",
+       "text": "The study of gas laws examines how gases behave under different physical conditions.",
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "quote": "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+       "text": "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "quote": "To describe the motion of individual molecules, we turn to the kinetic theory of gases.",
+       "text": "To describe the motion of individual molecules, we turn to the kinetic theory of gases.",
+       "unlabeled": false
+      }
+     ],
+     "propositions": [
+      "The study of gas laws examines how gases behave under different physical conditions.",
+      "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+      "To describe the motion of individual molecules, we turn to the kinetic theory of gases."
+     ],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | new | \"The study of gas laws examines how gases behave under different physical conditions.\"\n2 | fact:1\n3 | new | \"When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.\"\n4 | fact:1\n5 | fact:1\n6 | fact:2\n7 | fact:2,3,4\n8 | fact:4\n9 | new | \"To describe the motion of individual molecules, we turn to the kinetic theory of gases.\"\n10 | fact:2\n11 | fact:2\n12 | fact:2\n13 | link\n14 | fact:3\n15 | fact:2,3,4\n16 | fact:3\n17 | fact:4\n18 | fact:4\n19 | fact:4\n20 | link",
+     "units": [
+      "The study of gas laws examines how gases behave under different physical conditions.",
+      "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+      "This departure from ideal behaviour occurs specifically under those two conditions of high pressure and low temperature.",
+      "- Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "- According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is $\\frac{3}{2}kT$, where $k$ is the Boltzmann constant and $T$ is the absolute temperature.",
+      "- The root-mean-square speed of the molecules of a gas is $\\sqrt{\\frac{3RT}{M}}$, where $R$ is the gas constant, $T$ is the absolute temperature, and $M$ is the molar mass.",
+      "- The gas constant $R$ is approximately $8.314\\text{ J mol}^{-1}\\text{ K}^{-1}$.",
+      "To describe the motion of individual molecules, we turn to the kinetic theory of gases.",
+      "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant.",
+      "In formal notation, this mean translational kinetic energy is written as $\\frac{3}{2}kT$, where $k$ is the Boltzmann constant and $T$ is the absolute temperature.",
+      "This expression shows that the average translational kinetic energy of a single molecule depends directly on the product of the Boltzmann constant $k$ and the absolute temperature $T$.",
+      "Alongside the mean translational kinetic energy, the kinetic description also characterizes molecular speed.",
+      "The root-mean-square speed of the molecules of a gas is the square root of $3RT$ divided by the molar mass.",
+      "Using standard symbols, the root-mean-square speed is given by $\\sqrt{\\frac{3RT}{M}}$, where $R$ is the gas constant, $T$ is the absolute temperature, and $M$ is the molar mass.",
+      "In this formula, the factor $3RT$ appears in the numerator and the molar mass $M$ appears in the denominator inside the square root.",
+      "The quantity $R$ in the expression for root-mean-square speed is the gas constant.",
+      "The gas constant $R$ is approximately $8.314$ J per mole per kelvin.",
+      "In unit notation, this value is written as $R \\approx 8.314\\text{ J mol}^{-1}\\text{ K}^{-1}$.",
+      "Together, these relationships and the value of $R$ summarize the key quantitative descriptions of gas behaviour presented here."
+     ]
+    },
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        2,
+        3,
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 16,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 17,
+       "label": "fact",
+       "facts": [
+        4
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 18,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:2\n6 | fact:2,3,4\n7 | fact:4\n8 | fact:2\n9 | fact:2\n10 | fact:2\n11 | link\n12 | fact:3\n13 | fact:2,3,4\n14 | fact:3\n15 | fact:4\n16 | fact:4\n17 | fact:4\n18 | link",
+     "units": [
+      "Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "When pressure is high and temperature is low, real gases deviate from ideal behaviour.",
+      "This departure from ideal behaviour occurs specifically under those two conditions of high pressure and low temperature.",
+      "- Real gases deviate from ideal behaviour at high pressure and low temperature.",
+      "- According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is $\\frac{3}{2}kT$, where $k$ is the Boltzmann constant and $T$ is the absolute temperature.",
+      "- The root-mean-square speed of the molecules of a gas is $\\sqrt{\\frac{3RT}{M}}$, where $R$ is the gas constant, $T$ is the absolute temperature, and $M$ is the molar mass.",
+      "- The gas constant $R$ is approximately $8.314\\text{ J mol}^{-1}\\text{ K}^{-1}$.",
+      "According to the kinetic theory of gases, the mean translational kinetic energy of a molecule is three halves of $k$ times the absolute temperature, where $k$ is the Boltzmann constant.",
+      "In formal notation, this mean translational kinetic energy is written as $\\frac{3}{2}kT$, where $k$ is the Boltzmann constant and $T$ is the absolute temperature.",
+      "This expression shows that the average translational kinetic energy of a single molecule depends directly on the product of the Boltzmann constant $k$ and the absolute temperature $T$.",
+      "Alongside the mean translational kinetic energy, the kinetic description also characterizes molecular speed.",
+      "The root-mean-square speed of the molecules of a gas is the square root of $3RT$ divided by the molar mass.",
+      "Using standard symbols, the root-mean-square speed is given by $\\sqrt{\\frac{3RT}{M}}$, where $R$ is the gas constant, $T$ is the absolute temperature, and $M$ is the molar mass.",
+      "In this formula, the factor $3RT$ appears in the numerator and the molar mass $M$ appears in the denominator inside the square root.",
+      "The quantity $R$ in the expression for root-mean-square speed is the gas constant.",
+      "The gas constant $R$ is approximately $8.314$ J per mole per kelvin.",
+      "In unit notation, this value is written as $R \\approx 8.314\\text{ J mol}^{-1}\\text{ K}^{-1}$.",
+      "Together, these relationships and the value of $R$ summarize the key quantitative descriptions of gas behaviour presented here."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "FAIL",
+     "new": [
+      1,
+      3,
+      9
+     ],
+     "missing": [],
+     "parsed": true
+    },
+    {
+     "event": "repair",
+     "attempt": 1,
+     "sentences": [
+      {
+       "n": 1,
+       "text": "The study of gas laws examines how gases behave under different physical conditions.",
+       "action": "remove",
+       "replacement": null
+      },
+      {
+       "n": 3,
+       "text": "When pressure is high or temperature is low, the behaviour of a real gas no longer matches the ideal model.",
+       "action": "rewrite",
+       "replacement": "When pressure is high and temperature is low, real gases deviate from ideal behaviour."
+      },
+      {
+       "n": 9,
+       "text": "To describe the motion of individual molecules, we turn to the kinetic theory of gases.",
+       "action": "remove",
+       "replacement": null
+      }
+     ],
+     "raw": "1 | REMOVE\n3 | REWRITE | When pressure is high and temperature is low, real gases deviate from ideal behaviour.\n9 | REMOVE"
+    },
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ },
+ "synth_en_mixed_20260915_004:s03": {
+  "topic": "expectation",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 15,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "missing": [],
+   "rewritten": false,
+   "repair_attempts": 0,
+   "redone": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "final_missing": [],
+   "excluded": false,
+   "reason": null,
+   "checks": [
+    {
+     "parsed": true,
+     "labels": [
+      {
+       "n": 1,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 2,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 3,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 4,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 5,
+       "label": "fact",
+       "facts": [
+        1
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 6,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 7,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 8,
+       "label": "fact",
+       "facts": [
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 9,
+       "label": "fact",
+       "facts": [
+        1,
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 10,
+       "label": "fact",
+       "facts": [
+        1,
+        2
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 11,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 12,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 13,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 14,
+       "label": "fact",
+       "facts": [
+        3
+       ],
+       "quote": null,
+       "unlabeled": false
+      },
+      {
+       "n": 15,
+       "label": "link",
+       "facts": [],
+       "quote": null,
+       "unlabeled": false
+      }
+     ],
+     "verdict": "PASS",
+     "new": [],
+     "propositions": [],
+     "covered": [
+      1,
+      2,
+      3
+     ],
+     "missing": [],
+     "raw": "1 | fact:1\n2 | fact:1\n3 | fact:1\n4 | fact:1\n5 | fact:1\n6 | fact:2\n7 | fact:2\n8 | fact:2\n9 | fact:1,2\n10 | fact:1,2\n11 | link\n12 | fact:3\n13 | fact:3\n14 | fact:3\n15 | link",
+     "units": [
+      "Independent random variables always have zero covariance, so $\\operatorname{Cov}(X, Y) = 0$ whenever $X$ and $Y$ are independent.",
+      "However, the converse does not hold, because zero covariance does not imply that the variables are independent.",
+      "In other words, two variables can have $\\operatorname{Cov}(X, Y) = 0$ while still failing to be independent.",
+      "Independence is therefore a stronger condition than having zero covariance.",
+      "Knowing that $\\operatorname{Cov}(X, Y) = 0$ is not enough on its own to conclude that $X$ and $Y$ are independent.",
+      "The correlation coefficient between two variables is defined as their covariance divided by the product of their standard deviations.",
+      "In standard notation, the correlation coefficient is $\\rho = \\operatorname{Cov}(X, Y) / (\\sigma_X \\sigma_Y)$, where $\\sigma_X$ and $\\sigma_Y$ denote the standard deviations of $X$ and $Y$.",
+      "By this definition, the correlation coefficient always lies between $-1$ and $1$, meaning $-1 \\le \\rho \\le 1$.",
+      "Since $\\rho$ is obtained by dividing the covariance by $\\sigma_X \\sigma_Y$, it follows from the previous fact that independent variables have zero correlation, while zero correlation does not imply independence.",
+      "Thus, $\\rho = 0$ whenever $\\operatorname{Cov}(X, Y) = 0$, but $\\rho = 0$ does not guarantee that $X$ and $Y$ are independent.",
+      "Another fundamental result concerning expectation is Jensen's inequality.",
+      "By Jensen's inequality, for every convex function $g$, the inequality $g(E[X]) \\le E[g(X)]$ holds.",
+      "This means that evaluating a convex function $g$ at the expectation $E[X]$ never exceeds the expectation of $g(X)$.",
+      "Equivalently, $E[g(X)]$ is always at least as large as $g(E[X])$ whenever $g$ is convex.",
+      "Together, these results describe key relationships between expectation, covariance, correlation, and convex functions."
+     ]
+    }
+   ],
+   "history": [
+    {
+     "event": "check",
+     "verdict": "PASS",
+     "new": [],
+     "missing": [],
+     "parsed": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "doc_id": "synth_en_mixed_20260915_032",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915032,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_032:s00",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_032:s00:f0",
+     "topic": "expectation",
+     "text": "By the law of total expectation, the expectation of X is the expectation of the conditional expectation of X given Y: E[X] = E[E[X | Y]]."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s00:f1",
+     "topic": "expectation",
+     "text": "For constants a and b, Var(aX + b) = a² Var(X), so adding a constant does not change the variance."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s00:f2",
+     "topic": "expectation",
+     "text": "Independent variables have zero covariance, but zero covariance does not imply independence."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s00:f3",
+     "topic": "expectation",
+     "text": "The variance of a sum is Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_en_mixed_20260915_032:s01",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_032:s01:f0",
+     "topic": "estimators",
+     "text": "An estimator is unbiased when its expectation equals the parameter being estimated."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s01:f1",
+     "topic": "estimators",
+     "text": "By the invariance of maximum likelihood, if theta-hat is the maximum likelihood estimator of theta, then g(theta-hat) is the maximum likelihood estimator of g(theta)."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s01:f2",
+     "topic": "estimators",
+     "text": "The mean squared error of an estimator is the expectation of the squared difference between the estimator and the parameter."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_en_mixed_20260915_032:s02",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_032:s02:f0",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s02:f1",
+     "topic": "cauchy_sequences",
+     "text": "The real numbers can be constructed as classes of Cauchy sequences of rationals, where two sequences are equivalent when their difference tends to zero."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s02:f2",
+     "topic": "cauchy_sequences",
+     "text": "Every closed subset of a complete metric space is itself complete with the same metric."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_en_mixed_20260915_032:s03",
+   "topic": "supremum",
+   "title": "Supremum",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_032:s03:f0",
+     "topic": "supremum",
+     "text": "An upper bound of a set A is a number greater than or equal to every element of A."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s03:f1",
+     "topic": "supremum",
+     "text": "The infimum of A is the greatest of the lower bounds of A, that is, of the numbers less than or equal to every element of A."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s03:f2",
+     "topic": "supremum",
+     "text": "For non-empty sets A and B bounded above, the supremum of the set of sums a + b is the sum of the suprema of A and B."
+    },
+    {
+     "id": "synth_en_mixed_20260915_032:s03:f3",
+     "topic": "supremum",
+     "text": "Every increasing sequence that is bounded above converges to the supremum of the set of its terms."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

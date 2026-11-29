@@ -63,11 +63,15 @@
   primeira medição com modelos reais, num corpus sintético de 40 documentos: um caminho de recuperação preso por
   teste às saídas do produto, métricas que separam a página do trecho que a contém, e comparações pareadas por
   bootstrap com a semente fixada, sobre documentos. Os resultados são pequenos e dizem pouco sobre texto humano. A
-  recuperação é lida pelo fato que o trecho carrega, não pela página de onde a pergunta saiu (decisão 0016). Com o piso lexical
-  como seletor, a unidade por tópico põe o fato antes da página a igual orçamento ($+0{,}18$ em \texttt{fact\_rr}) e depois do
-  chunk fixo com busca híbrida ($-0{,}17$); com o satélite sem ajuste como seletor ela passa a superar os dois ($+0{,}13$ e
-  $+0{,}10$, e o mesmo sentido nos outros dois corpora), e é a seleção que move mais o número ($+0{,}27$). Medida só pela entrega do fato,
-  sem a posição, a unidade empata com o chunk fixo ou o supera em 14 de 15 comparações.
+  recuperação é lida pelo fato que o trecho carrega, não pela página de onde a pergunta saiu (decisão 0016), e as perguntas
+  factuais e as \emph{multi-hop} (as que declaram dois fatos) respondem de modo diferente. Nas factuais, a unidade por tópico
+  põe o fato antes da página a igual orçamento ($+0{,}16$ em \texttt{fact\_rr} com o piso lexical como seletor, $+0{,}08$ com o
+  satélite sem ajuste) e não supera o chunk fixo com busca híbrida, que já põe o fato em primeiro em toda pergunta factual: fica
+  abaixo dele com o piso lexical ($-0{,}31$) e empata com o satélite ($-0{,}01$). Nas \emph{multi-hop} ela fica à frente do chunk
+  fixo com os dois seletores ($+0{,}37$ e $+0{,}52$, e no mesmo sentido nos outros dois corpora; na segunda semente, com o seletor lexical, o intervalo vai de $-0{,}0028$ a $+0{,}5996$ e não exclui zero). Uma versão anterior deste relatório
+  juntava os dois tipos e lia, com o seletor do satélite, uma vantagem sobre o chunk fixo ($+0{,}10$) que vem só das
+  \emph{multi-hop}. É a seleção que move mais o número ($+0{,}30$ nas factuais). Medida só pela entrega do fato, sem a posição,
+  a unidade entrega o fato nas factuais tanto quanto o chunk fixo ou menos, e nas \emph{multi-hop} mais.
   S1 satura (AUROC 0,9999) e S2 auto-destilado ordena melhor as fronteiras sem segmentar melhor. Em três conjuntos
   públicos escritos por pessoas, o satélite aberto fica perto do acaso (AUROC de 0,48 a 0,66): S3 treinado em 8 ou
   16 artigos da Wikipédia não supera S1 e perde no Choi, e com 64 supera S1 de modo detectável nos três ($+0{,}03$ a
@@ -243,7 +247,8 @@ o comando que o regenera (\texttt{experiment/results/}), e as tabelas são gerad
 \end{table}
 
 \begin{table}[t]
-  \caption{Comparações pareadas de E1 ($n$ itens, com os documentos entre parênteses). Em negrito, o intervalo exclui zero.}
+  \caption{Comparações pareadas de E1 ($n$ itens, com os documentos entre parênteses). Em negrito, o intervalo exclui zero. As
+  linhas de \texttt{fact\_rr} e \texttt{contained\_rr} juntam as perguntas factuais e as \emph{multi-hop}; a separação está no texto.}
   \label{tab:e1cmp}
   \centering\footnotesize
   \resizebox{\textwidth}{!}{\input{tabelas/e1_comparacoes}}
@@ -254,7 +259,12 @@ $-0{,}1726$ ($[-0{,}2308;\,-0{,}1124]$) em \texttt{fact\_rr} e B menos F vale $+
 (Tabela~\ref{tab:e1cmp}). As duas diferenças respondem a perguntas diferentes: C recupera pela busca híbrida densa e B pelo
 piso lexical do catálogo, então B menos C mistura a unidade com o primeiro estágio; B menos F compara só a unidade. Entre F e C só
 o primeiro estágio muda, e a distância entre eles (0,5172 contra 0,8697) é o que o piso lexical custa neste corpus, de modo que é ele,
-mais que a unidade, que põe B abaixo de C. Na leitura de página, \texttt{contained\_rr}, o sentido é o mesmo e a unidade deixa de
+mais que a unidade, que põe B abaixo de C. Os dois números juntam as 227 perguntas factuais e as 58 \emph{multi-hop}, e separadas elas
+não se movem juntas. Nas factuais B menos C vale $-0{,}3113$ ($[-0{,}3535;\,-0{,}2655]$) e B menos F $+0{,}1610$
+($[+0{,}1082;\,+0{,}2195]$); C põe o fato em primeiro em toda pergunta factual (\texttt{fact\_rr} 1,0000, em todos os orçamentos e
+corpora deste relatório), de modo que nelas B não tem como superá-lo. Nas \emph{multi-hop} B fica acima dos dois: $+0{,}3701$
+($[+0{,}2008;\,+0{,}5367]$, 20 documentos) contra C e $+0{,}2537$ ($[+0{,}1263;\,+0{,}3820]$) contra F. B fica abaixo de C, portanto,
+só nas factuais. Na leitura de página, \texttt{contained\_rr}, o sentido é o mesmo e a unidade deixa de
 ser detectável: B menos C vale $-0{,}0889$ e B menos F $+0{,}0294$, este com intervalo $[-0{,}0090;\,+0{,}0721]$. Dois limites valem
 para toda a tabela. Os níveis absolutos de A, A+, C e D são altos (0,87 a 0,92 em \texttt{fact\_mrr}) porque uma cópia do fato em
 outro documento deixou de contar como erro (decisão 0016). E o chunk fixo é aqui a
@@ -273,7 +283,7 @@ byte. O segundo corpus tem os mesmos 40 documentos e as mesmas 227 perguntas fac
 sem página concorrente, de modo que nada do satélite muda. A Tabela~\ref{tab:e1regra} compara os dois e a
 Tabela~\ref{tab:e1regracmp} traz as comparações pareadas no segundo. As duas conclusões da seção resistem: B menos C vale
 $-0{,}2423$ ($-0{,}1726$ no primeiro) e B menos F vale $+0{,}1673$ ($+0{,}1799$), com o intervalo de
-\texttt{fact\_rr} fora de zero nos dois; em \texttt{contained\_rr} B menos F ($+0{,}0224$) continua indetectável. D fica à frente
+\texttt{fact\_rr} fora de zero nos dois (nas factuais, que são as mesmas 227, os números não mudam: $-0{,}3113$ e $+0{,}1610$); em \texttt{contained\_rr} B menos F ($+0{,}0224$) continua indetectável. D fica à frente
 de C nos dois corpora (0,9035 contra 0,8697 e 0,9587 contra 0,9354 em \texttt{fact\_mrr}), sem comparação pareada para ela e
 com D fora do orçamento de B. Nas 25 \emph{multi-hop} do segundo corpus o \texttt{fact\_rr} de B (0,7333) fica bem acima do de
 C (0,3486) e do de A (0,3780), e acima do de A+ (0,6300); B menos C em \texttt{fact\_set\_rr} vale $+0{,}0503$
@@ -302,7 +312,8 @@ O seletor é a decisão em tempo de consulta que a proposta atribui ao modelo: o
 orçamento. Rodamos B sob o oracle com ele, F sob o mesmo seletor e C no orçamento que esse B enviou.
 
 \begin{table}[t]
-  \caption{B, F e C com o satélite como seletor, e as comparações pareadas ($n=285$).}
+  \caption{B, F e C com o satélite como seletor, e as comparações pareadas ($n=285$, as perguntas factuais e as \emph{multi-hop}
+  juntas; a separação está no texto).}
   \label{tab:sel}
   \centering\footnotesize
   \input{tabelas/e1_seletor}
@@ -310,13 +321,24 @@ orçamento. Rodamos B sob o oracle com ele, F sob o mesmo seletor e C no orçame
 
 Trocar o seletor lexical pelo do satélite sobe B de 0,6971 para 0,9702 em \texttt{fact\_mrr}, $+0{,}2731$
 ($[+0{,}2183;\,+0{,}3244]$), e é a maior alteração da rodada (Tabela~\ref{tab:sel}); vem com mais tokens, 550 contra 367, porque o seletor
-admite mais candidatos, e por isso o ganho não se lê sozinho. A orçamento igual e com o mesmo seletor, B supera F em $+0{,}1266$
-($[+0{,}1000;\,+0{,}1525]$) e supera C, que tem o primeiro estágio híbrido, em $+0{,}0985$ ($[+0{,}0639;\,+0{,}1292]$), onde sob o
-seletor lexical ficava $0{,}17$ abaixo. O sentido se repete nos outros dois corpora ($+0{,}0439$ e $+0{,}0549$ contra C). Na
-leitura de página a diferença some: B menos F em \texttt{contained\_rr} vale $+0{,}0134$ e B menos C $-0{,}0333$, ambos com intervalo que
-inclui zero. Nas \emph{multi-hop}, B completa o conjunto de fatos melhor que F e que C ($+0{,}0846$ e $+0{,}1126$ em
+admite mais candidatos, e por isso o ganho não se lê sozinho. Ele vale nos dois tipos de pergunta, maior nas factuais
+($+0{,}3025$, $[+0{,}2590;\,+0{,}3429]$) que nas \emph{multi-hop} ($+0{,}1580$, $[+0{,}0230;\,+0{,}2910]$). A orçamento igual e com o
+mesmo seletor, B supera F nos dois tipos: $+0{,}0808$ ($[+0{,}0520;\,+0{,}1124]$) nas factuais e $+0{,}3061$ ($[+0{,}2369;\,+0{,}3726]$)
+nas \emph{multi-hop}, $+0{,}1266$ com todas as perguntas. Contra C, que tem o primeiro estágio híbrido, a diferença com todas as
+perguntas, $+0{,}0985$ ($[+0{,}0639;\,+0{,}1292]$), vem inteira das 58 \emph{multi-hop}: nelas B fica $+0{,}5183$ acima
+($[+0{,}3775;\,+0{,}6491]$, 20 documentos), e nas 227 factuais B e C empatam ($-0{,}0088$, $[-0{,}0190;\,0{,}0000]$), com C no teto
+(1,0000) e B atrás dele em 3 perguntas e na mesma posição nas outras 224. O mesmo vale nos outros dois corpora: nas factuais,
+$-0{,}0088$ no corrigido (as mesmas 227 perguntas) e zero na segunda semente, em que B e C põem o fato na mesma posição em cada
+uma das 233; nas \emph{multi-hop}, $+0{,}5223$ ($[+0{,}2873;\,+0{,}7228]$, 25 perguntas em 9 documentos) e $+0{,}5116$
+($[+0{,}3428;\,+0{,}6662]$, 28 em 10).\footnote{Uma versão anterior deste relatório juntava as perguntas factuais e as
+\emph{multi-hop} nesta comparação e lia $+0{,}04$ a $+0{,}10$ como vantagem de B sobre C com o seletor do satélite nos três corpora.
+Separados os tipos, a vantagem é só das \emph{multi-hop}; nas factuais B empata com C. O texto e a Tabela~\ref{tab:hip} foram
+corrigidos.} Na leitura de página a diferença some: B menos F em \texttt{contained\_rr} vale $+0{,}0134$ e B menos C $-0{,}0333$, ambos
+com intervalo que inclui zero. Só nas factuais, B menos C em \texttt{contained\_rr} vale $-0{,}0569$ ($[-0{,}1290;\,+0{,}0122]$), e nos
+dois corpora corrigidos juntos $-0{,}0517$ ($[-0{,}1005;\,-0{,}0056]$), este fora de zero. Nas \emph{multi-hop}, B completa o conjunto de fatos melhor que F e que C ($+0{,}0846$ e $+0{,}1126$ em
 \texttt{fact\_set\_rr}, 58 perguntas, 33 delas com página concorrente). O \texttt{fact\_mrr} de B com este seletor fica acima
-do de A+ (0,9702 contra 0,9156), com 550 tokens contra 678, sem comparação pareada para esse par.
+do de A+ (0,9702 contra 0,9156), com 550 tokens contra 678, e nos dois tipos de pergunta (0,9912 contra 0,9692 nas factuais,
+0,8879 contra 0,7060 nas \emph{multi-hop}), sem comparação pareada para esse par.
 
 \subsection{E2: os sinais contra o oracle}
 
@@ -353,19 +375,34 @@ segmentadores, e a diferença cresce com a finura do catálogo: B menos F vai de
 $+0{,}3165$ (S0, 175) e $+0{,}3551$ (S2, 162). Contra C, que tem o primeiro estágio mais forte, B perde quando o catálogo é do
 tamanho da página ou mais grosso (S1 e oracle, $-0{,}17$) e a diferença encolhe quando é mais fino ($-0{,}0817$ em S0 e
 $-0{,}0320$ em S2, este com intervalo que inclui zero). S0 e S2 segmentam em excesso, e os micro-documentos menores fazem B
-enviar de 54\% a 58\% dos tokens do oracle (199 e 214 contra 367). Com o seletor lexical nenhuma medição aqui mostra B acima
-de C em posição do fato.
+enviar de 54\% a 58\% dos tokens do oracle (199 e 214 contra 367). Esses números juntam os dois tipos de pergunta. Nas factuais o
+ganho sobre F cresce com a finura ($+0{,}1610$ sob S1, $+0{,}3822$ sob S0 e $+0{,}4082$ sob S2) e B fica abaixo de C sob os três
+($-0{,}3113$, $-0{,}1405$ e $-0{,}1060$, todos fora de zero). Nas \emph{multi-hop} é o contrário: B fica acima de C sob os três
+($+0{,}3824$, $+0{,}1486$ e $+0{,}2575$, fora de zero), e acima de F só sob S1 ($+0{,}2644$), com S0 e S2 indistinguíveis de zero
+($+0{,}0595$ e $+0{,}1471$). Com o seletor lexical, nenhuma medição aqui mostra B acima de C em posição do fato nas perguntas
+factuais; nas \emph{multi-hop}, todas mostram.
 
 As diferenças de E1, de E2 e do seletor foram medidas três vezes, no primeiro corpus, no corrigido e numa segunda semente, e a
 Tabela~\ref{tab:robusta} as põe lado a lado. As onze mantêm o sinal nos três, e 32 das 33 células excluem zero: a exceção é
-B menos C sob S2 no primeiro corpus. B fica acima de F sob o oracle, sob os três segmentadores e sob o seletor do satélite ($+0{,}05$
-a $+0{,}38$); B fica abaixo de C sob o oracle ($-0{,}15$ a $-0{,}24$) e sob S0, S1 e S2, e acima de C sob o seletor do satélite
-($+0{,}04$ a $+0{,}10$); e o seletor do satélite sobe B contra o seletor lexical ($+0{,}21$ a $+0{,}29$). O que a correção das
-\emph{multi-hop} move são os pontos centrais, de poucos centésimos, e nenhuma conclusão.
+B menos C sob S2 no primeiro corpus. Com todas as perguntas, B fica acima de F sob o oracle, sob os três segmentadores e sob o
+seletor do satélite ($+0{,}05$ a $+0{,}38$); B fica abaixo de C sob o oracle ($-0{,}15$ a $-0{,}24$) e sob S0, S1 e S2, e acima de C
+sob o seletor do satélite ($+0{,}04$ a $+0{,}10$); e o seletor do satélite sobe B contra o seletor lexical ($+0{,}21$ a $+0{,}29$). O
+que a correção da regra das \emph{multi-hop}, do primeiro corpus para os outros dois, move são os pontos centrais, de poucos
+centésimos, e nenhuma dessas leituras.
+
+A tabela junta os dois tipos de pergunta, e separados eles contam coisas diferentes (intervalos por documento, como na tabela).
+Nas factuais, B fica acima de F nas 15 comparações ($+0{,}03$ a $+0{,}41$, todas fora de zero), abaixo de C sob o oracle e sob
+S0, S1 e S2 nas 12 ($-0{,}11$ a $-0{,}31$, todas fora de zero) e empata com C sob o seletor do satélite ($-0{,}0088$, $-0{,}0088$ e
+zero, nenhum fora de zero); o seletor do satélite sobe B contra o lexical em $+0{,}21$ a $+0{,}30$. Nas \emph{multi-hop}, B fica
+acima de C nas 15 ($+0{,}09$ a $+0{,}52$; 10 fora de zero, entre elas as três com o seletor do satélite), acima de F sob o oracle, S1
+e o seletor do satélite ($+0{,}16$ a $+0{,}36$, as nove fora de zero) e indistinguível de F sob S0 e S2 ($-0{,}06$ a $+0{,}15$); o
+seletor do satélite sobe B em $+0{,}14$ a $+0{,}18$, fora de zero em dois corpora. Com todas as perguntas, a mistura dá os
+números da tabela, e B só aparece acima de C sob o seletor do satélite porque há \emph{multi-hop} nas contas.
 
 \begin{table}[t]
   \caption{As onze diferenças de \texttt{fact\_rr} de E1, E2 e do seletor no primeiro corpus, no corrigido e numa segunda semente
-  (itens pareados, documentos reamostrados; 285, 252 e 261 itens). Em negrito, o intervalo exclui zero.}
+  (itens pareados, documentos reamostrados; 285, 252 e 261 itens, as perguntas factuais e as \emph{multi-hop} juntas; a separação
+  está no texto). Em negrito, o intervalo exclui zero.}
   \label{tab:robusta}
   \centering\footnotesize
   \resizebox{\textwidth}{!}{\input{tabelas/e2_regra}}
@@ -375,14 +412,21 @@ A leitura de posição não é a única do fato. \texttt{fact\_hit}, acrescentad
 descritiva, não uma leitura pré-registrada), vale 1 quando algum trecho enviado carrega o fato, em qualquer posição, e 0 quando nenhum o
 carrega (Tabela~\ref{tab:entregue}). Nela a unidade quase não importa sob o oracle: a diferença de B para F é zero em cada
 documento nos dois primeiros corpora e vale $+0{,}0421$ no terceiro; ela aparece sob S0 e S2 ($+0{,}15$ a $+0{,}19$), onde os
-micro-documentos menores deixam F com 10\% a 13\% menos tokens. Contra C a leitura muda de sinal: B entrega o fato tanto
+micro-documentos menores deixam F com 10\% a 13\% menos tokens (nas factuais, $+0{,}18$ a $+0{,}22$; nas \emph{multi-hop} nenhuma
+dessas seis exclui zero). Contra C, com todas as perguntas, a leitura muda de sinal: B entrega o fato tanto
 quanto C ou mais em 14 das 15 comparações (7 positivas e detectáveis, 7 indistinguíveis de zero e uma negativa, B menos C
-sob S0 no corpus corrigido), com $+0{,}0491$ sob o oracle no primeiro corpus ($[+0{,}0135;\,+0{,}0828]$). O que B perde para C em
-\texttt{fact\_rr} sob o seletor lexical é, portanto, posição e não entrega: o fato chega ao gerador, mais tarde no contexto.
+sob S0 no corpus corrigido), com $+0{,}0491$ sob o oracle no primeiro corpus ($[+0{,}0135;\,+0{,}0828]$). Separados os tipos,
+essa leitura também se divide. Nas factuais B entrega o fato menos vezes que C em 10 das 15 comparações ($-0{,}02$ a $-0{,}08$,
+todas fora de zero) e tantas vezes quanto C nas outras cinco (as três com o seletor do satélite e, na segunda semente, sob o oracle
+e S1); nas \emph{multi-hop} B entrega mais nas 15 ($+0{,}14$ a $+0{,}44$, 13 fora de zero). O que B perde para C em
+\texttt{fact\_rr} nas factuais sob o seletor lexical é, portanto, sobretudo posição e um pouco de entrega ($-0{,}3113$ em
+\texttt{fact\_rr} e $-0{,}0308$ em \texttt{fact\_hit} sob o oracle no primeiro corpus): o fato quase sempre chega ao gerador, mais
+tarde no contexto. O empate ou ganho de B em 14 das 15 comparações com todas as perguntas vem das \emph{multi-hop}.
 
 \begin{table}[t]
   \caption{As mesmas onze diferenças na leitura de entrega, \texttt{fact\_hit} (1 quando algum trecho enviado carrega o fato, 0 quando
-  nenhum o carrega), no primeiro corpus, no corrigido e na segunda semente. Em negrito, o intervalo exclui zero.}
+  nenhum o carrega), no primeiro corpus, no corrigido e na segunda semente, as perguntas factuais e as \emph{multi-hop} juntas (a
+  separação está no texto). Em negrito, o intervalo exclui zero.}
   \label{tab:entregue}
   \centering\footnotesize
   \resizebox{\textwidth}{!}{\input{tabelas/e2_regra_entregue}}
@@ -391,9 +435,11 @@ sob S0 no corpus corrigido), com $+0{,}0491$ sob o oracle no primeiro corpus ($[
 Replicamos com outra semente (20261121, 40 documentos, com a regra corrigida): 233 perguntas factuais e 28
 \emph{multi-hop}, nenhuma com página concorrente. Os dois corpora corrigidos juntos, com 513 itens em 80 documentos e 53
 \emph{multi-hop} (Tabelas~\ref{tab:agrupado} e~\ref{tab:agrupadocmp}), dão B menos F de $+0{,}2075$
-($[+0{,}1719;\,+0{,}2451]$) em \texttt{fact\_rr} e B menos C de $-0{,}1970$ ($[-0{,}2403;\,-0{,}1539]$). Na leitura de página a
+($[+0{,}1719;\,+0{,}2451]$) em \texttt{fact\_rr} e B menos C de $-0{,}1970$ ($[-0{,}2403;\,-0{,}1539]$), com todas as perguntas.
+Nas 460 factuais, $+0{,}2096$ ($[+0{,}1715;\,+0{,}2499]$) e $-0{,}2604$ ($[-0{,}2896;\,-0{,}2297]$); nas 53 \emph{multi-hop},
+$+0{,}1885$ ($[+0{,}1164;\,+0{,}2649]$) e $+0{,}3531$ ($[+0{,}1577;\,+0{,}5193]$). Na leitura de página a
 unidade topificada contra a página tem um ganho pequeno ($+0{,}0346$ em \texttt{contained\_rr},
-$[+0{,}0067;\,+0{,}0682]$). Nas \emph{multi-hop} o contraste inverte: B completa o conjunto de fatos melhor que C
+$[+0{,}0067;\,+0{,}0682]$), que vem das factuais ($+0{,}0397$; nas \emph{multi-hop}, $-0{,}0096$, com intervalo que inclui zero). Nas \emph{multi-hop} o contraste inverte: B completa o conjunto de fatos melhor que C
 ($+0{,}0575$ em \texttt{fact\_set\_rr}, $[+0{,}0128;\,+0{,}1075]$) e A+ o completa melhor que B ($-0{,}1343$). B tem \texttt{fact\_rr} de
 0,7280 nas \emph{multi-hop}, contra 0,3749 de C, e perde nas factuais (0,7396 contra 1,0000), o que é compatível com a mesma
 frase de fato estar em outros documentos, de modo que qualquer cópia basta à busca híbrida.
@@ -477,11 +523,16 @@ transferência que o AUROC sozinho não mostra.
 Lidas juntas, as medições contam uma história mais estreita que a da proposta, e diferente da que este relatório contava
 antes da auditoria da métrica. A primeira coisa que se aprende é onde o número se move. Entre o seletor, o segmentador e a
 unidade, é o seletor que vale mais: trocar o piso lexical pelo modelo sem ajuste dá $+0{,}27$ em \texttt{fact\_rr} no
-primeiro corpus ($+0{,}29$ e $+0{,}21$ nos outros dois), a um custo de 550 tokens em vez de 367, e com ele B deixa de ficar abaixo de C
-($-0{,}1726$ sob o oracle e lexical) e passa a ficar acima ($+0{,}0985$). Isso desfaz a leitura anterior, em que B nunca
-superava C: ela vinha de uma métrica de página que contava como erro o fato achado em outro documento, e uma cópia do
+primeiro corpus ($+0{,}29$ e $+0{,}21$ nos outros dois; $+0{,}30$ só nas factuais), a um custo de 550 tokens em vez de 367. Contra
+C o que ele muda depende do tipo de pergunta. Nas factuais, B deixa de ficar abaixo de C ($-0{,}3113$ sob o oracle e o seletor
+lexical) e passa a empatar com ele ($-0{,}0088$), sem passar à frente, porque C já põe o fato em primeiro em toda pergunta
+factual. Nas \emph{multi-hop}, B já ficava acima de C com o seletor lexical ($+0{,}3701$) e fica mais ($+0{,}5183$). Uma versão
+anterior deste relatório juntava os dois tipos e lia B acima de C com o seletor do satélite ($+0{,}0985$) como ganho geral; ele é
+das \emph{multi-hop}. Que B fique acima de C em alguma leitura desfaz, ainda assim, a leitura anterior à decisão 0016, em que B
+nunca superava C: ela vinha de uma métrica de página que contava como erro o fato achado em outro documento, e uma cópia do
 fato responde à pergunta tanto quanto o original. A unidade vale mais do que parecia, mas de um jeito particular. B menos F é
-positivo e detectável nas 15 comparações em \texttt{fact\_rr}, e é ganho de posição: sob o oracle B e F entregam o fato com a
+positivo e detectável nas 15 comparações em \texttt{fact\_rr}, com todas as perguntas e também só com as factuais (nas
+\emph{multi-hop}, só sob o oracle, S1 e o seletor do satélite, e não sob S0 e S2), e é ganho de posição: sob o oracle B e F entregam o fato com a
 mesma frequência em cada documento, e B o põe mais perto do começo do que chega ao gerador. A leitura vale para as unidades do
 oracle, o teto das fronteiras; o satélite como segmentador e como seletor ao mesmo tempo não foi medido.
 
@@ -518,16 +569,20 @@ que uma das quatro não foi testada, duas só no corpus \emph{template} e a da a
     hipótese & estado & o que se pode dizer
     \\ \midrule
     A igual orçamento, o satélite não supera C nem D &
-    rejeitada para as unidades do oracle com o seletor do satélite; não testada para as unidades dele &
-    Com o seletor do satélite sem ajuste, B supera C em \texttt{fact\_rr} nos três corpora ($+0{,}0985$, $+0{,}0439$ e $+0{,}0549$,
-    intervalos fora de zero), e sob o seletor lexical fica abaixo ($-0{,}15$ a $-0{,}24$ sob o oracle). Com as unidades de S0, S1 e S2 B só rodou
-    com o seletor lexical e fica abaixo de C em 8 de 9 comparações. D não recebeu o orçamento de B.
+    não rejeitada nas perguntas factuais; rejeitada nas \emph{multi-hop}, para as unidades do oracle; não testada para as unidades
+    dele &
+    Nas factuais, com o seletor do satélite sem ajuste, B empata com C em \texttt{fact\_rr} nos três corpora ($-0{,}0088$, $-0{,}0088$ e
+    zero, nenhum intervalo fora de zero; C está no teto), e sob o seletor lexical fica abaixo ($-0{,}21$ a $-0{,}31$ sob o oracle). Nas
+    \emph{multi-hop} B supera C com os dois seletores, no mesmo sentido em todos os corpora ($+0{,}51$ a $+0{,}52$ com o do satélite); na segunda semente, com o seletor lexical, o intervalo é $[-0{,}0028; +0{,}5996]$ e não exclui zero. A versão anterior juntava os dois tipos
+    ($+0{,}04$ a $+0{,}10$) e dava a hipótese por rejeitada. Com as unidades de S0, S1 e S2 B só rodou com o seletor lexical e fica abaixo
+    de C nas factuais nas 9 comparações. D não recebeu o orçamento de B.
     \\
     A topificação \emph{offline} compra algo acima da seleção \emph{online} (B contra F) &
     testada: compra posição, não entrega, sob o oracle &
-    B menos F em \texttt{fact\_rr} é positivo e detectável nas 15 comparações ($+0{,}05$ a $+0{,}38$). Em \texttt{fact\_hit}
-    a diferença é zero em cada documento sob o oracle nos dois primeiros corpora e vale $+0{,}15$ a $+0{,}19$ sob S0 e S2, onde F envia
-    10\% a 13\% menos tokens. Em \texttt{contained\_rr} o ganho é $+0{,}0346$ nos dois corpora corrigidos juntos.
+    B menos F em \texttt{fact\_rr} é positivo e detectável nas 15 comparações nas factuais ($+0{,}03$ a $+0{,}41$); nas
+    \emph{multi-hop}, sob o oracle, S1 e o seletor do satélite ($+0{,}16$ a $+0{,}36$), e não sob S0 e S2. Em \texttt{fact\_hit}
+    a diferença é zero em cada documento sob o oracle nos dois primeiros corpora e vale $+0{,}15$ a $+0{,}19$ sob S0 e S2 ($+0{,}18$ a
+    $+0{,}22$ nas factuais), onde F envia 10\% a 13\% menos tokens. Em \texttt{contained\_rr} o ganho é $+0{,}0346$ nos dois corpora corrigidos juntos.
     \\
     O treino em sintético não compra nada acima da supervisão estrutural humana (S1 contra S3) &
     testada em texto humano, com uma curva de 8 a 64 artigos &
@@ -539,7 +594,8 @@ que uma das quatro não foi testada, duas só no corpus \emph{template} e a da a
     não testada &
     A medição existe no repositório (o gerador lê só o que o braço envia, e o juiz usa os prompts do filtro de
     consistência da decisão 0010), mas não rodou nesta fase: falta fixar o modelo. Há só recuperação, e B posiciona o
-    fato abaixo de A+ ($-0{,}2185$ em \texttt{fact\_rr} no primeiro corpus).
+    fato abaixo de A+ ($-0{,}2185$ em \texttt{fact\_rr} no primeiro corpus; $-0{,}2805$ nas factuais, e nas \emph{multi-hop} uma
+    diferença indistinguível de zero).
     \\ \bottomrule
   \end{tabular}
 \end{table}
@@ -552,7 +608,8 @@ três corpora de 40 documentos, de duas sementes. As métricas de fato comparam 
 linguagem parafraseia. As perguntas \emph{multi-hop} do primeiro corpus \emph{template} têm mais de uma resposta certa em 33 das 58. O gerador foi
 corrigido, e E1, o efeito em B sob cada sinal e o seletor do satélite foram refeitos no segundo corpus, com 25 delas, e num terceiro, de
 outra semente: as onze diferenças mantêm o sinal nos três e, em \texttt{fact\_rr}, 32 das 33 células excluem zero (a exceção é B menos C
-sob S2 no primeiro corpus; Tabela~\ref{tab:robusta}), e o poder das linhas \emph{multi-hop} caiu
+sob S2 no primeiro corpus; Tabela~\ref{tab:robusta}), mas essas células juntam as perguntas factuais e as \emph{multi-hop}, que em B
+menos C puxam em sentidos opostos, e só a leitura separada diz a qual tipo um sinal pertence; o poder das linhas \emph{multi-hop} caiu
 com o número de perguntas, que uma segunda semente repõe só em parte (53 juntas). A leitura de entrega (\texttt{fact\_hit}) foi
 escolhida depois de ver estes resultados, e descreve em vez de testar. O texto humano entra só na segmentação, com 40 a 50 artigos por conjunto, S3 com
 8 a 64 artigos de treino numa execução por tamanho, e não há recuperação em texto humano: os itens do MultiHop-RAG e do QASPER não foram rodados pelos braços.
@@ -565,7 +622,8 @@ vêm do esqueleto (o cabeçalho da seção onde a unidade começa), o mesmo que 
 contra F mede o que as fronteiras compram e não o que um resumo gerado compraria. O braço D não recebeu o orçamento
 de B. A paridade ao vivo do pipeline com o produto, com o embedder real, não rodou; vale a verificação por goldens,
 e o próprio produto não reproduz bit a bit as listas quando há empate exato de cosseno. E o oracle é o teto das
-fronteiras do esqueleto, não o melhor contexto para cada pergunta: S0 o supera em recuperação ao enviar menos tokens.
+fronteiras do esqueleto, não o melhor contexto para cada pergunta: nas factuais S0 o supera em recuperação ao enviar menos tokens
+($+0{,}1708$ em \texttt{fact\_rr} no primeiro corpus), e nas \emph{multi-hop} fica abaixo dele ($-0{,}2681$).
 
 \section{Dificuldades e como as tratamos}
 \label{sec:difficulties}
@@ -599,11 +657,13 @@ como a de E3 já fazia.
 
 Esta fase entrega o instrumento (corpus determinístico, oracle, seis braços, métricas, bootstrap pareado por documento e um
 caminho de recuperação preso ao produto) e a primeira medição com modelos reais, e ela diz pouco do que a pesquisa
-quer saber. O que sustenta de fato é estreito: no corpus \emph{template}, o micro-documento por tópico põe o fato antes
-da página a igual orçamento sob todo seletor e todo segmentador ($+0{,}05$ a $+0{,}38$ em \texttt{fact\_rr}, nos três
-corpora); contra o chunk fixo com busca híbrida ele perde em posição quando o seletor é o piso lexical e ganha quando é o
-satélite sem ajuste ($+0{,}04$ a $+0{,}10$); medida só pela entrega do fato, sem posição, a unidade empata com o chunk fixo ou o
-supera em 14 das 15 comparações; e S1 satura. O que mais desbloqueia é
+quer saber. O que sustenta de fato é estreito: no corpus \emph{template}, nas perguntas factuais, o micro-documento por tópico
+põe o fato antes da página a igual orçamento sob todo seletor e todo segmentador ($+0{,}03$ a $+0{,}41$ em \texttt{fact\_rr}, nos
+três corpora), e não supera o chunk fixo com busca híbrida: perde para ele em posição quando o seletor é o piso lexical e empata
+quando é o satélite sem ajuste; nas \emph{multi-hop} ele fica à frente do chunk fixo com os dois seletores ($+0{,}51$ a $+0{,}52$ com o
+do satélite). A vantagem sobre o chunk fixo com o seletor do satélite que uma versão anterior deste relatório dava como geral
+($+0{,}04$ a $+0{,}10$) juntava os dois tipos de pergunta e vem só das \emph{multi-hop}. Medida só pela entrega do fato, sem
+posição, a unidade entrega o fato nas factuais tanto quanto o chunk fixo ou menos, e nas \emph{multi-hop} mais; e S1 satura. O que mais desbloqueia é
 o corpus pelo escritor por modelo de linguagem, com páginas que passam do tamanho do chunk e um S1 que não satura,
 seguido da repetição da curva de S3 em mais sementes e além de 64 artigos (o Jev mostra que há sinal a recuperar em
 texto humano além dos $0{,}48$ a $0{,}66$ de AUROC do modelo aberto) e do seletor treinado, e da combinação que não
@@ -614,11 +674,13 @@ infraestrutura já permite rodar.
 \section*{Reprodutibilidade}
 
 Cada tabela é gerada por \texttt{scripts/report\_tables.py} a partir dos relatórios em \texttt{experiment/results/},
-cujas pastas de 2026-11-20 e de 2026-11-21 trazem um \texttt{README.md} que lista os comandos, na ordem, que regeneram cada relatório (corpus, \texttt{scripts/run\_e1.py},
+cujas pastas de 2026-11-20 e de 2026-11-21 (e as de 2026-11-27, que são as dos números deste texto, e a de 2026-11-28, do piloto refeito com os pontos de controle reajustados) trazem um \texttt{README.md} que lista os comandos, na ordem, que regeneram cada relatório (corpus, \texttt{scripts/run\_e1.py},
 \texttt{satellite fit}, \texttt{eval}, \texttt{compare} e \texttt{arm}). Um teste (\texttt{tests/test\_report\_tables.py})
 falha se uma tabela rastreada diferir do que os relatórios dizem. Todo relatório grava a semente, o tamanho do
 corpus, o hash do banco de fatos, os provedores e o commit; o corpus e os pontos de controle do satélite ficam fora do
-git e se regeneram com a semente.
+git e se regeneram com a semente. Os pontos de controle não se regeneram de todo: S1 e S2 reajustados
+em 2026-11-28 com os comandos do \texttt{README.md} de 2026-11-20, noutro commit e noutras versões de biblioteca, escolhem
+limiares diferentes dos desta fase (0,7993 contra 0,0673 em S1, 0,4616 contra 0,4697 em S2; S0 repete 0,5658), mas o piloto refeito dá S1 idêntico ao gravado (o limiar mudou sem mudar os resultados, porque S1 satura) e só S2 mudou, em no máximo $0{,}02$ em 	exttt{fact\_rr} (decisão 0018).
 
 \renewcommand{\refname}{Referências}
 \bibliographystyle{plainnat}
