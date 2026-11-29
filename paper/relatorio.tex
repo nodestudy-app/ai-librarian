@@ -594,16 +594,16 @@ desenvolvimento sem fronteira que daria limiar 1,0 e um satélite que nunca cort
 medição de referência (o mmBERT-base puro, sem o pré-treino de decisão) superou o Laya sob todos os sinais em dados
 públicos, o que a decisão 0012 registra e deixa aberto; não a repetimos nesta rodada. \textbf{Auditar o que mede, de
 novo.} Uma segunda auditoria, já com o relatório escrito, recomputou cada linha gravada a partir de corpora
-regenerados. A segmentação (AUROC, F1, $P_k$, ECE e as contagens de fronteira) bateu até a quarta casa; a recuperação
-não media o que o texto dizia, por quatro defeitos que nenhum teste via. A métrica de página contava como erro a
-cópia do fato em outro documento e, no sentido contrário, dava crédito a um fragmento da página sem o fato. O piso
-lexical desempatava pela ordem dos arquivos, e as linhas do catálogo do oracle empatam muito (no segundo corpus, 100
-entradas têm 24 linhas distintas), de modo que os dez últimos documentos davam zero em B e F nos três corpora. B
-contava as unidades sem a linha de título que todo chunk de F e C carrega, e um controle podia passar do orçamento
-de B, porque o casamento devolvia pelo menos um chunk. E o bootstrap reamostrava perguntas, que vêm agrupadas em 40
-documentos. Corrigimos os quatro com teste, mantivemos as métricas antigas gravadas ao lado e refizemos E1, o efeito
-em B sob cada sinal e o seletor nos três corpora (decisão 0016); a tabela de E2 passou a imprimir o $P_k$ agregado,
-como a de E3 já fazia.
+regenerados. A segmentação (AUROC, F1, $P_k$, ECE e as contagens de fronteira) bateu até a quarta casa. A recuperação,
+não: ela não media o que o texto dizia, por quatro defeitos que nenhum teste via. Primeiro, a métrica de página contava
+como erro a cópia do fato em outro documento e, no sentido contrário, dava crédito a um fragmento da página sem o
+fato. Segundo, o piso lexical desempatava pela ordem dos arquivos, e as linhas do catálogo do oracle empatam muito (no
+segundo corpus, 100 entradas têm 24 linhas distintas), de modo que os dez últimos documentos davam zero em B e F nos
+três corpora. Terceiro, B contava as unidades sem a linha de título que todo chunk de F e C carrega, e um controle
+podia passar do orçamento de B, porque o casamento devolvia pelo menos um chunk. Quarto, o bootstrap reamostrava
+perguntas, que vêm agrupadas em 40 documentos. Corrigimos os quatro com teste, mantivemos as métricas antigas gravadas
+ao lado e refizemos E1, o efeito em B sob cada sinal e o seletor nos três corpora (decisão 0016). A tabela de E2 passou
+a imprimir o $P_k$ agregado, como a de E3 já fazia.
 
 \section{Conclusão e próximos passos}
 \label{sec:conclusion}
