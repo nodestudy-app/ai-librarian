@@ -1,0 +1,245 @@
+{
+ "source": "experiment/results/2026-11-28-2a-confirmatorio/confirm_2a.json, confirmatory rows",
+ "cells": [
+  {
+   "segmenter": "oracle",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.1239,
+   "low": 0.0809,
+   "high": 0.1685
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": 0.0194,
+   "low": 0.0137,
+   "high": 0.0255
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": 0.0702,
+   "low": 0.0265,
+   "high": 0.1169
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": -0.2551,
+   "low": -0.2682,
+   "high": -0.2418
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.0342,
+   "low": 0.0044,
+   "high": 0.068
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": 0.1609,
+   "low": 0.1453,
+   "high": 0.1769
+  },
+  {
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": -0.0004,
+   "low": -0.0279,
+   "high": 0.0284
+  },
+  {
+   "segmenter": "s0",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": -0.0196,
+   "low": -0.0259,
+   "high": -0.0136
+  },
+  {
+   "segmenter": "s0",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.0715,
+   "low": 0.0346,
+   "high": 0.1108
+  },
+  {
+   "segmenter": "s0",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": -0.0001,
+   "low": -0.0093,
+   "high": 0.009
+  },
+  {
+   "segmenter": "s0",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": 0.0313,
+   "low": -0.0189,
+   "high": 0.0853
+  },
+  {
+   "segmenter": "s0",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": -0.0792,
+   "low": -0.0928,
+   "high": -0.0661
+  },
+  {
+   "segmenter": "s0",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.0235,
+   "low": 0.0011,
+   "high": 0.0477
+  },
+  {
+   "segmenter": "s0",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": 0.4082,
+   "low": 0.3879,
+   "high": 0.4279
+  },
+  {
+   "segmenter": "s0",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": -0.0009,
+   "low": -0.024,
+   "high": 0.0217
+  },
+  {
+   "segmenter": "s2",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": -0.0203,
+   "low": -0.027,
+   "high": -0.0141
+  },
+  {
+   "segmenter": "s2",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.078,
+   "low": 0.0397,
+   "high": 0.1193
+  },
+  {
+   "segmenter": "s2",
+   "selector": "laya",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": -0.0009,
+   "low": -0.0101,
+   "high": 0.0083
+  },
+  {
+   "segmenter": "s2",
+   "selector": "laya",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": 0.0263,
+   "low": -0.0178,
+   "high": 0.0714
+  },
+  {
+   "segmenter": "s2",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-C",
+   "diff": -0.1497,
+   "low": -0.1657,
+   "high": -0.134
+  },
+  {
+   "segmenter": "s2",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-C",
+   "diff": 0.0158,
+   "low": -0.0061,
+   "high": 0.0408
+  },
+  {
+   "segmenter": "s2",
+   "selector": "lexical",
+   "metric": "fact_rr",
+   "kind": "factual",
+   "contrast": "B-F",
+   "diff": 0.3137,
+   "low": 0.2922,
+   "high": 0.3349
+  },
+  {
+   "segmenter": "s2",
+   "selector": "lexical",
+   "metric": "fact_set_rr",
+   "kind": "multi_hop",
+   "contrast": "B-F",
+   "diff": -0.003,
+   "low": -0.033,
+   "high": 0.0303
+  }
+ ]
+}

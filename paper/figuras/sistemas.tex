@@ -1,0 +1,46 @@
+% Os sistemas comparados pelas quatro etapas em que podem diferir. Em azul, o sistema proposto;
+% em cinza, o que cada controle muda em relação a ele. Desenho sem número de resultado.
+\definecolor{azulB}{HTML}{2A78D6}
+\begin{tikzpicture}[
+  font=\fontsize{7}{8.2}\selectfont,
+  semhifen/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cel/.style={semhifen, draw=black!30, rounded corners=1.5pt, minimum height=0.92cm, text width=2.35cm, align=center, inner sep=2pt},
+  nosso/.style={cel, fill=azulB!9, draw=azulB!70},
+  dif/.style={cel, fill=black!9, draw=black!45},
+  arm/.style={semhifen, text width=2.7cm, align=left, inner sep=1pt},
+  hd/.style={semhifen, font=\fontsize{7}{8.2}\selectfont\bfseries, text width=2.35cm, align=center},
+  seta/.style={-{Stealth[length=3pt]}, black!45}]
+  \node[hd] at (2.75,0.1) {unidade de recuperação};
+  \node[hd] at (5.55,0.1) {primeira etapa da busca};
+  \node[hd] at (8.35,0.1) {seleção};
+  \node[hd] at (11.15,0.1) {orçamento de tokens};
+  % B
+  \node[arm] at (0,-0.85) {\textbf{B}: blocos por tópico\\ (AI-Librarian)};
+  \node[nosso] (b1) at (2.75,-0.85) {blocos de um tópico, cortados pelo segmentador};
+  \node[nosso] (b2) at (5.55,-0.85) {busca lexical no catálogo, 20 candidatos};
+  \node[nosso] (b3) at (8.35,-0.85) {seletor: ordem lexical ou segmentador};
+  \node[nosso] (b4) at (11.15,-0.85) {os 5 blocos escolhidos};
+  % F
+  \node[arm] at (0,-2.05) {\textbf{F}: controle da unidade\\ B $-$ F mede só a unidade};
+  \node[dif] (f1) at (2.75,-2.05) {janelas fixas de 2.000 caracteres, 300 de sobreposição};
+  \node[cel] (f2) at (5.55,-2.05) {a mesma de B};
+  \node[cel] (f3) at (8.35,-2.05) {o mesmo de B};
+  \node[cel] (f4) at (11.15,-2.05) {o de B};
+  % C
+  \node[arm] at (0,-3.25) {\textbf{C}: controle de orçamento\\ B $-$ C compara sistemas};
+  \node[dif] (c1) at (2.75,-3.25) {janelas fixas};
+  \node[dif] (c2) at (5.55,-3.25) {busca híbrida, densa e lexical};
+  \node[dif] (c3) at (8.35,-3.25) {a ordem da busca};
+  \node[cel] (c4) at (11.15,-3.25) {o de B};
+  % A, A+, D
+  \node[arm] at (0,-4.45) {\textbf{A, A+, D}: referências\\ sem controle de orçamento};
+  \node[dif] (a1) at (2.75,-4.45) {janelas fixas (D: mais uma linha de contexto)};
+  \node[dif] (a2) at (5.55,-4.45) {busca híbrida (A+: rerank e fusão de vizinhos)};
+  \node[dif] (a3) at (8.35,-4.45) {a ordem da busca};
+  \node[dif] (a4) at (11.15,-4.45) {número fixo de trechos};
+  \foreach \r in {b,f,c,a} {
+    \draw[seta] (\r1) -- (\r2);
+    \draw[seta] (\r2) -- (\r3);
+    \draw[seta] (\r3) -- (\r4);
+  }
+\end{tikzpicture}

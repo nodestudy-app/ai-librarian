@@ -1,0 +1,261 @@
+{
+ "source": "experiment/results/2026-11-27-fase-2/factualidade*/<corpus>/factuality.md",
+ "cells": {
+  "lexical/tplv2_L1": {
+   "B": {
+    "n": 328,
+    "factuality": 0.9024,
+    "words": 338.0
+   },
+   "F": {
+    "n": 328,
+    "factuality": 0.8841,
+    "words": 314.7
+   },
+   "A": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 249.8
+   },
+   "A+": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 487.7
+   },
+   "C": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 316.9
+   },
+   "D": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 249.0
+   }
+  },
+  "lexical/tplv2_L2": {
+   "B": {
+    "n": 335,
+    "factuality": 0.9045,
+    "words": 326.5
+   },
+   "F": {
+    "n": 335,
+    "factuality": 0.8955,
+    "words": 305.4
+   },
+   "A": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 249.0
+   },
+   "A+": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 505.6
+   },
+   "C": {
+    "n": 335,
+    "factuality": 0.9164,
+    "words": 305.7
+   },
+   "D": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 248.8
+   }
+  },
+  "lexical/llm_L1": {
+   "B": {
+    "n": 293,
+    "factuality": 0.7031,
+    "words": 1476.2
+   },
+   "F": {
+    "n": 293,
+    "factuality": 0.7543,
+    "words": 1376.5
+   },
+   "A": {
+    "n": 293,
+    "factuality": 0.942,
+    "words": 1005.9
+   },
+   "A+": {
+    "n": 293,
+    "factuality": 0.9795,
+    "words": 1990.2
+   },
+   "C": {
+    "n": 293,
+    "factuality": 0.8942,
+    "words": 1366.4
+   },
+   "D": {
+    "n": 293,
+    "factuality": 0.959,
+    "words": 997.3
+   }
+  },
+  "lexical/llm_L2": {
+   "B": {
+    "n": 291,
+    "factuality": 0.811,
+    "words": 1673.6
+   },
+   "F": {
+    "n": 291,
+    "factuality": 0.7766,
+    "words": 1516.6
+   },
+   "A": {
+    "n": 291,
+    "factuality": 0.9828,
+    "words": 1013.7
+   },
+   "A+": {
+    "n": 291,
+    "factuality": 0.9828,
+    "words": 2102.8
+   },
+   "C": {
+    "n": 291,
+    "factuality": 0.9553,
+    "words": 1569.2
+   },
+   "D": {
+    "n": 291,
+    "factuality": 0.9794,
+    "words": 1020.2
+   }
+  },
+  "segmentador/tplv2_L1": {
+   "B": {
+    "n": 328,
+    "factuality": 0.8963,
+    "words": 368.0
+   },
+   "F": {
+    "n": 328,
+    "factuality": 0.8872,
+    "words": 347.9
+   },
+   "A": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 249.8
+   },
+   "A+": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 487.7
+   },
+   "C": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 345.0
+   },
+   "D": {
+    "n": 328,
+    "factuality": 0.9085,
+    "words": 249.0
+   }
+  },
+  "segmentador/tplv2_L2": {
+   "B": {
+    "n": 335,
+    "factuality": 0.9015,
+    "words": 366.5
+   },
+   "F": {
+    "n": 335,
+    "factuality": 0.9075,
+    "words": 349.5
+   },
+   "A": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 249.0
+   },
+   "A+": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 505.6
+   },
+   "C": {
+    "n": 335,
+    "factuality": 0.9164,
+    "words": 346.1
+   },
+   "D": {
+    "n": 335,
+    "factuality": 0.9134,
+    "words": 248.8
+   }
+  },
+  "segmentador/llm_L1": {
+   "B": {
+    "n": 293,
+    "factuality": 0.6724,
+    "words": 1725.4
+   },
+   "F": {
+    "n": 293,
+    "factuality": 0.7406,
+    "words": 1617.9
+   },
+   "A": {
+    "n": 293,
+    "factuality": 0.942,
+    "words": 1005.9
+   },
+   "A+": {
+    "n": 293,
+    "factuality": 0.9795,
+    "words": 1990.2
+   },
+   "C": {
+    "n": 293,
+    "factuality": 0.9181,
+    "words": 1624.1
+   },
+   "D": {
+    "n": 293,
+    "factuality": 0.959,
+    "words": 997.3
+   }
+  },
+  "segmentador/llm_L2": {
+   "B": {
+    "n": 291,
+    "factuality": 0.756,
+    "words": 1707.9
+   },
+   "F": {
+    "n": 291,
+    "factuality": 0.7457,
+    "words": 1543.1
+   },
+   "A": {
+    "n": 291,
+    "factuality": 0.9828,
+    "words": 1013.7
+   },
+   "A+": {
+    "n": 291,
+    "factuality": 0.9828,
+    "words": 2102.8
+   },
+   "C": {
+    "n": 291,
+    "factuality": 0.9519,
+    "words": 1597.1
+   },
+   "D": {
+    "n": 291,
+    "factuality": 0.9794,
+    "words": 1020.2
+   }
+  }
+ }
+}

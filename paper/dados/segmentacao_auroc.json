@@ -1,0 +1,300 @@
+{
+ "source": "experiment/results/2026-11-27-fase-2/satelite/, 2026-11-20-ancoras-publicas/ and 2026-11-28-curva-s3/curve_s3.json",
+ "models": [
+  {
+   "encoder": "Laya",
+   "signal": "S0",
+   "train": "sem ajuste",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.5381,
+     "f1": 0.0944,
+     "pk_pooled": 0.6838
+    },
+    "choi": {
+     "auroc": 0.5897,
+     "f1": 0.2334,
+     "pk_pooled": 0.5055
+    },
+    "qasper": {
+     "auroc": 0.4943,
+     "f1": 0.0573,
+     "pk_pooled": 0.4504
+    }
+   }
+  },
+  {
+   "encoder": "Laya",
+   "signal": "S1 template",
+   "train": "64 documentos, banco de 44 tópicos",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.5889,
+     "f1": 0.1093,
+     "pk_pooled": 0.6167
+    },
+    "choi": {
+     "auroc": 0.7184,
+     "f1": 0.3236,
+     "pk_pooled": 0.4095
+    },
+    "qasper": {
+     "auroc": 0.5803,
+     "f1": 0.0781,
+     "pk_pooled": 0.428
+    }
+   }
+  },
+  {
+   "encoder": "Laya",
+   "signal": "S1 prosa",
+   "train": "64 documentos, banco de 44 tópicos",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.6286,
+     "f1": 0.1675,
+     "pk_pooled": 0.4077
+    },
+    "choi": {
+     "auroc": 0.7881,
+     "f1": 0.4403,
+     "pk_pooled": 0.3334
+    },
+    "qasper": {
+     "auroc": 0.6111,
+     "f1": 0.0285,
+     "pk_pooled": 0.4168
+    }
+   }
+  },
+  {
+   "encoder": "Laya",
+   "signal": "S3 (64)",
+   "train": "64 artigos",
+   "seeds": 5,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.734,
+     "f1": 0.2239,
+     "pk_pooled": 0.4555,
+     "auroc_min": 0.6568,
+     "auroc_max": 0.8139
+    },
+    "choi": {
+     "auroc": 0.7865,
+     "f1": 0.3882,
+     "pk_pooled": 0.3642,
+     "auroc_min": 0.6163,
+     "auroc_max": 0.8847
+    },
+    "qasper": {
+     "auroc": 0.6127,
+     "f1": 0.3257,
+     "pk_pooled": 0.4322,
+     "auroc_min": 0.5802,
+     "auroc_max": 0.6479
+    }
+   }
+  },
+  {
+   "encoder": "Laya",
+   "signal": "S3 (256)",
+   "train": "256 artigos",
+   "seeds": 5,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.8369,
+     "f1": 0.2953,
+     "pk_pooled": 0.3605,
+     "auroc_min": 0.8147,
+     "auroc_max": 0.8583
+    },
+    "choi": {
+     "auroc": 0.9038,
+     "f1": 0.4521,
+     "pk_pooled": 0.3207,
+     "auroc_min": 0.8901,
+     "auroc_max": 0.9209
+    },
+    "qasper": {
+     "auroc": 0.6924,
+     "f1": 0.1754,
+     "pk_pooled": 0.4009,
+     "auroc_min": 0.6703,
+     "auroc_max": 0.7228
+    }
+   }
+  },
+  {
+   "encoder": "mmBERT",
+   "signal": "S0",
+   "train": "sem ajuste",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.7313,
+     "f1": 0.168,
+     "pk_pooled": 0.6304
+    },
+    "choi": {
+     "auroc": 0.8767,
+     "f1": 0.416,
+     "pk_pooled": 0.3609
+    },
+    "qasper": {
+     "auroc": 0.503,
+     "f1": 0.25,
+     "pk_pooled": 0.5053
+    }
+   }
+  },
+  {
+   "encoder": "mmBERT",
+   "signal": "S1 template",
+   "train": "64 documentos, banco de 44 tópicos",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.6388,
+     "f1": 0.0432,
+     "pk_pooled": 0.3071
+    },
+    "choi": {
+     "auroc": 0.6767,
+     "f1": 0.0,
+     "pk_pooled": 0.4726
+    },
+    "qasper": {
+     "auroc": 0.6245,
+     "f1": 0.0083,
+     "pk_pooled": 0.4262
+    }
+   }
+  },
+  {
+   "encoder": "mmBERT",
+   "signal": "S1 prosa",
+   "train": "64 documentos, banco de 44 tópicos",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.6848,
+     "f1": 0.1459,
+     "pk_pooled": 0.4346
+    },
+    "choi": {
+     "auroc": 0.9209,
+     "f1": 0.3132,
+     "pk_pooled": 0.3914
+    },
+    "qasper": {
+     "auroc": 0.6785,
+     "f1": 0.0485,
+     "pk_pooled": 0.4174
+    }
+   }
+  },
+  {
+   "encoder": "mmBERT",
+   "signal": "S3 (64)",
+   "train": "64 artigos",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.8058,
+     "f1": 0.3111,
+     "pk_pooled": 0.3332
+    },
+    "choi": {
+     "auroc": 0.819,
+     "f1": 0.3304,
+     "pk_pooled": 0.3828
+    },
+    "qasper": {
+     "auroc": 0.7457,
+     "f1": 0.2075,
+     "pk_pooled": 0.3831
+    }
+   }
+  },
+  {
+   "encoder": "Jev",
+   "signal": "S0",
+   "train": "sem ajuste (fechado)",
+   "seeds": 1,
+   "scores": {
+    "wiki50": {
+     "auroc": 0.7262,
+     "f1": 0.0301,
+     "pk_pooled": 0.303
+    },
+    "choi": {
+     "auroc": 0.9342,
+     "f1": 0.5969,
+     "pk_pooled": 0.1823
+    },
+    "qasper": {
+     "auroc": 0.6388,
+     "f1": 0.0,
+     "pk_pooled": 0.4262
+    }
+   }
+  }
+ ],
+ "extra": {
+  "mmBERT S1 template, banco de 6 tópicos": {
+   "wiki50": {
+    "auroc": 0.7014,
+    "f1": 0.1524,
+    "pk_pooled": 0.3833
+   },
+   "choi": {
+    "auroc": 0.808,
+    "f1": 0.0,
+    "pk_pooled": 0.4719
+   },
+   "qasper": {
+    "auroc": 0.6948,
+    "f1": 0.0204,
+    "pk_pooled": 0.425
+   }
+  },
+  "mmBERT S3 (32)": {
+   "wiki50": {
+    "auroc": 0.7952,
+    "f1": 0.2567,
+    "pk_pooled": 0.3055
+   },
+   "choi": {
+    "auroc": 0.8182,
+    "f1": 0.1425,
+    "pk_pooled": 0.4428
+   },
+   "qasper": {
+    "auroc": 0.7255,
+    "f1": 0.0559,
+    "pk_pooled": 0.4185
+   }
+  },
+  "Laya S1 template, banco de 6 tópicos (referência da curva)": {
+   "wiki50": {
+    "auroc": 0.6042,
+    "f1": 0.1135,
+    "pk_pooled": 0.4954
+   },
+   "choi": {
+    "auroc": 0.6101,
+    "f1": 0.2497,
+    "pk_pooled": 0.3992
+   },
+   "qasper": {
+    "auroc": 0.5859,
+    "f1": 0.0163,
+    "pk_pooled": 0.4244
+   }
+  }
+ }
+}
