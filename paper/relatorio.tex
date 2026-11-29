@@ -625,11 +625,11 @@ contra S3 no mesmo modelo e B contra F em texto sem marcação estrutural, a inf
 \section*{Reprodutibilidade}
 
 Cada tabela é gerada por \texttt{scripts/report\_tables.py} a partir dos relatórios em \texttt{experiment/results/},
-cujas pastas de 2026-11-20 e de 2026-11-21 trazem um \texttt{README.md} que lista os comandos, na ordem, que regeneram cada relatório (corpus, \texttt{scripts/run\_e1.py},
-\texttt{satellite fit}, \texttt{eval}, \texttt{compare} e \texttt{arm}). Um teste (\texttt{tests/test\_report\_tables.py})
-falha se uma tabela rastreada diferir do que os relatórios dizem. Todo relatório grava a semente, o tamanho do
-corpus, o hash do banco de fatos, os provedores e o commit; o corpus e os pontos de controle do satélite ficam fora do
-git e se regeneram com a semente.
+cujas pastas de 2026-11-20, 2026-11-21 e 2026-11-27 trazem um \texttt{README.md} com os comandos, em ordem, que
+regeneram cada relatório (corpus, \texttt{scripts/run\_e1.py}, \texttt{satellite fit}, \texttt{eval}, \texttt{compare} e
+\texttt{arm}). Um teste (\texttt{tests/test\_report\_tables.py}) falha se uma tabela rastreada diferir do que os
+relatórios dizem. Todo relatório grava a semente, o tamanho do corpus, o hash do banco de fatos, os provedores e o
+commit. O corpus e os pontos de controle do satélite ficam fora do git e se regeneram com a semente.
 
 \renewcommand{\refname}{Referências}
 \bibliographystyle{plainnat}
