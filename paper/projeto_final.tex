@@ -29,8 +29,11 @@
 {\par\end{quote}\vskip 1ex}
 
 \newcommand{\nz}{$^\dagger$}
+\newcommand{\mrrf}{$\mathrm{MRR}_{\text{fato}}$}
+\newcommand{\mrrp}{$\mathrm{MRR}_{\text{pág}}$}
+\newcommand{\mrrd}{$\mathrm{MRR}_{\text{par}}$}
 
-\title{AI-Librarian: que sinal de treino um modelo pequeno precisa\\para segmentar texto por tópico em RAG}
+\title{AI-Librarian: que sinal de treino um modelo pequeno precisa para segmentar texto por tópico em RAG}
 
 \author{%
   Henrique Borges Carvalho \\
@@ -47,158 +50,208 @@
 \maketitle
 
 \begin{abstract}
-  Testamos se um encoder pequeno que marca onde começa um tópico gera uma unidade de recuperação melhor que o
-  chunk fixo, e que sinal de treino ele precisa. A igual orçamento, a unidade por tópico perde para o chunk
-  fixo com busca híbrida nas perguntas factuais ($-0{,}10$ a $-0{,}26$ em MRR) e em texto humano. O backbone pesa
-  mais que o sinal (AUROC 0,73 contra 0,54), o rótulo sintético transfere quando o texto é prosa ($+0{,}24$) e 128
-  artigos com títulos humanos chegam a 0,83--0,89.
+  Testamos se um encoder pequeno que marca onde começa um tópico gera trechos de recuperação melhores que o corte
+  fixo. Com o mesmo orçamento de tokens, a divisão por tópico perde para o corte fixo com busca híbrida nas perguntas
+  factuais (de $-0{,}10$ a $-0{,}26$ de MRR). Na segmentação, o encoder importa mais que o sinal de treino (AUROC 0,73
+  contra 0,54), o rótulo sintético só generaliza em prosa ($+0{,}24$) e 128 artigos com títulos humanos chegam a
+  0,83--0,89.
 \end{abstract}
 
 \section{Introdução}
 \label{sec:intro}
 
-Um sistema de geração aumentada por recuperação (RAG) corta cada documento em trechos antes de saber o que alguém vai
-perguntar, e esse corte costuma ser uma decisão de engenharia: janelas de tamanho fixo com sobreposição. As correções
-conhecidas (busca híbrida densa-lexical, janela de sentença, auto-merge, rerank por cross-encoder) agem na hora da
-busca e não mudam a unidade. A proposta deste projeto fazia duas perguntas. A de sistema: quanto da qualidade de um
-RAG se preserva, a igual orçamento de tokens entregues ao gerador, quando a unidade é produzida \emph{offline} por um
-modelo pequeno que fatia o corpus em micro-documentos por tópico? A de aprendizado, que é o centro do projeto para esta
-disciplina: \emph{que sinal de treino} esse modelo precisa para decidir a fronteira de um tópico, e o que ele aprende
-em texto sintético, onde o rótulo é exato e gratuito, viaja para texto escrito por pessoas?
+Um sistema de geração aumentada por recuperação (RAG) divide cada documento em trechos antes de saber o que será
+perguntado. Na prática, a divisão costuma ser feita em janelas de tamanho fixo com sobreposição. As melhorias mais
+usadas, como busca híbrida (densa e lexical), janela de sentença, fusão de trechos vizinhos e rerank por cross-encoder,
+atuam na hora da busca e mantêm a mesma unidade de recuperação.
 
-O projeto foi executado em duas fases. A primeira construiu o instrumento (seis sistemas de recuperação, um gerador de
-corpus com a segmentação ideal conhecida, métricas e estatística pareada) e fez a primeira medição, que parecia
-favorável à unidade por tópico. A segunda respondeu às lacunas da primeira e mudou a conclusão de sistema: a vantagem
-vinha de um banco de fatos pequeno, em que a mesma página existia em vários documentos. A conclusão de aprendizado
-sobreviveu e ficou mais nítida. Este relatório junta as duas fases, incluindo a rodada confirmatória pré-registrada que
-um de nós conduziu sobre o desenho da fase 1.
+A proposta deste projeto tinha duas perguntas. A primeira é sobre o sistema: se um modelo pequeno dividir o corpus em
+blocos de um tópico cada, antes de qualquer consulta, a recuperação melhora quando o gerador recebe o mesmo número de
+tokens? A segunda, que é o foco para esta disciplina, é sobre aprendizado: que sinal de treino esse modelo precisa para
+reconhecer onde um tópico termina? Em texto sintético o rótulo é exato e não custa nada, e queremos saber se o que o
+modelo aprende ali continua valendo em texto escrito por pessoas.
+
+O trabalho teve duas fases. Na primeira, construímos o ambiente de medição (seis sistemas de recuperação, um gerador de
+corpus em que a divisão correta é conhecida, as métricas e a estatística pareada) e fizemos uma primeira rodada de
+experimentos. Ela indicava que a divisão por tópico superava o corte fixo. Na segunda fase descobrimos que essa
+vantagem vinha do banco de fatos usado para gerar os documentos: com poucos tópicos, a mesma página se repetia em
+vários documentos. Corrigido o banco, a vantagem desaparece nas perguntas factuais. Os resultados sobre aprendizado se
+mantiveram e ficaram mais claros. Este relatório apresenta as duas fases e inclui uma rodada confirmatória
+pré-registrada, conduzida por um de nós sobre o desenho da primeira fase.
 
 \section{Trabalhos relacionados}
 \label{sec:related}
 
-A motivação vem de \cite{liu2024lost}, que mostram geradores degradando quando o fato relevante fica no meio de um
-contexto longo; resumos recursivos \cite{sarthi2024raptor}, compressão de prompt \cite{jiang2023llmlingua} e um modelo
-menor a serviço do gerador \cite{wang2024speculative} atacam o mesmo problema por outros lados. A recuperação densa
-vem de \cite{karpukhin2020dpr}, e \cite{es2024ragas} automatizam a medição de factualidade. O vizinho mais próximo é o
-CrossFormer \cite{ni2025crossformer}, que usa um segmentador aprendido como divisor de trechos de RAG com um número
-fixo de trechos recuperados; segmentar por tópico para recuperar, portanto, não é a nossa alegação. O que diferimos é
-o controle (orçamento de tokens igual, não número de trechos), a busca (híbrida, não só densa) e a pergunta (o sinal de
-treino). A segmentação como aprendizado supervisionado vem de \cite{koshorek2018segmentation}, que usam os títulos de
-seção da Wikipédia como rótulo de fronteira (Wiki-727K e WIKI-50); é a origem do nosso sinal S3. A destilação de um
-professor \cite{hinton2015distilling} sustenta S2, e \cite{choi2000segmentation} é o conjunto histórico de
-segmentação. Os encoders são o \texttt{laya-multilingual} \cite{laya2026}, construído sobre o mmBERT
-\cite{marone2025mmbert}, e o próprio mmBERT-base; a referência fechada é o Jev \cite{jev2026}. Para texto humano usamos
-MultiHop-RAG \cite{tang2024multihop} e QASPER \cite{dasigi2021qasper}.
+Liu et al.~\cite{liu2024lost} mostram que a qualidade da resposta cai quando a informação relevante fica no meio de um
+contexto longo, o que motiva entregar ao gerador menos texto e mais relevante. Outros trabalhos atacam o mesmo problema
+com resumos recursivos~\cite{sarthi2024raptor}, compressão do prompt~\cite{jiang2023llmlingua} ou um modelo menor que
+prepara o contexto para o gerador~\cite{wang2024speculative}. Usamos a recuperação densa de Karpukhin et
+al.~\cite{karpukhin2020dpr} e, para medir factualidade, seguimos a linha de avaliação automática de Es et
+al.~\cite{es2024ragas}.
+
+O trabalho mais próximo do nosso é o CrossFormer~\cite{ni2025crossformer}, que também usa um segmentador treinado para
+dividir documentos antes da recuperação. Por isso não apresentamos a divisão por tópico como ideia nova. Nosso desenho
+difere em três pontos: comparamos sistemas com o mesmo número de tokens entregues, e não com o mesmo número de trechos;
+usamos busca híbrida em vez de só densa; e variamos o sinal de treino do segmentador.
+
+Koshorek et al.~\cite{koshorek2018segmentation} trataram a segmentação de texto como aprendizado supervisionado, usando
+os títulos de seção da Wikipédia como rótulo de fronteira; deles vêm o Wiki-727K e o WIKI-50, e deles vem a ideia do
+nosso sinal S3. O sinal S2 é uma forma de destilação~\cite{hinton2015distilling}, e o conjunto de Choi
+\cite{choi2000segmentation} é a referência clássica de segmentação. Como encoders usamos o Laya~\cite{laya2026},
+construído sobre o mmBERT~\cite{marone2025mmbert}, e o próprio mmBERT; como referência fechada, o Jev~\cite{jev2026}.
+Para recuperação em texto humano usamos MultiHop-RAG~\cite{tang2024multihop} e QASPER~\cite{dasigi2021qasper}.
 
 \section{Dados}
 \label{sec:data}
 
-\textbf{Corpora sintéticos.} Cada documento sai de um esqueleto: uma árvore de seções, cada uma com um tópico e uma
-lista de fatos declarados, de que se derivam o texto e as perguntas (factuais, sobre um fato, e \emph{multi-hop},
-sobre dois fatos de seções diferentes). A segmentação ideal, o \emph{oracle}, é conhecida por construção e dá o
-rótulo de S1. Usamos dois escritores. O \emph{template} escreve uma sentença por fato, sem modelo de linguagem, e sai
-byte a byte igual para a mesma semente. O escritor por modelo de linguagem (\texttt{glm-5p3-flash}) escreve prosa a
-partir do esqueleto, e um filtro independente (\texttt{deepseek-v4p1-flash}) só aceita perguntas que o trecho do
-oracle responde e que o resto do documento não responde; ele aceitou de 87\% a 91\% das perguntas em cada corpus.
-Os corpora de avaliação têm 40 documentos em português (cerca de 300 perguntas cada), o de desenvolvimento 40 e o de
-treino 200.
+\subsection{Corpora sintéticos}
 
-\textbf{A mudança de banco.} A fase 1 tirava os fatos de um banco embutido de seis tópicos com quatro fatos cada. A
-revisão do primeiro corpus por modelo de linguagem achou páginas idênticas em documentos diferentes: num corpus de 40
-documentos, 95 das 160 seções repetiam tópico, fatos e estrutura de outra, a partir de 24 fatos distintos. Na fase 2
-escrevemos um banco de 44 tópicos do primeiro ano de graduação (cálculo, álgebra linear, probabilidade, economia,
-finanças, física, química, biologia, computação) com 352 fatos, cada um conferido de forma independente (24 foram
-corrigidos). Com ele, o mesmo corpus tira 201 fatos distintos de 38 tópicos e nenhuma seção se repete. Os corpora
-\texttt{tplv2} são o escritor template sobre o banco novo, o que separa o efeito do banco do efeito do escritor.
+Cada documento sintético é gerado a partir de um esqueleto: uma lista de seções, cada uma com um tópico e alguns fatos.
+Do esqueleto saem o texto e as perguntas. Há perguntas factuais, sobre um fato, e perguntas \emph{multi-hop}, que
+pedem dois fatos de seções diferentes. Como as seções são conhecidas, sabemos onde estão as fronteiras corretas; chamamos
+essa divisão de oráculo, e ela é o rótulo do sinal S1.
 
-\textbf{Texto humano.} Para segmentação, WIKI-50 (50 artigos), Choi (40 documentos montados colando trechos
-sem relação) e QASPER (40 artigos científicos), com as seções como fronteiras; o Wiki-727K dá os artigos de treino de
-S3. Para recuperação, MultiHop-RAG (609 matérias, 2.255 perguntas) e QASPER (1.168 artigos, 2.986 perguntas). Nenhum
-dado de pessoas além desses conjuntos públicos foi usado.
+Usamos dois geradores de texto. O primeiro, que chamamos de template, escreve uma frase por fato, sem modelo de
+linguagem, e produz exatamente o mesmo texto para a mesma semente. O segundo é um modelo de linguagem de pesos abertos
+que escreve prosa a partir do esqueleto. Um segundo modelo, de outra família, filtra as perguntas: só ficam as que o
+trecho correto responde e o resto do documento não responde. O filtro manteve entre 87\% e 91\% das perguntas. Cada
+corpus de avaliação tem 40 documentos em português e cerca de 300 perguntas; o de desenvolvimento tem 40 documentos e o
+de treino, 200. A Tabela~\ref{tab:modelos} lista os modelos e as versões.
+
+Na primeira fase os fatos vinham de um banco pequeno, com seis tópicos de quatro fatos cada. Ao revisar o primeiro
+corpus escrito pelo modelo de linguagem, encontramos páginas idênticas em documentos diferentes. Em 40 documentos, 95
+das 160 seções repetiam o tópico, os fatos e a estrutura de outra seção, e havia só 24 fatos distintos. Para a segunda
+fase escrevemos um banco com 44 tópicos do primeiro ano de graduação (cálculo, álgebra linear, probabilidade, economia,
+finanças, física, química, biologia e computação) e 352 fatos. Cada fato foi conferido por um revisor independente,
+que corrigiu 24. Com o banco novo, um corpus do mesmo tamanho usa 201 fatos distintos de 38 tópicos e nenhuma seção se
+repete. Geramos corpora com o template também sobre esse banco, para separar o efeito do banco do efeito do gerador de
+texto.
+
+\subsection{Texto humano}
+
+Para avaliar a segmentação usamos o WIKI-50 (50 artigos), 40 documentos do conjunto de Choi (montados colando trechos
+de textos sem relação entre si) e 40 artigos do QASPER, sempre com as seções originais como fronteiras. Os artigos de
+treino do S3 vêm do Wiki-727K. Para avaliar a recuperação usamos o MultiHop-RAG (609 notícias e 2.255 perguntas) e o
+QASPER (1.168 artigos e 2.986 perguntas). Não usamos nenhum outro dado escrito por pessoas.
 
 \section{Metodologia}
 \label{sec:method}
 
-\textbf{Os sistemas.} Comparamos seis braços (Figura~\ref{fig:bracos}). A é chunking fixo de 2.000 caracteres com 300
-de sobreposição e busca híbrida; A+ acrescenta auto-merge, janela de sentença e rerank; D anota cada trecho com uma
-linha de contexto. B, o AI-Librarian, fatia o corpus em micro-documentos por tópico e guarda um catálogo; na consulta,
-o piso lexical do catálogo traz candidatos e um \emph{seletor} escolhe quais entram, até um orçamento de tokens. C é o
-controle de orçamento: chunking fixo com busca híbrida e tantos trechos quanto cabem nos tokens que B enviou. F é o
-controle da unidade: chunking fixo sob o mesmo primeiro estágio, o mesmo seletor e o mesmo orçamento de B. B contra F
-isola a unidade; B contra C compara sistemas inteiros. Usamos dois seletores: o piso lexical e o satélite sem ajuste.
+\subsection{Os sistemas comparados}
+
+Comparamos seis sistemas, que chamamos de braços (Figura~\ref{fig:bracos}). O braço A corta o texto em janelas de 2.000
+caracteres com 300 de sobreposição e recupera com busca híbrida. O A+ acrescenta a fusão de trechos vizinhos, a janela
+de sentença e o rerank. O D adiciona a cada trecho uma linha de contexto gerada na indexação. O braço B é o
+AI-Librarian: o segmentador divide o corpus em blocos de um tópico e cada bloco vira uma entrada de um catálogo. Na
+consulta, uma busca lexical no catálogo (sobreposição de palavras entre a pergunta e o tópico de cada entrada) levanta
+candidatos, e um seletor escolhe quais entram até completar o orçamento de tokens.
+
+Dois braços servem de controle. O C usa o corte fixo com busca híbrida e entrega tantos trechos quanto cabem nos tokens
+que B enviou; B contra C compara sistemas completos com o mesmo orçamento. O F usa o corte fixo, mas com a mesma busca
+lexical, o mesmo seletor e o mesmo orçamento de B; como só a unidade muda, B contra F mede o efeito da unidade. Testamos
+dois seletores: a própria ordem da busca lexical e o segmentador sem ajuste, que responde para cada candidato se ele
+trata do assunto da pergunta.
 
 \begin{figure}[t]
   \centering
   \input{figuras/bracos}
-  \caption{Os braços de E1 pelas quatro etapas em que podem diferir. Em cinza, o que difere de B: F troca só a
-  unidade; C troca também o primeiro estágio e a seleção, com o mesmo orçamento; A, A+ e D seguem o caminho de
-  produção, cada um com o próprio \texttt{top\_k}.}
+  \caption{Os braços nas quatro etapas em que podem diferir. Em cinza, o que muda em relação a B: F troca só a unidade;
+  C troca também a primeira etapa e a seleção, com o mesmo orçamento; A, A+ e D seguem o caminho de produção, cada um
+  com o próprio número de trechos.}
   \label{fig:bracos}
 \end{figure}
 
-\textbf{O satélite e os sinais.} O segmentador é um encoder com uma pergunta tipada por janela de sentenças (``um
-tópico novo começa aqui?'') e uma cabeça de decisão binária. O ajuste é LoRA ($r=16$, $\alpha=32$) no encoder mais a
-cabeça, com entropia cruzada, três épocas; a temperatura e o limiar são escolhidos no corpus de desenvolvimento. O
-mesmo modelo fica sob quatro sinais: S0, sem ajuste (o escore vem da pergunta, ou da similaridade de embeddings entre
-janelas vizinhas no mmBERT); S1, as fronteiras exatas do esqueleto sintético; S2, os rótulos de um professor (o
-próprio S0) sobre texto sem rótulo; S3, os títulos de seção humanos do Wiki-727K. S1 e S3 são as duas fontes que a
-pergunta de aprendizado opõe. Na fase 2 acrescentamos um segundo backbone, o mmBERT-base, para separar o efeito do
-backbone do efeito do sinal, e treinamos S1 também no corpus em prosa.
+\subsection{O segmentador e os sinais de treino}
 
-\textbf{O que mudou em relação à proposta.} A proposta previa um modelo de linguagem pequeno que escreveria tema e
-resumo de cada micro-documento. Adotamos um modelo de decisão, porque a fronteira é uma decisão binária por sentença
-e porque a seleção barata em tempo de consulta já existe (o rerank de A+); a pergunta que sobra é o sinal de treino. O
-braço F e a leitura da recuperação pelo fato (abaixo) não estavam na proposta e foram criados quando o instrumento
-mostrou que, sem eles, as comparações misturavam unidade, seleção e páginas repetidas.
+O segmentador é um encoder que recebe uma janela de sentenças e responde se um novo tópico começa ali, com uma cabeça
+de classificação binária. O ajuste usa LoRA ($r=16$, $\alpha=32$) no encoder e treina a cabeça com entropia cruzada por
+três épocas. A temperatura e o limiar de decisão são escolhidos no corpus de desenvolvimento.
+
+O mesmo modelo é treinado com quatro sinais. O S0 é o modelo sem ajuste: no Laya, a probabilidade vem da própria
+pergunta; no mmBERT, da similaridade entre os embeddings de janelas vizinhas. O S1 usa as fronteiras exatas do esqueleto
+sintético. O S2 usa como rótulo as previsões do próprio S0 sobre texto sem rótulo. O S3 usa os títulos de seção do
+Wiki-727K. A comparação central é entre S1 e S3, isto é, entre o rótulo sintético e o rótulo escrito por pessoas. Na
+segunda fase incluímos o mmBERT como segundo encoder, para separar o efeito do encoder do efeito do sinal, e treinamos o
+S1 também no corpus em prosa.
+
+\subsection{Mudanças em relação à proposta}
+
+A proposta previa um modelo de linguagem pequeno que escreveria um tema e um resumo para cada bloco. Trocamos por um
+modelo de classificação, porque a decisão de fronteira é binária e por sentença, e porque o rerank do braço A+ já cumpre
+o papel de seleção barata na consulta. Com isso, a pergunta de pesquisa passou a ser o sinal de treino. O braço F e a
+métrica baseada no fato (Seção~\ref{sec:exp}) não estavam na proposta. Criamos os dois quando vimos que, sem eles, não
+era possível separar o efeito da unidade, o da seleção e o das páginas repetidas.
 
 \section{Experimentos}
 \label{sec:exp}
 
-\textbf{E1, recuperação.} Os seis braços sobre os corpora sintéticos, sob o oracle, com os dois seletores, e B, C e F
-sobre MultiHop-RAG e QASPER. O embedder é \texttt{paraphrase-multilingual-MiniLM-L12-v2} e o reranker
-\texttt{mmarco-mMiniLMv2-L12-H384-v1}, fixados por revisão. A métrica principal no template é \texttt{fact\_rr}: o
-inverso da posição do primeiro trecho cujo texto carrega a frase do fato declarado, venha de qualquer documento; nas
-\emph{multi-hop}, \texttt{fact\_set\_rr} pede os dois fatos. Na prosa o escritor parafraseia, e a métrica é
-\texttt{contained\_rr} (o primeiro trecho que contém uma página esperada) e \texttt{set\_rr} nas \emph{multi-hop}.
+\paragraph{Recuperação (E1).} Rodamos os seis braços nos corpora sintéticos, com as fronteiras do oráculo e os dois
+seletores, e os braços B, C e F no MultiHop-RAG e no QASPER. A métrica principal é o MRR. Nos corpora template usamos o
+\mrrf: para cada pergunta, o inverso da posição do primeiro trecho que contém a frase do fato, venha de qual documento
+vier; nas \emph{multi-hop}, o \mrrd{} exige os dois fatos. Na prosa o modelo reescreve os fatos com outras palavras e a
+busca pela frase deixa de funcionar, então usamos o \mrrp, o inverso da posição do primeiro trecho que contém uma página
+esperada, e a versão equivalente para pares de páginas nas \emph{multi-hop}.
 
-\textbf{Rodada confirmatória.} Sobre o desenho da fase 1 (banco de seis tópicos), uma rodada pré-registrada gerou
-cinco corpora novos de 40 documentos e fez 1.356 execuções com orçamento exato, testando não inferioridade de B
-contra C nas factuais com margem $\delta=0{,}05$ e correção de Holm por família.
+\paragraph{Rodada confirmatória.} Sobre o desenho da primeira fase, com o banco de seis tópicos, uma rodada
+pré-registrada gerou cinco corpora novos de 40 documentos e fez 1.356 execuções com orçamento exato. Ela testou se B
+não é inferior a C nas perguntas factuais, com margem $\delta=0{,}05$ e correção de Holm.
 
-\textbf{Factualidade.} Um modelo (\texttt{deepseek-v4p1-flash}, sem raciocínio) responde lendo só os trechos que cada
-braço enviou, e é julgado contra o fato declarado com os prompts do filtro do corpus.
+\paragraph{Factualidade.} Um modelo de linguagem responde a cada pergunta lendo só os trechos que o braço entregou, e um
+juiz compara a resposta com o fato declarado. O juiz usa os mesmos critérios do filtro de perguntas.
 
-\textbf{E2 e E3, segmentação.} Cada satélite é avaliado pelo AUROC da fronteira contra os títulos humanos em WIKI-50,
-Choi e QASPER (as mesmas amostras em todos os modelos, para que a comparação seja pareada por artigo). S3 é treinado
-numa curva de 8 a 256 artigos do Wiki-727K: três sementes até 128 artigos no Laya e no mmBERT em 32 e 64, e cinco
-sementes até 256 no Laya, numa rodada independente.
+\paragraph{Segmentação (E2 e E3).} Avaliamos cada segmentador pelo AUROC das fronteiras em relação aos títulos de seção
+no WIKI-50, no Choi e no QASPER. Todos os modelos usam as mesmas amostras, de modo que as comparações são pareadas por
+artigo. O S3 foi treinado com 8, 16, 32, 64, 128 e 256 artigos do Wiki-727K: três sementes até 128 artigos no Laya (e o
+mmBERT com 32 e 64), e cinco sementes até 256 artigos no Laya, numa rodada independente.
 
-\textbf{Estatística.} Toda diferença é um bootstrap pareado (10 mil reamostras, semente 20260915) que reamostra
-documentos, porque as perguntas de um documento se movem juntas; uma diferença é detectável quando o intervalo de 95\%
-exclui zero. Na curva de S3 com cinco sementes o bootstrap tem dois níveis (sementes e artigos).
+\paragraph{Estatística.} Todas as diferenças vêm de um bootstrap pareado com 10 mil reamostras (semente 20260915) que
+sorteia documentos, e não perguntas, porque perguntas do mesmo documento são correlacionadas. Consideramos uma
+diferença detectável quando o intervalo de 95\% não contém zero. Na curva de S3 com cinco sementes o bootstrap sorteia
+sementes e artigos.
 
-\textbf{Implementação.} Os treinos da fase 2 rodaram em CPU, em máquinas de 16 núcleos e 32 GB alugadas por tarefa
-(cerca de 43 máquina-horas no total); a curva de cinco
-sementes rodou em GPU. O S0 refeito numa dessas máquinas reproduziu o limiar, a temperatura e o AUROC da fase 1 até a
-quarta casa. Cada número deste relatório vem de um relatório gravado no repositório, com o comando que o regenera.
+\paragraph{Implementação.} Os treinos da segunda fase rodaram em CPU, em máquinas de 16 núcleos e 32 GB alugadas por
+tarefa, num total de cerca de 43 máquinas-hora. A curva de S3 com cinco sementes rodou em GPU. Refizemos o S0 numa
+dessas máquinas e o limiar, a temperatura e o AUROC bateram com os da primeira fase até a quarta casa decimal. O
+repositório guarda cada relatório de resultado junto com o comando que o gera.
+
+\begin{table}[t]
+  \caption{Modelos usados, com o identificador exato de cada um. Os de geração e julgamento foram acessados por API
+  entre 2026-11-20 e 2026-11-28; os encoders e o reranker têm os pesos fixados pela revisão indicada.}
+  \label{tab:modelos}
+  \centering
+  \small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{ll}
+    \toprule
+    papel & modelo \\
+    \midrule
+    gerador de prosa                         & \texttt{glm-5p3-flash} (Fireworks), raciocínio baixo \\
+    filtro de perguntas, leitor e juiz       & \texttt{deepseek-v4p1-flash} (Fireworks), sem raciocínio \\
+    segmentador                              & \texttt{laya-multilingual} rev.\ \texttt{55cf4c4e}; \texttt{jhu-clsp/mmBERT-base} rev.\ \texttt{c5955035} \\
+    referência fechada                       & \texttt{jev-1.14.0} \\
+    embedder (busca densa)                   & \texttt{paraphrase-multilingual-MiniLM-L12-v2} rev.\ \texttt{e8f8c211} \\
+    reranker (braço A+)                      & \texttt{mmarco-mMiniLMv2-L12-H384-v1} rev.\ \texttt{1427fd65} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
 
 \section{Resultados}
 \label{sec:results}
 
-\textbf{E1 nos corpora sintéticos.} A Tabela~\ref{tab:e1} separa as perguntas factuais das \emph{multi-hop}. No banco
-de seis tópicos, B fica atrás de C nas factuais com o seletor lexical e empata com o do satélite (a rodada
-confirmatória declara B não inferior, $0{,}000$, Holm $p=0{,}0002$), e fica à frente de C nas \emph{multi-hop}. No
-banco de 44 tópicos, B fica atrás de C nas factuais com os dois seletores, nos dois escritores ($-0{,}10$ a $-0{,}26$);
-nas \emph{multi-hop} a vantagem cai para $+0{,}03$ a $+0{,}13$ no template e vira $-0{,}21$ e $-0{,}22$ na prosa com o
-seletor do satélite (com o lexical, os intervalos da prosa incluem zero). B contra F, a mesma seleção com outra unidade, fica entre $-0{,}02$ e $+0{,}24$. C e F enviam de
-4\% a 14\% menos tokens que B, porque a regra de orçamento nunca os deixa passar de B.
+\paragraph{Recuperação em texto sintético.} A Tabela~\ref{tab:e1} mostra as perguntas factuais e as \emph{multi-hop}
+separadamente. No banco de seis tópicos, B fica atrás de C nas factuais com o seletor lexical e empata com ele quando o
+seletor é o segmentador; a rodada confirmatória conclui que B não é inferior a C nesse caso (diferença 0,000, $p=0{,}0002$
+após Holm). Nas \emph{multi-hop}, B fica à frente de C. No banco de 44 tópicos, B fica atrás de C nas factuais com os
+dois seletores e os dois geradores, com diferenças de $-0{,}10$ a $-0{,}26$. Nas \emph{multi-hop} a vantagem de B cai
+para $+0{,}03$ a $+0{,}13$ no template. Na prosa, com o segmentador como seletor, B fica atrás ($-0{,}21$ e $-0{,}22$);
+com o seletor lexical, os intervalos da prosa contêm zero. B contra F varia de $-0{,}02$ a $+0{,}24$. Os braços C e F
+enviam de 4\% a 14\% menos tokens que B, porque nunca podem passar do orçamento dele.
 
 \begin{table}[t]
-  \caption{E1: B menos C e B menos F por tipo de pergunta, sob o oracle. Factuais: \texttt{fact\_rr} no template,
-  \texttt{contained\_rr} na prosa; \emph{multi-hop}: \texttt{fact\_set\_rr} e \texttt{set\_rr}. Os corpora de seis
-  tópicos são o da fase 1 (1 corpus) e os cinco da rodada confirmatória (média estratificada); os de 44 tópicos são
-  dois corpora de 40 documentos por escritor. \nz: o intervalo de 95\% inclui zero. Regenerado por
-  \texttt{scripts/e1\_by\_kind.py}.}
+  \caption{Recuperação: B menos C e B menos F, com as fronteiras do oráculo, separadas por tipo de pergunta. Factuais:
+  \mrrf{} no template, \mrrp{} na prosa. \emph{Multi-hop}: \mrrd{} e o equivalente por páginas. Seis tópicos: o corpus
+  da primeira fase e a média dos cinco da rodada confirmatória. Quarenta e quatro tópicos: dois corpora de 40 documentos
+  por gerador. \nz: o intervalo de 95\% contém zero.}
   \label{tab:e1}
   \centering
   \small
@@ -210,37 +263,38 @@ seletor do satélite (com o lexical, os intervalos da prosa incluem zero). B con
     \cmidrule(lr){3-4}\cmidrule(lr){5-6}
     seletor & corpus & B $-$ C & B $-$ F & B $-$ C & B $-$ F \\
     \midrule
-    lexical  & 6 tópicos, fase 1          & $-0{,}311$ & $+0{,}161$ & $+0{,}370$ & $+0{,}254$ \\
-             & 6 tópicos, confirmatória   & $-0{,}255$ & $+0{,}161$ & $+0{,}034$ & $-0{,}000$\nz \\
-             & 44 tópicos, template 1 / 2 & $-0{,}206$ / $-0{,}186$ & $+0{,}194$ / $+0{,}235$ & $+0{,}087$ / $+0{,}126$ & $+0{,}023$\nz{} / $+0{,}064$ \\
-             & 44 tópicos, prosa 1 / 2    & $-0{,}230$ / $-0{,}173$ & $+0{,}014$\nz{} / $+0{,}090$ & $+0{,}043$\nz{} / $-0{,}086$\nz & $+0{,}057$ / $+0{,}037$\nz \\
+    lexical      & 6 tópicos, fase 1          & $-0{,}311$ & $+0{,}161$ & $+0{,}370$ & $+0{,}254$ \\
+                 & 6 tópicos, confirmatória   & $-0{,}255$ & $+0{,}161$ & $+0{,}034$ & $-0{,}000$\nz \\
+                 & 44 tópicos, template 1 / 2 & $-0{,}206$ / $-0{,}186$ & $+0{,}194$ / $+0{,}235$ & $+0{,}087$ / $+0{,}126$ & $+0{,}023$\nz{} / $+0{,}064$ \\
+                 & 44 tópicos, prosa 1 / 2    & $-0{,}230$ / $-0{,}173$ & $+0{,}014$\nz{} / $+0{,}090$ & $+0{,}043$\nz{} / $-0{,}086$\nz & $+0{,}057$ / $+0{,}037$\nz \\
     \midrule
-    satélite & 6 tópicos, fase 1          & $-0{,}009$\nz & $+0{,}081$ & $+0{,}518$ & $+0{,}306$ \\
-             & 6 tópicos, confirmatória   & $+0{,}000$\nz & $+0{,}019$ & $+0{,}124$ & $+0{,}070$ \\
-             & 44 tópicos, template 1 / 2 & $-0{,}098$ / $-0{,}109$ & $+0{,}045$ / $+0{,}005$\nz & $+0{,}072$ / $+0{,}028$\nz & $+0{,}064$ / $+0{,}031$\nz \\
-             & 44 tópicos, prosa 1 / 2    & $-0{,}257$ / $-0{,}209$ & $-0{,}000$\nz{} / $+0{,}047$ & $-0{,}223$ / $-0{,}205$ & $-0{,}011$\nz{} / $-0{,}018$\nz \\
+    segmentador  & 6 tópicos, fase 1          & $-0{,}009$\nz & $+0{,}081$ & $+0{,}518$ & $+0{,}306$ \\
+                 & 6 tópicos, confirmatória   & $+0{,}000$\nz & $+0{,}019$ & $+0{,}124$ & $+0{,}070$ \\
+                 & 44 tópicos, template 1 / 2 & $-0{,}098$ / $-0{,}109$ & $+0{,}045$ / $+0{,}005$\nz & $+0{,}072$ / $+0{,}028$\nz & $+0{,}064$ / $+0{,}031$\nz \\
+                 & 44 tópicos, prosa 1 / 2    & $-0{,}257$ / $-0{,}209$ & $-0{,}000$\nz{} / $+0{,}047$ & $-0{,}223$ / $-0{,}205$ & $-0{,}011$\nz{} / $-0{,}018$\nz \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
-\textbf{E1 em texto humano.} No MultiHop-RAG as matérias não têm seções, então o oracle entrega a matéria inteira: B
-envia cerca de 11 mil tokens e perde para C em \texttt{set\_rr} por $-0{,}094$. Com o mmBERT (S0) dividindo as
-matérias, B empata com C ($+0{,}002$, $[-0{,}003;\,+0{,}007]$) e supera F ($+0{,}028$, $[+0{,}023;\,+0{,}032]$), mas
-envia 1.005 tokens contra 803 de C. O mmBERT treinado em template (S1) quase não divide as matérias (cerca de 10.800
-tokens por unidade). No QASPER, B perde para C em \texttt{contained\_rr} por $-0{,}074$ ($[-0{,}084;\,-0{,}065]$) e
-supera F por $+0{,}008$ ($[+0{,}003;\,+0{,}014]$).
+\paragraph{Recuperação em texto humano.} As notícias do MultiHop-RAG não têm seções, então o oráculo entrega cada
+notícia inteira. Nesse caso B envia cerca de 11 mil tokens e perde para C por $-0{,}094$ de MRR. Quando o mmBERT sem
+ajuste divide as notícias, B empata com C ($+0{,}002$, IC $[-0{,}003;\,+0{,}007]$) e supera F ($+0{,}028$, IC
+$[+0{,}023;\,+0{,}032]$), mas envia 1.005 tokens contra 803 de C. O mmBERT treinado no template quase não divide as
+notícias: os blocos ficam com cerca de 10.800 tokens. No QASPER, B perde para C por $-0{,}074$ (IC
+$[-0{,}084;\,-0{,}065]$) e supera F por $+0{,}008$ (IC $[+0{,}003;\,+0{,}014]$).
 
-\textbf{Factualidade.} Na Tabela~\ref{tab:fact}, no template todos os braços ficam entre 0,90 e 0,92, e A+ envia de 1,4 a 1,6
-vez as palavras de B. Na prosa B fica de 17 a 31 pontos abaixo de A+ e de 8 a 25 pontos abaixo de C.
+\paragraph{Factualidade.} No template, todos os braços ficam entre 0,90 e 0,92 (Tabela~\ref{tab:fact}), e A+ envia de
+1,4 a 1,6 vez mais palavras que B. Na prosa, B fica de 17 a 31 pontos abaixo de A+ e de 8 a 25 pontos abaixo de C.
 
 \begin{table}[t]
-  \caption{Factualidade da resposta (fração de respostas que o juiz aceita contra o fato declarado), corpus 1 / corpus 2. C e A+ não dependem do seletor; C sob o orçamento do B lexical.}
+  \caption{Factualidade: fração das respostas que o juiz aceita, no corpus 1 / corpus 2. C e A+ não dependem do
+  seletor; C usa o orçamento do B com seletor lexical.}
   \label{tab:fact}
   \centering
   \small
   \begin{tabular}{lcccc}
     \toprule
-    corpus & B, lexical & B, satélite & C & A+ \\
+    corpus & B, lexical & B, segmentador & C & A+ \\
     \midrule
     template, 44 tópicos & 0,902 / 0,905 & 0,896 / 0,902 & 0,909 / 0,916 & 0,909 / 0,913 \\
     prosa, 44 tópicos    & 0,703 / 0,811 & 0,672 / 0,756 & 0,894 / 0,955 & 0,980 / 0,983 \\
@@ -248,16 +302,16 @@ vez as palavras de B. Na prosa B fica de 17 a 31 pontos abaixo de A+ e de 8 a 25
   \end{tabular}
 \end{table}
 
-\textbf{Segmentação: backbone e sinal.} A Tabela~\ref{tab:sat} dá o AUROC da fronteira. O mmBERT sem rótulo fica acima
-do Laya sem rótulo nas três âncoras. Com os mesmos esqueletos e 64 documentos de treino, S1 treinado em prosa fica
-acima de S1 treinado em template nos dois encoders: no mmBERT, $+0{,}244$ ($[+0{,}216;\,+0{,}273]$) no Choi e
-$+0{,}054$ ($[+0{,}013;\,+0{,}095]$) no QASPER; no Laya, $+0{,}070$ e $+0{,}031$; no WIKI-50 o intervalo cruza zero.
-S1 em template satura no próprio corpus (AUROC 1,0); S1 em prosa fica entre 0,96 e 0,99. Contra S3 em 32 artigos, S1
-em prosa fica abaixo no WIKI-50 ($-0{,}110$, $[-0{,}161;\,-0{,}054]$) e no QASPER ($-0{,}047$, $[-0{,}081;\,-0{,}013]$)
-e acima no Choi ($+0{,}103$).
+\paragraph{Segmentação: encoder e sinal.} A Tabela~\ref{tab:sat} traz o AUROC das fronteiras. Sem ajuste, o mmBERT fica
+acima do Laya nas três bases. Com os mesmos esqueletos e 64 documentos de treino, o S1 treinado em prosa supera o S1
+treinado no template nos dois encoders. No mmBERT, a diferença é $+0{,}244$ no Choi (IC $[+0{,}216;\,+0{,}273]$) e
+$+0{,}054$ no QASPER (IC $[+0{,}013;\,+0{,}095]$); no Laya, $+0{,}070$ e $+0{,}031$. No WIKI-50 o intervalo contém
+zero. No próprio corpus de treino, o S1 do template chega a AUROC 1,0 e o S1 da prosa fica entre 0,96 e 0,99. Comparado
+ao S3 treinado com 32 artigos, o S1 em prosa perde no WIKI-50 ($-0{,}110$, IC $[-0{,}161;\,-0{,}054]$) e no QASPER
+($-0{,}047$, IC $[-0{,}081;\,-0{,}013]$) e ganha no Choi ($+0{,}103$).
 
 \begin{table}[t]
-  \caption{AUROC da fronteira de tópico contra os títulos humanos, nas mesmas amostras para todos os modelos.}
+  \caption{AUROC das fronteiras de tópico em relação aos títulos de seção, com as mesmas amostras para todos os modelos.}
   \label{tab:sat}
   \centering
   \small
@@ -265,22 +319,23 @@ e acima no Choi ($+0{,}103$).
     \toprule
     modelo & WIKI-50 & Choi & QASPER \\
     \midrule
-    Laya, S0 (sem rótulo)                          & 0,538 & 0,589 & 0,494 \\
-    mmBERT, S0 (sem rótulo)                        & 0,731 & 0,877 & 0,503 \\
+    Laya, S0 (sem ajuste)                          & 0,538 & 0,589 & 0,494 \\
+    mmBERT, S0 (sem ajuste)                        & 0,731 & 0,877 & 0,503 \\
     mmBERT, S1 em prosa (64 documentos)            & 0,685 & 0,921 & 0,679 \\
-    mmBERT, S3 em 64 artigos                       & 0,806 & 0,819 & 0,746 \\
-    Laya, S3 em 256 artigos (média de 5 sementes)  & 0,837 & 0,904 & 0,692 \\
+    mmBERT, S3 com 64 artigos                      & 0,806 & 0,819 & 0,746 \\
+    Laya, S3 com 256 artigos (média de 5 sementes) & 0,837 & 0,904 & 0,692 \\
     Jev, sem ajuste (fechado)                      & 0,726 & 0,934 & 0,639 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\textbf{A curva de S3.} Na Figura~\ref{fig:s3}, com 8 e 16 artigos o Laya fica perto do acaso nas quatro âncoras; de 32
-em diante a curva sobe, forte até 128 e pouco de 128 a 256. Em 128 artigos, S3 menos S1 vale $+0{,}282$
-($[+0{,}261;\,+0{,}303]$) no Choi, $+0{,}225$ no WIKI-50 e $+0{,}075$ ($[+0{,}053;\,+0{,}099]$) no QASPER; abaixo de 32
-artigos S3 fica abaixo de S1 em todas as âncoras. A semente pesa no meio da curva (no Choi com 64 artigos, de 0,62 a
-0,92 nas três sementes da nossa rodada) e quase nada em 128 (de 0,87 a 0,88). As duas rodadas independentes concordam
-em 128 artigos (WIKI-50 0,81 e 0,83; Choi 0,88 e 0,89).
+\paragraph{Curva de dados do S3.} Com 8 e 16 artigos, o Laya fica perto do acaso em todas as bases
+(Figura~\ref{fig:s3}). A partir de 32 artigos o AUROC sobe, com ganho grande até 128 e pequeno de 128 para 256. Com
+128 artigos, o S3 supera o S1 por $+0{,}282$ no Choi (IC $[+0{,}261;\,+0{,}303]$), $+0{,}225$ no WIKI-50 e $+0{,}075$
+no QASPER (IC $[+0{,}053;\,+0{,}099]$). Abaixo de 32 artigos, o S3 fica abaixo do S1 em todas as bases. A variação
+entre sementes é grande no meio da curva (no Choi com 64 artigos, de 0,62 a 0,92 entre as nossas três sementes) e
+pequena com 128 artigos (de 0,87 a 0,88). As duas rodadas independentes dão valores próximos com 128 artigos: 0,81 e
+0,83 no WIKI-50, 0,88 e 0,89 no Choi.
 
 \begin{figure}[t]
   \centering
@@ -306,71 +361,93 @@ em 128 artigos (WIKI-50 0,81 e 0,83; Choi 0,88 e 0,89).
       \addplot[dashed, black!60, domain=8:256, samples=2] {0.5};
     \end{axis}
   \end{tikzpicture}
-  \caption{AUROC médio de S3 (Laya) por número de artigos de treino, cinco sementes por ponto. A linha tracejada é o
-  acaso.}
+  \caption{AUROC médio do S3 (Laya) em função do número de artigos de treino, com cinco sementes por ponto. A linha
+  tracejada marca o acaso.}
   \label{fig:s3}
 \end{figure}
 
 \section{Discussão}
 \label{sec:discussion}
 
-\textbf{A pergunta de sistema tem resposta negativa.} A vantagem que a fase 1 media para a unidade por tópico era do
-banco de fatos. Com seis tópicos, a mesma página existe em vários documentos, C já põe o fato em primeiro em toda
-pergunta factual (seu \texttt{fact\_rr} é 1,000), e as \emph{multi-hop}, que pedem dois tópicos diferentes, ganham com
-um catálogo em que cada tópico aparece como uma unidade limpa. A rodada confirmatória testou bem uma pergunta, mas
-sobre esse banco, e a não inferioridade que ela confirma vale para um corpus que repete páginas. Com 44 tópicos o
-empate nas factuais some com os dois seletores, a vantagem nas \emph{multi-hop} cai para menos de um terço no template e, na prosa, inverte com o seletor do satélite.
-Em texto humano o sentido é o mesmo. O motivo aparece no primeiro estágio: na prosa o piso lexical do catálogo traz a
-página certa em 59\% a 65\% das perguntas factuais, contra 91\% da busca híbrida de C. B contra F, que isola a
-unidade, quase sempre favorece B: a unidade ajuda quando a seleção é a mesma, mas um catálogo com um seletor pequeno
-perde para a busca densa de um chunk fixo. O orçamento não explica a perda, porque C e F enviam menos tokens que B; e a
-hipótese de qualidade tolerada também não se sustenta, porque na prosa B perde de 17 a 31 pontos de factualidade.
+\subsection{Recuperação}
 
-\textbf{A pergunta de aprendizado tem três respostas positivas.} Primeiro, o backbone pesa mais que o sinal: o mmBERT
-sem nenhum rótulo supera o Laya treinado com qualquer sinal sintético, e o Laya só o alcança com cerca de 128 artigos
-de títulos humanos. Segundo, o rótulo sintético transfere quando o texto sintético é realista: o mesmo S1, nos mesmos
-esqueletos, aprende uma fronteira que viaja quando o texto é prosa e não frases-modelo, e deixa de saturar. A fase 1
-lia a saturação de S1 (AUROC 0,9999) como sinal de que o rótulo era aprendível demais; a fase 2 mostra que era o texto,
-não o rótulo. Terceiro, onde há estrutura real de documento os títulos humanos vencem: S3 supera S1 em prosa no WIKI-50
-e no QASPER a partir de 32 artigos, e S1 só ganha no Choi, cuja troca de tópico (colar trechos sem relação) é parecida
-com a do nosso sintético. Isso é coerente com \cite{koshorek2018segmentation}, que tiram dos títulos o rótulo de
-segmentação em escala, e acrescenta o tamanho que basta: algumas centenas de artigos, não centenas de milhares, com o
-modelo aberto passando da referência fechada no WIKI-50 e no QASPER. O CrossFormer \cite{ni2025crossformer} reporta
-ganho do segmentador aprendido com número fixo de trechos; nosso controle por tokens sugere que parte desse tipo de
-ganho é orçamento, e o braço F é o que permite separá-lo.
+A vantagem que a primeira fase encontrou para a divisão por tópico era um efeito do banco de fatos. Com seis tópicos, a
+mesma página aparece em vários documentos. Nessas condições, C já coloca o fato na primeira posição em todas as
+perguntas factuais (\mrrf{} igual a 1,000), e as \emph{multi-hop}, que pedem dois tópicos diferentes, se beneficiam de
+um catálogo em que cada tópico aparece como um bloco separado. A rodada confirmatória respondeu bem à pergunta que
+fez, mas sobre esse mesmo banco, de modo que a não inferioridade vale para um corpus com páginas repetidas. Com 44
+tópicos, o empate nas factuais desaparece com os dois seletores. A vantagem nas \emph{multi-hop} cai para menos de um
+terço no template e, na prosa com o segmentador como seletor, se inverte. Em texto humano, B também perde para C.
 
-\textbf{Erros do próprio instrumento.} Os resultados que mais mudaram a leitura vieram de auditar o instrumento, não de
-treinar modelos: a métrica de página contava como erro a cópia de um fato em outro documento (o que levou a
-\texttt{fact\_rr}), juntar perguntas factuais e \emph{multi-hop} escondia que a vantagem vinha só das segundas, e o
-banco pequeno criava a própria vantagem. Cada um foi encontrado por uma revisão independente do código ou dos dados.
+A causa está na primeira etapa da busca. Na prosa, a busca lexical do catálogo encontra a página certa entre os
+candidatos em 59\% a 65\% das perguntas factuais, enquanto a busca híbrida de C encontra em 91\%. Quando a seleção é a
+mesma, a unidade por tópico ajuda (B supera F na maior parte das comparações). O problema é que um catálogo filtrado por
+sobreposição de palavras e um seletor pequeno não competem com a busca densa sobre trechos fixos. O orçamento não
+explica a diferença, porque C e F recebem menos tokens que B. A hipótese de que B manteria a qualidade da resposta com
+menos texto também não se confirma: na prosa, B perde de 17 a 31 pontos de factualidade para A+.
+
+\subsection{Aprendizado}
+
+Os resultados sobre o sinal de treino são positivos em três pontos. O primeiro é que o encoder importa mais que o
+sinal. O mmBERT sem nenhum rótulo supera o Laya treinado com qualquer sinal sintético, e o Laya só o alcança depois de
+treinar com cerca de 128 artigos com títulos humanos.
+
+O segundo é que o rótulo sintético generaliza quando o texto sintético se parece com texto real. O mesmo S1, com os
+mesmos esqueletos, aprende fronteiras que funcionam em outras bases quando é treinado em prosa, e não em frases-modelo,
+e deixa de saturar no próprio corpus. Na primeira fase interpretamos o AUROC de 0,9999 do S1 como sinal de que o rótulo
+era fácil demais. A segunda fase mostra que o problema era o texto, e não o rótulo.
+
+O terceiro é que, em documentos com estrutura real, os títulos escritos por pessoas são um sinal melhor. A partir de 32
+artigos, o S3 supera o S1 em prosa no WIKI-50 e no QASPER. O S1 só ganha no Choi, cujos documentos são montados colando
+trechos sem relação, o que se parece com o nosso texto sintético. Koshorek et al.~\cite{koshorek2018segmentation}
+usaram os títulos da Wikipédia como rótulo com centenas de milhares de artigos. Nossos resultados mostram que algumas
+centenas já bastam para que o modelo aberto supere o Jev, a referência fechada, no WIKI-50 e no QASPER. O
+CrossFormer~\cite{ni2025crossformer} relata ganhos do segmentador treinado com um número fixo de trechos. No nosso
+desenho, com orçamento fixo de tokens, parte desse tipo de ganho poderia vir apenas de entregar mais texto, e o braço F
+existe para separar as duas coisas.
+
+\subsection{Erros encontrados no próprio método}
+
+As mudanças de conclusão mais importantes vieram da revisão do método, e não do treino de modelos. Três problemas foram
+encontrados por revisões independentes do código e dos dados. A métrica por página contava como erro um trecho de outro
+documento que continha o mesmo fato, o que nos levou ao \mrrf. A média sobre todas as perguntas escondia que a vantagem
+de B vinha só das \emph{multi-hop}. E o banco pequeno criava a vantagem que estávamos medindo.
 
 \section{Limitações}
 \label{sec:limitations}
 
-Os corpora sintéticos têm 40 documentos e o seletor nunca foi treinado; um seletor treinado poderia fechar parte da
-diferença do primeiro estágio. O escritor por modelo de linguagem viola a regra de não acrescentar proposições além
-dos fatos declarados: uma checagem automática aponta todas as 160 páginas do primeiro corpus, com 6,6 proposições a
-mais por página em média (exemplos, aplicações, definições), e a mesma checagem ainda reprova o template pelas suas
-duas frases de moldura. Os números de E1 e de factualidade na prosa vêm desse escritor; a transferência de S1 é menos
-afetada, porque o conteúdo acrescentado fica no tópico da seção e o rótulo de fronteira continua exato. A revisão
-independente achou cerca de uma pergunta aceita errada em dez no corpus por modelo, e a factualidade tem um só juiz, do
-mesmo modelo do filtro. O mmBERT tem uma semente por sinal. A recuperação em texto humano cobre MultiHop-RAG, cujas
-matérias não têm seções, e QASPER, sem material de estudo real. As \emph{multi-hop} de cada corpus de 44 tópicos são
-poucas (12 a 30), e os intervalos delas são largos. Por fim, o banco de 44 tópicos foi escrito por nós; outro banco
-poderia mudar o tamanho das diferenças, embora o banco de seis tópicos mostre a direção do viés.
+Os corpora sintéticos têm 40 documentos, e o seletor nunca foi treinado. Um seletor treinado poderia reduzir parte da
+diferença na primeira etapa da busca.
+
+O gerador de prosa acrescenta informação que não está nos fatos do esqueleto. Uma checagem automática marca todas as
+160 páginas do primeiro corpus, com 6,6 afirmações extras por página em média (exemplos, aplicações, definições). A
+mesma checagem também reprova o template, por causa das duas frases fixas de abertura e fechamento, e precisa ser
+ajustada para ignorá-las. Os resultados de recuperação e de factualidade na prosa dependem desse gerador. A
+transferência do S1 é menos afetada, porque o texto extra fica dentro do tópico da seção e a fronteira continua correta.
+
+Uma revisão independente encontrou cerca de uma pergunta errada a cada dez no corpus em prosa, e a factualidade foi
+julgada por um único modelo, o mesmo do filtro. O mmBERT foi treinado com uma semente por sinal. A recuperação em texto
+humano cobre só o MultiHop-RAG, cujas notícias não têm seções, e o QASPER; nenhum dos dois é material de estudo. Cada
+corpus de 44 tópicos tem poucas perguntas \emph{multi-hop} (de 12 a 30), e os intervalos delas são largos. Por fim, o
+banco de 44 tópicos foi escrito por nós. Outro banco poderia mudar o tamanho das diferenças, mas o banco de seis tópicos
+mostra em que direção vai o viés.
 
 \section{Conclusão}
 \label{sec:conclusion}
 
-A igual orçamento de tokens, um catálogo de micro-documentos por tópico com um seletor pequeno não supera o chunk fixo
-com busca híbrida em perguntas factuais, nem em texto sintético sem páginas repetidas nem em texto humano; a vantagem
-medida na fase 1 era um artefato do banco de fatos. A pergunta de aprendizado, que é a contribuição para a
-disciplina, tem respostas claras: a escolha do encoder importa mais que o sinal de treino, o rótulo sintético exato
-transfere quando o texto que o carrega é prosa realista, e algumas centenas de títulos de seção escritos por pessoas,
-gratuitos, ensinam fronteira de tópico melhor que ele, e no WIKI-50 e no QASPER melhor que um modelo fechado sem ajuste. Com mais tempo faríamos
-quatro coisas: o corpus por modelo de linguagem com a checagem da regra frase a frase (já em andamento, com outro
-escritor), um seletor treinado, S3 no mmBERT com várias sementes, e uma medição em material de estudo real com
-segmentação anotada.
+Com o mesmo orçamento de tokens, dividir o corpus em blocos por tópico e escolhê-los com um seletor pequeno não supera o
+corte fixo com busca híbrida em perguntas factuais, nem em texto sintético sem páginas repetidas, nem em texto humano. A
+vantagem medida na primeira fase vinha do banco de fatos.
+
+Sobre aprendizado, que é a contribuição principal para esta disciplina, os resultados são mais claros. A escolha do
+encoder importa mais que o sinal de treino. O rótulo sintético exato generaliza quando o texto que o acompanha é prosa
+realista. E algumas centenas de artigos com títulos de seção escritos por pessoas, um rótulo que não custa nada,
+ensinam fronteiras de tópico melhor que o rótulo sintético e, no WIKI-50 e no QASPER, melhor que o modelo fechado sem
+ajuste.
+
+Com mais tempo, faríamos quatro coisas: um corpus em prosa com checagem frase a frase das afirmações extras (já em
+andamento, com outro gerador), um seletor treinado, o S3 no mmBERT com várias sementes e uma avaliação em material de
+estudo real com fronteiras anotadas.
 
 \bibliographystyle{plain}
 \bibliography{references}
