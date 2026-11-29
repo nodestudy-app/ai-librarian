@@ -1,0 +1,48 @@
+{
+ "signal": "s0",
+ "backbone": "convaiinnovations/laya:multilingual",
+ "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+ "question": "noul_same_en",
+ "window_size": 2,
+ "seed": 20260915,
+ "data": {
+  "dev": {
+   "source": "oracle labels",
+   "corpus": "dev",
+   "seed": 202,
+   "n": 40,
+   "writer": "template-1",
+   "language": "pt",
+   "density": "mixed",
+   "pages": 4
+  },
+  "dev_windows": 509,
+  "dev_boundaries": 60
+ },
+ "hyper": {
+  "question_selection": {
+   "noul_new_en": 0.2483,
+   "noul_same_en": 0.7468,
+   "choice_new_en": 0.3947,
+   "choice_same_en": 0.6343,
+   "noul_new_pt": 0.2248,
+   "choice_new_pt": 0.3423
+  }
+ },
+ "compute": {
+  "device": "cpu",
+  "wall_seconds": 107.3,
+  "torch": "2.15.0+cu132"
+ },
+ "threshold": 0.5658,
+ "temperature": 2.4025,
+ "calibration": {
+  "dev_ece_uncalibrated": 0.3373,
+  "dev_ece": 0.3612,
+  "dev_nll_uncalibrated": 0.7108,
+  "dev_nll": 0.646,
+  "dev_auroc": 0.7468
+ },
+ "trained_weights": null,
+ "created": "2026-11-28"
+}
