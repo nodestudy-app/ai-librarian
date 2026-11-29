@@ -56,23 +56,25 @@
 
 \begin{abstract}
   Sistemas de geração aumentada por recuperação (RAG) cortam cada documento em trechos de tamanho fixo antes de
-  saber o que alguém vai perguntar. Investigamos se um modelo pequeno (o \texttt{laya-multilingual}, 322M de
-  parâmetros, pesos abertos), que decide por sentença se um tópico novo começa, produz uma unidade de recuperação
+  saber o que alguém vai perguntar. Testamos se um modelo pequeno, o \texttt{laya-multilingual} (322M de
+  parâmetros, pesos abertos), que decide sentença a sentença se começa um tópico novo, gera uma unidade de recuperação
   melhor, e que sinal de treino ele precisa para isso: a segmentação exata de um esqueleto sintético (S1), um
-  professor (S2) ou os títulos de seção escritos por humanos (S3). Este relatório entrega o instrumento inteiro e a
-  primeira medição com modelos reais, num corpus sintético de 40 documentos: um caminho de recuperação preso por
-  teste às saídas do produto, métricas que separam a página do trecho que a contém, e comparações pareadas por
-  bootstrap com a semente fixada, sobre documentos. Os resultados são pequenos e dizem pouco sobre texto humano. A
-  recuperação é lida pelo fato que o trecho carrega, não pela página de onde a pergunta saiu (decisão 0016). Com o piso lexical
-  como seletor, a unidade por tópico põe o fato antes da página a igual orçamento ($+0{,}18$ em \texttt{fact\_rr}) e depois do
-  chunk fixo com busca híbrida ($-0{,}17$); com o satélite sem ajuste como seletor ela passa a superar os dois ($+0{,}13$ e
-  $+0{,}10$, e o mesmo sentido nos outros dois corpora), e é a seleção que move mais o número ($+0{,}27$). Medida só pela entrega do fato,
-  sem a posição, a unidade empata com o chunk fixo ou o supera em 14 de 15 comparações.
-  S1 satura (AUROC 0,9999) e S2 auto-destilado ordena melhor as fronteiras sem segmentar melhor. Em três conjuntos
-  públicos escritos por pessoas, o satélite aberto fica perto do acaso (AUROC de 0,48 a 0,66): S3 treinado em 8 ou
-  16 artigos da Wikipédia não supera S1 e perde no Choi, e com 64 supera S1 de modo detectável nos três ($+0{,}03$ a
-  $+0{,}08$); o Jev, um modelo fechado sem
-  ajuste, chega a 0,64 a 0,93. Não medimos factualidade nem o corpus por modelo de linguagem, e o relatório diz por quê.
+  professor (S2) ou os títulos de seção escritos por humanos (S3). O relatório traz o instrumento completo e a
+  primeira medição com modelos reais, num corpus sintético de 40 documentos. O instrumento tem um caminho de
+  recuperação preso por teste às saídas do produto, métricas que separam a página do trecho que a contém e
+  comparações pareadas por bootstrap, com semente fixa, sobre documentos. A recuperação é lida pelo fato que o
+  trecho carrega, não pela página de onde a pergunta saiu (decisão 0016).
+
+  Com o piso lexical como seletor, a unidade por tópico coloca o fato antes da página a igual orçamento
+  ($+0{,}18$ em \texttt{fact\_rr}) e depois do chunk fixo com busca híbrida ($-0{,}17$). Com o satélite sem ajuste
+  como seletor, ela supera os dois ($+0{,}13$ e $+0{,}10$, com o mesmo sentido nos outros dois corpora), e a troca
+  de seletor é o que mais move o número ($+0{,}27$). Medida só pela entrega do fato, sem a posição, a unidade
+  empata com o chunk fixo ou o supera em 14 de 15 comparações. O S1 satura (AUROC 0,9999), e o S2, auto-destilado,
+  ordena melhor as fronteiras sem segmentar melhor. Em três conjuntos públicos escritos por pessoas, o satélite
+  aberto fica perto do acaso (AUROC de 0,48 a 0,66). O S3 treinado em 8 ou 16 artigos da Wikipédia não supera o
+  S1 e perde no Choi; com 64 artigos supera o S1 nos três ($+0{,}03$ a $+0{,}08$). O Jev, um modelo fechado sem
+  ajuste, fica entre 0,64 e 0,93. Não medimos factualidade nem o corpus gerado por modelo de linguagem, e as
+  limitações explicam por quê. Os números vêm de um corpus pequeno e sintético e dizem pouco sobre texto humano.
 \end{abstract}
 
 \section{Introdução}
