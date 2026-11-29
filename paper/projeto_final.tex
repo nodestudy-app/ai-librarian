@@ -116,7 +116,7 @@ linguagem, e produz exatamente o mesmo texto para a mesma semente. O segundo é 
 que escreve prosa a partir do esqueleto. Um segundo modelo, de outra família, filtra as perguntas: só ficam as que o
 trecho correto responde e o resto do documento não responde. O filtro manteve entre 87\% e 91\% das perguntas. Cada
 corpus de avaliação tem 40 documentos em português e cerca de 300 perguntas; o de desenvolvimento tem 40 documentos e o
-de treino, 200. A Tabela~\ref{tab:modelos} lista os modelos e as versões.
+de treino, 200. A Tabela~\ref{tab:modelos} lista os modelos e as versões, e o Apêndice~\ref{app:doc} mostra um documento completo, do esqueleto às perguntas.
 
 Na primeira fase os fatos vinham de um banco pequeno, com seis tópicos de quatro fatos cada. Ao revisar o primeiro
 corpus escrito pelo modelo de linguagem, encontramos páginas idênticas em documentos diferentes. Em 40 documentos, 95
@@ -132,7 +132,7 @@ texto.
 Para avaliar a segmentação usamos o WIKI-50 (50 artigos), 40 documentos do conjunto de Choi (montados colando trechos
 de textos sem relação entre si) e 40 artigos do QASPER, sempre com as seções originais como fronteiras. Os artigos de
 treino do S3 vêm do Wiki-727K. Para avaliar a recuperação usamos o MultiHop-RAG (609 notícias e 2.255 perguntas) e o
-QASPER (1.168 artigos e 2.986 perguntas). Não usamos nenhum outro dado escrito por pessoas.
+QASPER (1.168 artigos e 2.986 perguntas). Não usamos nenhum outro dado escrito por pessoas. O Apêndice~\ref{app:humano} mostra como esses dados se parecem.
 
 \section{Metodologia}
 \label{sec:method}
@@ -150,7 +150,7 @@ Dois braços servem de controle. O C usa o corte fixo com busca híbrida e entre
 que B enviou; B contra C compara sistemas completos com o mesmo orçamento. O F usa o corte fixo, mas com a mesma busca
 lexical, o mesmo seletor e o mesmo orçamento de B; como só a unidade muda, B contra F mede o efeito da unidade. Testamos
 dois seletores: a própria ordem da busca lexical e o segmentador sem ajuste, que responde para cada candidato se ele
-trata do assunto da pergunta.
+trata do assunto da pergunta. O Apêndice~\ref{app:bracos} mostra o que cada braço entrega para uma mesma pergunta.
 
 \begin{figure}[t]
   \centering
@@ -165,7 +165,7 @@ trata do assunto da pergunta.
 
 O segmentador é um encoder que recebe uma janela de sentenças e responde se um novo tópico começa ali, com uma cabeça
 de classificação binária. O ajuste usa LoRA ($r=16$, $\alpha=32$) no encoder e treina a cabeça com entropia cruzada por
-três épocas. A temperatura e o limiar de decisão são escolhidos no corpus de desenvolvimento.
+três épocas. A temperatura e o limiar de decisão são escolhidos no corpus de desenvolvimento. O Apêndice~\ref{app:seg} mostra a entrada do modelo e os hiperparâmetros.
 
 O mesmo modelo é treinado com quatro sinais. O S0 é o modelo sem ajuste: no Laya, a probabilidade vem da própria
 pergunta; no mmBERT, da similaridade entre os embeddings de janelas vizinhas. O S1 usa as fronteiras exatas do esqueleto
@@ -451,5 +451,180 @@ estudo real com fronteiras anotadas.
 
 \bibliographystyle{plain}
 \bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Um documento sintético por inteiro}
+\label{app:doc}
+
+Esta seção mostra um documento real do primeiro corpus de avaliação com o banco de 44 tópicos (semente 20260915,
+documento 000), do esqueleto às perguntas. Os textos estão como o gerador os escreveu, inclusive com erros.
+
+\paragraph{Esqueleto.} O documento tem quatro seções, uma por página. O tópico de estequiometria aparece duas vezes, na
+primeira e na última seção; a fronteira entre a terceira e a quarta conta mesmo assim, porque são seções diferentes.
+
+\begin{center}
+\small
+\begin{tabular}{clp{0.62\linewidth}}
+  \toprule
+  seção & tópico & fatos declarados \\
+  \midrule
+  1 & estequiometria & A massa molar de uma substância é a massa de um mol dela, em gramas por mol. Um mol contém
+      aproximadamente $6{,}022\times10^{23}$ entidades, o número de Avogadro. \\
+  2 & integral definida & A integral de $f$ entre $a$ e $c$ é a soma das integrais de $a$ a $b$ e de $b$ a $c$. Toda
+      função contínua em um intervalo fechado é integrável nesse intervalo. \\
+  3 & determinante & O determinante de uma matriz $2\times2$ com linhas $(a,b)$ e $(c,d)$ é $ad-bc$. \\
+  4 & estequiometria & Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos.
+      O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto. Nas condições normais
+      de temperatura e pressão, um mol de gás ideal ocupa cerca de 22,4 litros. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A mesma seção nos dois geradores.} A seção 3 no template e na prosa:
+
+\begin{quote}\small
+\textbf{Template.} Deduzimos a seguir o resultado central sobre determinante. O determinante de uma matriz $2\times2$
+com linhas $(a, b)$ e $(c, d)$ é $ad - bc$. Isso encerra a discussão de determinante.
+
+\medskip
+\textbf{Prosa.} Para uma matriz $2 \times 2$ cujas linhas são $(a, b)$ e $(c, d)$, definimos o determinante como a
+quantidade $ad - bc$. Podemos entender essa expressão observando que o determinante combina os produtos das entradas da
+matriz de forma cruzada: multiplicamos a entrada da primeira linha e primeira coluna pela entrada da segunda linha e
+segunda coluna, e subtraímos o produto das duas outras entradas. Em notação, se
+$A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$, então $\det(A) = ad - bc$. [\dots]
+\end{quote}
+
+O template tem sempre a mesma forma: uma frase de abertura, os fatos palavra por palavra e uma frase de fechamento.
+Por isso o \mrrf{} pode procurar a frase exata do fato. Na prosa o fato é reescrito (``definimos o determinante como a
+quantidade $ad-bc$''), e o modelo acrescenta explicação que não está no esqueleto, que é o problema descrito nas
+Limitações. Na seção 1 da prosa aparece um erro do gerador, ``utilizamos o conce de mol'', que mantivemos. As páginas do
+template têm mediana de 263 caracteres (máximo 512); as da prosa, 1.149 (máximo 2.139).
+
+\paragraph{Rótulos do oráculo.} Na prosa, o documento tem 42 sentenças e, portanto, 41 posições candidatas a fronteira.
+O oráculo marca três delas, depois das sentenças 12, 22 e 29, que é onde cada seção termina. As outras 38 são
+negativas. Essa proporção é típica: no corpus de treino em prosa, 96 de 2.202 janelas (4,4\%) são fronteiras.
+
+\paragraph{Perguntas.} Cada fato gera uma pergunta factual, escrita pelo modelo de linguagem e depois filtrada. Duas
+do documento 000:
+
+\begin{quote}\small
+Qual é a massa, em gramas por mol, de um mol de uma substância? \emph{(página esperada: 1)}\\
+Quantas entidades existem em um mol? \emph{(página esperada: 1)}
+\end{quote}
+
+\noindent As \emph{multi-hop} juntam dois fatos de tópicos diferentes do mesmo documento. Um exemplo do documento 002,
+que espera as páginas 2 e 3:
+
+\begin{quote}\small
+Por que genes localizados no mesmo cromossomo não seguem a segunda lei de Mendel, e como se calcula a complexidade de
+tempo de um algoritmo que usa dois laços aninhados sobre $n$ elementos?
+\end{quote}
+
+\noindent No primeiro corpus em prosa o filtro julgou 328 perguntas: aceitou 293, recusou 21 porque outra parte do
+documento também as respondia, 13 porque o trecho esperado não bastava e 1 por estar incompleta.
+
+\section{O que o segmentador recebe e como é treinado}
+\label{app:seg}
+
+O documento é dividido em sentenças, sem os títulos de seção. Para cada posição entre duas sentenças, o segmentador
+recebe as duas sentenças anteriores e as duas seguintes, separadas por um marcador, e uma pergunta de sim ou não. A
+pergunta é a mesma nos quatro sinais e foi escolhida no corpus de desenvolvimento entre seis formulações (pergunta de sim ou
+não ou de múltipla escolha, perguntando se o assunto muda ou se continua, em inglês e em português). A escolhida, em inglês, pergunta se as duas partes continuam o mesmo assunto:
+
+\begin{quote}\small\ttfamily
+The text has two parts separated by [BOUNDARY]. Do both parts continue the same topic?\\
+false: no, the second part starts a new topic\\
+true: yes, both parts are about the same topic\\[0.4em]
+\rmfamily\emph{Texto:} Dessa forma, se conhecemos a massa de uma substância, dividimos pela sua massa molar para
+obter a quantidade de mols, que corresponde ao número de entidades presentes na amostra. Esse procedimento é
+fundamental para acompanhar as proporções em que as substâncias reagem entre si. \texttt{[BOUNDARY]} A integral
+definida possui uma propriedade fundamental relacionada à divisão do intervalo de integração: a integral de $f$ entre
+$a$ e $c$ é a soma das integrais de $a$ a $b$ e de $b$ a $c$. Em símbolos, [\dots]
+\end{quote}
+
+\noindent Esta janela é a primeira fronteira do documento do Apêndice~\ref{app:doc}. A resposta ``false'' indica fronteira. O escore é a diferença entre as duas opções, calibrada por
+temperatura; acima do limiar, o segmentador corta. A Tabela~\ref{tab:hiper} resume o treino do mmBERT com S1 em prosa,
+como exemplo. Os outros ajustes usam os mesmos hiperparâmetros.
+
+\begin{table}[h]
+  \caption{Treino do mmBERT com S1 em prosa (64 documentos de treino).}
+  \label{tab:hiper}
+  \centering
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    janela & 2 sentenças de cada lado \\
+    LoRA & $r=16$, $\alpha=32$, dropout 0,05 \\
+    otimizador & AdamW, weight decay 0,01, clipping 1,0 \\
+    agenda & aquecimento linear, depois decaimento linear \\
+    taxa de aprendizado & $2\times10^{-4}$ (LoRA), $10^{-4}$ (cabeça) \\
+    lote e épocas & 16, 3 épocas (414 passos) \\
+    dados de treino & 2.202 janelas, 96 delas fronteiras \\
+    dados de desenvolvimento & 1.409 janelas, 60 delas fronteiras \\
+    calibração & temperatura 1,54, limiar 0,62; ECE no desenvolvimento 0,010 \\
+    AUROC no desenvolvimento & 0,970 \\
+    tempo & 94 minutos em CPU (16 núcleos) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+O S3 usa a mesma janela sobre artigos do Wiki-727K, com as seções de até segundo nível como fronteiras e sem o
+parágrafo de abertura do artigo. O desenvolvimento usa 20 artigos da partição de validação.
+
+\section{O que cada braço entrega}
+\label{app:bracos}
+
+Para a pergunta ``Quantas entidades existem em um mol?'' (documento 000, template, seletor lexical), os três primeiros
+trechos de cada braço foram:
+
+\begin{center}
+\small
+\begin{tabular}{clll}
+  \toprule
+  posição & B & C & F \\
+  \midrule
+  1 & doc.\ 032, p.\ 2 & doc.\ 000, p.\ 1 & doc.\ 032, p.\ 2 \\
+  2 & doc.\ 000, p.\ 1 & doc.\ 032, p.\ 2 & doc.\ 000, p.\ 1 \\
+  3 & doc.\ 000, p.\ 4 & doc.\ 012, p.\ 3 & doc.\ 000, p.\ 4 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent A página 2 do documento 032 também trata de estequiometria e contém a mesma frase sobre o número de Avogadro,
+porque o banco tem 8 fatos por tópico e documentos diferentes sorteiam os mesmos fatos. Para o \mrrf, os três braços
+acertam na primeira posição: o fato está no primeiro trecho, venha do documento que vier. Uma métrica por página
+daria a B e a F o inverso da posição 2, porque a página esperada é a do documento 000. Esse é o caso que levou ao \mrrf.
+
+No primeiro corpus template, cada página tem no máximo 512 caracteres, então um trecho fixo de 2.000 caracteres nunca corta uma página:
+cada trecho de C e de F é uma página inteira. Nesse gerador, a diferença entre B e C vem da primeira etapa e da seleção,
+e não da forma do trecho. Na prosa as páginas são maiores e o corte fixo passa a dividir algumas. No primeiro corpus em
+prosa, com o seletor lexical, B entrega uma mediana de 5 trechos por pergunta e C, de 7, dentro do mesmo orçamento.
+
+\section{Os dados escritos por pessoas}
+\label{app:humano}
+
+Os conjuntos de segmentação vêm divididos em sentenças, com uma marca nas fronteiras de seção. Dois trechos curtos,
+com a fronteira indicada por $\Vert$:
+
+\begin{quote}\small
+\textbf{WIKI-50} (biografia, da introdução para a seção sobre a formação): ``He has published various books and
+manuscripts and currently resides in Winnipeg.'' $\Vert$ ``David Matas was born in Winnipeg; [\dots]'' ``He obtained a
+B.A.'' ``from the University of Manitoba in 1964, [\dots]''
+
+\medskip
+\textbf{Choi} (trechos colados de textos sem relação): ``[\dots] the recent improvement in economic activity was not a
+temporary flash in the pan [\dots]'' $\Vert$ ``Mickey Charles Mantle, the New York Yankees' man of muscle, drives a
+home run [\dots]''
+\end{quote}
+
+No WIKI-50 a mudança é sutil e o divisor de sentenças erra (``He obtained a B.A.'' vira uma sentença sozinha). No Choi
+a mudança é abrupta, de economia para beisebol, parecida com a troca de seção do texto sintético. Isso ajuda a
+explicar por que o S1 vai bem no Choi e mal no WIKI-50.
+
+Os conjuntos de recuperação têm outro formato. No MultiHop-RAG, cada pergunta vem com as notícias que a respondem; as
+notícias não têm seções, e por isso o oráculo entrega a notícia inteira. No QASPER, as perguntas são sobre artigos
+científicos e vêm com os parágrafos que contêm a resposta; as seções do artigo servem de fronteira.
 
 \end{document}
