@@ -608,19 +608,19 @@ como a de E3 já fazia.
 \section{Conclusão e próximos passos}
 \label{sec:conclusion}
 
-Esta fase entrega o instrumento (corpus determinístico, oracle, seis braços, métricas, bootstrap pareado por documento e um
-caminho de recuperação preso ao produto) e a primeira medição com modelos reais, e ela diz pouco do que a pesquisa
-quer saber. O que sustenta de fato é estreito: no corpus \emph{template}, o micro-documento por tópico põe o fato antes
-da página a igual orçamento sob todo seletor e todo segmentador ($+0{,}05$ a $+0{,}38$ em \texttt{fact\_rr}, nos três
-corpora); contra o chunk fixo com busca híbrida ele perde em posição quando o seletor é o piso lexical e ganha quando é o
-satélite sem ajuste ($+0{,}04$ a $+0{,}10$); medida só pela entrega do fato, sem posição, a unidade empata com o chunk fixo ou o
-supera em 14 das 15 comparações; e S1 satura. O que mais desbloqueia é
-o corpus pelo escritor por modelo de linguagem, com páginas que passam do tamanho do chunk e um S1 que não satura,
-seguido da repetição da curva de S3 em mais sementes e além de 64 artigos (o Jev mostra que há sinal a recuperar em
-texto humano além dos $0{,}48$ a $0{,}66$ de AUROC do modelo aberto) e do seletor treinado, e da combinação que não
-medimos: o satélite como segmentador e como seletor ao mesmo tempo. As comparações de que a pergunta
-de aprendizado depende, S1 contra S3 no mesmo modelo e B contra F em texto sem marcação estrutural, são as que a
-infraestrutura já permite rodar.
+Esta fase entrega o instrumento (corpus determinístico, oracle, seis braços, métricas, bootstrap pareado por documento e
+um caminho de recuperação preso ao produto) e a primeira medição com modelos reais. Essa medição diz pouco do que a
+pesquisa quer saber, e o que ela sustenta é estreito. No corpus \emph{template}, o micro-documento por tópico põe o
+fato antes da página a igual orçamento sob todo seletor e todo segmentador ($+0{,}05$ a $+0{,}38$ em \texttt{fact\_rr},
+nos três corpora). Contra o chunk fixo com busca híbrida, ele perde em posição quando o seletor é o piso lexical e ganha
+quando é o satélite sem ajuste ($+0{,}04$ a $+0{,}10$). Medida só pela entrega do fato, sem posição, a unidade empata
+com o chunk fixo ou o supera em 14 das 15 comparações. E o S1 satura.
+
+O próximo passo mais útil é o corpus gerado por modelo de linguagem, com páginas maiores que o chunk e um S1 que não
+satura. Depois vêm a curva de S3 em mais sementes e além de 64 artigos (o Jev mostra que há sinal a recuperar em texto
+humano além dos $0{,}48$ a $0{,}66$ de AUROC do modelo aberto), o seletor treinado e a combinação que não medimos, o
+satélite como segmentador e como seletor ao mesmo tempo. As comparações de que a pergunta de aprendizado depende, S1
+contra S3 no mesmo modelo e B contra F em texto sem marcação estrutural, a infraestrutura já permite rodar.
 
 \section*{Reprodutibilidade}
 
