@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_102",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101102,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_102:s00",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_102:s00:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Pela lei dos nós de Kirchhoff, a soma das correntes que chegam a um nó é igual à soma das que saem."
+    },
+    {
+     "id": "synth_pt_mixed_101_102:s00:f1",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    },
+    {
+     "id": "synth_pt_mixed_101_102:s00:f2",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em série, a corrente é a mesma em todos os elementos."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_102:s01",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_102:s01:f0",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz 2×2 com linhas (a, b) e (c, d) é ad − bc."
+    },
+    {
+     "id": "synth_pt_mixed_101_102:s01:f1",
+     "topic": "determinante",
+     "text": "Uma matriz quadrada é invertível exatamente quando seu determinante é diferente de zero."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_102:s02",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_102:s02:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_102:s03",
+   "topic": "determinante",
+   "title": "Determinante",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_102:s03:f0",
+     "topic": "determinante",
+     "text": "O determinante de uma matriz é igual ao determinante de sua transposta."
+    },
+    {
+     "id": "synth_pt_mixed_101_102:s03:f1",
+     "topic": "determinante",
+     "text": "Se uma matriz tem duas linhas iguais, seu determinante é zero."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

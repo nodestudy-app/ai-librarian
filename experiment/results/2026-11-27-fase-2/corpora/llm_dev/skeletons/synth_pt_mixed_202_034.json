@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_202_034",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202034,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_034:s00",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_034:s00:f0",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite exige que as variáveis tenham variância finita."
+    },
+    {
+     "id": "synth_pt_mixed_202_034:s00:f1",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite vale mesmo quando a distribuição original das variáveis não é normal."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_034:s01",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_034:s01:f0",
+     "topic": "integral_definida",
+     "text": "Toda função contínua em um intervalo fechado é integrável nesse intervalo."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_034:s02",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_034:s02:f0",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite diz que a média de muitas variáveis independentes e identicamente distribuídas tem distribuição aproximadamente normal."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_034:s03",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_034:s03:f0",
+     "topic": "integral_definida",
+     "text": "Inverter os limites de integração troca o sinal da integral definida."
+    },
+    {
+     "id": "synth_pt_mixed_202_034:s03:f1",
+     "topic": "integral_definida",
+     "text": "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

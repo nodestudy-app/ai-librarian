@@ -1,0 +1,13 @@
+estimate before the run (local servers: no price, no ceiling)
+  documents: 40 per language x 1 (pt); 120 words per fact
+  rule 2: the filter's model labels every page's sentences; 30% of the pages are assumed to have a new sentence at the first check (one repair by the writer's model and a second check each; a page written again, or an excluded document, is not modelled)
+  target page, in the canned body the filter reads: 2256-3119 chars (chunk 2000; 2-2 chunks a page)
+  per document (mean):
+    writer  gemini-4-hydrogen-low:   19.1 calls      8044 in     3495 out tokens
+    filter  gpt-6-luna:   54.4 calls     55178 in     1451 out tokens
+  total:
+    writer  gemini-4-hydrogen-low:    764 calls     321750 in    139813 out tokens
+    filter  gpt-6-luna:   2176 calls    2207118 in     58022 out tokens
+    all     :   2940 calls    2528868 in    197835 out tokens
+pt: filter 163 of 173 questions kept -> runs\agy-v2-full\agy-hydrogen-codex\20260915\parts\part-3-of-3\filter\pt
+EXIT=0

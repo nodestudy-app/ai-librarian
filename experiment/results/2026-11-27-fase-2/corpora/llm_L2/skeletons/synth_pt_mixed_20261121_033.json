@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_033",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20261121033,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_033:s00",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_033:s00:f0",
+     "topic": "intervalo_confianca",
+     "text": "Com variância desconhecida e amostra de população normal, usa-se a distribuição t de Student com n − 1 graus de liberdade."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_033:s01",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_033:s01:f0",
+     "topic": "intervalo_confianca",
+     "text": "Um intervalo de 95% de confiança é produzido por um procedimento que cobre o parâmetro verdadeiro em 95% das amostras repetidas."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_033:s02",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_033:s02:f0",
+     "topic": "intervalo_confianca",
+     "text": "Um intervalo de 95% para a diferença entre duas médias que não contém zero corresponde a rejeitar a igualdade das médias ao nível de 5%."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_033:s02:f1",
+     "topic": "intervalo_confianca",
+     "text": "A margem de erro de um intervalo de confiança é metade de sua largura."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_033:s03",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_033:s03:f0",
+     "topic": "intervalo_confianca",
+     "text": "Para reduzir pela metade a largura do intervalo é preciso quadruplicar o tamanho da amostra."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_033:s03:f1",
+     "topic": "intervalo_confianca",
+     "text": "Com variância conhecida, o intervalo de 95% para a média é a média amostral mais ou menos 1,96·σ/√n."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_033:s03:f2",
+     "topic": "intervalo_confianca",
+     "text": "Aumentar o nível de confiança, mantido o tamanho da amostra, alarga o intervalo."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

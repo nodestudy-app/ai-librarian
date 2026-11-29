@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_005",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101005,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_005:s00",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_005:s00:f0",
+     "topic": "autovalores",
+     "text": "Zero é autovalor de uma matriz exatamente quando a matriz não é invertível."
+    },
+    {
+     "id": "synth_pt_mixed_101_005:s00:f1",
+     "topic": "autovalores",
+     "text": "A soma dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu traço."
+    },
+    {
+     "id": "synth_pt_mixed_101_005:s00:f2",
+     "topic": "autovalores",
+     "text": "Toda matriz simétrica real tem apenas autovalores reais."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_005:s01",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_005:s01:f0",
+     "topic": "autovalores",
+     "text": "Autovetores associados a autovalores distintos são linearmente independentes."
+    },
+    {
+     "id": "synth_pt_mixed_101_005:s01:f1",
+     "topic": "autovalores",
+     "text": "Uma matriz n×n é diagonalizável quando possui n autovetores linearmente independentes."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_005:s02",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_005:s02:f0",
+     "topic": "autovalores",
+     "text": "Os autovalores de A são as raízes do polinômio característico det(A − λI)."
+    },
+    {
+     "id": "synth_pt_mixed_101_005:s02:f1",
+     "topic": "autovalores",
+     "text": "Um autovetor de A é um vetor não nulo v tal que Av = λv para algum escalar λ, chamado autovalor."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_005:s03",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_005:s03:f0",
+     "topic": "autovalores",
+     "text": "O produto dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu determinante."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

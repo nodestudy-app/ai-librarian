@@ -39,6 +39,13 @@ def test_every_arm_runs_and_the_table_keeps_the_two_budget_questions_apart(corpu
     assert "`contained_mrr`" in text and "`mean_sent_tokens`" in text and "| A+ |" in text
 
 
+def test_passages_are_written_under_the_names_the_factuality_script_reads(corpus, tmp_path):
+    out = tmp_path / "e1"
+    assert _run(corpus, out, "--passages", str(tmp_path / "p")) == 0
+    assert sorted(p.name for p in (tmp_path / "p").iterdir()) == sorted(
+        ["A.jsonl", "A_plus.jsonl", "B.jsonl", "C.jsonl", "D.jsonl", "F.jsonl"])
+
+
 def test_a_stopped_run_resumes_and_a_report_from_another_run_is_refused(corpus, tmp_path):
     out = tmp_path / "e1"
     assert _run(corpus, out) == 0

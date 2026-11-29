@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_087",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101087,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_087:s00",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_087:s00:f0",
+     "topic": "derivada",
+     "text": "Em um ponto de máximo ou mínimo local no interior do domínio de uma função derivável, a derivada é zero."
+    },
+    {
+     "id": "synth_pt_mixed_101_087:s00:f1",
+     "topic": "derivada",
+     "text": "Geometricamente, a derivada em um ponto é a inclinação da reta tangente ao gráfico nesse ponto."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_087:s01",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_087:s01:f0",
+     "topic": "derivada",
+     "text": "A derivada de e elevado a x é a própria função e elevado a x."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_087:s02",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_087:s02:f0",
+     "topic": "derivada",
+     "text": "Toda função derivável em um ponto é contínua nesse ponto, mas a recíproca é falsa, como mostra |x| em zero."
+    },
+    {
+     "id": "synth_pt_mixed_101_087:s02:f1",
+     "topic": "derivada",
+     "text": "A derivada de f em a é o limite da razão [f(a+h) − f(a)]/h quando h tende a zero."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_087:s03",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_087:s03:f0",
+     "topic": "derivada",
+     "text": "A regra da cadeia diz que a derivada de f(g(x)) é f′(g(x))·g′(x)."
+    },
+    {
+     "id": "synth_pt_mixed_101_087:s03:f1",
+     "topic": "derivada",
+     "text": "A regra do produto diz que a derivada de f·g é f′·g + f·g′."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

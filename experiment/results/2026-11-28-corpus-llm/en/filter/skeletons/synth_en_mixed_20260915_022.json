@@ -1,0 +1,116 @@
+{
+ "doc_id": "synth_en_mixed_20260915_022",
+ "language": "en",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915022,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_022:s00",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_022:s00:f0",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for uniform convergence, a sequence of functions converges uniformly on a set if and only if, for every positive epsilon, there is an index beyond which |f_n(x) − f_m(x)| < epsilon for every x in the set."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s00:f1",
+     "topic": "cauchy_sequences",
+     "text": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s00:f2",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s00:f3",
+     "topic": "cauchy_sequences",
+     "text": "Consecutive differences tending to zero is not enough for a sequence to be Cauchy; the partial sums of the harmonic series are a counterexample."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_en_mixed_20260915_022:s01",
+   "topic": "expectation",
+   "title": "Expectation",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_022:s01:f0",
+     "topic": "expectation",
+     "text": "The variance is the expectation of the squared deviation from the mean."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s01:f1",
+     "topic": "expectation",
+     "text": "The variance of a sum is Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s01:f2",
+     "topic": "expectation",
+     "text": "By Jensen's inequality, for every convex function g, g(E[X]) ≤ E[g(X)]."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s01:f3",
+     "topic": "expectation",
+     "text": "The covariance of X and Y is the expectation of the product of each variable's deviation from its mean."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_022:s02",
+   "topic": "limiting_reagent",
+   "title": "Limiting reagent",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_022:s02:f0",
+     "topic": "limiting_reagent",
+     "text": "The percent yield is the actual yield divided by the theoretical yield, multiplied by 100."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s02:f1",
+     "topic": "limiting_reagent",
+     "text": "The actual yield usually falls below the theoretical yield because of incomplete reactions, side reactions and losses while isolating the product."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s02:f2",
+     "topic": "limiting_reagent",
+     "text": "The amount of a solute in solution is the product of its molar concentration and the volume of the solution."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_022:s03",
+   "topic": "estimators",
+   "title": "Estimators",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_022:s03:f0",
+     "topic": "estimators",
+     "text": "An estimator whose mean squared error tends to zero as the sample size grows is consistent."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s03:f1",
+     "topic": "estimators",
+     "text": "The standard error of an estimator is the standard deviation of its sampling distribution."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s03:f2",
+     "topic": "estimators",
+     "text": "The maximum likelihood estimator is the parameter value that maximizes the likelihood function of the observed data."
+    },
+    {
+     "id": "synth_en_mixed_20260915_022:s03:f3",
+     "topic": "estimators",
+     "text": "The sample variance with denominator n minus 1 is unbiased; with denominator n it is biased downward."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

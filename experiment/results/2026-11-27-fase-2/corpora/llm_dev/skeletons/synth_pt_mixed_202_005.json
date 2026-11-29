@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_202_005",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202005,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_005:s00",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_005:s00:f0",
+     "topic": "integral_definida",
+     "text": "A integral definida de f entre a e b é o limite das somas de Riemann quando a maior largura dos subintervalos tende a zero."
+    },
+    {
+     "id": "synth_pt_mixed_202_005:s00:f1",
+     "topic": "integral_definida",
+     "text": "O valor médio de f em [a, b] é a integral de f nesse intervalo dividida por b − a."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_005:s01",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_005:s01:f0",
+     "topic": "integral_definida",
+     "text": "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g."
+    },
+    {
+     "id": "synth_pt_mixed_202_005:s01:f1",
+     "topic": "integral_definida",
+     "text": "Inverter os limites de integração troca o sinal da integral definida."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_005:s02",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_005:s02:f0",
+     "topic": "integral_definida",
+     "text": "Para f não negativa, a integral definida entre a e b é a área sob o gráfico de f nesse intervalo."
+    },
+    {
+     "id": "synth_pt_mixed_202_005:s02:f1",
+     "topic": "integral_definida",
+     "text": "A integração por partes se baseia na regra do produto e diz que a integral de u dv é uv menos a integral de v du."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_005:s03",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_005:s03:f0",
+     "topic": "integral_definida",
+     "text": "A integral de f entre a e c é a soma das integrais de a a b e de b a c."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

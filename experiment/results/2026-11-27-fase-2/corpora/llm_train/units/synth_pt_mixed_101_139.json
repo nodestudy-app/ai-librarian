@@ -1,0 +1,39 @@
+{
+"synth_pt_mixed_101_139:s00": [
+"Uma série numérica é uma soma infinita de termos $a_n$, e uma das questões centrais no seu estudo é determinar se essa soma converge ou não.",
+"Para isso, dispomos de critérios que permitem decidir sobre a convergência sem precisar calcular a soma diretamente.",
+"O teste da razão é um desses critérios, e ele se aplica comparando termos consecutivos da série por meio do limite de $|a_{n+1}/a_n|$ quando $n$ tende ao infinito.",
+"O teste da razão garante convergência quando o limite de $|a_{n+1}/a_n|$ é menor que $1$.",
+"A intuição por trás desse resultado é que, se cada termo é, em valor absoluto, uma fração do anterior no limite, os termos decrescem com rapidez suficiente para que a soma infinita permaneça finita.",
+"Assim, sempre que esse limite for menor que $1$, podemos concluir com segurança que a série converge."
+],
+"synth_pt_mixed_101_139:s01": [
+"Uma série numérica é uma soma infinita de termos e seu comportamento é analisado por meio da convergência ou divergência de suas somas parciais.",
+"Entre os exemplos mais importantes está a série harmônica, cujo termo geral é $1/n$, de modo que ela pode ser escrita como $\\sum_{n=1}^{\\infty} \\frac{1}{n}$.",
+"Embora os termos $1/n$ tendam a zero quando $n$ cresce, isso não garante que a soma total seja finita.",
+"De fato, a série harmônica diverge: suas somas parciais crescem sem limite, ainda que lentamente, à medida que se somam mais termos.",
+"Esse resultado é notável porque mostra que a condição de termo geral tendendo a zero não é suficiente para a convergência de uma série.",
+"Assim, a série harmônica serve como um alerta: é preciso examinar mais a fundo o comportamento das somas parciais para decidir se uma série converge ou diverge."
+],
+"synth_pt_mixed_101_139:s02": [
+"Uma série numérica é, em essência, uma soma infinita de termos, e o conceito central para compreendê-la é o de convergência.",
+"Dizemos que uma série converge quando a sequência de suas somas parciais tem limite finito.",
+"Em outras palavras, ao somarmos os termos da série progressivamente, formando as somas parciais $S_n$, se esses valores se aproximam de um número real finito à medida que $n$ cresce, a série é convergente.",
+"Um resultado importante relaciona o comportamento do termo geral com a convergência: se uma série converge, seu termo geral tende a zero.",
+"Isso significa que a convergência da série implica necessariamente que os termos individuais se tornam cada vez menores, aproximando-se de zero.",
+"É fundamental, porém, compreender o sentido dessa implicação.",
+"O termo geral tender a zero não garante a convergência da série.",
+"Trata-se de uma condição necessária, mas não suficiente: se o termo geral não tende a zero, a série não pode convergir, mas o fato de o termo geral tender a zero não assegura que a sequência de somas parciais tenha limite finito.",
+"Assim, ao analisar uma série, devemos sempre ter em mente a definição por meio das somas parciais, lembrando que o comportamento do termo geral, embora informativo, não decide sozinho a questão da convergência."
+],
+"synth_pt_mixed_101_139:s03": [
+"Entre as séries numéricas, a série geométrica ocupa um lugar central, pois seu comportamento é completamente caracterizado pela razão $r$.",
+"De fato, a série geométrica de razão $r$ converge exatamente quando $|r| < 1$, e nesse caso sua soma é o primeiro termo dividido por $1 - r$.",
+"Assim, quando $|r| \\geq 1$, a série não converge, o que mostra que a condição sobre o módulo da razão é não apenas suficiente, mas também necessária.",
+"Esse resultado fornece um critério simples e completo para toda a família das séries geométricas, permitindo decidir a convergência e, quando ela ocorre, calcular a soma diretamente a partir da razão e do primeiro termo.",
+"Nem toda série convergente, porém, converge pela mesma razão.",
+"Um exemplo notável é a série harmônica alternada, que converge, embora não convirja absolutamente.",
+"Isso significa que a soma de seus termos, tomados com os sinais alternados, possui um valor finito, mas a série formada pelos módulos desses termos não converge.",
+"A série harmônica alternada ilustra, portanto, a distinção importante entre convergência simples e convergência absoluta, mostrando que a segunda é um fenômeno mais restrito do que a primeira."
+]
+}

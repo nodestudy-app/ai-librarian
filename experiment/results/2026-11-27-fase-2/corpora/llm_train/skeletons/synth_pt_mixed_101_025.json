@@ -1,0 +1,66 @@
+{
+ "doc_id": "synth_pt_mixed_101_025",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101025,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_025:s00",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_025:s00:f0",
+     "topic": "teste_hipoteses",
+     "text": "Não rejeitar a hipótese nula não prova que ela é verdadeira."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_025:s01",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_025:s01:f0",
+     "topic": "teste_hipoteses",
+     "text": "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_025:s02",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_025:s02:f0",
+     "topic": "teste_hipoteses",
+     "text": "O erro do tipo II é não rejeitar a hipótese nula quando ela é falsa."
+    },
+    {
+     "id": "synth_pt_mixed_101_025:s02:f1",
+     "topic": "teste_hipoteses",
+     "text": "Fazer muitos testes ao mesmo nível de 5% aumenta a chance de pelo menos um falso positivo."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_025:s03",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_025:s03:f0",
+     "topic": "teste_hipoteses",
+     "text": "O p-valor é a probabilidade de observar um resultado tão ou mais extremo que o obtido, supondo verdadeira a hipótese nula."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

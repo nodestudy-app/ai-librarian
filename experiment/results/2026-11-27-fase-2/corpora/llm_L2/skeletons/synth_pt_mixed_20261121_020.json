@@ -1,0 +1,66 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_020",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121020,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_020:s00",
+   "topic": "elasticidade",
+   "title": "Elasticidade",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_020:s00:f0",
+     "topic": "elasticidade",
+     "text": "A receita total é máxima no ponto de elasticidade unitária."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_020:s01",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_020:s01:f0",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_020:s02",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_020:s02:f0",
+     "topic": "monopolio",
+     "text": "O índice de Lerner mede o poder de mercado como (P − CMg)/P."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_020:s03",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_020:s03:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_020:s03:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Em paralelo, o inverso da resistência equivalente é a soma dos inversos das resistências."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_106",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101106,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_106:s00",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_106:s00:f0",
+     "topic": "numeros_complexos",
+     "text": "A unidade imaginária i satisfaz i² = −1."
+    },
+    {
+     "id": "synth_pt_mixed_101_106:s00:f1",
+     "topic": "numeros_complexos",
+     "text": "O produto de um número complexo pelo seu conjugado é o quadrado do seu módulo."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_106:s01",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_106:s01:f0",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite justifica intervalos de confiança aproximados para a média com amostras grandes."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_106:s02",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_106:s02:f0",
+     "topic": "limites",
+     "text": "O limite de uma função em um ponto não depende do valor da função nesse ponto."
+    },
+    {
+     "id": "synth_pt_mixed_101_106:s02:f1",
+     "topic": "limites",
+     "text": "O limite da soma de duas funções é a soma dos limites, quando ambos existem."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_106:s03",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_106:s03:f0",
+     "topic": "teorema_central_limite",
+     "text": "A lei dos grandes números diz que a média amostral converge para a média populacional, enquanto o teorema central do limite descreve a forma da flutuação em torno dela."
+    },
+    {
+     "id": "synth_pt_mixed_101_106:s03:f1",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite exige que as variáveis tenham variância finita."
+    },
+    {
+     "id": "synth_pt_mixed_101_106:s03:f2",
+     "topic": "teorema_central_limite",
+     "text": "O teorema central do limite diz que a média de muitas variáveis independentes e identicamente distribuídas tem distribuição aproximadamente normal."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

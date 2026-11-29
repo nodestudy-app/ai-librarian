@@ -1,0 +1,106 @@
+{
+ "doc_id": "synth_en_mixed_20260915_037",
+ "language": "en",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20260915037,
+ "sections": [
+  {
+   "id": "synth_en_mixed_20260915_037:s00",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_037:s00:f0",
+     "topic": "cauchy_sequences",
+     "text": "Every closed subset of a complete metric space is itself complete with the same metric."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s00:f1",
+     "topic": "cauchy_sequences",
+     "text": "By the Banach fixed-point theorem, every contraction of a non-empty complete metric space into itself has exactly one fixed point."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s00:f2",
+     "topic": "cauchy_sequences",
+     "text": "The product of two Cauchy sequences of real numbers is a Cauchy sequence."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_en_mixed_20260915_037:s01",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_037:s01:f0",
+     "topic": "cauchy_sequences",
+     "text": "A sequence is Cauchy when, for every positive epsilon, there is an index beyond which any two terms are less than epsilon apart."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s01:f1",
+     "topic": "cauchy_sequences",
+     "text": "Consecutive differences tending to zero is not enough for a sequence to be Cauchy; the partial sums of the harmonic series are a counterexample."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s01:f2",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for uniform convergence, a sequence of functions converges uniformly on a set if and only if, for every positive epsilon, there is an index beyond which |f_n(x) − f_m(x)| < epsilon for every x in the set."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_037:s02",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_037:s02:f0",
+     "topic": "cauchy_sequences",
+     "text": "In the rationals there are Cauchy sequences that do not converge in Q, such as the decimal approximations of the square root of 2."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s02:f1",
+     "topic": "cauchy_sequences",
+     "text": "Every convergent sequence in R is Cauchy."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s02:f2",
+     "topic": "cauchy_sequences",
+     "text": "By the Cauchy criterion for series, a series converges if and only if, for every positive epsilon, there is an index beyond which any sum of consecutive terms has absolute value less than epsilon."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s02:f3",
+     "topic": "cauchy_sequences",
+     "text": "Every Cauchy sequence of real numbers is bounded."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_en_mixed_20260915_037:s03",
+   "topic": "cauchy_sequences",
+   "title": "Cauchy sequences",
+   "facts": [
+    {
+     "id": "synth_en_mixed_20260915_037:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "In R every Cauchy sequence converges; this is equivalent to the completeness of R."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "A contractive sequence, in which the distance between consecutive terms shrinks by at least a fixed factor less than 1 at each step, is Cauchy."
+    },
+    {
+     "id": "synth_en_mixed_20260915_037:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "If a Cauchy sequence has a convergent subsequence, then the whole sequence converges to the same limit."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

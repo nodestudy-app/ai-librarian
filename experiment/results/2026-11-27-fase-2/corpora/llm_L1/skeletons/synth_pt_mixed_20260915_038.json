@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_038",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915038,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_038:s00",
+   "topic": "concorrencia_perfeita",
+   "title": "Concorrência perfeita",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s00:f0",
+     "topic": "concorrencia_perfeita",
+     "text": "No equilíbrio de longo prazo da concorrência perfeita, o preço é igual ao mínimo do custo médio."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s01",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s01:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Um conjunto de vetores é linearmente independente quando a única combinação linear deles que dá o vetor nulo tem todos os coeficientes nulos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s01:f1",
+     "topic": "espacos_vetoriais",
+     "text": "O teorema do núcleo e da imagem diz que a dimensão do domínio é a soma das dimensões do núcleo e da imagem."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s02",
+   "topic": "concorrencia_perfeita",
+   "title": "Concorrência perfeita",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s02:f0",
+     "topic": "concorrencia_perfeita",
+     "text": "O equilíbrio competitivo maximiza o excedente total quando não há externalidades."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_038:s03",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f0",
+     "topic": "autovalores",
+     "text": "Toda matriz simétrica real tem apenas autovalores reais."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f1",
+     "topic": "autovalores",
+     "text": "Um autovetor de A é um vetor não nulo v tal que Av = λv para algum escalar λ, chamado autovalor."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_038:s03:f2",
+     "topic": "autovalores",
+     "text": "A soma dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu traço."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

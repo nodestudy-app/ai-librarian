@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_126",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101126,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_126:s00",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_126:s00:f0",
+     "topic": "derivada",
+     "text": "Geometricamente, a derivada em um ponto é a inclinação da reta tangente ao gráfico nesse ponto."
+    },
+    {
+     "id": "synth_pt_mixed_101_126:s00:f1",
+     "topic": "derivada",
+     "text": "A derivada de f em a é o limite da razão [f(a+h) − f(a)]/h quando h tende a zero."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_126:s01",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_126:s01:f0",
+     "topic": "integral_definida",
+     "text": "Para f não negativa, a integral definida entre a e b é a área sob o gráfico de f nesse intervalo."
+    },
+    {
+     "id": "synth_pt_mixed_101_126:s01:f1",
+     "topic": "integral_definida",
+     "text": "A integral definida de f entre a e b é o limite das somas de Riemann quando a maior largura dos subintervalos tende a zero."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_126:s02",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_126:s02:f0",
+     "topic": "intervalo_confianca",
+     "text": "O intervalo de confiança para uma proporção usa o erro padrão estimado √(p̂(1 − p̂)/n)."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_126:s03",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_126:s03:f0",
+     "topic": "derivada",
+     "text": "A regra da cadeia diz que a derivada de f(g(x)) é f′(g(x))·g′(x)."
+    },
+    {
+     "id": "synth_pt_mixed_101_126:s03:f1",
+     "topic": "derivada",
+     "text": "A derivada de e elevado a x é a própria função e elevado a x."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

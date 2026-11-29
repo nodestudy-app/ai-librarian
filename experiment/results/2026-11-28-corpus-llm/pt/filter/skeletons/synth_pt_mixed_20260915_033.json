@@ -1,0 +1,106 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_033",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20260915033,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_033:s00",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_033:s00:f0",
+     "topic": "cauchy_sequences",
+     "text": "Em R, toda sequência de Cauchy converge; isso equivale à completude de R."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s00:f1",
+     "topic": "cauchy_sequences",
+     "text": "Pelo teorema do ponto fixo de Banach, toda contração de um espaço métrico completo e não vazio em si mesmo tem exatamente um ponto fixo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s00:f2",
+     "topic": "cauchy_sequences",
+     "text": "Os números reais podem ser construídos como classes de sequências de Cauchy de racionais, em que duas sequências são equivalentes quando a diferença entre elas tende a zero."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s00:f3",
+     "topic": "cauchy_sequences",
+     "text": "Toda sequência de Cauchy de números reais é limitada."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_033:s01",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_033:s01:f0",
+     "topic": "cauchy_sequences",
+     "text": "Uma sequência é de Cauchy quando, para todo epsilon positivo, existe um índice a partir do qual dois termos quaisquer distam menos que epsilon."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s01:f1",
+     "topic": "cauchy_sequences",
+     "text": "Uma sequência contrativa, em que a distância entre termos consecutivos encolhe pelo menos por um fator fixo menor que 1 a cada passo, é de Cauchy."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s01:f2",
+     "topic": "cauchy_sequences",
+     "text": "A diferença entre termos consecutivos tender a zero não basta para uma sequência ser de Cauchy; as somas parciais da série harmônica são um contraexemplo."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_033:s02",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_033:s02:f0",
+     "topic": "cauchy_sequences",
+     "text": "Pelo critério de Cauchy para convergência uniforme, uma sequência de funções converge uniformemente num conjunto se e somente se, para todo epsilon positivo, existe um índice a partir do qual |f_n(x) − f_m(x)| < epsilon para todo x do conjunto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s02:f1",
+     "topic": "cauchy_sequences",
+     "text": "Pelo critério de Cauchy para séries, uma série converge se e somente se, para todo epsilon positivo, existe um índice a partir do qual qualquer soma de termos consecutivos tem módulo menor que epsilon."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s02:f2",
+     "topic": "cauchy_sequences",
+     "text": "Toda sequência convergente em R é de Cauchy."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_033:s03",
+   "topic": "cauchy_sequences",
+   "title": "Sequências de Cauchy",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_033:s03:f0",
+     "topic": "cauchy_sequences",
+     "text": "Todo subconjunto fechado de um espaço métrico completo é, com a mesma métrica, um espaço completo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s03:f1",
+     "topic": "cauchy_sequences",
+     "text": "Se uma sequência de Cauchy tem uma subsequência convergente, então a sequência inteira converge para o mesmo limite."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_033:s03:f2",
+     "topic": "cauchy_sequences",
+     "text": "O produto de duas sequências de Cauchy de números reais é uma sequência de Cauchy."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

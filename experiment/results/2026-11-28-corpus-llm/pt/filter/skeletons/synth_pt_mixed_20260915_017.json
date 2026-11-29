@@ -1,0 +1,106 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_017",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20260915017,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_017:s00",
+   "topic": "estimators",
+   "title": "Estimadores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_017:s00:f0",
+     "topic": "estimators",
+     "text": "A variância da média amostral de n observações independentes e identicamente distribuídas com variância sigma² é sigma² dividido por n."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s00:f1",
+     "topic": "estimators",
+     "text": "Um estimador cujo erro quadrático médio tende a zero quando o tamanho da amostra cresce é consistente."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s00:f2",
+     "topic": "estimators",
+     "text": "Pela invariância da máxima verossimilhança, se theta-chapéu é o estimador de máxima verossimilhança de theta, então g(theta-chapéu) é o estimador de máxima verossimilhança de g(theta)."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s00:f3",
+     "topic": "estimators",
+     "text": "Um estimador é não viesado quando sua esperança é igual ao parâmetro estimado."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_017:s01",
+   "topic": "estimators",
+   "title": "Estimadores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_017:s01:f0",
+     "topic": "estimators",
+     "text": "O erro quadrático médio de um estimador é a esperança do quadrado da diferença entre o estimador e o parâmetro."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s01:f1",
+     "topic": "estimators",
+     "text": "O desvio-padrão amostral, raiz quadrada da variância amostral com denominador n menos 1, é um estimador viesado do desvio-padrão populacional."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s01:f2",
+     "topic": "estimators",
+     "text": "O método dos momentos estima os parâmetros igualando os momentos amostrais aos momentos populacionais correspondentes e resolvendo as equações."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_017:s02",
+   "topic": "estimators",
+   "title": "Estimadores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_017:s02:f0",
+     "topic": "estimators",
+     "text": "A média amostral é um estimador não viesado da média populacional."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s02:f1",
+     "topic": "estimators",
+     "text": "Pelo teorema de Rao-Blackwell, a esperança condicional de um estimador não viesado dada uma estatística suficiente é um estimador não viesado com variância menor ou igual."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s02:f2",
+     "topic": "estimators",
+     "text": "A variância amostral com denominador n menos 1 é não viesada; com denominador n, é viesada para baixo."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_017:s03",
+   "topic": "estimators",
+   "title": "Estimadores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_017:s03:f0",
+     "topic": "estimators",
+     "text": "Uma estatística é suficiente para um parâmetro quando a distribuição condicional da amostra, dada a estatística, não depende do parâmetro."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s03:f1",
+     "topic": "estimators",
+     "text": "O erro-padrão de um estimador é o desvio-padrão da sua distribuição amostral."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_017:s03:f2",
+     "topic": "estimators",
+     "text": "O estimador de máxima verossimilhança é o valor do parâmetro que maximiza a função de verossimilhança dos dados observados."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

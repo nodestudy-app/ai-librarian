@@ -1,0 +1,724 @@
+{
+ "synth_pt_mixed_20260915_000:s00": {
+  "topic": "expectation",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "permite sintetizar o comportamento de uma variável aleatória discreta",
+    "por meio de uma medida central",
+    "essas duas ideias fundamentais",
+    "cuja distinção é essencial para evitar conclusões incorretas",
+    "a análise conjunta de variáveis exige atenção à assimetria entre independência e covariância nula",
+    "evita interpretações equivocadas sobre a relação entre variáveis aleatórias"
+   ],
+   "rewritten": true,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "Esta seção apresenta os pontos sobre esperança, independência e covariância."
+   ],
+   "excluded": true,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "permite sintetizar o comportamento de uma variável aleatória discreta",
+      "por meio de uma medida central",
+      "essas duas ideias fundamentais",
+      "cuja distinção é essencial para evitar conclusões incorretas",
+      "a análise conjunta de variáveis exige atenção à assimetria entre independência e covariância nula",
+      "evita interpretações equivocadas sobre a relação entre variáveis aleatórias"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"permite sintetizar o comportamento de uma variável aleatória discreta\"\n2. \"por meio de uma medida central\"\n3. \"essas duas ideias fundamentais\"\n4. \"cuja distinção é essencial para evitar conclusões incorretas\"\n5. \"a análise conjunta de variáveis exige atenção à assimetria entre independência e covariância nula\"\n6. \"evita interpretações equivocadas sobre a relação entre variáveis aleatórias\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "Esta seção apresenta os pontos sobre esperança, independência e covariância."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"Esta seção apresenta os pontos sobre esperança, independência e covariância.\"\nVERDICT: FAIL"
+    }
+   ],
+   "first_body": "O estudo da esperança permite sintetizar o comportamento de uma variável aleatória discreta por meio de uma medida central obtida diretamente de sua distribuição.\nAo mesmo tempo, a relação entre variáveis aleatórias envolve propriedades específicas ligadas à independência e à covariância, cuja distinção é essencial para evitar conclusões incorretas.\n\nOs pontos principais desta seção reúnem essas duas ideias fundamentais:\n\n- A esperança de uma variável aleatória discreta corresponde à soma de seus valores possíveis ponderados por suas respectivas probabilidades.\n- Variáveis aleatórias independentes possuem covariância igual a zero.\n- A recíproca não é verdadeira, pois covariância igual a zero não implica independência entre as variáveis.\n\nAssim, enquanto a esperança de uma variável aleatória discreta resume seus valores pela ponderação probabilística, a análise conjunta de variáveis exige atenção à assimetria entre independência e covariância nula.\nCompreender que a independência garante covariância zero, mas que o inverso não se sustenta, evita interpretações equivocadas sobre a relação entre variáveis aleatórias."
+  }
+ },
+ "synth_pt_mixed_20260915_000:s01": {
+  "topic": "gas_laws",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "O estudo do comportamento dos gases envolve relações entre grandezas fundamentais e a análise de misturas gasosas.",
+    "relação direta entre quatro grandezas físicas",
+    "torna-se necessário considerar a contribuição individual de cada componente para a pressão total.",
+    "A tabela a seguir organiza os dois conceitos apresentados."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "O estudo do comportamento dos gases envolve relações entre grandezas fundamentais e a análise de misturas gasosas.",
+      "relação direta entre quatro grandezas físicas",
+      "torna-se necessário considerar a contribuição individual de cada componente para a pressão total.",
+      "A tabela a seguir organiza os dois conceitos apresentados."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"O estudo do comportamento dos gases envolve relações entre grandezas fundamentais e a análise de misturas gasosas.\"\n2. \"relação direta entre quatro grandezas físicas\"\n3. \"torna-se necessário considerar a contribuição individual de cada componente para a pressão total.\"\n4. \"A tabela a seguir organiza os dois conceitos apresentados.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "O estudo do comportamento dos gases envolve relações entre grandezas fundamentais e a análise de misturas gasosas.\n\nA lei dos gases ideais estabelece uma relação direta entre quatro grandezas físicas: pressão, volume, quantidade de matéria e temperatura.\nEssa relação é expressa pela equação $PV = nRT$.\n\nQuando diferentes gases estão presentes juntos, torna-se necessário considerar a contribuição individual de cada componente para a pressão total.\nNesse contexto, a pressão parcial de um gás numa mistura corresponde à pressão que esse gás exerceria caso estivesse sozinho ocupando o mesmo volume e à mesma temperatura.\n\nA tabela a seguir organiza os dois conceitos apresentados.\n\n| Conceito | Grandezas ou condições envolvidas | Descrição |\n| --- | --- | --- |\n| Lei dos gases ideais | Pressão, volume, quantidade de matéria e temperatura | Relaciona essas grandezas pela equação $PV = nRT$ |\n| Pressão parcial | Um gás numa mistura, mesmo volume e mesma temperatura | Pressão que o gás exerceria se estivesse sozinho nessas condições |\n\nDessa forma, a equação $PV = nRT$ sintetiza o vínculo entre pressão, volume, quantidade de matéria e temperatura para um gás ideal, enquanto o conceito de pressão parcial descreve a pressão de um gás em uma mistura sob as mesmas condições de volume e temperatura em que estaria isolado."
+  }
+ },
+ "synth_pt_mixed_20260915_000:s02": {
+  "topic": "supremum",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 12,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_pt_mixed_20260915_000:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 8,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "o ponto para o qual eles se dirigem não pertence aos racionais."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "o ponto para o qual eles se dirigem não pertence aos racionais."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"o ponto para o qual eles se dirigem não pertence aos racionais.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Uma sequência $(x_n)$ é de Cauchy quando, para todo $\\varepsilon$ positivo, existe um índice a partir do qual dois termos quaisquer da sequência distam menos que $\\varepsilon$.\n\nEm termos simbólicos, essa condição significa que, dado $\\varepsilon > 0$, pode-se encontrar um índice $N$ tal que, para quaisquer índices $m$ e $n$ maiores ou iguais a $N$, a distância entre $x_m$ e $x_n$ é estritamente menor que $\\varepsilon$:\n\n$$\n\\forall \\varepsilon > 0, \\ \\exists N \\ \\text{tal que} \\ m, n \\ge N \\implies |x_m - x_n| < \\varepsilon.\n$$\n\nEssa propriedade exige apenas que os termos da sequência se aproximem uns dos outros à medida que os índices avançam, sem mencionar um limite específico.\n\nNos números racionais, no entanto, essa aproximação mútua não garante a existência de um limite dentro do próprio conjunto $\\mathbb{Q}$.\n\nExistem em $\\mathbb{Q}$ sequências de Cauchy que não convergem em $\\mathbb{Q}$, como ocorre com as aproximações decimais de $\\sqrt{2}$.\n\nEmbora os termos dessas aproximações fiquem arbitrariamente próximos entre si, o ponto para o qual eles se dirigem não pertence aos racionais.\n\nJá no conjunto dos números reais, a situação é diferente, pois em $\\mathbb{R}$ toda sequência de Cauchy converge.\n\nEsse fato equivale exatamente à completude de $\\mathbb{R}$, que assegura que nenhuma sequência de Cauchy deixa de ter limite dentro dos números reais."
+  }
+ },
+ "synth_pt_mixed_20260915_001:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 12,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "\\forall \\varepsilon > 0,\\ \\exists N \\text{ tal que } m, n \\ge N \\implies |x_m - x_n| < \\varepsilon",
+    "a desigualdade $|x_m - x_n| < \\varepsilon$ para todos $m, n \\ge N$"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "\\forall \\varepsilon > 0,\\ \\exists N \\text{ tal que } m, n \\ge N \\implies |x_m - x_n| < \\varepsilon",
+      "a desigualdade $|x_m - x_n| < \\varepsilon$ para todos $m, n \\ge N$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"\\forall \\varepsilon > 0,\\ \\exists N \\text{ tal que } m, n \\ge N \\implies |x_m - x_n| < \\varepsilon\"\n2. \"a desigualdade $|x_m - x_n| < \\varepsilon$ para todos $m, n \\ge N$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Para caracterizar quando uma sequência é de Cauchy, precisamos examinar a proximidade entre os seus termos à medida que avançamos nos índices.\n\nConsidere uma sequência qualquer e fixe um número positivo $\\varepsilon > 0$.\n\nA condição exigida é que, a partir de um certo ponto da sequência, quaisquer dois termos escolhidos tenham distância menor que esse valor $\\varepsilon$.\n\nEm outras palavras, deve existir um índice $N$ que serve como marco a partir do qual todos os termos subsequentes ficam próximos uns dos outros.\n\nSe tomarmos quaisquer dois índices $m$ e $n$ que sejam pelo menos iguais a $N$, os termos correspondentes $x_m$ e $x_n$ devem distar menos que $\\varepsilon$.\n\nPodemos expressar essa exigência de forma simbólica na seguinte relação:\n\n$$\n\\forall \\varepsilon > 0,\\ \\exists N \\text{ tal que } m, n \\ge N \\implies |x_m - x_n| < \\varepsilon\n$$\n\nCada parte dessa expressão traduz diretamente um passo da condição descrita.\n\nPrimeiro, a escolha de $\\varepsilon > 0$ pode ser feita livremente, o que garante que a propriedade vale para qualquer margem positiva que se deseje testar.\n\nEm seguida, a existência do índice $N$ assegura que não importa quão pequeno seja $\\varepsilon$, sempre há um ponto da sequência a partir do qual a condição passa a valer.\n\nPor fim, a desigualdade $|x_m - x_n| < \\varepsilon$ para todos $m, n \\ge N$ registra que dois termos quaisquer tomados a partir desse índice distam menos que $\\varepsilon$.\n\nQuando essa cadeia de condições se verifica para todo $\\varepsilon$ positivo, dizemos então que a sequência é de Cauchy."
+  }
+ },
+ "synth_pt_mixed_20260915_001:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Não convergem em $Q$"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "Não convergem em $Q$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"Não convergem em $Q$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "No conjunto dos números racionais, representado por $Q$, existem sequências de Cauchy que não convergem dentro desse próprio conjunto.\nEssa característica mostra que nem toda sequência de Cauchy formada por números racionais possui um limite em $Q$.\n\n| Aspecto | Descrição no conjunto $Q$ |\n| :--- | :--- |\n| Tipo de sequência | Sequências de Cauchy em $Q$ |\n| Comportamento da convergência | Não convergem em $Q$ |\n| Caso citado | Aproximações decimais de $\\sqrt{2}$ |\n\nUm caso que ilustra essa situação é o das aproximações decimais de $\\sqrt{2}$, que constituem uma sequência de Cauchy nos racionais sem convergir em $Q$.\nAssim, o comportamento dessas aproximações decimais evidencia a existência de sequências de Cauchy em $Q$ que não convergem nesse conjunto."
+  }
+ },
+ "synth_pt_mixed_20260915_001:s02": {
+  "topic": "cauchy_sequences",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "desempenham um papel central"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "desempenham um papel central"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"desempenham um papel central\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "No estudo dos números reais, as sequências de Cauchy desempenham um papel central por estarem diretamente ligadas à estrutura de $R$.\nEm $R$, toda sequência de Cauchy converge.\nEssa propriedade fundamental não é apenas um fato isolado, pois ela equivale à completude de $R$.\n\n- Toda sequência de Cauchy em $R$ é convergente.\n- A convergência de toda sequência de Cauchy em $R$ equivale à completude de $R$.\n\nDessa forma, afirmar que toda sequência de Cauchy converge em $R$ é o mesmo que afirmar a completude de $R$.\nEssa equivalência resume a relação essencial entre as sequências de Cauchy e a completude de $R$."
+  }
+ },
+ "synth_pt_mixed_20260915_001:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "existe um índice N ∈ ℕ tal que, para todo n ≥ N, vale |a_n - L| < ε/2",
+    "ambos os termos a_n e a_m satisfazem essa mesma estimativa em relação a L",
+    "|a_n - a_m| = |(a_n - L) + (L - a_m)| ≤ |a_n - L| + |L - a_m| < ε/2 + ε/2 = ε",
+    "para todo ε > 0, encontramos N ∈ ℕ tal que |a_n - a_m| < ε sempre que m, n ≥ N"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "existe um índice N ∈ ℕ tal que, para todo n ≥ N, vale |a_n - L| < ε/2",
+      "ambos os termos a_n e a_m satisfazem essa mesma estimativa em relação a L",
+      "|a_n - a_m| = |(a_n - L) + (L - a_m)| ≤ |a_n - L| + |L - a_m| < ε/2 + ε/2 = ε",
+      "para todo ε > 0, encontramos N ∈ ℕ tal que |a_n - a_m| < ε sempre que m, n ≥ N"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"existe um índice N ∈ ℕ tal que, para todo n ≥ N, vale |a_n - L| < ε/2\"\n2. \"ambos os termos a_n e a_m satisfazem essa mesma estimativa em relação a L\"\n3. \"|a_n - a_m| = |(a_n - L) + (L - a_m)| ≤ |a_n - L| + |L - a_m| < ε/2 + ε/2 = ε\"\n4. \"para todo ε > 0, encontramos N ∈ ℕ tal que |a_n - a_m| < ε sempre que m, n ≥ N\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Considere uma sequência $(a_n)$ em $\\mathbb{R}$ que converge para um limite $L \\in \\mathbb{R}$.\nQueremos mostrar que $(a_n)$ é uma sequência de Cauchy.\n\nPara qualquer $\\varepsilon > 0$ dado, existe um índice $N \\in \\mathbb{N}$ tal que, para todo $n \\ge N$, vale $|a_n - L| < \\frac{\\varepsilon}{2}$.\nSe tomarmos dois índices $m, n \\ge N$, ambos os termos $a_n$ e $a_m$ satisfazem essa mesma estimativa em relação a $L$.\n\nAplicando a desigualdade triangular à diferença entre $a_n$ e $a_m$, obtemos a seguinte relação:\n\n$$\n|a_n - a_m| = |(a_n - L) + (L - a_m)| \\le |a_n - L| + |L - a_m| < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon\n$$\n\nDessa forma, para todo $\\varepsilon > 0$, encontramos $N \\in \\mathbb{N}$ tal que $|a_n - a_m| < \\varepsilon$ sempre que $m, n \\ge N$.\nPortanto, toda sequência convergente em $\\mathbb{R}$ é de Cauchy."
+  }
+ },
+ "synth_pt_mixed_20260915_002:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_pt_mixed_20260915_002:s01": {
+  "topic": "expectation",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "apresentamos os conceitos fundamentais de esperança e de variância para o estudo de variáveis aleatórias.",
+    "A compreensão dessas duas medidas parte diretamente da relação entre os valores de uma variável e suas respectivas probabilidades.",
+    "Esses dois pontos sintetizam o essencial desta seção."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "apresentamos os conceitos fundamentais de esperança e de variância para o estudo de variáveis aleatórias.",
+      "A compreensão dessas duas medidas parte diretamente da relação entre os valores de uma variável e suas respectivas probabilidades.",
+      "Esses dois pontos sintetizam o essencial desta seção."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"apresentamos os conceitos fundamentais de esperança e de variância para o estudo de variáveis aleatórias.\"\n2. \"A compreensão dessas duas medidas parte diretamente da relação entre os valores de uma variável e suas respectivas probabilidades.\"\n3. \"Esses dois pontos sintetizam o essencial desta seção.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Neste tópico, apresentamos os conceitos fundamentais de esperança e de variância para o estudo de variáveis aleatórias.\nA compreensão dessas duas medidas parte diretamente da relação entre os valores de uma variável e suas respectivas probabilidades.\n\n- A esperança de uma variável aleatória discreta é a soma dos valores ponderados por suas probabilidades.\n- A variância é a esperança do quadrado do desvio em relação à média.\n\nAssim, enquanto a esperança reúne os valores da variável aleatória discreta levando em conta o peso de suas probabilidades, a variância utiliza essa mesma ideia de esperança aplicada ao quadrado do desvio em relação à média.\nEsses dois pontos sintetizam o essencial desta seção."
+  }
+ },
+ "synth_pt_mixed_20260915_002:s02": {
+  "topic": "supremum",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 8,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "é necessário partir da noção de cota superior."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "é necessário partir da noção de cota superior."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"é necessário partir da noção de cota superior.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Para compreender o conceito de supremo, é necessário partir da noção de cota superior.\nUma cota superior de um conjunto $A$ é um número maior ou igual a todo elemento de $A$.\n\nA partir das cotas superiores de um conjunto, define-se o seu supremo.\nO supremo de $A$ é a menor das cotas superiores de $A$.\n\nA existência desse elemento é garantida pelo axioma da completude.\nEsse axioma afirma que todo conjunto não vazio e limitado superiormente possui supremo em $\\mathbb{R}$.\n\n| Conceito | Caracterização |\n| :--- | :--- |\n| Cota superior de $A$ | Número maior ou igual a todo elemento de $A$. |\n| Supremo de $A$ | A menor das cotas superiores de $A$. |\n| Axioma da completude | Todo conjunto não vazio e limitado superiormente possui supremo em $\\mathbb{R}$. |\n\nDessa forma, a definição de cota superior estabelece a base para identificar o supremo como a menor dessas cotas.\nPor sua vez, o axioma da completude assegura que todo conjunto não vazio e limitado superiormente possui um supremo em $\\mathbb{R}$."
+  }
+ },
+ "synth_pt_mixed_20260915_002:s03": {
+  "topic": "estimators",
+  "structure": "derivation",
+  "asks": 2,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "uma propriedade fundamental",
+    "o valor esperado da média amostral coincide com a média populacional",
+    "$$\\mathbb{E}[\\bar{X}] = \\mu$$",
+    "propriedade central dos estimadores",
+    "$$\\hat{\\theta}_n \\xrightarrow{p} \\theta \\quad \\text{quando } n \\to \\infty$$"
+   ],
+   "rewritten": true,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "\\text{estimador} \\xrightarrow{\\text{em probabilidade}} \\text{parâmetro quando } n \\text{ cresce}"
+   ],
+   "excluded": true,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "uma propriedade fundamental",
+      "o valor esperado da média amostral coincide com a média populacional",
+      "$$\\mathbb{E}[\\bar{X}] = \\mu$$",
+      "propriedade central dos estimadores",
+      "$$\\hat{\\theta}_n \\xrightarrow{p} \\theta \\quad \\text{quando } n \\to \\infty$$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"uma propriedade fundamental\"\n2. \"o valor esperado da média amostral coincide com a média populacional\"\n3. \"$$\\mathbb{E}[\\bar{X}] = \\mu$$\"\n4. \"propriedade central dos estimadores\"\n5. \"$$\\hat{\\theta}_n \\xrightarrow{p} \\theta \\quad \\text{quando } n \\to \\infty$$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "\\text{estimador} \\xrightarrow{\\text{em probabilidade}} \\text{parâmetro quando } n \\text{ cresce}"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"\\text{estimador} \\xrightarrow{\\text{em probabilidade}} \\text{parâmetro quando } n \\text{ cresce}\"\nVERDICT: FAIL"
+    }
+   ],
+   "first_body": "Na análise de estimadores, uma propriedade fundamental relaciona a média amostral à média populacional.\nA média amostral é um estimador não viesado da média populacional.\nEm termos formais, essa propriedade significa que o valor esperado da média amostral coincide com a média populacional:\n\n$$\n\\mathbb{E}[\\bar{X}] = \\mu\n$$\n\nAssim, ao utilizar a média amostral para estimar a média populacional, garante-se a ausência de viés nessa estimação.\n\nAlém da ausência de viés, outra propriedade central dos estimadores é a consistência.\nConsistência significa que o estimador converge em probabilidade para o parâmetro quando $n$ cresce.\nRepresentando o estimador por $\\hat{\\theta}_n$ e o parâmetro por $\\theta$, essa convergência em probabilidade à medida que $n$ aumenta pode ser expressa por:\n\n$$\n\\hat{\\theta}_n \\xrightarrow{p} \\theta \\quad \\text{quando } n \\to \\infty\n$$\n\nDessa forma, à medida que $n$ cresce, o estimador aproxima-se do parâmetro no sentido da convergência em probabilidade.\n\nEm síntese, a média amostral destaca-se por ser um estimador não viesado da média populacional, enquanto a consistência assegura que o estimador converge em probabilidade para o parâmetro quando $n$ cresce."
+  }
+ },
+ "synth_pt_mixed_20260915_003:s00": {
+  "topic": "gas_laws",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_pt_mixed_20260915_003:s01": {
+  "topic": "gas_laws",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "é fundamental considerar as condições de pressão e temperatura",
+    "as características próprias dos gases reais tornam-se determinantes",
+    "$$\\text{Alta pressão} \\quad \\text{e} \\quad \\text{baixa temperatura} \\implies \\text{desvio do comportamento ideal}$$"
+   ],
+   "rewritten": true,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "\\text{Gases reais} \\implies \\text{desvio do comportamento ideal}"
+   ],
+   "excluded": true,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "é fundamental considerar as condições de pressão e temperatura",
+      "as características próprias dos gases reais tornam-se determinantes",
+      "$$\\text{Alta pressão} \\quad \\text{e} \\quad \\text{baixa temperatura} \\implies \\text{desvio do comportamento ideal}$$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"é fundamental considerar as condições de pressão e temperatura\"\n2. \"as características próprias dos gases reais tornam-se determinantes\"\n3. \"$$\\text{Alta pressão} \\quad \\text{e} \\quad \\text{baixa temperatura} \\implies \\text{desvio do comportamento ideal}$$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "\\text{Gases reais} \\implies \\text{desvio do comportamento ideal}"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"\\text{Gases reais} \\implies \\text{desvio do comportamento ideal}\"\nVERDICT: FAIL"
+    }
+   ],
+   "first_body": "Ao analisar o comportamento dos gases, é fundamental considerar as condições de pressão e temperatura às quais eles estão submetidos.\nSob determinadas circunstâncias, a descrição idealizada deixa de representar adequadamente o que se observa nos gases reais.\n\nEm particular, quando a pressão é elevada e a temperatura é reduzida, as características próprias dos gases reais tornam-se determinantes.\nNessas condições, o comportamento observado afasta-se daquele previsto para um gás ideal.\n\n$$\n\\text{Alta pressão} \\quad \\text{e} \\quad \\text{baixa temperatura} \\implies \\text{desvio do comportamento ideal}\n$$\n\nPortanto, pode-se concluir que gases reais desviam do comportamento ideal em alta pressão e baixa temperatura."
+  }
+ },
+ "synth_pt_mixed_20260915_003:s02": {
+  "topic": "gas_laws",
+  "structure": "list",
+  "asks": 2,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "é importante observar como a temperatura é representada",
+    "Essa atenção é necessária para utilizar a equação dos gases ideais de maneira adequada."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "é importante observar como a temperatura é representada",
+      "Essa atenção é necessária para utilizar a equação dos gases ideais de maneira adequada."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"é importante observar como a temperatura é representada\"\n2. \"Essa atenção é necessária para utilizar a equação dos gases ideais de maneira adequada.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Ao estudar as leis dos gases, é importante observar como a temperatura é representada.\nEssa atenção é necessária para utilizar a equação dos gases ideais de maneira adequada.\n\n- A temperatura na equação dos gases ideais é sempre absoluta.\n- Essa temperatura é expressa em kelvin.\n\nDessa forma, ao lidar com a equação dos gases ideais, deve-se manter a temperatura sempre absoluta, em kelvin."
+  }
+ },
+ "synth_pt_mixed_20260915_003:s03": {
+  "topic": "gas_laws",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "é fundamental compreender como cada componente contribui individualmente para a pressão observada",
+    "isola a contribuição de cada gás na mistura"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "é fundamental compreender como cada componente contribui individualmente para a pressão observada",
+      "isola a contribuição de cada gás na mistura"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"é fundamental compreender como cada componente contribui individualmente para a pressão observada\"\n2. \"isola a contribuição de cada gás na mistura\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Ao estudar misturas gasosas, é fundamental compreender como cada componente contribui individualmente para a pressão observada.\nA pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.\n\n- A pressão parcial refere-se a um gás específico presente em uma mistura.\n- Ela corresponde exatamente à pressão que esse gás exerceria caso estivesse sozinho.\n- Para essa equivalência, consideram-se exatamente o mesmo volume e a mesma temperatura da mistura.\n\nDessa forma, o conceito de pressão parcial isola a contribuição de cada gás na mistura sob idênticas condições de volume e temperatura."
+  }
+ },
+ "synth_pt_mixed_20260915_004:s00": {
+  "topic": "gas_laws",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 7,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "relação fundamental"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "relação fundamental"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"relação fundamental\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "A lei dos gases ideais estabelece uma relação fundamental entre a pressão, o volume, a quantidade de matéria e a temperatura de um gás.\nEssa relação é expressa pela equação $PV = nRT$, que reúne essas quatro grandezas em uma única formulação.\nPor meio de $PV = nRT$, compreende-se como pressão, volume, quantidade de matéria e temperatura se articulam no modelo do gás ideal.\n\nNo entanto, o comportamento observado nos gases reais nem sempre coincide com o que descreve esse modelo.\nOs gases reais desviam do comportamento ideal quando submetidos a condições de alta pressão e baixa temperatura.\nNessas circunstâncias de alta pressão e baixa temperatura, a descrição idealizada deixa de representar fielmente o comportamento dos gases reais.\n\nEm resumo, a relação $PV = nRT$ sintetiza a ligação entre pressão, volume, quantidade de matéria e temperatura na lei dos gases ideais, enquanto os gases reais se afastam desse comportamento ideal em alta pressão e baixa temperatura."
+  }
+ },
+ "synth_pt_mixed_20260915_004:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 12,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "tem um papel central na caracterização do conjunto"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "tem um papel central na caracterização do conjunto"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"tem um papel central na caracterização do conjunto\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "No estudo das sequências em $\\mathbb{R}$, há uma relação direta entre a convergência e a propriedade de Cauchy.\nToda sequência convergente em $\\mathbb{R}$ é de Cauchy.\nEssa primeira afirmação estabelece que a convergência garante a condição de Cauchy para qualquer sequência considerada em $\\mathbb{R}$.\n\nA relação inversa também se verifica nesse mesmo conjunto.\nEm $\\mathbb{R}$, toda sequência de Cauchy converge.\nEsse fato significa que, ao trabalhar em $\\mathbb{R}$, não há sequência de Cauchy que deixe de convergir.\nAlém disso, essa equivalência tem um papel central na caracterização do conjunto: o fato de toda sequência de Cauchy em $\\mathbb{R}$ convergir equivale à completude de $\\mathbb{R}$.\n\nA tabela a seguir organiza essas duas afirmações e o que elas estabelecem em $\\mathbb{R}$.\n\n| Afirmação | Relação em $\\mathbb{R}$ | Significado |\n| --- | --- | --- |\n| Toda sequência convergente em $\\mathbb{R}$ é de Cauchy | Convergência implica ser de Cauchy | A convergência assegura a propriedade de Cauchy |\n| Em $\\mathbb{R}$, toda sequência de Cauchy converge | Ser de Cauchy implica convergência | Equivale à completude de $\\mathbb{R}$ |\n\nDessa forma, as duas direções se completam no contexto de $\\mathbb{R}$.\nPor um lado, qualquer sequência convergente em $\\mathbb{R}$ é necessariamente de Cauchy.\nPor outro lado, toda sequência de Cauchy em $\\mathbb{R}$ converge, e essa propriedade equivale à completude de $\\mathbb{R}$."
+  }
+ },
+ "synth_pt_mixed_20260915_004:s02": {
+  "topic": "gas_laws",
+  "structure": "derivation",
+  "asks": 2,
+  "honoured": true,
+  "units": 9,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "$$ T = T_{\\text{absoluta}} \\text{ (em kelvin)} $$",
+    "$$ p_{\\text{parcial}} = p_{\\text{gás sozinho}} \\text{ (mesmo } V \\text{ e mesma } T\\text{)} $$"
+   ],
+   "rewritten": true,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "a definição da escala térmica constitui um passo fundamental para a aplicação correta da equação"
+   ],
+   "excluded": true,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "$$ T = T_{\\text{absoluta}} \\text{ (em kelvin)} $$",
+      "$$ p_{\\text{parcial}} = p_{\\text{gás sozinho}} \\text{ (mesmo } V \\text{ e mesma } T\\text{)} $$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"$$ T = T_{\\text{absoluta}} \\text{ (em kelvin)} $$\"\n2. \"$$ p_{\\text{parcial}} = p_{\\text{gás sozinho}} \\text{ (mesmo } V \\text{ e mesma } T\\text{)} $$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "a definição da escala térmica constitui um passo fundamental para a aplicação correta da equação"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"a definição da escala térmica constitui um passo fundamental para a aplicação correta da equação\"\nVERDICT: FAIL"
+    }
+   ],
+   "first_body": "Na descrição dos gases ideais, a escolha da escala de temperatura é uma condição essencial para a validade da equação.\nA temperatura na equação dos gases ideais é sempre absoluta, em kelvin.\n\n$$\nT = T_{\\text{absoluta}} \\text{ (em kelvin)}\n$$\n\nEsse requisito garante que a grandeza térmica empregada na equação dos gases ideais esteja expressa diretamente na escala absoluta, em kelvin.\n\nQuando se considera uma mistura gasosa, a análise de cada componente individual segue a mesma exigência de temperatura absoluta e volume definidos.\nA pressão parcial de um gás numa mistura é a pressão que ele exerceria sozinho no mesmo volume e temperatura.\n\n$$\np_{\\text{parcial}} = p_{\\text{gás sozinho}} \\text{ (mesmo } V \\text{ e mesma } T\\text{)}\n$$\n\nDessa forma, para determinar a pressão parcial de um gás presente em uma mistura, considera-se o comportamento desse gás isolado, mantendo-se inalterados o volume e a temperatura.\nAssim, a temperatura em kelvin permanece a referência absoluta tanto na equação dos gases ideais quanto na caracterização da pressão parcial de cada gás na mistura."
+  }
+ },
+ "synth_pt_mixed_20260915_004:s03": {
+  "topic": "expectation",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 8,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ }
+}

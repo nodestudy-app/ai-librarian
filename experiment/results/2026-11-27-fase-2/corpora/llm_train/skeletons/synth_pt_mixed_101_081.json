@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_081",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101081,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_081:s00",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_081:s00:f0",
+     "topic": "monopolio",
+     "text": "Para um monopolista diante de demanda linear, a receita marginal é menor que o preço."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_081:s01",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_081:s01:f0",
+     "topic": "monopolio",
+     "text": "Na discriminação perfeita de preços, o monopolista cobra de cada consumidor sua disposição a pagar e não há peso morto."
+    },
+    {
+     "id": "synth_pt_mixed_101_081:s01:f1",
+     "topic": "monopolio",
+     "text": "O monopólio produz menos e cobra mais que o mercado competitivo com os mesmos custos."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_081:s02",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_081:s02:f0",
+     "topic": "monopolio",
+     "text": "Um monopólio natural surge quando uma única empresa atende o mercado com custo médio menor que várias empresas."
+    },
+    {
+     "id": "synth_pt_mixed_101_081:s02:f1",
+     "topic": "monopolio",
+     "text": "O peso morto do monopólio é o excedente perdido pelas trocas que deixam de acontecer."
+    },
+    {
+     "id": "synth_pt_mixed_101_081:s02:f2",
+     "topic": "monopolio",
+     "text": "Um monopolista maximiza o lucro produzindo onde a receita marginal é igual ao custo marginal."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_081:s03",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_081:s03:f0",
+     "topic": "monopolio",
+     "text": "Um monopolista nunca opera no trecho inelástico da curva de demanda."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "anchor": "multihop_rag",
+ "citation": "Tang, Y. and Yang, Y. MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries. 2024. arXiv:2401.15391",
+ "licence_note": "ODC-BY 1.0, per the README of the authors' repository and the Hugging Face dataset card; the JSON files are published at huggingface.co/datasets/yixuantt/MultiHopRAG. Attribute on any release.",
+ "release_files": {
+  "MultiHopRAG.json": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+  "corpus.json": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f"
+ },
+ "writer": "anchor:multihop_rag",
+ "language": "en",
+ "density": "human",
+ "n": 609,
+ "pages": 609,
+ "questions": 2255,
+ "limit": null,
+ "dropped": {
+  "repeated_article_titles": 0,
+  "items_citing_an_article_not_in_corpus": 0
+ },
+ "set_valued": 2255
+}

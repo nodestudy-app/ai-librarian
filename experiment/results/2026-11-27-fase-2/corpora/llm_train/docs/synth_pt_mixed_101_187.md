@@ -1,0 +1,23 @@
+## Intervalo de confiança
+
+O intervalo de confiança é uma ferramenta que permite relacionar diretamente a estimação de parâmetros com os testes de hipóteses. Quando construímos um intervalo de confiança de 95% para a diferença entre duas médias, a interpretação em termos de teste é imediata: um intervalo de 95% para a diferença entre duas médias que não contém zero corresponde a rejeitar a igualdade das médias ao nível de 5%. Em outras palavras, se o valor zero não pertence ao intervalo, concluímos que as médias são diferentes ao nível de significância de 5%. No caso de proporções, a construção do intervalo de confiança segue a mesma lógica, mas o erro padrão utilizado é diferente. O intervalo de confiança para uma proporção usa o erro padrão estimado $\sqrt{\hat{p}(1 - \hat{p})/n}$, em que $\hat{p}$ é a proporção amostral e $n$ é o tamanho da amostra. Esse erro padrão estimado substitui o valor verdadeiro, que é desconhecido, e reflete a variabilidade natural da proporção amostral em torno da proporção populacional. Assim como no caso das médias, a posição do valor de referência em relação ao intervalo determina a decisão do teste de hipóteses correspondente.
+
+## Intervalo de confiança
+
+O intervalo de confiança é uma ferramenta fundamental da inferência estatística, pois permite expressar a incerteza associada à estimação de um parâmetro populacional. Quando a variância da população, $\sigma^2$, é conhecida, o intervalo de confiança de 95% para a média é dado pela média amostral mais ou menos $1{,}96 \cdot \sigma/\sqrt{n}$, em que $n$ é o tamanho da amostra. Esse resultado decorre do uso da distribuição normal, que fornece o valor crítico $1{,}96$ para o nível de confiança de 95%. Em muitas situações práticas, porém, a variância populacional é desconhecida e precisa ser estimada a partir dos próprios dados. Nesse caso, quando a amostra é extraída de uma população normal, utiliza-se a distribuição t de Student com $n - 1$ graus de liberdade no lugar da distribuição normal. A distribuição t de Student é mais apropriada porque leva em conta a incerteza adicional introduzida pela estimativa da variância. É essencial interpretar corretamente o que significa um nível de confiança de 95%. Um intervalo de 95% de confiança é produzido por um procedimento que cobre o parâmetro verdadeiro em 95% das amostras repetidas. Isso significa que, se o procedimento de construção do intervalo fosse repetido muitas vezes com novas amostras, aproximadamente 95% dos intervalos assim obtidos conteriam o parâmetro verdadeiro. A interpretação correta, portanto, refere-se ao procedimento de construção do intervalo e não a um intervalo específico calculado a partir de uma única amostra. Essa distinção é central para o uso adequado dos intervalos de confiança na prática estatística.
+
+## Intervalo de confiança
+
+Considere um intervalo de confiança para uma média, cuja largura é determinada pela margem de erro multiplicada por dois. A margem de erro tem a forma
+
+$$E = z \frac{\sigma}{\sqrt{n}},$$
+
+em que $n$ é o tamanho da amostra. Como a largura do intervalo é $2E$, segue que a margem de erro de um intervalo de confiança é metade de sua largura. Para reduzir a largura pela metade, é preciso reduzir $E$ à metade. Como $E$ é proporcional a $1/\sqrt{n}$, devemos ter
+
+$$\frac{1}{\sqrt{n'}} = \frac{1}{2}\cdot\frac{1}{\sqrt{n}},$$
+
+o que implica $n' = 4n$. Portanto, para reduzir pela metade a largura do intervalo é preciso quadruplicar o tamanho da amostra. Esse fator de quatro decorre diretamente da presença da raiz quadrada de $n$ na expressão da margem de erro. Assim, ganhos de precisão exigem aumentos consideravelmente maiores no número de observações.
+
+## Intervalo de confiança
+
+O intervalo de confiança é uma ferramenta fundamental da inferência estatística, pois fornece uma faixa de valores plausíveis para um parâmetro desconhecido. A largura desse intervalo depende diretamente do nível de confiança adotado pelo pesquisador. Quando se aumenta o nível de confiança, mantido o tamanho da amostra, o intervalo se torna mais largo. Isso ocorre porque, para garantir maior certeza de capturar o parâmetro verdadeiro, é necessário ampliar a faixa de valores considerados plausíveis. Em outras palavras, há uma troca entre a precisão do intervalo e a confiança de que ele contenha o parâmetro: quanto maior a confiança exigida, menor a precisão, resultando em um intervalo mais extenso. Portanto, ao fixar o tamanho da amostra, o pesquisador deve estar ciente de que eleger um nível de confiança mais alto implica sacrificar a precisão da estimativa, produzindo um intervalo mais alargado.

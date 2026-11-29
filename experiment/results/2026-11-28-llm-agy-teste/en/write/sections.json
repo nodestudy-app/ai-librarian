@@ -1,0 +1,656 @@
+{
+ "synth_en_mixed_20260915_000:s00": {
+  "topic": "expectation",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 8,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Understanding how expectation is formed provides the foundation for examining how multiple variables relate to one another."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "Understanding how expectation is formed provides the foundation for examining how multiple variables relate to one another."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"Understanding how expectation is formed provides the foundation for examining how multiple variables relate to one another.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "The expectation of a discrete random variable is defined as the sum of its values weighted by their probabilities.\nThis weighted sum combines each possible value of the variable with the probability of that value occurring.\nUnderstanding how expectation is formed provides the foundation for examining how multiple variables relate to one another.\n\n- The expectation of a discrete random variable equals the sum of its values, each multiplied by its corresponding probability.\n- When two variables are independent, their covariance is zero.\n- Having zero covariance does not imply that the variables are independent.\n\nWhen considering two variables together, independence guarantees that their covariance is zero.\nHowever, this relationship only works in one direction.\nObserving a covariance of zero is not enough to conclude that the variables are independent, because zero covariance does not imply independence."
+  }
+ },
+ "synth_en_mixed_20260915_000:s01": {
+  "topic": "gas_laws",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "connected both for a single gas and for a gas within a mixture"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "connected both for a single gas and for a gas within a mixture"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"connected both for a single gas and for a gas within a mixture\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "The ideal gas law relates pressure, volume, amount of substance, and temperature through the equation $PV = nRT$.\nThis single relation brings together those four quantities for a gas.\n\n| Concept | Statement |\n| --- | --- |\n| Ideal gas law | Relates pressure, volume, amount of substance, and temperature through $PV = nRT$ |\n| Partial pressure | The pressure a gas in a mixture would exert alone at the same volume and temperature |\n\nWhen a gas is part of a mixture, its partial pressure is the pressure it would exert alone at the same volume and temperature.\nTogether, the ideal gas law and the concept of partial pressure describe how pressure, volume, amount of substance, and temperature are connected both for a single gas and for a gas within a mixture."
+  }
+ },
+ "synth_en_mixed_20260915_000:s02": {
+  "topic": "supremum",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 13,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_000:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 12,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_001:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "$$\\forall \\varepsilon > 0, \\; \\exists N \\text{ such that } m, n > N \\implies |a_m - a_n| < \\varepsilon.$$"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "$$\\forall \\varepsilon > 0, \\; \\exists N \\text{ such that } m, n > N \\implies |a_m - a_n| < \\varepsilon.$$"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"$$\\forall \\varepsilon > 0, \\; \\exists N \\text{ such that } m, n > N \\implies |a_m - a_n| < \\varepsilon.$$\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "To understand what it means for a sequence to be Cauchy, we examine how its terms behave relative to one another as we move further along the sequence.\n\nConsider a sequence of terms, and suppose we are given any positive tolerance $\\varepsilon > 0$.\nThe Cauchy condition requires that we can find a threshold index $N$ such that all terms appearing after $N$ lie within $\\varepsilon$ of each other.\nIn other words, once we pass the index $N$, the distance between any two terms $a_m$ and $a_n$ is strictly less than $\\varepsilon$.\n\nWe can express this requirement symbolically as follows:\n\n$$\n\\forall \\varepsilon > 0, \\; \\exists N \\text{ such that } m, n > N \\implies |a_m - a_n| < \\varepsilon.\n$$\n\nReading this condition step by step clarifies the role of each part.\nFirst, the tolerance $\\varepsilon$ can be chosen to be any positive number, no matter how small.\nSecond, for that chosen $\\varepsilon$, there must exist an index $N$ that marks the point beyond which the condition holds.\nFinally, for every pair of indices $m$ and $n$ both greater than $N$, the terms $a_m$ and $a_n$ are less than $\\varepsilon$ apart.\n\nThus, a sequence is Cauchy precisely when, for every positive $\\varepsilon$, there is an index beyond which any two terms are less than $\\varepsilon$ apart."
+  }
+ },
+ "synth_en_mixed_20260915_001:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_001:s02": {
+  "topic": "cauchy_sequences",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_001:s03": {
+  "topic": "cauchy_sequences",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "Let $\\varepsilon > 0$ be given.",
+    "there exists a natural number $N$ such that $|x_n - L| < \\varepsilon / 2$ whenever $n \\ge N$.",
+    "let $m$ and $n$ be any two indices with $m \\ge N$ and $n \\ge N.",
+    "By the triangle inequality",
+    "$|x_n - x_m| = |(x_n - L) + (L - x_m)| \\le |x_n - L| + |L - x_m|$",
+    "each of the two terms on the right-hand side is strictly less than $\\varepsilon / 2$.",
+    "$|x_n - x_m| < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon$",
+    "for every $\\varepsilon > 0$, there exists $N$ such that $|x_n - x_m| < \\varepsilon$ for all $m, n \\ge N"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "Let $\\varepsilon > 0$ be given.",
+      "there exists a natural number $N$ such that $|x_n - L| < \\varepsilon / 2$ whenever $n \\ge N$.",
+      "let $m$ and $n$ be any two indices with $m \\ge N$ and $n \\ge N.",
+      "By the triangle inequality",
+      "$|x_n - x_m| = |(x_n - L) + (L - x_m)| \\le |x_n - L| + |L - x_m|$",
+      "each of the two terms on the right-hand side is strictly less than $\\varepsilon / 2$.",
+      "$|x_n - x_m| < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon$",
+      "for every $\\varepsilon > 0$, there exists $N$ such that $|x_n - x_m| < \\varepsilon$ for all $m, n \\ge N"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"Let $\\varepsilon > 0$ be given.\"\n2. \"there exists a natural number $N$ such that $|x_n - L| < \\varepsilon / 2$ whenever $n \\ge N$.\"\n3. \"let $m$ and $n$ be any two indices with $m \\ge N$ and $n \\ge N.\"\n4. \"By the triangle inequality\"\n5. \"$|x_n - x_m| = |(x_n - L) + (L - x_m)| \\le |x_n - L| + |L - x_m|$\"\n6. \"each of the two terms on the right-hand side is strictly less than $\\varepsilon / 2$.\"\n7. \"$|x_n - x_m| < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon$\"\n8. \"for every $\\varepsilon > 0$, there exists $N$ such that $|x_n - x_m| < \\varepsilon$ for all $m, n \\ge N\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "Every convergent sequence in $\\mathbb{R}$ is Cauchy.\n\nTo see this, suppose that $(x_n)$ is a sequence in $\\mathbb{R}$ that converges to a limit $L \\in \\mathbb{R}$.\nLet $\\varepsilon > 0$ be given.\nSince $(x_n)$ converges to $L$, there exists a natural number $N$ such that $|x_n - L| < \\varepsilon / 2$ whenever $n \\ge N$.\n\nNow let $m$ and $n$ be any two indices with $m \\ge N$ and $n \\ge N$.\nBy the triangle inequality, the distance between $x_n$ and $x_m$ satisfies the following bound.\n\n$$\n|x_n - x_m| = |(x_n - L) + (L - x_m)| \\le |x_n - L| + |L - x_m|\n$$\n\nSince both $n \\ge N$ and $m \\ge N$, each of the two terms on the right-hand side is strictly less than $\\varepsilon / 2$.\nCombining these two bounds gives the desired estimate.\n\n$$\n|x_n - x_m| < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon\n$$\n\nThus, for every $\\varepsilon > 0$, there exists $N$ such that $|x_n - x_m| < \\varepsilon$ for all $m, n \\ge N$, which means that $(x_n)$ is a Cauchy sequence."
+  }
+ },
+ "synth_en_mixed_20260915_002:s00": {
+  "topic": "cauchy_sequences",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "beyond any chosen index"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "beyond any chosen index"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"beyond any chosen index\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "A sequence is called Cauchy when, for every positive $\\epsilon$, there is an index beyond which any two terms of the sequence are less than $\\epsilon$ apart.\nIn other words, no matter how small a positive distance $\\epsilon$ is chosen, the terms eventually stay within $\\epsilon$ of one another from some index onward.\n\nIn the rational numbers, there are Cauchy sequences that do not converge in $\\mathbb{Q}$.\nThe decimal approximations of $\\sqrt{2}$ form such a sequence.\nAlthough its terms grow arbitrarily close to one another beyond any chosen index for every positive $\\epsilon$, this sequence does not converge within $\\mathbb{Q}$."
+  }
+ },
+ "synth_en_mixed_20260915_002:s01": {
+  "topic": "expectation",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "the expectation and the variance summarize key aspects"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "the expectation and the variance summarize key aspects"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"the expectation and the variance summarize key aspects\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "In probability, the expectation and the variance summarize key aspects of a discrete random variable.\nThe expectation of a discrete random variable is the sum of its values weighted by their probabilities.\nBuilding on this idea, the variance is the expectation of the squared deviation from the mean.\n\n- The expectation of a discrete random variable is the sum of its values weighted by their probabilities.\n- The variance is the expectation of the squared deviation from the mean.\n\nTogether, these two quantities describe both the weighted sum of a discrete random variable's values and the expectation of its squared deviation from the mean."
+  }
+ },
+ "synth_en_mixed_20260915_002:s02": {
+  "topic": "supremum",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 11,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "we can compare them to find the smallest one"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "we can compare them to find the smallest one"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"we can compare them to find the smallest one\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "To understand how sets of numbers are bounded from above, we begin with the notion of an upper bound.\nAn upper bound of a set $A$ is a number that is greater than or equal to every element of $A$.\nIn other words, no element of $A$ exceeds an upper bound of $A$.\n\nWhen a set $A$ has upper bounds, we can compare them to find the smallest one.\nThe supremum of $A$ is the least of the upper bounds of $A$.\nThus, among all numbers that are greater than or equal to every element of $A$, the supremum is the smallest.\n\nThe existence of such a least upper bound is guaranteed under specific conditions by a fundamental principle.\nThe completeness axiom states that every non-empty set bounded above has a supremum in $R$.\nTogether, these three ideas connect the condition of being bounded above to the existence of a least upper bound in $R$.\n\n| Concept | Description |\n| --- | --- |\n| Upper bound of $A$ | A number greater than or equal to every element of $A$. |\n| Supremum of $A$ | The least of the upper bounds of $A$. |\n| Completeness axiom | Every non-empty set bounded above has a supremum in $R$. |\n\nAs the table summarises, an upper bound provides a ceiling for the elements of $A$, and the supremum selects the least of those ceilings.\nWhenever a set is non-empty and bounded above, the completeness axiom ensures that its supremum exists in $R$."
+  }
+ },
+ "synth_en_mixed_20260915_002:s03": {
+  "topic": "estimators",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "an estimator is used to approximate an unknown parameter of a population",
+    "Two fundamental properties of an estimator",
+    "E[\\\\bar{X}] = \\\\mu",
+    "the sample mean neither overestimates nor underestimates the population mean",
+    "\\\\hat{\\\\theta}_n \\\\xrightarrow{p} \\\\theta \\\\quad \\\\text{as } n \\\\to \\\\infty"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "an estimator is used to approximate an unknown parameter of a population",
+      "Two fundamental properties of an estimator",
+      "E[\\\\bar{X}] = \\\\mu",
+      "the sample mean neither overestimates nor underestimates the population mean",
+      "\\\\hat{\\\\theta}_n \\\\xrightarrow{p} \\\\theta \\\\quad \\\\text{as } n \\\\to \\\\infty"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"an estimator is used to approximate an unknown parameter of a population\"\n2. \"Two fundamental properties of an estimator\"\n3. \"E[\\\\bar{X}] = \\\\mu\"\n4. \"the sample mean neither overestimates nor underestimates the population mean\"\n5. \"\\\\hat{\\\\theta}_n \\\\xrightarrow{p} \\\\theta \\\\quad \\\\text{as } n \\\\to \\\\infty\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "In statistical inference, an estimator is used to approximate an unknown parameter of a population.\n\nTwo fundamental properties of an estimator are unbiasedness and consistency.\n\nFirst, consider the relationship between the sample mean and the population mean.\n\nThe sample mean is an unbiased estimator of the population mean.\n\nThis property can be expressed by stating that the expected value of the sample mean equals the population mean:\n\n$$\nE[\\bar{X}] = \\mu\n$$\n\nThus, on average, the sample mean neither overestimates nor underestimates the population mean.\n\nSecond, consider how an estimator behaves as the sample size $n$ increases.\n\nConsistency means the estimator converges in probability to the parameter as $n$ grows.\n\nIn symbolic form, for an estimator $\\hat{\\theta}_n$ of a parameter $\\theta$, this property is written as:\n\n$$\n\\hat{\\theta}_n \\xrightarrow{p} \\theta \\quad \\text{as } n \\to \\infty\n$$\n\nTogether, these two properties describe key aspects of how an estimator relates to the target parameter.\n\nUnbiasedness ensures that the sample mean targets the population mean, while consistency ensures that an estimator converges in probability to the parameter as $n$ grows."
+  }
+ },
+ "synth_en_mixed_20260915_003:s00": {
+  "topic": "gas_laws",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_003:s01": {
+  "topic": "gas_laws",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "a fundamental distinction exists",
+    "high pressure and low temperature} \\implies \\text{deviation from ideal behaviour"
+   ],
+   "rewritten": true,
+   "final_verdict": "FAIL",
+   "final_propositions": [
+    "$$\\text"
+   ],
+   "excluded": true,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "a fundamental distinction exists",
+      "high pressure and low temperature} \\implies \\text{deviation from ideal behaviour"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"a fundamental distinction exists\"\n2. \"high pressure and low temperature} \\implies \\text{deviation from ideal behaviour\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "$$\\text"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"$$\\text\n{real gas behaviour} \\neq \\text{ideal behaviour}\n$$\"\nVERDICT: FAIL"
+    }
+   ],
+   "first_body": "In the study of gases, a fundamental distinction exists between ideal behaviour and the behaviour of real gases.\n\nUnder certain conditions, real gases do not follow ideal behaviour.\nSpecifically, real gases deviate from ideal behaviour at high pressure and low temperature.\n\nWe can summarise this condition in the following way:\n\n$$\n\\text{high pressure and low temperature} \\implies \\text{deviation from ideal behaviour}\n$$\n\nThus, whenever a real gas is subjected to high pressure and low temperature, its behaviour departs from ideal behaviour."
+  }
+ },
+ "synth_en_mixed_20260915_003:s02": {
+  "topic": "gas_laws",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "paying close attention to the temperature unit is essential",
+    "Keeping the temperature in kelvin ensures that the ideal gas equation is used correctly"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "paying close attention to the temperature unit is essential",
+      "Keeping the temperature in kelvin ensures that the ideal gas equation is used correctly"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"paying close attention to the temperature unit is essential\"\n2. \"Keeping the temperature in kelvin ensures that the ideal gas equation is used correctly\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "When working with the ideal gas equation, paying close attention to the temperature unit is essential.\n\n- The temperature in the ideal gas equation is always absolute.\n- This absolute temperature is always expressed in kelvin.\n\nKeeping the temperature in kelvin ensures that the ideal gas equation is used correctly."
+  }
+ },
+ "synth_en_mixed_20260915_003:s03": {
+  "topic": "gas_laws",
+  "structure": "list",
+  "asks": 1,
+  "honoured": true,
+  "units": 6,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_004:s00": {
+  "topic": "gas_laws",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 5,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_004:s01": {
+  "topic": "cauchy_sequences",
+  "structure": "table",
+  "asks": 1,
+  "honoured": true,
+  "units": 9,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "PASS",
+   "propositions": [],
+   "rewritten": false,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": null
+  }
+ },
+ "synth_en_mixed_20260915_004:s02": {
+  "topic": "gas_laws",
+  "structure": "derivation",
+  "asks": 1,
+  "honoured": true,
+  "units": 9,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "\\( T = T_{\\text{absolute}} \\quad (\\text{in kelvin}) \\)",
+    "\\( P_{\\text{partial}} = P_{\\text{alone}}(V, T) \\)"
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "\\( T = T_{\\text{absolute}} \\quad (\\text{in kelvin}) \\)",
+      "\\( P_{\\text{partial}} = P_{\\text{alone}}(V, T) \\)"
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"\\( T = T_{\\text{absolute}} \\quad (\\text{in kelvin}) \\)\"\n2. \"\\( P_{\\text{partial}} = P_{\\text{alone}}(V, T) \\)\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "When working with the ideal gas equation, the temperature must always be expressed on an absolute scale.\nSpecifically, the temperature in the ideal gas equation is always absolute, in kelvin.\n\n$$\nT = T_{\\text{absolute}} \\quad (\\text{in kelvin})\n$$\n\nThis requirement ensures that the temperature variable used in the equation is always measured in kelvin rather than any other scale.\n\nThe same attention to state conditions applies when considering a gas within a mixture.\nThe partial pressure of a gas in a mixture is the pressure it would exert alone at the same volume and temperature.\n\n$$\nP_{\\text{partial}} = P_{\\text{alone}}(V, T)\n$$\n\nIn this way, evaluating the partial pressure of a component gas reduces to considering that gas by itself under the identical volume and temperature of the mixture.\nBoth the absolute temperature in kelvin for the ideal gas equation and the definition of partial pressure at the same volume and temperature establish the exact conditions under which these quantities are specified."
+  }
+ },
+ "synth_en_mixed_20260915_004:s03": {
+  "topic": "expectation",
+  "structure": "prose",
+  "asks": 1,
+  "honoured": true,
+  "units": 4,
+  "dropped_lines": 0,
+  "rule2": {
+   "verdict": "FAIL",
+   "propositions": [
+    "This weighted sum provides the basis for measuring how a random variable behaves around its center.",
+    "their relationship can also be examined through covariance."
+   ],
+   "rewritten": true,
+   "final_verdict": "PASS",
+   "final_propositions": [],
+   "excluded": false,
+   "checks": [
+    {
+     "verdict": "FAIL",
+     "propositions": [
+      "This weighted sum provides the basis for measuring how a random variable behaves around its center.",
+      "their relationship can also be examined through covariance."
+     ],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\n1. \"This weighted sum provides the basis for measuring how a random variable behaves around its center.\"\n2. \"their relationship can also be examined through covariance.\"\nVERDICT: FAIL"
+    },
+    {
+     "verdict": "PASS",
+     "propositions": [],
+     "parsed": true,
+     "raw": "PROPOSITIONS:\nNONE\nVERDICT: PASS"
+    }
+   ],
+   "first_body": "The expectation of a discrete random variable is the sum of its values weighted by their probabilities.\nThis weighted sum provides the basis for measuring how a random variable behaves around its center.\nSpecifically, the variance is the expectation of the squared deviation from the mean.\n\nWhen considering multiple random variables together, their relationship can also be examined through covariance.\nIndependent variables have zero covariance.\nHowever, zero covariance does not imply independence.\n\nTogether, these ideas show how expectation defines both the weighted average of a discrete random variable and its variance, while highlighting the distinction between zero covariance and independence."
+  }
+ }
+}

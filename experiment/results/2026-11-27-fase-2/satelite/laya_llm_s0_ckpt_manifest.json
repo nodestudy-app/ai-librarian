@@ -1,0 +1,39 @@
+{
+ "signal": "s0",
+ "backbone": "convaiinnovations/laya:multilingual",
+ "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+ "question": "noul_same_en",
+ "window_size": 2,
+ "seed": 20260915,
+ "data": {
+  "dev": {
+   "source": "oracle labels",
+   "corpus": "llm_dev",
+   "seed": 202,
+   "n": 40,
+   "writer": "llm:accounts/fireworks/models/glm-5p3-flash@low#2706cbf73814",
+   "language": "pt",
+   "density": "mixed",
+   "pages": 4
+  },
+  "dev_windows": 1409,
+  "dev_boundaries": 60
+ },
+ "hyper": {},
+ "compute": {
+  "device": "cpu",
+  "wall_seconds": 246.6,
+  "torch": "2.15.0+cpu"
+ },
+ "threshold": 0.5325,
+ "temperature": 1.5803,
+ "calibration": {
+  "dev_ece_uncalibrated": 0.2637,
+  "dev_ece": 0.3068,
+  "dev_nll_uncalibrated": 0.5653,
+  "dev_nll": 0.5372,
+  "dev_auroc": 0.6371
+ },
+ "trained_weights": null,
+ "created": "2026-11-27"
+}

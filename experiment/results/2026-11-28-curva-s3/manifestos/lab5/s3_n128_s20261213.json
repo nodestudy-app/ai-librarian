@@ -1,0 +1,104 @@
+{
+ "signal": "s3",
+ "backbone": "convaiinnovations/laya:multilingual",
+ "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+ "question": "noul_same_en",
+ "window_size": 2,
+ "seed": 20261213,
+ "data": {
+  "dev": {
+   "source": "dev split of wiki727k",
+   "documents": 20,
+   "reading": {
+    "max_level": 2,
+    "drop_preface": true,
+    "drop_special_lines": false
+   },
+   "sampling_seed": 20261213
+  },
+  "train": {
+   "source": "header boundaries, train split of wiki727k",
+   "documents": 128,
+   "reading": {
+    "max_level": 2,
+    "drop_preface": true,
+    "drop_special_lines": false
+   },
+   "sampling_seed": 20261213
+  },
+  "release": {
+   "source": "wiki_727K.tar.bz2 (github.com/koomri/text-segmentation, the authors' Dropbox folder)",
+   "source_sha256": "873533aaffb5bf0250360bd8d57feaf8345e9653f2e7d66223295d74a8aa5191",
+   "rule": "keep a member iff int(sha256(member path), 16) % stride == 0; stride 1 keeps all",
+   "strides": {
+    "train": 100,
+    "dev": 100,
+    "test": 50
+   },
+   "articles_in_release": {
+    "dev": 72354,
+    "test": 73232,
+    "train": 582160
+   },
+   "articles_kept": {
+    "dev": 687,
+    "test": 1459,
+    "train": 5826
+   }
+  },
+  "dev_windows": 748,
+  "dev_boundaries": 61,
+  "train_windows": 5555,
+  "train_boundaries": 287
+ },
+ "hyper": {
+  "lora": {
+   "r": 16,
+   "alpha": 32.0,
+   "dropout": 0.05
+  },
+  "epochs": 3,
+  "lr": 0.0002,
+  "head_lr": 0.0001,
+  "batch_size": 16,
+  "micro_batch": null,
+  "optimizer": "AdamW, linear warmup then decay, weight decay 0.01, grad clip 1.0",
+  "steps": 1044,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.2652,
+    "dev_loss": 0.366
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.1731,
+    "dev_loss": 0.2798
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.1094,
+    "dev_loss": 0.3092
+   }
+  ],
+  "best_dev_loss": 0.2798
+ },
+ "compute": {
+  "device": "cuda",
+  "wall_seconds": 258.2,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA RTX A4000",
+  "peak_gpu_gb": 7.85
+ },
+ "threshold": 0.1994,
+ "temperature": 1.6681,
+ "calibration": {
+  "dev_ece_uncalibrated": 0.0491,
+  "dev_ece": 0.032,
+  "dev_nll_uncalibrated": 0.2799,
+  "dev_nll": 0.2358,
+  "dev_auroc": 0.7863
+ },
+ "trained_weights": "trained.safetensors",
+ "created": "2026-11-28"
+}

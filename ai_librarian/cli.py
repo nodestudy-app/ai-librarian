@@ -18,6 +18,8 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
+from dataclasses import replace
 from pathlib import Path
 
 from .experiment import (TOPIC_BANK, TemplateWriter, boundary_labels, derive_questions, generate_skeleton,
@@ -25,8 +27,8 @@ from .experiment import (TOPIC_BANK, TemplateWriter, boundary_labels, derive_que
 from .experiment.corpus import load_corpus_documents
 from .experiment.synthetic import DEFAULT_MULTI_HOP_RULE, MULTI_HOP_RULES
 from .experiment.llm_writer import ChatModel, LLMWriter, consistency_filter, filter_report, prompts_sha256
-from .experiment.skeleton import bank_sha256, load_topic_bank
-from .experiment.budget import match_budget, approx_tokens
+from .experiment.skeleton import bank_sha256, load_bank_review, load_topic_bank, parse_facts_per_page
+from .experiment.budget import EXACT_MODES, approx_tokens, exact_budget, match_budget
 from .eval import (RECORDED_BASELINE, aggregate, bootstrap_ci, load_fixture_texts, load_items,
                    paired_bootstrap)
 from .eval.metrics import RetrievalItem, per_item
@@ -46,6 +48,12 @@ REPO = Path(__file__).resolve().parents[1]
 
 def cmd_corpus(a: argparse.Namespace) -> int:
     bank = load_topic_bank(a.bank) if a.bank else TOPIC_BANK
+    review = load_bank_review(a.bank) if a.bank else None
+    try:
+        facts_per_page = parse_facts_per_page(a.facts_per_page) if getattr(a, "facts_per_page", None) else None
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
     asker = answerer = cache = None
     if a.writer == "llm":
         if not a.writer_model:
@@ -60,7 +68,7 @@ def cmd_corpus(a: argparse.Namespace) -> int:
             answerer = ChatModel(a.filter_model or a.writer_model, base_url=a.filter_base_url or a.llm_base_url,
                                  api_key_env=a.filter_key_env or a.llm_key_env, token_field=a.llm_token_field,
                                  seed=a.llm_seed, effort=a.filter_effort or a.llm_effort, cache=cache)
-        writer = LLMWriter(asker)
+        writer = LLMWriter(asker, words=getattr(a, "page_words", None))
     else:
         writer = TemplateWriter()
     out = Path(a.out)
@@ -68,25 +76,41 @@ def cmd_corpus(a: argparse.Namespace) -> int:
     (out / "skeletons").mkdir(exist_ok=True)
     (out / "units").mkdir(exist_ok=True)
     manifest = {"seed": a.seed, "n": a.n, "language": a.language, "density": a.density,
-                "pages": a.pages, "writer": writer.name, "bank_sha256": bank_sha256(bank), "multi_hop_rule": a.multi_hop_rule,
+                "pages": a.pages, **({"page_words": a.page_words} if getattr(a, "page_words", None) else {}),
+                "writer": writer.name, "bank_sha256": bank_sha256(bank), "multi_hop_rule": a.multi_hop_rule,
+                **({"facts_per_page": list(facts_per_page)} if facts_per_page else {}),
+                **({"review": review} if review else {}),
                 "docs": []}
     questions, labels, checked = [], {}, []
-    for i in range(a.n):
+
+    def build(i: int):
         doc_id = f"synth_{a.language}_{a.density}_{a.seed}_{i:03d}"
         density = a.density if a.density != "mixed" else ("dense" if i % 2 == 0 else "shallow")
         sk = generate_skeleton(doc_id=doc_id, seed=a.seed * 1000 + i, language=a.language,
-                               density=density, pages=a.pages, bank=bank)
+                               density=density, pages=a.pages, bank=bank,
+                               **({"facts_per_page": facts_per_page} if facts_per_page else {}))
         doc = render_document(sk, writer)
+        if asker is None:
+            return doc_id, density, sk, doc, derive_questions(doc, a.multi_hop_rule), []
+        kept, rows = consistency_filter(doc, asker=asker, answerer=answerer, multi_hop=a.multi_hop_rule)
+        return doc_id, density, sk, doc, kept, rows
+
+    # Documents are independent, so an LLM corpus writes several at once; the results are taken back
+    # in document order, so the files, the questions and the manifest are the same for any --jobs.
+    jobs = getattr(a, "jobs", 1) or 1   # scripts/llm_corpus.py builds its own Namespace without --jobs
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            built = list(pool.map(build, range(a.n)))
+    else:
+        built = [build(i) for i in range(a.n)]
+    for doc_id, density, sk, doc, kept, rows in built:
         (out / "docs" / doc.file).write_text(doc.markdown(), encoding="utf-8")
         (out / "skeletons" / f"{doc_id}.json").write_text(sk.to_json(), encoding="utf-8")
         (out / "units" / f"{doc_id}.json").write_text(
             json.dumps({p.section_id: list(p.sentences) for p in doc.pages}, ensure_ascii=False, indent=0), encoding="utf-8")
         labels[doc.file] = boundary_labels(doc)
-        if asker is None:
-            kept = derive_questions(doc, a.multi_hop_rule)
-        else:
-            kept, rows = consistency_filter(doc, asker=asker, answerer=answerer, multi_hop=a.multi_hop_rule)
-            checked += rows
+        checked += rows
         for q in kept:
             questions.append({"id": q.id, "question": q.text, "expect_file": q.expect_file,
                               "expect_pages": list(q.expect_pages), "page_tolerance": 0,
@@ -192,6 +216,25 @@ def _workload(a: argparse.Namespace):
                             if k in manifest}}
 
 
+def _selector_cache(a: argparse.Namespace):
+    """The provider cache, opened only for a selector that calls a model through it (the default opens nothing)."""
+    return None if a.no_cache or (a.selector or "lexical").partition(":")[0] != "ce" else DiskCache(a.cache)
+
+
+def _selector_device(selector) -> str | None:
+    """Where the selector's model ran ("cpu" or "cuda"); None for the lexical floor, which has no model (decision 0019)."""
+    model = getattr(selector, "model", None)
+    if model is None and hasattr(selector, "_model"):
+        model = selector._model()
+    dev = getattr(model, "device", None) or getattr(model, "_target_device", None)
+    return getattr(dev, "type", None) or (str(dev) if dev is not None else None)
+
+
+def _make_selector(a: argparse.Namespace):
+    cache = _selector_cache(a)
+    return make_selector(a.selector or "lexical", cache=cache) if cache is not None else make_selector(a.selector or "lexical")
+
+
 def _providers(a: argparse.Namespace, arm):
     """The arm's embedder, reranker and contextualizer, cached unless --no-cache; and their names."""
     cache = None if a.no_cache else DiskCache(a.cache)
@@ -256,6 +299,25 @@ def cmd_arm(a: argparse.Namespace) -> int:
         print(f"unknown arm {a.arm}; have {sorted(arms)}", file=sys.stderr)
         return 2
     arm = arms[a.arm]
+    started = time.process_time()
+    for flag in ("top_k", "exact_budget", "threshold"):       # a caller that builds its own Namespace need not set them
+        if not hasattr(a, flag):
+            setattr(a, flag, None)
+    if a.top_k is not None:
+        if arm.path != "librarian":
+            print("--top-k sets how many micro-documents arm B sends; arms C and F take theirs from B's budget",
+                  file=sys.stderr)
+            return 2
+        if a.top_k < 1:
+            print("--top-k must be at least 1", file=sys.stderr)
+            return 2
+        arm = replace(arm, top_k=a.top_k)
+    if a.exact_budget and not arm.budget_from:
+        print("--exact-budget is for arms C and F, which match B's budget", file=sys.stderr)
+        return 2
+    if a.threshold is not None and arm.path != "librarian":
+        print("--threshold is the satellite's boundary cut-off, for arm B", file=sys.stderr)
+        return 2
     if arm.path == "librarian" and a.instrument:
         print("arm B reads a synthetic corpus's skeletons; it does not run on the instrument", file=sys.stderr)
         return 2
@@ -274,6 +336,16 @@ def cmd_arm(a: argparse.Namespace) -> int:
             print(exc, file=sys.stderr)
             return 3
         report["segmenter"] = seg_name
+        if a.threshold is not None:
+            if not hasattr(segmenter, "manifest"):
+                print(f"--threshold needs a satellite segmenter (s0 to s3); {seg_name} has no boundary cut-off",
+                      file=sys.stderr)
+                return 2
+            if not 0.0 < a.threshold < 1.0:
+                print("--threshold is a probability: it must lie strictly between 0 and 1", file=sys.stderr)
+                return 2
+            segmenter.manifest = replace(segmenter.manifest, threshold=a.threshold)   # this run only, the checkpoint is untouched
+            report["threshold"] = a.threshold
         if hasattr(segmenter, "manifest"):     # a satellite: the report carries how it was made (decision 0007)
             report["satellite"] = segmenter.manifest.__dict__
         try:
@@ -284,24 +356,33 @@ def cmd_arm(a: argparse.Namespace) -> int:
         language = corpus_docs[0].skeleton.language if corpus_docs else "pt"
         catalogue = build_catalogue(((d.file, md) for d in corpus_docs for md in segmenter.segment(d)),
                                     language=language)
-        selector = make_selector(a.selector or "lexical")
+        selector = _make_selector(a)
         report["selector"] = selector.describe()
         sent = {}
         texts = {}
         for it in items:
             passages = select_with(selector, it.question, catalogue)[:arm.top_k or 5]
+            if hasattr(selector, "note_sent"):
+                selector.note_sent(it.question, passages)
             row = per_item(it, passages)
             row["sent_tokens"] = sent_tokens(passages)
             sent[it.id] = row["sent_tokens"]
             texts[it.id] = passages
             report["rows"].append(row)
         report["catalogue_size"] = len(catalogue)
+        if hasattr(selector, "stats"):
+            st = selector.stats()
+            # Counts over the scored candidates (question x unit pairs), not over the units sent; the sent ones apart.
+            report["selector_scored"] = st["scored"]
+            report["selector_truncated"] = st["truncated"]
+            report["selector_truncated_sent"] = st["truncated_sent"]
+        report["selector_device"] = _selector_device(selector)
         (corpus / "budget_B.json").write_text(json.dumps(sent), encoding="utf-8")
         (corpus / "budget_B.selector.json").write_text(json.dumps(selector.describe()), encoding="utf-8")
         (corpus / "budget_B.run.json").write_text(
             json.dumps({"segmenter": seg_name, "selector": selector.describe(), "items": len(items)}), encoding="utf-8")
     elif arm.path == "fixed_unit":
-        selector = make_selector(a.selector or "lexical")
+        selector = _make_selector(a)
         budget = {}
         if not a.instrument:
             budget = _budget(a, arm)
@@ -317,25 +398,44 @@ def cmd_arm(a: argparse.Namespace) -> int:
         for it in items:
             ranked = select_with(selector, it.question, catalogue)
             # As arm C: the longest prefix inside B's budget. The instrument has no B, so it gets B's top_k.
-            k = 5 if a.instrument else match_budget(budget.get(it.id, 0) or 1, [p["tokens"] for p in ranked])
-            passages = ranked[:k]
+            if a.instrument:
+                passages = ranked[:5]
+            elif a.exact_budget:
+                passages = exact_budget(budget.get(it.id, 0) or 1, ranked, a.exact_budget)
+            else:
+                passages = ranked[:match_budget(budget.get(it.id, 0) or 1, [p["tokens"] for p in ranked])]
+            if hasattr(selector, "note_sent"):
+                selector.note_sent(it.question, passages)
             texts[it.id] = passages
             row = per_item(it, passages)
             row["sent_tokens"], row["k"] = sent_tokens(passages), len(passages)
+            if a.exact_budget:
+                row["budget"] = budget.get(it.id, 0) or 1
             report["rows"].append(row)
+        if hasattr(selector, "stats"):
+            st = selector.stats()
+            # Counts over the scored candidates (question x unit pairs), not over the units sent; the sent ones apart.
+            report["selector_scored"] = st["scored"]
+            report["selector_truncated"] = st["truncated"]
+            report["selector_truncated_sent"] = st["truncated_sent"]
+        report["selector_device"] = _selector_device(selector)
     else:
         budget = _budget(a, arm)
         embedder, reranker, contextualizer, names, cache = _providers(a, arm)
         index = Index.build(docs, arm.config, embedder, contextualizer)
         report.update({"config": arm.config.as_dict(), "reference": REFERENCE, "providers": names,
                        "index": index.stats, "budget_run": _budget_run(a, arm)})
-        results = _search_all(arm, Pipeline(index, embedder, reranker), items, budget)
+        results = _search_all(arm, Pipeline(index, embedder, reranker), items, budget, a.exact_budget)
         texts = {it.id: passages for it, passages in zip(items, results)}
-        report["rows"] = [{**per_item(it, passages), "sent_tokens": sum(approx_tokens(p.get("text") or "") for p in passages)}
+        report["rows"] = [{**per_item(it, passages), "sent_tokens": sum(approx_tokens(p.get("text") or "") for p in passages),
+                           **({"budget": budget.get(it.id, 0) or 1, "k": len(passages)} if a.exact_budget else {})}
                           for it, passages in zip(items, results)]
         if cache is not None:
             report["cache"] = cache.stats()
+    if a.exact_budget:
+        report["exact_budget"] = a.exact_budget       # absent when the budget is the default prefix of whole chunks
     report["aggregate"] = aggregate(report["rows"], arm.top_k or 0)
+    report["cpu_seconds"] = round(time.process_time() - started, 3)
     if getattr(a, "passages", None):
         report["passages"] = {"path": str(a.passages), "sha256": _write_passages(Path(a.passages), arm.id, texts)}
     Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -343,12 +443,15 @@ def cmd_arm(a: argparse.Namespace) -> int:
     return 0
 
 
-def _search_all(arm, searcher, items, budget: dict) -> list[list[dict]]:
+def _search_all(arm, searcher, items, budget: dict, exact: str | None = None) -> list[list[dict]]:
     """Each item's passages. Arm C probes 20 and keeps the longest prefix inside B's budget."""
     out = []
     for it in items:
         if arm.budget_from:
             probe = searcher.search(it.question, top_k=20)
+            if exact:
+                out.append(exact_budget(budget.get(it.id, 0) or 1, probe, exact))
+                continue
             k = match_budget(budget.get(it.id, 0) or 1, [approx_tokens(p.get("text") or "") for p in probe])
             out.append(probe[:k])
         else:
@@ -443,7 +546,13 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--seed", type=int, default=20260915); c.add_argument("--language", choices=("pt", "en"), default="pt")
     c.add_argument("--density", choices=("dense", "shallow", "mixed"), default="mixed")
     c.add_argument("--pages", type=int, default=4)
-    c.add_argument("--bank", help="a fact bank JSON in TOPIC_BANK's shape (default: the built-in bank)")
+    c.add_argument("--page-words", type=int, help="--writer llm: words asked of every section (default: 80 + 60 per fact, "
+                                                  "pages shorter than a chunk)")
+    c.add_argument("--bank", help="a fact bank JSON in TOPIC_BANK's shape or a version 2 file such as "
+                                  "configs/fact_banks/banco-v2.json (default: the built-in bank)")
+    c.add_argument("--facts-per-page", help="the facts one page declares, drawn from these comma-separated numbers "
+                                            "(default: 1,2,2,3, the rule of the first corpora; e.g. 3,4); "
+                                            "recorded in the manifest only when given")
     c.add_argument("--multi-hop-rule", choices=MULTI_HOP_RULES, default=DEFAULT_MULTI_HOP_RULE,
                    help="which adjacent pairs get a multi-hop question: unique-topics (default, one correct pair) or "
                         "adjacent (every pair of different topics, the rule of the first corpus)")
@@ -460,6 +569,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--filter-effort", help="its reasoning_effort (default: the writer's)")
     c.add_argument("--filter-base-url", help="its endpoint, when it is not the writer's")
     c.add_argument("--filter-key-env", help="its key's environment variable, when it is not the writer's")
+    c.add_argument("--jobs", type=int, default=1, help="--writer llm: documents written at once (the output does not depend on it)")
     c.add_argument("--cache", default="runs/cache/corpus.sqlite3")
     c.add_argument("--no-cache", action="store_true")
     for name, fn in (("arm", cmd_arm),):
@@ -482,7 +592,17 @@ def main(argv: list[str] | None = None) -> int:
         if name == "arm":
             r.add_argument("--segmenter", help="override the arm's segmenter for a librarian arm: oracle | s0 | s1 | s2 | s3")
             r.add_argument("--checkpoint", help="the satellite directory `satellite fit` wrote, for s0 to s3")
-            r.add_argument("--selector", help="arms B and F: lexical (default, no model) | laya | laya:<question id>; "
+            r.add_argument("--threshold", type=float,
+                           help="arm B under s0 to s3: the p(boundary) cut-off for this run, over the checkpoint's own "
+                                "(default: the checkpoint's)")
+            r.add_argument("--top-k", type=int, dest="top_k",
+                           help="arm B: how many micro-documents it sends (default: the arm's, 5); C and F follow B's budget")
+            r.add_argument("--exact-budget", choices=EXACT_MODES, dest="exact_budget",
+                           help="arms C and F: complete B's budget as closely as possible without passing it, by cutting the "
+                                "next chunk at the last word that fits (truncate) or by adding the later chunks that fit "
+                                "whole (fill); default: only whole chunks in rank order")
+            r.add_argument("--selector", help="arms B and F: lexical (default, no model) | laya | laya:<question id> | "
+                                              "ce:<hub id>@<revision> (cross-encoder); "
                                               "the same for both arms (decision 0007)")
     n = sub.add_parser("analyze"); n.set_defaults(fn=cmd_analyze)
     n.add_argument("--report", required=True); n.add_argument("--against")

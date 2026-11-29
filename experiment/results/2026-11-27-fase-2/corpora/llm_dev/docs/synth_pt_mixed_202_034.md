@@ -1,0 +1,20 @@
+## Teorema central do limite
+
+O teorema central do limite é um dos resultados mais importantes da probabilidade e da estatística. Ele descreve o comportamento da soma (ou da média) de um grande número de variáveis aleatórias.
+
+- O teorema central do limite exige que as variáveis tenham variância finita.
+- O teorema central do limite vale mesmo quando a distribuição original das variáveis não é normal.
+
+A primeira condição significa que cada variável deve satisfazer $\operatorname{Var}(X_i) < \infty$, ou seja, não pode ter variância infinita. Essa é uma hipótese necessária para que o resultado seja válido. A segunda característica é o que torna o teorema tão poderoso: não é preciso que as variáveis $X_i$ tenham distribuição normal. Mesmo que cada $X_i$ siga uma distribuição qualquer, como uma uniforme ou uma exponencial, a soma padronizada se aproxima de uma normal quando o número de variáveis cresce. Em símbolos, para $S_n = X_1 + \cdots + X_n$, a quantidade $\dfrac{S_n - n\mu}{\sqrt{n}\,\sigma}$ se aproxima de uma normal padrão. Assim, a normalidade da distribuição original não é exigida; o que se requer é apenas a finitude da variância. Essas duas informações resumem as condições e o alcance do teorema central do limite.
+
+## Integral definida
+
+A integral definida de uma função $f$ em um intervalo $[a, b]$ é denotada por $\int_a^b f(x)\,dx$ e representa, geometricamente, a área com sinal da região limitada pelo gráfico de $f$ e pelo eixo $x$ entre $a$ e $b$. Para que esse conceito seja útil, é fundamental saber quando a integral existe, ou seja, quando a função é integrável. Nesse sentido, vale destacar um resultado básico: toda função contínua em um intervalo fechado é integrável nesse intervalo. Esse fato garante que, sempre que trabalharmos com uma função contínua em $[a, b]$, podemos calcular sua integral definida sem nos preocuparmos com a existência do valor $\int_a^b f(x)\,dx$. Assim, a continuidade da função em um intervalo fechado é uma condição suficiente para a integrabilidade, o que torna o estudo das integrais de funções contínuas especialmente simples e bem comportado.
+
+## Teorema central do limite
+
+O teorema central do limite é um dos resultados mais importantes da probabilidade e da estatística. Ele diz que a média de muitas variáveis independentes e identicamente distribuídas tem distribuição aproximadamente normal. Em outras palavras, se tomarmos um grande número de variáveis com as mesmas características e que não influenciam umas às outras, a média delas se comporta, quando o número de variáveis é grande, como se seguisse uma distribuição normal. Esse resultado é notável porque a forma da distribuição normal surge na média mesmo que as variáveis originais não tenham, individualmente, esse comportamento. É por essa razão que a distribuição normal ocupa um papel central no estudo de médias calculadas a partir de muitas observações. Assim, sempre que trabalharmos com a média de muitas variáveis independentes e identicamente distribuídas, podemos contar com essa aproximação pela distribuição normal.
+
+## Integral definida
+
+A integral definida possui propriedades algébricas fundamentais que facilitam seu cálculo e manipulação. A primeira delas diz respeito à orientação do intervalo de integração: inverter os limites de integração troca o sinal da integral definida, ou seja, $\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$. Essa propriedade reflete o fato de que percorrer o intervalo em sentido oposto inverte a orientação da acumulação, o que será explorado em situações em que os limites aparecem em ordem decrescente. A segunda propriedade é a linearidade da integral definida. Ela afirma que a integral de uma combinação linear de funções pode ser distribuída sobre cada função: $\int_a^b (a f(x) + b g(x))\,dx = a \int_a^b f(x)\,dx + b \int_a^b g(x)\,dx$, em que $a$ e $b$ são constantes reais. Em outras palavras, a integral de $af + bg$ é $a$ vezes a integral de $f$ mais $b$ vezes a integral de $g$. Essa propriedade permite decompor integrais de expressões complicadas em integrais de parcelas mais simples, tornando os cálculos mais organizados e diretos.

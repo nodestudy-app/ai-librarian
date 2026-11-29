@@ -1,0 +1,8094 @@
+{
+ "meta": {
+  "corpora": [
+   "c2a_200"
+  ],
+  "documents": {
+   "c2a_200": 200
+  },
+  "confirmatory_rule": "truncate",
+  "seed": 20260915,
+  "n_boot_confirmatory": 50000,
+  "n_boot_other": 10000,
+  "delta": 0.05,
+  "expected_family_size": 12
+ },
+ "instrument_failures": [],
+ "families": {},
+ "curves": [],
+ "discordances": [
+  {
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": -0.016333560098865704,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0011724811108838299,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": -0.016139203115063974,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0017191696248620625,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": -0.017813663699265177,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0008342404620329545,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03319939288503439,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.0034503917681487782,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03312215491484825,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.0037359577079203255,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03513464256879726,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.003174266024733315,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.0356839422259983,
+   "contained_rr": 0.0038532858626316533,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.016992353440951572,
+   "contained_rr": 0.013112432738600965,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1092,
+     "cause_a_fact_outside_expected_page": 1092,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.0356839422259983,
+   "contained_rr": 0.004065690280643548,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.016992353440951572,
+   "contained_rr": 0.014202775417728691,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1092,
+     "cause_a_fact_outside_expected_page": 1092,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.0356839422259983,
+   "contained_rr": -0.0007791533492468097,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.016992353440951572,
+   "contained_rr": 0.009218351741716226,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1092,
+     "cause_a_fact_outside_expected_page": 1092,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": 0.0031628029291580605,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.4844236760124614,
+   "contained_rr": 0.02996925193186876,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 809,
+     "cause_a_fact_outside_expected_page": 809,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": 0.003729214710523113,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.5039648824695555,
+   "contained_rr": 0.03094024355706599,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 764,
+     "cause_a_fact_outside_expected_page": 764,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": 0.0,
+   "contained_rr": -0.0007215007215007268,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.5039648824695555,
+   "contained_rr": 0.029297649391107336,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 765,
+     "cause_a_fact_outside_expected_page": 764,
+     "cause_b_page_without_fact": 1
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": 0.0,
+   "contained_rr": -0.016230481484242283,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0012822233935233082,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": 0.0,
+   "contained_rr": -0.016086102010560994,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": false,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0017758108029985685,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": 0.0,
+   "contained_rr": -0.01776368618914473,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.047408666100254834,
+   "contained_rr": 0.0008873415665359279,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03319939288503439,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.0034503917681487782,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03312215491484825,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.0037359577079203255,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "descriptive",
+   "fact_rr": -0.35039648824695546,
+   "contained_rr": -0.03513464256879726,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC exclui 0, B abaixo",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "descriptive",
+   "fact_rr": 0.07452563013310685,
+   "contained_rr": 0.003174266024733315,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.038062871707731497,
+   "contained_rr": 0.00040990351100800494,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.055225148683092654,
+   "contained_rr": 0.011190699699620688,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1100,
+     "cause_a_fact_outside_expected_page": 1100,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.038062871707731497,
+   "contained_rr": 0.0006931094016905346,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.055225148683092654,
+   "contained_rr": 0.01221024090607778,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1100,
+     "cause_a_fact_outside_expected_page": 1100,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.038062871707731497,
+   "contained_rr": -0.0041517990647132585,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.009345794392523353,
+   "contained_rr": 0.006353947666606968,
+   "fact_rr_reading": "IC inclui 0",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.06796941376380632,
+   "contained_rr": 1.2137395314959706e-05,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.41333899745114716,
+   "contained_rr": 0.027080551846906983,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 855,
+     "cause_a_fact_outside_expected_page": 855,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.06796941376380632,
+   "contained_rr": 1.2137395314959706e-05,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": true,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.44307561597281225,
+   "contained_rr": 0.02824169599870534,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 775,
+     "cause_a_fact_outside_expected_page": 775,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "status": "ablation",
+   "fact_rr": -0.06796941376380632,
+   "contained_rr": -0.004361370716510903,
+   "fact_rr_reading": "IC exclui 0, B abaixo",
+   "contained_rr_reading": "IC inclui 0",
+   "sign_differs": false,
+   "reading_differs": true,
+   "flagged": true,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "C": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1153,
+     "cause_b_page_without_fact": 0
+    }
+   }
+  },
+  {
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "status": "ablation",
+   "fact_rr": 0.4300481450014162,
+   "contained_rr": 0.025834445927903862,
+   "fact_rr_reading": "IC exclui 0, B acima",
+   "contained_rr_reading": "IC exclui 0, B acima",
+   "sign_differs": false,
+   "reading_differs": false,
+   "flagged": false,
+   "read": true,
+   "by_arm": {
+    "B": {
+     "questions": 1177,
+     "discordant_questions": 1153,
+     "cause_a_fact_outside_expected_page": 1152,
+     "cause_b_page_without_fact": 1
+    },
+    "F": {
+     "questions": 1177,
+     "discordant_questions": 823,
+     "cause_a_fact_outside_expected_page": 820,
+     "cause_b_page_without_fact": 3
+    }
+   }
+  }
+ ],
+ "rows": [
+  {
+   "point": -0.016333560098865704,
+   "low": -0.033203576986153324,
+   "high": 0.0002247086312055521,
+   "low90": -0.030433289080654274,
+   "high90": -0.002547342115117048,
+   "sd": 0.008536013249270549,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.01633356009886571,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.34771458277304e-05
+    }
+   ]
+  },
+  {
+   "point": 0.029944838455476755,
+   "low": 0.0196078431372549,
+   "high": 0.04095826893353941,
+   "low90": 0.021172638436482084,
+   "high90": 0.038980509745127435,
+   "sd": 0.00543002578559187,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.029944838455476755,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.991123998719713e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04476517197059687,
+   "low": 0.0316568450678584,
+   "high": 0.058397299257951674,
+   "low90": 0.033880762696776714,
+   "high90": 0.05613571654320554,
+   "sd": 0.006778026842843687,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04476517197059688,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.643533130966784e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.04646739130434784,
+   "low": 0.01363636363636364,
+   "high": 0.08170498084291186,
+   "low90": 0.018772893772893776,
+   "high90": 0.07527472527472527,
+   "sd": 0.01733287854807065,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04646739130434783,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002990180850797721
+    }
+   ]
+  },
+  {
+   "point": 0.0011724811108838299,
+   "low": -0.011697904728595266,
+   "high": 0.015381599850002921,
+   "low90": -0.009727261550178218,
+   "high90": 0.013021433325837474,
+   "sd": 0.006881957451309612,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0011724811108838292,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.76393879246362e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0669875042215468,
+   "low": 0.05563755516037673,
+   "high": 0.07820268044324646,
+   "low90": 0.057434640522875814,
+   "high90": 0.07656263659410786,
+   "sd": 0.005786712394830302,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06698750422154678,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.356636327749235e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.008338973828104265,
+   "low": -0.012693209568209563,
+   "high": 0.030290889665889664,
+   "low90": -0.009006722862144545,
+   "high90": 0.026734618038965867,
+   "sd": 0.010873435101890039,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.008338973828104262,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011763787196366173
+    }
+   ]
+  },
+  {
+   "point": -0.016139203115063974,
+   "low": -0.0329533536851963,
+   "high": 0.00044889949320879547,
+   "low90": -0.030232155971230513,
+   "high90": -0.0023719960150782467,
+   "sd": 0.00852623062729755,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.01613920311506398,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.328494258874794e-05
+    }
+   ]
+  },
+  {
+   "point": 0.030732860520094562,
+   "low": 0.020151133501259445,
+   "high": 0.041888804265041886,
+   "low90": 0.021739130434782608,
+   "high90": 0.039938556067588324,
+   "sd": 0.0055428961341677805,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.030732860520094562,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.1202201060386856e-05
+    }
+   ]
+  },
+  {
+   "point": 0.044843974177058654,
+   "low": 0.0316794089148478,
+   "high": 0.05848403947646747,
+   "low90": 0.03393046337923701,
+   "high90": 0.056244991032726885,
+   "sd": 0.0067911364277727405,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04484397417705866,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.661405742056833e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.04646739130434784,
+   "low": 0.01363636363636364,
+   "high": 0.08170498084291186,
+   "low90": 0.018772893772893776,
+   "high90": 0.07527472527472527,
+   "sd": 0.01733287854807065,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04646739130434783,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002990180850797721
+    }
+   ]
+  },
+  {
+   "point": 0.0017191696248620625,
+   "low": -0.011122644509098693,
+   "high": 0.01584921055820527,
+   "low90": -0.009155620191845971,
+   "high90": 0.013543170390715608,
+   "sd": 0.00687126966336605,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0017191696248620631,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.747876746975534e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0669875042215468,
+   "low": 0.05563755516037673,
+   "high": 0.07820268044324646,
+   "low90": 0.057434640522875814,
+   "high90": 0.07656263659410786,
+   "sd": 0.005786712394830302,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06698750422154678,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.356636327749235e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.008338973828104265,
+   "low": -0.012693209568209563,
+   "high": 0.030290889665889664,
+   "low90": -0.009006722862144545,
+   "high90": 0.026734618038965867,
+   "sd": 0.010873435101890039,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.008338973828104262,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011763787196366173
+    }
+   ]
+  },
+  {
+   "point": -0.017813663699265177,
+   "low": -0.03474237697091329,
+   "high": -0.0012628707782699924,
+   "low90": -0.031851234247909,
+   "high90": -0.0040930473370652904,
+   "sd": 0.008524300435463964,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.017813663699265177,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.318825837455601e-05
+    }
+   ]
+  },
+  {
+   "point": 0.030732860520094562,
+   "low": 0.020151133501259445,
+   "high": 0.041888804265041886,
+   "low90": 0.021739130434782608,
+   "high90": 0.039938556067588324,
+   "sd": 0.0055428961341677805,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.030732860520094562,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.1202201060386856e-05
+    }
+   ]
+  },
+  {
+   "point": 0.044843974177058654,
+   "low": 0.0316794089148478,
+   "high": 0.05848403947646747,
+   "low90": 0.03393046337923701,
+   "high90": 0.056244991032726885,
+   "sd": 0.0067911364277727405,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04484397417705866,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.661405742056833e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.04646739130434784,
+   "low": 0.01363636363636364,
+   "high": 0.08170498084291186,
+   "low90": 0.018772893772893776,
+   "high90": 0.07527472527472527,
+   "sd": 0.01733287854807065,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04646739130434783,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002990180850797721
+    }
+   ]
+  },
+  {
+   "point": 0.0008342404620329545,
+   "low": -0.012030623354404364,
+   "high": 0.015025316905649195,
+   "low90": -0.010117153756019124,
+   "high90": 0.012694210673373275,
+   "sd": 0.006894614010871005,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0008342404620329554,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.7751340123996856e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0669875042215468,
+   "low": 0.05563755516037673,
+   "high": 0.07820268044324646,
+   "low90": 0.057434640522875814,
+   "high90": 0.07656263659410786,
+   "sd": 0.005786712394830302,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06698750422154678,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.356636327749235e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.008338973828104265,
+   "low": -0.012693209568209563,
+   "high": 0.030290889665889664,
+   "low90": -0.009006722862144545,
+   "high90": 0.026734618038965867,
+   "sd": 0.010873435101890039,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.008338973828104262,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011763787196366173
+    }
+   ]
+  },
+  {
+   "point": -0.03319939288503439,
+   "low": -0.049113489950310035,
+   "high": -0.017911514943889043,
+   "low90": -0.04657848955749218,
+   "high90": -0.020454036512127797,
+   "sd": 0.007988196637081243,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.033199392885034346,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.430970615156422e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.3028560114257513,
+   "low": -0.3202148584998827,
+   "high": -0.2849336906479764,
+   "low90": -0.3176514706144336,
+   "high90": -0.28770920552895124,
+   "sd": 0.00908459087613664,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3028560114257514,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.339401174670876e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.005978260869565218,
+   "low": -0.014473684210526317,
+   "high": 0.024336283185840708,
+   "low90": -0.010869565217391304,
+   "high90": 0.02123287671232877,
+   "sd": 0.009790142641283864,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.005978260869565218,
+     "questions": 92,
+     "documents": 48,
+     "variance": 9.382921243955627e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0034503917681487782,
+   "low": -0.0020195992627070314,
+   "high": 0.009363189720332578,
+   "low90": -0.0012041480387733616,
+   "high90": 0.00824744039029753,
+   "sd": 0.002914526797192178,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0034503917681487782,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.386771432706034e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07811925400577892,
+   "low": 0.07075641025641025,
+   "high": 0.08556910569105688,
+   "low90": 0.0718108599636269,
+   "high90": 0.08433385992627698,
+   "sd": 0.003779587091959073,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07811925400577882,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.440638396233768e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": -0.019953416149068322,
+   "low": -0.0455026455026455,
+   "high": 0.002889245585874799,
+   "low90": -0.04047619047619047,
+   "high90": -0.00042016806722688926,
+   "sd": 0.012271924615263857,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.019953416149068322,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00015071016119455326
+    }
+   ]
+  },
+  {
+   "point": -0.03312215491484825,
+   "low": -0.04905431869717585,
+   "high": -0.01784520056231148,
+   "low90": -0.04651421450122748,
+   "high90": -0.020413508980203266,
+   "sd": 0.00798672744291601,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.033122154914848205,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.429626302535622e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.3028560114257513,
+   "low": -0.3202148584998827,
+   "high": -0.2849336906479764,
+   "low90": -0.3176514706144336,
+   "high90": -0.28770920552895124,
+   "sd": 0.00908459087613664,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3028560114257514,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.339401174670876e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.005978260869565218,
+   "low": -0.014473684210526317,
+   "high": 0.024336283185840708,
+   "low90": -0.010869565217391304,
+   "high90": 0.02123287671232877,
+   "sd": 0.009790142641283864,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.005978260869565218,
+     "questions": 92,
+     "documents": 48,
+     "variance": 9.382921243955627e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0037359577079203255,
+   "low": -0.001697418956302205,
+   "high": 0.009620325237123138,
+   "low90": -0.0008692684493696289,
+   "high90": 0.008514418895412046,
+   "sd": 0.002884624842580568,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0037359577079203255,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.210790780285527e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07811925400577892,
+   "low": 0.07075641025641025,
+   "high": 0.08556910569105688,
+   "low90": 0.0718108599636269,
+   "high90": 0.08433385992627698,
+   "sd": 0.003779587091959073,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07811925400577882,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.440638396233768e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": -0.019953416149068322,
+   "low": -0.0455026455026455,
+   "high": 0.002889245585874799,
+   "low90": -0.04047619047619047,
+   "high90": -0.00042016806722688926,
+   "sd": 0.012271924615263857,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.019953416149068322,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00015071016119455326
+    }
+   ]
+  },
+  {
+   "point": -0.03513464256879726,
+   "low": -0.051005294351547575,
+   "high": -0.019903580595683524,
+   "low90": -0.048480464921142906,
+   "high90": -0.02242295600221401,
+   "sd": 0.008003477161044145,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0351346425687972,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.46802796234431e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.3028560114257513,
+   "low": -0.3202148584998827,
+   "high": -0.2849336906479764,
+   "low90": -0.3176514706144336,
+   "high90": -0.28770920552895124,
+   "sd": 0.00908459087613664,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3028560114257514,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.339401174670876e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.005978260869565218,
+   "low": -0.014473684210526317,
+   "high": 0.024336283185840708,
+   "low90": -0.010869565217391304,
+   "high90": 0.02123287671232877,
+   "sd": 0.009790142641283864,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.005978260869565218,
+     "questions": 92,
+     "documents": 48,
+     "variance": 9.382921243955627e-05
+    }
+   ]
+  },
+  {
+   "point": 0.003174266024733315,
+   "low": -0.002269828385899814,
+   "high": 0.009076562418146576,
+   "low90": -0.0014582138076113984,
+   "high90": 0.008000105996767096,
+   "sd": 0.0029031182015776943,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.003174266024733315,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.323760702186233e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07811925400577892,
+   "low": 0.07075641025641025,
+   "high": 0.08556910569105688,
+   "low90": 0.0718108599636269,
+   "high90": 0.08433385992627698,
+   "sd": 0.003779587091959073,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07811925400577882,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.440638396233768e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": -0.021765010351966874,
+   "low": -0.04642857142857142,
+   "high": 0.0002060439560439553,
+   "low90": -0.04193548387096774,
+   "high90": -0.002839931153184165,
+   "sd": 0.011869767046285017,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-oracle-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "oracle",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.021765010351966874,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00014157774993135754
+    }
+   ]
+  },
+  {
+   "point": 0.0038532858626316533,
+   "low": -0.011567281567281564,
+   "high": 0.018249264142574897,
+   "low90": -0.008872435975239713,
+   "high90": 0.016101721797165434,
+   "sd": 0.007650457935107007,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.003853285862631655,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.9015267886570955e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02442868400315209,
+   "low": 0.012279355333844973,
+   "high": 0.03646237393328161,
+   "low90": 0.014285714285714285,
+   "high90": 0.03459119496855346,
+   "sd": 0.0062169687051189,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02442868400315209,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.911130223367846e-05
+    }
+   ]
+  },
+  {
+   "point": -0.015762317535367176,
+   "low": -0.026566416040100252,
+   "high": -0.004629113735978011,
+   "low90": -0.024899797756940612,
+   "high90": -0.006626560685249709,
+   "sd": 0.00558658224486023,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.015762317535367183,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.08599338948752e-05
+    }
+   ]
+  },
+  {
+   "point": -0.0356839422259983,
+   "low": -0.043382997370727434,
+   "high": -0.028125,
+   "low90": -0.04205020920502092,
+   "high90": -0.029238440616500452,
+   "sd": 0.003909060751624866,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0356839422259983,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.5515567502884658e-05
+    }
+   ]
+  },
+  {
+   "point": 0.019836956521739127,
+   "low": -0.010930735930735931,
+   "high": 0.05208333333333333,
+   "low90": -0.006009615384615385,
+   "high90": 0.04630503144654088,
+   "sd": 0.016066677649957575,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.019836956521739134,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002589644702877249
+    }
+   ]
+  },
+  {
+   "point": 0.013112432738600965,
+   "low": -0.002370931537598204,
+   "high": 0.027322175732217572,
+   "low90": 0.0005172413793103474,
+   "high90": 0.02517006802721088,
+   "sd": 0.007545425469228819,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013112432738600964,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.658493502424337e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04334121355397951,
+   "low": 0.030966767371601207,
+   "high": 0.05625,
+   "low90": 0.03296703296703297,
+   "high90": 0.054075235109717866,
+   "sd": 0.006417740035230969,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04334121355397951,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.162483920883965e-05
+    }
+   ]
+  },
+  {
+   "point": 0.011544523246650907,
+   "low": -0.0036545270612038426,
+   "high": 0.027203856749311292,
+   "low90": -0.0010551948051948086,
+   "high90": 0.024502393550012602,
+   "sd": 0.00784208394179118,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.011544523246650906,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 6.197157838187929e-05
+    }
+   ]
+  },
+  {
+   "point": 0.016992353440951572,
+   "low": 0.0027149321266968325,
+   "high": 0.03173241852487135,
+   "low90": 0.005057167985927881,
+   "high90": 0.029360210341805432,
+   "sd": 0.007345813513998731,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.016992353440951572,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.432045515204237e-05
+    }
+   ]
+  },
+  {
+   "point": -0.0019927536231884005,
+   "low": -0.038461538461538464,
+   "high": 0.03506493506493506,
+   "low90": -0.03279569892473118,
+   "high90": 0.028771929824561403,
+   "sd": 0.018745780032112948,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.001992753623188406,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.000347062995321482
+    }
+   ]
+  },
+  {
+   "point": 0.004065690280643548,
+   "low": -0.011322099262240103,
+   "high": 0.01846744621381132,
+   "low90": -0.008750646997929601,
+   "high90": 0.016270487565275837,
+   "sd": 0.007643272004115806,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0040656902806435495,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.892595782246208e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02442868400315209,
+   "low": 0.012279355333844973,
+   "high": 0.03646237393328161,
+   "low90": 0.014285714285714285,
+   "high90": 0.03459119496855346,
+   "sd": 0.0062169687051189,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02442868400315209,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.911130223367846e-05
+    }
+   ]
+  },
+  {
+   "point": -0.015762317535367176,
+   "low": -0.026566416040100252,
+   "high": -0.004629113735978011,
+   "low90": -0.024899797756940612,
+   "high90": -0.006626560685249709,
+   "sd": 0.00558658224486023,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.015762317535367183,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.08599338948752e-05
+    }
+   ]
+  },
+  {
+   "point": -0.0356839422259983,
+   "low": -0.043382997370727434,
+   "high": -0.028125,
+   "low90": -0.04205020920502092,
+   "high90": -0.029238440616500452,
+   "sd": 0.003909060751624866,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0356839422259983,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.5515567502884658e-05
+    }
+   ]
+  },
+  {
+   "point": 0.019836956521739127,
+   "low": -0.010930735930735931,
+   "high": 0.05208333333333333,
+   "low90": -0.006009615384615385,
+   "high90": 0.04630503144654088,
+   "sd": 0.016066677649957575,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.019836956521739134,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002589644702877249
+    }
+   ]
+  },
+  {
+   "point": 0.014202775417728691,
+   "low": -0.001227336122733612,
+   "high": 0.02845217883418223,
+   "low90": 0.00153977758768178,
+   "high90": 0.02631879098944967,
+   "sd": 0.007528181399494948,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.014202775417728691,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.621871086798661e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04412923561859732,
+   "low": 0.03178484107579462,
+   "high": 0.05709992486851991,
+   "low90": 0.033751962323390894,
+   "high90": 0.054858934169279,
+   "sd": 0.00642042499041859,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04412923561859732,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.168601125478609e-05
+    }
+   ]
+  },
+  {
+   "point": 0.01167586025742054,
+   "low": -0.00352881441990353,
+   "high": 0.027394784404854117,
+   "low90": -0.0009774436090225556,
+   "high90": 0.024681735515718367,
+   "sd": 0.007861761916208953,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.011675860257420541,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 6.227817513557033e-05
+    }
+   ]
+  },
+  {
+   "point": 0.016992353440951572,
+   "low": 0.0027149321266968325,
+   "high": 0.03173241852487135,
+   "low90": 0.005057167985927881,
+   "high90": 0.029360210341805432,
+   "sd": 0.007345813513998731,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.016992353440951572,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.432045515204237e-05
+    }
+   ]
+  },
+  {
+   "point": -0.00018115942028985865,
+   "low": -0.036318407960199,
+   "high": 0.03736842105263158,
+   "low90": -0.03055555555555555,
+   "high90": 0.030496453900709215,
+   "sd": 0.018635679569428916,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.00018115942028985564,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0003421913079263526
+    }
+   ]
+  },
+  {
+   "point": -0.0007791533492468097,
+   "low": -0.016516833938358615,
+   "high": 0.014118700229811347,
+   "low90": -0.013961902142595219,
+   "high90": 0.011682080545716908,
+   "sd": 0.007873290620886694,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0007791533492468063,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.237199968648171e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02364066193853428,
+   "low": 0.011308562197092083,
+   "high": 0.0358814352574103,
+   "low90": 0.01335559265442404,
+   "high90": 0.03394039735099338,
+   "sd": 0.006293687742009131,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02364066193853428,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.006948988825915e-05
+    }
+   ]
+  },
+  {
+   "point": -0.015874892116026867,
+   "low": -0.026699243886743884,
+   "high": -0.004787784679089027,
+   "low90": -0.025026772328121654,
+   "high90": -0.006726721507743406,
+   "sd": 0.005587202190547286,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.01587489211602687,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.086114812778638e-05
+    }
+   ]
+  },
+  {
+   "point": -0.0356839422259983,
+   "low": -0.043382997370727434,
+   "high": -0.028125,
+   "low90": -0.04205020920502092,
+   "high90": -0.029238440616500452,
+   "sd": 0.003909060751624866,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0356839422259983,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.5515567502884658e-05
+    }
+   ]
+  },
+  {
+   "point": 0.019836956521739127,
+   "low": -0.010930735930735931,
+   "high": 0.05208333333333333,
+   "low90": -0.006009615384615385,
+   "high90": 0.04630503144654088,
+   "sd": 0.016066677649957575,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.019836956521739134,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0002589644702877249
+    }
+   ]
+  },
+  {
+   "point": 0.009218351741716226,
+   "low": -0.006071922544951593,
+   "high": 0.023267184354328438,
+   "low90": -0.0032502863688430705,
+   "high90": 0.021241830065359475,
+   "sd": 0.007449492518714715,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.00921835174171623,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.5209406097539405e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04412923561859732,
+   "low": 0.03178484107579462,
+   "high": 0.05709992486851991,
+   "low90": 0.033751962323390894,
+   "high90": 0.054858934169279,
+   "sd": 0.00642042499041859,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04412923561859732,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.168601125478609e-05
+    }
+   ]
+  },
+  {
+   "point": 0.01167586025742054,
+   "low": -0.00352881441990353,
+   "high": 0.027394784404854117,
+   "low90": -0.0009774436090225556,
+   "high90": 0.024681735515718367,
+   "sd": 0.007861761916208953,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.011675860257420541,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 6.227817513557033e-05
+    }
+   ]
+  },
+  {
+   "point": 0.016992353440951572,
+   "low": 0.0027149321266968325,
+   "high": 0.03173241852487135,
+   "low90": 0.005057167985927881,
+   "high90": 0.029360210341805432,
+   "sd": 0.007345813513998731,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.016992353440951572,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.432045515204237e-05
+    }
+   ]
+  },
+  {
+   "point": -0.004839544513457551,
+   "low": -0.042142857142857135,
+   "high": 0.033097854526425954,
+   "low90": -0.0363740676993689,
+   "high90": 0.026425631981187536,
+   "sd": 0.019075975119413526,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.004839544513457556,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0003594451506786283
+    }
+   ]
+  },
+  {
+   "point": 0.0031628029291580605,
+   "low": -0.013138394172876941,
+   "high": 0.01838284609618495,
+   "low90": -0.010412316259263817,
+   "high90": 0.0163501353718745,
+   "sd": 0.008102789266172802,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0031628029291580696,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.639037798475455e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02127659574468085,
+   "low": 0.007431874483897605,
+   "high": 0.03495994173343044,
+   "low90": 0.009615384615384616,
+   "high90": 0.03284950343773873,
+   "sd": 0.007070561101708952,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02127659574468085,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 5.046248027809952e-05
+    }
+   ]
+  },
+  {
+   "point": 1.3133701076962391e-05,
+   "low": -0.01002377179080824,
+   "high": 0.009575569358178052,
+   "low90": -0.008319805194805194,
+   "high90": 0.007860147213459515,
+   "sd": 0.004964449520508935,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 1.3133701076963442e-05,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.5221667986193673e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": -0.008152173913043478,
+   "low": -0.031496062992125984,
+   "high": 0.01,
+   "low90": -0.027439024390243903,
+   "high90": 0.007731958762886598,
+   "sd": 0.010662679021911481,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.008152173913043478,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011344065288746413
+    }
+   ]
+  },
+  {
+   "point": 0.02996925193186876,
+   "low": 0.018519659805250832,
+   "high": 0.04148513337919437,
+   "low90": 0.020419862575902843,
+   "high90": 0.03959442932102419,
+   "sd": 0.005888748316829954,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02996925193186875,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.534904100448533e-05
+    }
+   ]
+  },
+  {
+   "point": 0.2718676122931442,
+   "low": 0.2518301610541728,
+   "high": 0.2916666666666667,
+   "low90": 0.2549642573471009,
+   "high90": 0.28846153846153844,
+   "sd": 0.010250330807834397,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.2718676122931442,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00010476385698048357
+    }
+   ]
+  },
+  {
+   "point": 0.4389939584975049,
+   "low": 0.418768656716418,
+   "high": 0.45905650175723167,
+   "low90": 0.42208564631245044,
+   "high90": 0.4557851239669422,
+   "sd": 0.010325146453685579,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.4389939584975046,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00010655249676835053
+    }
+   ]
+  },
+  {
+   "point": 0.4844236760124614,
+   "low": 0.46915676287492925,
+   "high": 0.49915397631133673,
+   "low90": 0.4716465169833046,
+   "high90": 0.49684180304335357,
+   "sd": 0.007688413830274207,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.4844236760124611,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.820372521106127e-05
+    }
+   ]
+  },
+  {
+   "point": -0.021195652173913043,
+   "low": -0.046261682242990654,
+   "high": 0.0015624999999999997,
+   "low90": -0.04193548387096774,
+   "high90": -0.002197802197802198,
+   "sd": 0.01211137964726179,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.021195652173913043,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00014797165974264872
+    }
+   ]
+  },
+  {
+   "point": 0.003729214710523113,
+   "low": -0.012666377314814816,
+   "high": 0.018938299835519715,
+   "low90": -0.009827324556006725,
+   "high90": 0.01688856902962695,
+   "sd": 0.0080985643660264,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.003729214710523123,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.634394010843306e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02127659574468085,
+   "low": 0.007431874483897605,
+   "high": 0.03495994173343044,
+   "low90": 0.009615384615384616,
+   "high90": 0.03284950343773873,
+   "sd": 0.007070561101708952,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02127659574468085,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 5.046248027809952e-05
+    }
+   ]
+  },
+  {
+   "point": 1.3133701076962391e-05,
+   "low": -0.01002377179080824,
+   "high": 0.009575569358178052,
+   "low90": -0.008319805194805194,
+   "high90": 0.007860147213459515,
+   "sd": 0.004964449520508935,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 1.3133701076963442e-05,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.5221667986193673e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": -0.008152173913043478,
+   "low": -0.031496062992125984,
+   "high": 0.01,
+   "low90": -0.027439024390243903,
+   "high90": 0.007731958762886598,
+   "sd": 0.010662679021911481,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.008152173913043478,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011344065288746413
+    }
+   ]
+  },
+  {
+   "point": 0.03094024355706599,
+   "low": 0.01956586381207255,
+   "high": 0.042448577063961684,
+   "low90": 0.0213855421686747,
+   "high90": 0.04059582646897309,
+   "sd": 0.005896635388642903,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.030940243557065986,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.541089789299931e-05
+    }
+   ]
+  },
+  {
+   "point": 0.3112687155240347,
+   "low": 0.29117876658860264,
+   "high": 0.33125487139516757,
+   "low90": 0.29421352893235536,
+   "high90": 0.32823813354786807,
+   "sd": 0.01031147013567437,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.3112687155240347,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0001064204132850521
+    }
+   ]
+  },
+  {
+   "point": 0.4584975045967958,
+   "low": 0.43910731948565784,
+   "high": 0.4775423728813559,
+   "low90": 0.4423212487411882,
+   "high90": 0.4749218749999999,
+   "sd": 0.009974571993547118,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.4584975045967954,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 9.960893990494284e-05
+    }
+   ]
+  },
+  {
+   "point": 0.5039648824695555,
+   "low": 0.48921568627450984,
+   "high": 0.5184409052808047,
+   "low90": 0.4916047343793008,
+   "high90": 0.5161649944258642,
+   "sd": 0.007454990743925884,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.5039648824695554,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.4961717162588604e-05
+    }
+   ]
+  },
+  {
+   "point": -0.021195652173913043,
+   "low": -0.046261682242990654,
+   "high": 0.0015624999999999997,
+   "low90": -0.04193548387096774,
+   "high90": -0.002197802197802198,
+   "sd": 0.01211137964726179,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.021195652173913043,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00014797165974264872
+    }
+   ]
+  },
+  {
+   "point": -0.0007215007215007268,
+   "low": -0.017348014845857816,
+   "high": 0.01479286325308567,
+   "low90": -0.014384229301476698,
+   "high90": 0.01258745507335354,
+   "sd": 0.008213838412403545,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0007215007215007204,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.81564608123394e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02127659574468085,
+   "low": 0.007431874483897605,
+   "high": 0.03495994173343044,
+   "low90": 0.009615384615384616,
+   "high90": 0.03284950343773873,
+   "sd": 0.007070561101708952,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02127659574468085,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 5.046248027809952e-05
+    }
+   ]
+  },
+  {
+   "point": 1.3133701076962391e-05,
+   "low": -0.01002377179080824,
+   "high": 0.009575569358178052,
+   "low90": -0.008319805194805194,
+   "high90": 0.007860147213459515,
+   "sd": 0.004964449520508935,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 1.3133701076963442e-05,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.5221667986193673e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": -0.008152173913043478,
+   "low": -0.031496062992125984,
+   "high": 0.01,
+   "low90": -0.027439024390243903,
+   "high90": 0.007731958762886598,
+   "sd": 0.010662679021911481,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.008152173913043478,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00011344065288746413
+    }
+   ]
+  },
+  {
+   "point": 0.029297649391107336,
+   "low": 0.01786018755328218,
+   "high": 0.0410048391688016,
+   "low90": 0.019642333626502487,
+   "high90": 0.03908913104219056,
+   "sd": 0.005961056804613368,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.029297649391107336,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.607959611030573e-05
+    }
+   ]
+  },
+  {
+   "point": 0.30890464933018125,
+   "low": 0.28819157720891825,
+   "high": 0.3294663573085847,
+   "low90": 0.29134466769706335,
+   "high90": 0.3264659270998415,
+   "sd": 0.010669708960460454,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.30890464933018125,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00011341501713604291
+    }
+   ]
+  },
+  {
+   "point": 0.4573154714998691,
+   "low": 0.43764614185502726,
+   "high": 0.47676767676767684,
+   "low90": 0.44083592938733135,
+   "high90": 0.47390841320553795,
+   "sd": 0.01014520681412698,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.4573154714998687,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00010299898792448337
+    }
+   ]
+  },
+  {
+   "point": 0.5039648824695555,
+   "low": 0.48921568627450984,
+   "high": 0.5184409052808047,
+   "low90": 0.4916047343793008,
+   "high90": 0.5161649944258642,
+   "sd": 0.007454990743925884,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.5039648824695554,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.4961717162588604e-05
+    }
+   ]
+  },
+  {
+   "point": -0.021195652173913043,
+   "low": -0.046261682242990654,
+   "high": 0.0015624999999999997,
+   "low90": -0.04193548387096774,
+   "high90": -0.002197802197802198,
+   "sd": 0.01211137964726179,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s0-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s0",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.021195652173913043,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00014797165974264872
+    }
+   ]
+  },
+  {
+   "point": -0.016230481484242283,
+   "low": -0.032954349269962976,
+   "high": 0.00037552784706879413,
+   "low90": -0.030328317884447214,
+   "high90": -0.0024697021298704658,
+   "sd": 0.008514930603239358,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.016230481484242294,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.316571297891123e-05
+    }
+   ]
+  },
+  {
+   "point": 0.030732860520094562,
+   "low": 0.020161290322580645,
+   "high": 0.041828040278853604,
+   "low90": 0.021739130434782608,
+   "high90": 0.039907904834996163,
+   "sd": 0.005548986716816333,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.030732860520094562,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.124056177205973e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04445871894546773,
+   "low": 0.03154585666231629,
+   "high": 0.05791119433994608,
+   "low90": 0.03363486013213781,
+   "high90": 0.05563361511228811,
+   "sd": 0.0066964862130727675,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04445871894546773,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.5222255031662165e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.07418478260869567,
+   "low": 0.03556910569105691,
+   "high": 0.11450980392156863,
+   "low90": 0.0415807560137457,
+   "high90": 0.10756013745704468,
+   "sd": 0.020093586298148232,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07418478260869564,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0004042051909492373
+    }
+   ]
+  },
+  {
+   "point": 0.0012822233935233082,
+   "low": -0.011523078678690925,
+   "high": 0.015325443925932124,
+   "low90": -0.009544246892915173,
+   "high90": 0.013103797510794097,
+   "sd": 0.006837542296308148,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0012822233935233082,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.691491336585755e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0665934931892379,
+   "low": 0.05507987793932866,
+   "high": 0.07804520358868183,
+   "low90": 0.056977671451355655,
+   "high90": 0.07623676220099236,
+   "sd": 0.005861247382010695,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06659349318923788,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.4361903909653885e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03928140096618358,
+   "low": 0.013121990369181383,
+   "high": 0.06639492753623188,
+   "low90": 0.01697483958122256,
+   "high90": 0.06139654692286272,
+   "sd": 0.013524189973523908,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03928140096618358,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00018522724675549429
+    }
+   ]
+  },
+  {
+   "point": -0.016086102010560994,
+   "low": -0.03279804610973442,
+   "high": 0.0005446624008166276,
+   "low90": -0.030137787521661324,
+   "high90": -0.0023202197833002113,
+   "sd": 0.008503463655878276,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.01608610201056101,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.29490450833913e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03152088258471237,
+   "low": 0.020700636942675158,
+   "high": 0.04281345565749235,
+   "low90": 0.02231404958677686,
+   "high90": 0.040832049306625574,
+   "sd": 0.005657940313167434,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03152088258471237,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.251623157774865e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04453752115192951,
+   "low": 0.03161548333384042,
+   "high": 0.05797758127134981,
+   "low90": 0.03366785207515449,
+   "high90": 0.05570768722345262,
+   "sd": 0.006709836008367041,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04453752115192952,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.540152662256586e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.07418478260869567,
+   "low": 0.03556910569105691,
+   "high": 0.11450980392156863,
+   "low90": 0.0415807560137457,
+   "high90": 0.10756013745704468,
+   "sd": 0.020093586298148232,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07418478260869564,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0004042051909492373
+    }
+   ]
+  },
+  {
+   "point": 0.0017758108029985685,
+   "low": -0.01101692383580139,
+   "high": 0.0157276512804151,
+   "low90": -0.009045977516126773,
+   "high90": 0.013534727103736419,
+   "sd": 0.006826343279978838,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.001775810802998568,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.6751733599876904e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0665934931892379,
+   "low": 0.05507987793932866,
+   "high": 0.07804520358868183,
+   "low90": 0.056977671451355655,
+   "high90": 0.07623676220099236,
+   "sd": 0.005861247382010695,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06659349318923788,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.4361903909653885e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03928140096618358,
+   "low": 0.013121990369181383,
+   "high": 0.06639492753623188,
+   "low90": 0.01697483958122256,
+   "high90": 0.06139654692286272,
+   "sd": 0.013524189973523908,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03928140096618358,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00018522724675549429
+    }
+   ]
+  },
+  {
+   "point": -0.01776368618914473,
+   "low": -0.03439375578777622,
+   "high": -0.0012796549420441318,
+   "low90": -0.031802819367173545,
+   "high90": -0.004037609171526568,
+   "sd": 0.008502650288194179,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.017763686189144732,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.285884865025743e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03152088258471237,
+   "low": 0.020700636942675158,
+   "high": 0.04281345565749235,
+   "low90": 0.02231404958677686,
+   "high90": 0.040832049306625574,
+   "sd": 0.005657940313167434,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03152088258471237,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.251623157774865e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04453752115192951,
+   "low": 0.03161548333384042,
+   "high": 0.05797758127134981,
+   "low90": 0.03366785207515449,
+   "high90": 0.05570768722345262,
+   "sd": 0.006709836008367041,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04453752115192952,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.540152662256586e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.07418478260869567,
+   "low": 0.03556910569105691,
+   "high": 0.11450980392156863,
+   "low90": 0.0415807560137457,
+   "high90": 0.10756013745704468,
+   "sd": 0.020093586298148232,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07418478260869564,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0004042051909492373
+    }
+   ]
+  },
+  {
+   "point": 0.0008873415665359279,
+   "low": -0.011888830787683012,
+   "high": 0.014873815652869942,
+   "low90": -0.009943788560009294,
+   "high90": 0.01268628612378612,
+   "sd": 0.006852183088899671,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0008873415665359294,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.7058595918850604e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "low90": 0.0,
+   "high90": 0.0,
+   "sd": 0.0,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.0
+    }
+   ]
+  },
+  {
+   "point": 0.0665934931892379,
+   "low": 0.05507987793932866,
+   "high": 0.07804520358868183,
+   "low90": 0.056977671451355655,
+   "high90": 0.07623676220099236,
+   "sd": 0.005861247382010695,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.06659349318923788,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.4361903909653885e-05
+    }
+   ]
+  },
+  {
+   "point": 0.047408666100254834,
+   "low": 0.0379746835443038,
+   "high": 0.05720032180209171,
+   "low90": 0.039486754966887416,
+   "high90": 0.055546288573811484,
+   "sd": 0.004874384680842539,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04740866610025489,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 2.3790306583440822e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03928140096618358,
+   "low": 0.013121990369181383,
+   "high": 0.06639492753623188,
+   "low90": 0.01697483958122256,
+   "high90": 0.06139654692286272,
+   "sd": 0.013524189973523908,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03928140096618358,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00018522724675549429
+    }
+   ]
+  },
+  {
+   "point": -0.03319939288503439,
+   "low": -0.049113489950310035,
+   "high": -0.017911514943889043,
+   "low90": -0.04657848955749218,
+   "high90": -0.020454036512127797,
+   "sd": 0.007988196637081243,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.033199392885034346,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.430970615156422e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.30384103900652354,
+   "low": -0.3209747655268237,
+   "high": -0.28601720752096693,
+   "low90": -0.3185175156066981,
+   "high90": -0.2889679785450744,
+   "sd": 0.008987470429815401,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.30384103900652365,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.161811326168159e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03967391304347826,
+   "low": 0.010256410256410256,
+   "high": 0.06855670103092784,
+   "low90": 0.015584415584415584,
+   "high90": 0.0636986301369863,
+   "sd": 0.014795346791246998,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03967391304347826,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00021715399253694747
+    }
+   ]
+  },
+  {
+   "point": 0.0034503917681487782,
+   "low": -0.0020195992627070314,
+   "high": 0.009363189720332578,
+   "low90": -0.0012041480387733616,
+   "high90": 0.00824744039029753,
+   "sd": 0.002914526797192178,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0034503917681487782,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.386771432706034e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07713422642500666,
+   "low": 0.06981524850377308,
+   "high": 0.08425505050505047,
+   "low90": 0.07105820105820103,
+   "high90": 0.08319143446852423,
+   "sd": 0.0036870704758485418,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07713422642500656,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.3606906427563145e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": 0.013742236024844723,
+   "low": 0.0006349206349206351,
+   "high": 0.028392857142857143,
+   "low90": 0.002613240418118467,
+   "high90": 0.025803571428571433,
+   "sd": 0.007076059955230984,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013742236024844723,
+     "questions": 92,
+     "documents": 48,
+     "variance": 4.99503006966972e-05
+    }
+   ]
+  },
+  {
+   "point": -0.03312215491484825,
+   "low": -0.04905431869717585,
+   "high": -0.01784520056231148,
+   "low90": -0.04651421450122748,
+   "high90": -0.020413508980203266,
+   "sd": 0.00798672744291601,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.033122154914848205,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.429626302535622e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.30384103900652354,
+   "low": -0.3209747655268237,
+   "high": -0.28601720752096693,
+   "low90": -0.3185175156066981,
+   "high90": -0.2889679785450744,
+   "sd": 0.008987470429815401,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.30384103900652365,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.161811326168159e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03967391304347826,
+   "low": 0.010256410256410256,
+   "high": 0.06855670103092784,
+   "low90": 0.015584415584415584,
+   "high90": 0.0636986301369863,
+   "sd": 0.014795346791246998,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03967391304347826,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00021715399253694747
+    }
+   ]
+  },
+  {
+   "point": 0.0037359577079203255,
+   "low": -0.001697418956302205,
+   "high": 0.009620325237123138,
+   "low90": -0.0008692684493696289,
+   "high90": 0.008514418895412046,
+   "sd": 0.002884624842580568,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0037359577079203255,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.210790780285527e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07713422642500666,
+   "low": 0.06981524850377308,
+   "high": 0.08425505050505047,
+   "low90": 0.07105820105820103,
+   "high90": 0.08319143446852423,
+   "sd": 0.0036870704758485418,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07713422642500656,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.3606906427563145e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": 0.013742236024844723,
+   "low": 0.0006349206349206351,
+   "high": 0.028392857142857143,
+   "low90": 0.002613240418118467,
+   "high90": 0.025803571428571433,
+   "sd": 0.007076059955230984,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013742236024844723,
+     "questions": 92,
+     "documents": 48,
+     "variance": 4.99503006966972e-05
+    }
+   ]
+  },
+  {
+   "point": -0.03513464256879726,
+   "low": -0.051005294351547575,
+   "high": -0.019903580595683524,
+   "low90": -0.048480464921142906,
+   "high90": -0.02242295600221401,
+   "sd": 0.008003477161044145,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0351346425687972,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.46802796234431e-05
+    }
+   ]
+  },
+  {
+   "point": 0.036249014972419225,
+   "low": 0.024596464258262875,
+   "high": 0.04864433811802233,
+   "low90": 0.026397515527950312,
+   "high90": 0.04634322954380883,
+   "sd": 0.006035800373260087,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.036249014972419225,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.680781788430047e-05
+    }
+   ]
+  },
+  {
+   "point": -0.30384103900652354,
+   "low": -0.3209747655268237,
+   "high": -0.28601720752096693,
+   "low90": -0.3185175156066981,
+   "high90": -0.2889679785450744,
+   "sd": 0.008987470429815401,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.30384103900652365,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 8.161811326168159e-05
+    }
+   ]
+  },
+  {
+   "point": -0.35039648824695546,
+   "low": -0.362013888888889,
+   "high": -0.33866024518388793,
+   "low90": -0.3601836393989983,
+   "high90": -0.3404802744425386,
+   "sd": 0.005948510958089508,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.3503964882469556,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.540513597152473e-05
+    }
+   ]
+  },
+  {
+   "point": 0.03967391304347826,
+   "low": 0.010256410256410256,
+   "high": 0.06855670103092784,
+   "low90": 0.015584415584415584,
+   "high90": 0.0636986301369863,
+   "sd": 0.014795346791246998,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.03967391304347826,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00021715399253694747
+    }
+   ]
+  },
+  {
+   "point": 0.003174266024733315,
+   "low": -0.002269828385899814,
+   "high": 0.009076562418146576,
+   "low90": -0.0014582138076113984,
+   "high90": 0.008000105996767096,
+   "sd": 0.0029031182015776943,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.003174266024733315,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 8.323760702186233e-06
+    }
+   ]
+  },
+  {
+   "point": 0.0,
+   "low": -0.0023492560689115116,
+   "high": 0.002325581395348837,
+   "low90": -0.0016326530612244899,
+   "high90": 0.0016194331983805667,
+   "sd": 0.0011170478714063322,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2481985413558085e-06
+    }
+   ]
+  },
+  {
+   "point": 0.07713422642500666,
+   "low": 0.06981524850377308,
+   "high": 0.08425505050505047,
+   "low90": 0.07105820105820103,
+   "high90": 0.08319143446852423,
+   "sd": 0.0036870704758485418,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07713422642500656,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.3606906427563145e-05
+    }
+   ]
+  },
+  {
+   "point": 0.07452563013310685,
+   "low": 0.067921146953405,
+   "high": 0.0811927959846472,
+   "low90": 0.06904761904761902,
+   "high90": 0.08014153668399768,
+   "sd": 0.003386829481322621,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.07452563013310677,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.1497067506589732e-05
+    }
+   ]
+  },
+  {
+   "point": 0.011930641821946171,
+   "low": -0.0004947433518862073,
+   "high": 0.025801282051282053,
+   "low90": 0.0014005602240896374,
+   "high90": 0.02332309267793139,
+   "sd": 0.006689812051321352,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s1-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "descriptive",
+   "segmenter": "s1",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.011930641821946171,
+     "questions": 92,
+     "documents": 48,
+     "variance": 4.4819021687402185e-05
+    }
+   ]
+  },
+  {
+   "point": 0.00040990351100800494,
+   "low": -0.015047729570104782,
+   "high": 0.015565527969126945,
+   "low90": -0.012426908978633118,
+   "high90": 0.013095492827418087,
+   "sd": 0.0078109386698262855,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.000409903511008014,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.045395276872141e-05
+    }
+   ]
+  },
+  {
+   "point": 0.026792750197005517,
+   "low": 0.016006739679865205,
+   "high": 0.03780578206078577,
+   "low90": 0.017699115044247787,
+   "high90": 0.03610675039246468,
+   "sd": 0.005588412638677178,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.026792750197005517,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.177285414221557e-05
+    }
+   ]
+  },
+  {
+   "point": -0.011542334296471418,
+   "low": -0.023070128952481898,
+   "high": 0.00034535686876438964,
+   "low90": -0.02128221377270807,
+   "high90": -0.0016485647788983737,
+   "sd": 0.005987140656020915,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.011542334296471413,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.5806893018245136e-05
+    }
+   ]
+  },
+  {
+   "point": -0.038062871707731497,
+   "low": -0.04627519719544261,
+   "high": -0.030000000000000013,
+   "low90": -0.04485355648535566,
+   "high90": -0.031187669990933822,
+   "sd": 0.00416966480173319,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.03806287170773152,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.7653267914393214e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04701086956521739,
+   "low": 0.007964601769911504,
+   "high": 0.0851063829787234,
+   "low90": 0.013888888888888888,
+   "high90": 0.078125,
+   "sd": 0.019662852192001364,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04701086956521739,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.000393988903235097
+    }
+   ]
+  },
+  {
+   "point": 0.011190699699620688,
+   "low": -0.003486023457169377,
+   "high": 0.02545655677655678,
+   "low90": -0.0008280546823988072,
+   "high90": 0.02335851433789578,
+   "sd": 0.007362056443772667,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.011190699699620684,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.3913414914337856e-05
+    }
+   ]
+  },
+  {
+   "point": 0.037037037037037035,
+   "low": 0.024817518248175182,
+   "high": 0.049323786793953855,
+   "low90": 0.026785714285714284,
+   "high90": 0.04726976365118175,
+   "sd": 0.0062519969241593525,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.037037037037037035,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.992694346485062e-05
+    }
+   ]
+  },
+  {
+   "point": 0.05332720427283079,
+   "low": 0.04119757890185905,
+   "high": 0.06616036085795819,
+   "low90": 0.04296971953338297,
+   "high90": 0.06398176948332468,
+   "sd": 0.006369861288187354,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.05332720427283075,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.083598349025895e-05
+    }
+   ]
+  },
+  {
+   "point": 0.055225148683092654,
+   "low": 0.04365079365079364,
+   "high": 0.06708437761069339,
+   "low90": 0.045543744889615684,
+   "high90": 0.06520994001713795,
+   "sd": 0.005978009490444569,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.055225148683092605,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.588959353859053e-05
+    }
+   ]
+  },
+  {
+   "point": 0.02052277432712215,
+   "low": -0.015674603174603178,
+   "high": 0.05661764705882353,
+   "low90": -0.009831932773109245,
+   "high90": 0.04982078853046595,
+   "sd": 0.018337995215479602,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.020522774327122156,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.00033624591516832897
+    }
+   ]
+  },
+  {
+   "point": 0.0006931094016905346,
+   "low": -0.014551458815157452,
+   "high": 0.015688264010411665,
+   "low90": -0.012115107587046361,
+   "high90": 0.013322459399254057,
+   "sd": 0.0077899497115234235,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0006931094016905407,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.01624051283571e-05
+    }
+   ]
+  },
+  {
+   "point": 0.026792750197005517,
+   "low": 0.016006739679865205,
+   "high": 0.03780578206078577,
+   "low90": 0.017699115044247787,
+   "high90": 0.03610675039246468,
+   "sd": 0.005588412638677178,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.026792750197005517,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.177285414221557e-05
+    }
+   ]
+  },
+  {
+   "point": -0.011542334296471418,
+   "low": -0.023070128952481898,
+   "high": 0.00034535686876438964,
+   "low90": -0.02128221377270807,
+   "high90": -0.0016485647788983737,
+   "sd": 0.005987140656020915,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.011542334296471413,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.5806893018245136e-05
+    }
+   ]
+  },
+  {
+   "point": -0.038062871707731497,
+   "low": -0.04627519719544261,
+   "high": -0.030000000000000013,
+   "low90": -0.04485355648535566,
+   "high90": -0.031187669990933822,
+   "sd": 0.00416966480173319,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.03806287170773152,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.7653267914393214e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04701086956521739,
+   "low": 0.007964601769911504,
+   "high": 0.0851063829787234,
+   "low90": 0.013888888888888888,
+   "high90": 0.078125,
+   "sd": 0.019662852192001364,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04701086956521739,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.000393988903235097
+    }
+   ]
+  },
+  {
+   "point": 0.01221024090607778,
+   "low": -0.0025896325896325903,
+   "high": 0.026620075830602143,
+   "low90": 0.00020924711911836453,
+   "high90": 0.024474543413937348,
+   "sd": 0.007380884714717751,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.012210240906077778,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.418416388805158e-05
+    }
+   ]
+  },
+  {
+   "point": 0.037825059101654845,
+   "low": 0.02562111801242236,
+   "high": 0.050079491255961846,
+   "low90": 0.0275092936802974,
+   "high90": 0.04806934594168637,
+   "sd": 0.006254027158905486,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.037825059101654845,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.008782266699643e-05
+    }
+   ]
+  },
+  {
+   "point": 0.05345854128360042,
+   "low": 0.04131857421331105,
+   "high": 0.06627828436339073,
+   "low90": 0.04311738208797032,
+   "high90": 0.06415906788247212,
+   "sd": 0.006378026647182914,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.053458541283600385,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.0944191091619355e-05
+    }
+   ]
+  },
+  {
+   "point": 0.055225148683092654,
+   "low": 0.04365079365079364,
+   "high": 0.06708437761069339,
+   "low90": 0.045543744889615684,
+   "high90": 0.06520994001713795,
+   "sd": 0.005978009490444569,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.055225148683092605,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.588959353859053e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0223343685300207,
+   "low": -0.013179074446680084,
+   "high": 0.05787716955941255,
+   "low90": -0.008044382801664352,
+   "high90": 0.051704260651629065,
+   "sd": 0.018210251271439437,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0223343685300207,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0003308311490824766
+    }
+   ]
+  },
+  {
+   "point": -0.0041517990647132585,
+   "low": -0.019791816181902393,
+   "high": 0.011185578716959473,
+   "low90": -0.01745050401930332,
+   "high90": 0.008858010269300595,
+   "sd": 0.008023215432497338,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.004151799064713252,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.372168838642388e-05
+    }
+   ]
+  },
+  {
+   "point": 0.026792750197005517,
+   "low": 0.016006739679865205,
+   "high": 0.03780578206078577,
+   "low90": 0.017699115044247787,
+   "high90": 0.03610675039246468,
+   "sd": 0.005588412638677178,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.026792750197005517,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.177285414221557e-05
+    }
+   ]
+  },
+  {
+   "point": -0.011542334296471418,
+   "low": -0.023070128952481898,
+   "high": 0.00034535686876438964,
+   "low90": -0.02128221377270807,
+   "high90": -0.0016485647788983737,
+   "sd": 0.005987140656020915,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.011542334296471413,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 3.5806893018245136e-05
+    }
+   ]
+  },
+  {
+   "point": -0.038062871707731497,
+   "low": -0.04627519719544261,
+   "high": -0.030000000000000013,
+   "low90": -0.04485355648535566,
+   "high90": -0.031187669990933822,
+   "sd": 0.00416966480173319,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.03806287170773152,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 1.7653267914393214e-05
+    }
+   ]
+  },
+  {
+   "point": 0.04701086956521739,
+   "low": 0.007964601769911504,
+   "high": 0.0851063829787234,
+   "low90": 0.013888888888888888,
+   "high90": 0.078125,
+   "sd": 0.019662852192001364,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.04701086956521739,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.000393988903235097
+    }
+   ]
+  },
+  {
+   "point": 0.006353947666606968,
+   "low": -0.009568905168905167,
+   "high": 0.021566817885311035,
+   "low90": -0.006606468125873581,
+   "high90": 0.019132594521195555,
+   "sd": 0.007845195471761848,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.00635394766660697,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.096358476635856e-05
+    }
+   ]
+  },
+  {
+   "point": -0.0070921985815602835,
+   "low": -0.014446227929373997,
+   "high": 0.0,
+   "low90": -0.01308698999230177,
+   "high90": -0.0015408320493066256,
+   "sd": 0.003559679994835027,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.0070921985815602835,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.2570886833736138e-05
+    }
+   ]
+  },
+  {
+   "point": 0.010419402854391012,
+   "low": -0.003574281150159746,
+   "high": 0.02461548660832671,
+   "low90": -0.00113587003735557,
+   "high90": 0.02255634171907756,
+   "sd": 0.007214786890639541,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.010419402854391033,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 5.228593224607713e-05
+    }
+   ]
+  },
+  {
+   "point": 0.009345794392523353,
+   "low": -0.004455869751499572,
+   "high": 0.023504633529907316,
+   "low90": -0.0021626297577854686,
+   "high90": 0.02128547579298831,
+   "sd": 0.0070794904639108844,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.009345794392523366,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.050034772731782e-05
+    }
+   ]
+  },
+  {
+   "point": 0.0223343685300207,
+   "low": -0.013179074446680084,
+   "high": 0.05787716955941255,
+   "low90": -0.008044382801664352,
+   "high90": 0.051704260651629065,
+   "sd": 0.018210251271439437,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-laya",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "laya",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.0223343685300207,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0003308311490824766
+    }
+   ]
+  },
+  {
+   "point": 1.2137395314959706e-05,
+   "low": -0.01672697026408817,
+   "high": 0.015781007982842838,
+   "low90": -0.013996863910208797,
+   "high90": 0.013275429219306766,
+   "sd": 0.00834747474744768,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 1.2137395314965366e-05,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.01426148837753e-05
+    }
+   ]
+  },
+  {
+   "point": 0.014972419227738377,
+   "low": 0.006339144215530904,
+   "high": 0.02444794952681388,
+   "low90": 0.007481296758104738,
+   "high90": 0.022779043280182234,
+   "sd": 0.004663960454439533,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.014972419227738377,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.1794716118709818e-05
+    }
+   ]
+  },
+  {
+   "point": -0.06996322563698448,
+   "low": -0.08383084577114429,
+   "high": -0.0564902580305424,
+   "low90": -0.08168155970755482,
+   "high90": -0.05875796178343949,
+   "sd": 0.00696542557685401,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.06996322563698451,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.922291169158215e-05
+    }
+   ]
+  },
+  {
+   "point": -0.06796941376380632,
+   "low": -0.08125894134477825,
+   "high": -0.05565117613310385,
+   "low90": -0.07905138339920952,
+   "high90": -0.05747126436781609,
+   "sd": 0.006492989135168496,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.06796941376380629,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.214996195667655e-05
+    }
+   ]
+  },
+  {
+   "point": -0.00036231884057971004,
+   "low": -0.026072607260726077,
+   "high": 0.021305841924398623,
+   "low90": -0.020833333333333332,
+   "high90": 0.017886178861788615,
+   "sd": 0.01191713132522983,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.00036231884057971004,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0001367150459629038
+    }
+   ]
+  },
+  {
+   "point": 0.027080551846906983,
+   "low": 0.015403387884008038,
+   "high": 0.03868107509005264,
+   "low90": 0.017187952505068056,
+   "high90": 0.036823140627488454,
+   "sd": 0.005928691883341293,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.027080551846906983,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.499461578478791e-05
+    }
+   ]
+  },
+  {
+   "point": 0.23325453112687156,
+   "low": 0.21122112211221122,
+   "high": 0.25511038430089944,
+   "low90": 0.21461897356143078,
+   "high90": 0.2517482517482518,
+   "sd": 0.011255509913057331,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.23325453112687156,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00013046328754759754
+    }
+   ]
+  },
+  {
+   "point": 0.36771736275282396,
+   "low": 0.34763749031758323,
+   "high": 0.38784694152519544,
+   "low90": 0.3504659211927582,
+   "high90": 0.3847328244274809,
+   "sd": 0.010362799962636095,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.3677173627528238,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00011019078375583351
+    }
+   ]
+  },
+  {
+   "point": 0.41333899745114716,
+   "low": 0.39692799555184877,
+   "high": 0.4291425420457678,
+   "low90": 0.3993852459016393,
+   "high90": 0.4265460030165913,
+   "sd": 0.008277350173920504,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.413338997451147,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.94441282307682e-05
+    }
+   ]
+  },
+  {
+   "point": 0.01322463768115942,
+   "low": 0.00034013605442176863,
+   "high": 0.027843137254901958,
+   "low90": 0.002027027027027027,
+   "high90": 0.025108225108225104,
+   "sd": 0.007046907347413538,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "fill",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013224637681159421,
+     "questions": 92,
+     "documents": 48,
+     "variance": 4.929220699059072e-05
+    }
+   ]
+  },
+  {
+   "point": 1.2137395314959706e-05,
+   "low": -0.01672697026408817,
+   "high": 0.015781007982842838,
+   "low90": -0.013996863910208797,
+   "high90": 0.013275429219306766,
+   "sd": 0.00834747474744768,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 1.2137395314965366e-05,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.01426148837753e-05
+    }
+   ]
+  },
+  {
+   "point": 0.014972419227738377,
+   "low": 0.006339144215530904,
+   "high": 0.02444794952681388,
+   "low90": 0.007481296758104738,
+   "high90": 0.022779043280182234,
+   "sd": 0.004663960454439533,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.014972419227738377,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 2.1794716118709818e-05
+    }
+   ]
+  },
+  {
+   "point": -0.06996322563698448,
+   "low": -0.08383084577114429,
+   "high": -0.0564902580305424,
+   "low90": -0.08168155970755482,
+   "high90": -0.05875796178343949,
+   "sd": 0.00696542557685401,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.06996322563698451,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.922291169158215e-05
+    }
+   ]
+  },
+  {
+   "point": -0.06796941376380632,
+   "low": -0.08125894134477825,
+   "high": -0.05565117613310385,
+   "low90": -0.07905138339920952,
+   "high90": -0.05747126436781609,
+   "sd": 0.006492989135168496,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.06796941376380629,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.214996195667655e-05
+    }
+   ]
+  },
+  {
+   "point": -0.00036231884057971004,
+   "low": -0.026072607260726077,
+   "high": 0.021305841924398623,
+   "low90": -0.020833333333333332,
+   "high90": 0.017886178861788615,
+   "sd": 0.01191713132522983,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.00036231884057971004,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0001367150459629038
+    }
+   ]
+  },
+  {
+   "point": 0.02824169599870534,
+   "low": 0.016744933267424614,
+   "high": 0.039662797125483686,
+   "low90": 0.01846914822266935,
+   "high90": 0.03791147994467496,
+   "sd": 0.005860835193670295,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02824169599870534,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.438320386386027e-05
+    }
+   ]
+  },
+  {
+   "point": 0.30181245074862095,
+   "low": 0.28205128205128205,
+   "high": 0.3216280925778133,
+   "low90": 0.28503937007874014,
+   "high90": 0.3187702265372168,
+   "sd": 0.010197174081203122,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.30181245074862095,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00010792453825469353
+    }
+   ]
+  },
+  {
+   "point": 0.39726819017599174,
+   "low": 0.37802325581395346,
+   "high": 0.41659762496547914,
+   "low90": 0.38093480934809343,
+   "high90": 0.4137620497209538,
+   "sd": 0.009964962184781124,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.3972681901759916,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 0.00010199432051953378
+    }
+   ]
+  },
+  {
+   "point": 0.44307561597281225,
+   "low": 0.42699490662139217,
+   "high": 0.45869755244755234,
+   "low90": 0.42958152958152956,
+   "high90": 0.455911680911681,
+   "sd": 0.008070333048707773,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.44307561597281225,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 6.645187786393246e-05
+    }
+   ]
+  },
+  {
+   "point": 0.01322463768115942,
+   "low": 0.00034013605442176863,
+   "high": 0.027843137254901958,
+   "low90": 0.002027027027027027,
+   "high90": 0.025108225108225104,
+   "sd": 0.007046907347413538,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "standard",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013224637681159421,
+     "questions": 92,
+     "documents": 48,
+     "variance": 4.929220699059072e-05
+    }
+   ]
+  },
+  {
+   "point": -0.004361370716510903,
+   "low": -0.021287972085385878,
+   "high": 0.011856191269180447,
+   "low90": -0.018567672467760105,
+   "high90": 0.009172848368828269,
+   "sd": 0.00849486338220377,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.004361370716510903,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 7.255977039930233e-05
+    }
+   ]
+  },
+  {
+   "point": 0.013396375098502758,
+   "low": 0.004905968928863451,
+   "high": 0.02251552795031056,
+   "low90": 0.006359300476947536,
+   "high90": 0.020864381520119227,
+   "sd": 0.004459538304837481,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.013396375098502758,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 1.9809460346362775e-05
+    }
+   ]
+  },
+  {
+   "point": -0.07022589965852377,
+   "low": -0.08405797101449278,
+   "high": -0.056775067750677505,
+   "low90": -0.08191976305869682,
+   "high90": -0.059049162614802815,
+   "sd": 0.006962356839673951,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.07022589965852377,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 4.914133489550145e-05
+    }
+   ]
+  },
+  {
+   "point": -0.06796941376380632,
+   "low": -0.08125894134477825,
+   "high": -0.05565117613310385,
+   "low90": -0.07905138339920952,
+   "high90": -0.05747126436781609,
+   "sd": 0.006492989135168496,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.06796941376380629,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 4.214996195667655e-05
+    }
+   ]
+  },
+  {
+   "point": -0.00036231884057971004,
+   "low": -0.026072607260726077,
+   "high": 0.021305841924398623,
+   "low90": -0.020833333333333332,
+   "high90": 0.017886178861788615,
+   "sd": 0.01191713132522983,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-C",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": -0.00036231884057971004,
+     "questions": 92,
+     "documents": 48,
+     "variance": 0.0001367150459629038
+    }
+   ]
+  },
+  {
+   "point": 0.025834445927903862,
+   "low": 0.014404022478556641,
+   "high": 0.037205162438807296,
+   "low90": 0.016062208015736414,
+   "high90": 0.035472020334405656,
+   "sd": 0.005868427752959186,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "contained_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.02583444592790387,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 3.455730185810432e-05
+    }
+   ]
+  },
+  {
+   "point": 0.25925925925925924,
+   "low": 0.2403770620581304,
+   "high": 0.2781832927818329,
+   "low90": 0.24390243902439024,
+   "high90": 0.2752,
+   "sd": 0.009500974844327143,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_hit@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.25925925925925924,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 9.327587371391e-05
+    }
+   ]
+  },
+  {
+   "point": 0.3834515366430262,
+   "low": 0.36488185017596775,
+   "high": 0.40214646464646464,
+   "low90": 0.3677803983228512,
+   "high90": 0.39931430170724885,
+   "sd": 0.009630431978849772,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@all",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1269,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.383451536643026,
+     "questions": 1269,
+     "documents": 200,
+     "variance": 9.518925365769919e-05
+    }
+   ]
+  },
+  {
+   "point": 0.4300481450014162,
+   "low": 0.4150600726459905,
+   "high": 0.4446125036012677,
+   "low90": 0.41731658001155403,
+   "high90": 0.4423021993716082,
+   "sd": 0.0076122632271288645,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_rr@factual",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 1177,
+   "documents": 200,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.430048145001416,
+     "questions": 1177,
+     "documents": 200,
+     "variance": 5.892719825530608e-05
+    }
+   ]
+  },
+  {
+   "point": 0.01105072463768116,
+   "low": -0.0031372549019607837,
+   "high": 0.026373626373626374,
+   "low90": -0.0007645259938837924,
+   "high90": 0.023737373737373738,
+   "sd": 0.0075100819969323935,
+   "n_boot": 10000,
+   "n_valid": 10000,
+   "cell": "g-s2-own-lexical",
+   "rule": "truncate",
+   "comparison": "B-F",
+   "metric": "fact_set_rr@multi_hop",
+   "status": "ablation",
+   "segmenter": "s2",
+   "selector": "lexical",
+   "questions": 92,
+   "documents": 48,
+   "by_corpus": [
+    {
+     "corpus": "c2a_200",
+     "mean": 0.01105072463768116,
+     "questions": 92,
+     "documents": 48,
+     "variance": 5.578753674737435e-05
+    }
+   ]
+  }
+ ],
+ "underpowered_for_equivalence": [],
+ "underpowered_for_noninferiority": [],
+ "warnings": [
+  "family contained_rr@factual has no confirmatory cell: nothing is tested in it",
+  "family fact_rr@factual has no confirmatory cell: nothing is tested in it",
+  "family fact_set_rr@multi_hop has no confirmatory cell: nothing is tested in it"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_018",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101018,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_018:s00",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_018:s00:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Em R³, quatro vetores quaisquer são sempre linearmente dependentes."
+    },
+    {
+     "id": "synth_pt_mixed_101_018:s00:f1",
+     "topic": "espacos_vetoriais",
+     "text": "O posto de uma matriz é o número máximo de colunas linearmente independentes."
+    },
+    {
+     "id": "synth_pt_mixed_101_018:s00:f2",
+     "topic": "espacos_vetoriais",
+     "text": "Um subespaço vetorial precisa conter o vetor nulo e ser fechado para soma e para multiplicação por escalar."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_018:s01",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_018:s01:f0",
+     "topic": "trabalho_energia",
+     "text": "Na ausência de forças dissipativas, a energia mecânica total se conserva."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_018:s02",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_018:s02:f0",
+     "topic": "derivada",
+     "text": "Geometricamente, a derivada em um ponto é a inclinação da reta tangente ao gráfico nesse ponto."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_018:s03",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_018:s03:f0",
+     "topic": "genetica_mendeliana",
+     "text": "O cruzamento-teste com um homozigoto recessivo revela se um indivíduo dominante é homozigoto ou heterozigoto."
+    },
+    {
+     "id": "synth_pt_mixed_101_018:s03:f1",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois duplo-heterozigotos com genes independentes, a proporção fenotípica é 9:3:3:1."
+    },
+    {
+     "id": "synth_pt_mixed_101_018:s03:f2",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

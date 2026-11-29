@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_202_028",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202028,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_028:s00",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_028:s00:f0",
+     "topic": "regressao_linear",
+     "text": "O R² é a fração da variância de y explicada pelo modelo."
+    },
+    {
+     "id": "synth_pt_mixed_202_028:s00:f1",
+     "topic": "regressao_linear",
+     "text": "Na regressão simples por mínimos quadrados, a reta ajustada passa pelo ponto das médias de x e de y."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_028:s01",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_028:s01:f0",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção fenotípica esperada é 3 dominantes para 1 recessivo."
+    },
+    {
+     "id": "synth_pt_mixed_202_028:s01:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Pela segunda lei de Mendel, genes em cromossomos diferentes se distribuem independentemente nos gametas."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_028:s02",
+   "topic": "logica_proposicional",
+   "title": "Lógica proposicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_028:s02:f0",
+     "topic": "logica_proposicional",
+     "text": "Uma prova por absurdo supõe a negação da afirmação e chega a uma contradição."
+    },
+    {
+     "id": "synth_pt_mixed_202_028:s02:f1",
+     "topic": "logica_proposicional",
+     "text": "Pelas leis de De Morgan, ¬(p ∧ q) equivale a ¬p ∨ ¬q."
+    },
+    {
+     "id": "synth_pt_mixed_202_028:s02:f2",
+     "topic": "logica_proposicional",
+     "text": "A negação de \"para todo x, P(x)\" é \"existe x tal que não P(x)\"."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_028:s03",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_028:s03:f0",
+     "topic": "numeros_complexos",
+     "text": "A unidade imaginária i satisfaz i² = −1."
+    },
+    {
+     "id": "synth_pt_mixed_202_028:s03:f1",
+     "topic": "numeros_complexos",
+     "text": "Pelo teorema fundamental da álgebra, todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

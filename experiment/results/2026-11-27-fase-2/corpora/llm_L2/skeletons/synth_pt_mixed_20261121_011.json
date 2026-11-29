@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_011",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20261121011,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_011:s00",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_011:s00:f0",
+     "topic": "estequiometria",
+     "text": "Um mol contém aproximadamente 6,022 × 10²³ entidades, o número de Avogadro."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_011:s00:f1",
+     "topic": "estequiometria",
+     "text": "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_011:s01",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_011:s01:f0",
+     "topic": "estequiometria",
+     "text": "Pela lei de Lavoisier, a massa total se conserva em uma reação química em sistema fechado."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_011:s01:f1",
+     "topic": "estequiometria",
+     "text": "Nas condições normais de temperatura e pressão, um mol de gás ideal ocupa cerca de 22,4 litros."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_011:s02",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_011:s02:f0",
+     "topic": "estequiometria",
+     "text": "O rendimento percentual é o rendimento real dividido pelo teórico, vezes cem."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_011:s02:f1",
+     "topic": "estequiometria",
+     "text": "Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_011:s03",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_011:s03:f0",
+     "topic": "estequiometria",
+     "text": "A massa molar de uma substância é a massa de um mol dela, em gramas por mol."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_011:s03:f1",
+     "topic": "estequiometria",
+     "text": "A fórmula mínima dá a proporção mais simples entre os átomos de um composto."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

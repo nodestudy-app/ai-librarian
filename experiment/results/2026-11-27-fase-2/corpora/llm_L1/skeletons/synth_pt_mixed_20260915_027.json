@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_027",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 20260915027,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_027:s00",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_027:s00:f0",
+     "topic": "limites",
+     "text": "O limite de sen(x)/x quando x tende a zero é igual a 1."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_027:s00:f1",
+     "topic": "limites",
+     "text": "O limite da soma de duas funções é a soma dos limites, quando ambos existem."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_027:s01",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_027:s01:f0",
+     "topic": "limites",
+     "text": "O limite de uma função em um ponto não depende do valor da função nesse ponto."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_027:s02",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_027:s02:f0",
+     "topic": "limites",
+     "text": "Um limite existe quando os limites laterais à esquerda e à direita existem e são iguais."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_027:s02:f1",
+     "topic": "limites",
+     "text": "Uma função é contínua em a quando o limite de f(x) com x tendendo a a existe e é igual a f(a)."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_027:s03",
+   "topic": "limites",
+   "title": "Limites",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_027:s03:f0",
+     "topic": "limites",
+     "text": "O limite de f(x) quando x tende a a é L quando f(x) fica tão perto de L quanto se queira para x suficientemente perto de a, com x diferente de a."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_027:s03:f1",
+     "topic": "limites",
+     "text": "A expressão 0/0 é uma indeterminação: o limite pode valer qualquer número ou não existir."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

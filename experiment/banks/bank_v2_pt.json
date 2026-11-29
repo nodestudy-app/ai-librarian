@@ -1,0 +1,662 @@
+{
+ "limites": {
+  "title": {
+   "pt": "Limites"
+  },
+  "pt": [
+   "O limite de f(x) quando x tende a a é L quando f(x) fica tão perto de L quanto se queira para x suficientemente perto de a, com x diferente de a.",
+   "O limite de uma função em um ponto não depende do valor da função nesse ponto.",
+   "Um limite existe quando os limites laterais à esquerda e à direita existem e são iguais.",
+   "O limite da soma de duas funções é a soma dos limites, quando ambos existem.",
+   "O limite de sen(x)/x quando x tende a zero é igual a 1.",
+   "Pelo teorema do confronto, se g(x) ≤ f(x) ≤ h(x) e g e h tendem ao mesmo limite L, então f também tende a L.",
+   "Uma função é contínua em a quando o limite de f(x) com x tendendo a a existe e é igual a f(a).",
+   "A expressão 0/0 é uma indeterminação: o limite pode valer qualquer número ou não existir."
+  ]
+ },
+ "derivada": {
+  "title": {
+   "pt": "Derivada"
+  },
+  "pt": [
+   "A derivada de f em a é o limite da razão [f(a+h) − f(a)]/h quando h tende a zero.",
+   "Geometricamente, a derivada em um ponto é a inclinação da reta tangente ao gráfico nesse ponto.",
+   "Toda função derivável em um ponto é contínua nesse ponto, mas a recíproca é falsa, como mostra |x| em zero.",
+   "A regra do produto diz que a derivada de f·g é f′·g + f·g′.",
+   "A regra da cadeia diz que a derivada de f(g(x)) é f′(g(x))·g′(x).",
+   "A derivada de x elevado a n é n vezes x elevado a n − 1.",
+   "A derivada de e elevado a x é a própria função e elevado a x.",
+   "Em um ponto de máximo ou mínimo local no interior do domínio de uma função derivável, a derivada é zero."
+  ]
+ },
+ "integral_definida": {
+  "title": {
+   "pt": "Integral definida"
+  },
+  "pt": [
+   "A integral definida de f entre a e b é o limite das somas de Riemann quando a maior largura dos subintervalos tende a zero.",
+   "Para f não negativa, a integral definida entre a e b é a área sob o gráfico de f nesse intervalo.",
+   "Toda função contínua em um intervalo fechado é integrável nesse intervalo.",
+   "A integral definida é linear: a integral de af + bg é a vezes a integral de f mais b vezes a integral de g.",
+   "Inverter os limites de integração troca o sinal da integral definida.",
+   "A integral de f entre a e c é a soma das integrais de a a b e de b a c.",
+   "O valor médio de f em [a, b] é a integral de f nesse intervalo dividida por b − a.",
+   "A integração por partes se baseia na regra do produto e diz que a integral de u dv é uv menos a integral de v du."
+  ]
+ },
+ "teorema_fundamental_calculo": {
+  "title": {
+   "pt": "Teorema fundamental do cálculo"
+  },
+  "pt": [
+   "O teorema fundamental do cálculo liga a derivada e a integral como operações inversas.",
+   "Se f é contínua, a função F(x) definida como a integral de f de a até x é derivável e F′(x) = f(x).",
+   "Se f é contínua em [a, b] e F é uma primitiva de f, a integral de f entre a e b é F(b) − F(a).",
+   "Uma primitiva de f é qualquer função cuja derivada é f.",
+   "Duas primitivas da mesma função em um intervalo diferem por uma constante.",
+   "A integral indefinida de f representa a família de todas as primitivas de f.",
+   "Uma primitiva de 1/x para x positivo é o logaritmo natural de x.",
+   "Se f é contínua e g é derivável, a derivada da integral de f de a até g(x) é f(g(x))·g′(x)."
+  ]
+ },
+ "series_numericas": {
+  "title": {
+   "pt": "Séries numéricas"
+  },
+  "pt": [
+   "Uma série converge quando a sequência de suas somas parciais tem limite finito.",
+   "Se uma série converge, seu termo geral tende a zero, mas o termo geral tender a zero não garante a convergência.",
+   "A série harmônica, soma de 1/n, diverge.",
+   "A série geométrica de razão r converge exatamente quando |r| < 1, e então sua soma é o primeiro termo dividido por 1 − r.",
+   "A série de 1/n² converge e sua soma é π²/6.",
+   "Toda série absolutamente convergente é convergente.",
+   "O teste da razão garante convergência quando o limite de |a(n+1)/a(n)| é menor que 1.",
+   "A série harmônica alternada converge, embora não convirja absolutamente."
+  ]
+ },
+ "polinomio_taylor": {
+  "title": {
+   "pt": "Polinômio de Taylor"
+  },
+  "pt": [
+   "O polinômio de Taylor de grau n de f em torno de a tem o mesmo valor e as mesmas derivadas até a ordem n que f no ponto a.",
+   "O polinômio de Taylor de grau 1 é a reta tangente ao gráfico de f no ponto a.",
+   "O coeficiente do termo de grau k no polinômio de Taylor é a k-ésima derivada em a dividida por k fatorial.",
+   "Quando a = 0, o polinômio de Taylor recebe o nome de polinômio de Maclaurin.",
+   "A série de Maclaurin de e elevado a x é a soma de x elevado a n sobre n fatorial, para n de zero ao infinito.",
+   "O resto de Lagrange estima o erro da aproximação de Taylor pela derivada de ordem n + 1 em algum ponto intermediário.",
+   "Perto do ponto a, o erro de um polinômio de Taylor de grau n é muito menor que |x − a| elevado a n.",
+   "A série de Maclaurin de sen(x) contém apenas potências ímpares de x."
+  ]
+ },
+ "determinante": {
+  "title": {
+   "pt": "Determinante"
+  },
+  "pt": [
+   "O determinante de uma matriz 2×2 com linhas (a, b) e (c, d) é ad − bc.",
+   "Uma matriz quadrada é invertível exatamente quando seu determinante é diferente de zero.",
+   "O determinante do produto de duas matrizes é o produto dos determinantes.",
+   "Trocar duas linhas de uma matriz troca o sinal do determinante.",
+   "Se uma matriz tem duas linhas iguais, seu determinante é zero.",
+   "O determinante de uma matriz triangular é o produto dos elementos da diagonal.",
+   "O determinante de uma matriz é igual ao determinante de sua transposta.",
+   "Em módulo, o determinante de uma matriz 2×2 é a área do paralelogramo gerado por suas colunas."
+  ]
+ },
+ "espacos_vetoriais": {
+  "title": {
+   "pt": "Espaços vetoriais"
+  },
+  "pt": [
+   "Um conjunto de vetores é linearmente independente quando a única combinação linear deles que dá o vetor nulo tem todos os coeficientes nulos.",
+   "Uma base de um espaço vetorial é um conjunto linearmente independente que gera o espaço.",
+   "Todas as bases de um espaço vetorial de dimensão finita têm o mesmo número de elementos, chamado dimensão.",
+   "Um subespaço vetorial precisa conter o vetor nulo e ser fechado para soma e para multiplicação por escalar.",
+   "O núcleo de uma transformação linear é o conjunto dos vetores levados ao vetor nulo.",
+   "O teorema do núcleo e da imagem diz que a dimensão do domínio é a soma das dimensões do núcleo e da imagem.",
+   "O posto de uma matriz é o número máximo de colunas linearmente independentes.",
+   "Em R³, quatro vetores quaisquer são sempre linearmente dependentes."
+  ]
+ },
+ "autovalores": {
+  "title": {
+   "pt": "Autovalores e autovetores"
+  },
+  "pt": [
+   "Um autovetor de A é um vetor não nulo v tal que Av = λv para algum escalar λ, chamado autovalor.",
+   "Os autovalores de A são as raízes do polinômio característico det(A − λI).",
+   "A soma dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu traço.",
+   "O produto dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu determinante.",
+   "Autovetores associados a autovalores distintos são linearmente independentes.",
+   "Uma matriz n×n é diagonalizável quando possui n autovetores linearmente independentes.",
+   "Toda matriz simétrica real tem apenas autovalores reais.",
+   "Zero é autovalor de uma matriz exatamente quando a matriz não é invertível."
+  ]
+ },
+ "probabilidade_condicional": {
+  "title": {
+   "pt": "Probabilidade condicional"
+  },
+  "pt": [
+   "A probabilidade de A dado B é P(A e B) dividida por P(B), definida quando P(B) > 0.",
+   "Dois eventos são independentes quando P(A e B) = P(A)·P(B).",
+   "O teorema de Bayes escreve P(A|B) como P(B|A)·P(A) dividido por P(B).",
+   "Pela lei da probabilidade total, P(A) é a soma de P(A|Bi)·P(Bi) sobre uma partição de eventos Bi.",
+   "Em geral P(A|B) é diferente de P(B|A), e confundir as duas é a falácia do promotor.",
+   "Em um teste diagnóstico, a sensibilidade é a probabilidade de resultado positivo dado que a pessoa tem a doença.",
+   "Quando a doença é rara, até um teste com alta sensibilidade e especificidade pode ter a maioria dos positivos falsos.",
+   "Eventos mutuamente exclusivos com probabilidade positiva nunca são independentes."
+  ]
+ },
+ "distribuicao_binomial": {
+  "title": {
+   "pt": "Distribuição binomial"
+  },
+  "pt": [
+   "A distribuição binomial conta o número de sucessos em n ensaios independentes com a mesma probabilidade p de sucesso.",
+   "A probabilidade de exatamente k sucessos na binomial é C(n, k)·p^k·(1 − p)^(n − k).",
+   "A média de uma variável binomial é n·p.",
+   "A variância de uma variável binomial é n·p·(1 − p).",
+   "A distribuição de Bernoulli é a binomial com n = 1.",
+   "A soma de binomiais independentes com o mesmo p é binomial, com n igual à soma dos n.",
+   "Com n grande e p pequeno, a binomial é aproximada pela distribuição de Poisson de parâmetro n·p.",
+   "A variância da binomial é máxima quando p = 1/2."
+  ]
+ },
+ "distribuicao_normal": {
+  "title": {
+   "pt": "Distribuição normal"
+  },
+  "pt": [
+   "A distribuição normal é simétrica em torno da média, que coincide com a mediana e a moda.",
+   "Uma normal fica determinada por dois parâmetros, a média e a variância.",
+   "Na normal, cerca de 68% da probabilidade fica a menos de um desvio padrão da média.",
+   "Na normal, cerca de 95% da probabilidade fica a menos de 1,96 desvio padrão da média.",
+   "Padronizar uma variável normal é subtrair a média e dividir pelo desvio padrão, o que dá a normal padrão.",
+   "A normal padrão tem média zero e variância um.",
+   "A soma de variáveis normais independentes também tem distribuição normal.",
+   "A densidade da normal nunca chega a zero, embora fique muito pequena longe da média."
+  ]
+ },
+ "teorema_central_limite": {
+  "title": {
+   "pt": "Teorema central do limite"
+  },
+  "pt": [
+   "O teorema central do limite diz que a média de muitas variáveis independentes e identicamente distribuídas tem distribuição aproximadamente normal.",
+   "O teorema central do limite exige que as variáveis tenham variância finita.",
+   "O desvio padrão da média de n variáveis independentes com desvio padrão σ é σ dividido pela raiz de n.",
+   "O teorema central do limite vale mesmo quando a distribuição original das variáveis não é normal.",
+   "Quanto mais assimétrica a distribuição original, maior o n necessário para a aproximação normal ser boa.",
+   "A lei dos grandes números diz que a média amostral converge para a média populacional, enquanto o teorema central do limite descreve a forma da flutuação em torno dela.",
+   "A distribuição de Cauchy não tem variância finita e por isso não obedece ao teorema central do limite.",
+   "O teorema central do limite justifica intervalos de confiança aproximados para a média com amostras grandes."
+  ]
+ },
+ "intervalo_confianca": {
+  "title": {
+   "pt": "Intervalo de confiança"
+  },
+  "pt": [
+   "Um intervalo de 95% de confiança é produzido por um procedimento que cobre o parâmetro verdadeiro em 95% das amostras repetidas.",
+   "A margem de erro de um intervalo de confiança é metade de sua largura.",
+   "Com variância conhecida, o intervalo de 95% para a média é a média amostral mais ou menos 1,96·σ/√n.",
+   "Com variância desconhecida e amostra de população normal, usa-se a distribuição t de Student com n − 1 graus de liberdade.",
+   "Aumentar o nível de confiança, mantido o tamanho da amostra, alarga o intervalo.",
+   "Para reduzir pela metade a largura do intervalo é preciso quadruplicar o tamanho da amostra.",
+   "O intervalo de confiança para uma proporção usa o erro padrão estimado √(p̂(1 − p̂)/n).",
+   "Um intervalo de 95% para a diferença entre duas médias que não contém zero corresponde a rejeitar a igualdade das médias ao nível de 5%."
+  ]
+ },
+ "teste_hipoteses": {
+  "title": {
+   "pt": "Teste de hipóteses"
+  },
+  "pt": [
+   "O p-valor é a probabilidade de observar um resultado tão ou mais extremo que o obtido, supondo verdadeira a hipótese nula.",
+   "O erro do tipo I é rejeitar a hipótese nula quando ela é verdadeira.",
+   "O erro do tipo II é não rejeitar a hipótese nula quando ela é falsa.",
+   "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite.",
+   "O poder de um teste é a probabilidade de rejeitar a hipótese nula quando ela é falsa.",
+   "Não rejeitar a hipótese nula não prova que ela é verdadeira.",
+   "Com a amostra fixa, diminuir o nível de significância aumenta a probabilidade de erro do tipo II.",
+   "Fazer muitos testes ao mesmo nível de 5% aumenta a chance de pelo menos um falso positivo."
+  ]
+ },
+ "regressao_linear": {
+  "title": {
+   "pt": "Regressão linear"
+  },
+  "pt": [
+   "O método dos mínimos quadrados escolhe os coeficientes que minimizam a soma dos quadrados dos resíduos.",
+   "Na regressão simples por mínimos quadrados, a reta ajustada passa pelo ponto das médias de x e de y.",
+   "O coeficiente angular da regressão simples é a covariância entre x e y dividida pela variância de x.",
+   "O R² é a fração da variância de y explicada pelo modelo.",
+   "Na regressão simples, o R² é o quadrado do coeficiente de correlação entre x e y.",
+   "Correlação entre duas variáveis não implica que uma cause a outra.",
+   "A omissão de uma variável relevante correlacionada com os regressores causa viés nos coeficientes estimados.",
+   "Multicolinearidade forte entre regressores aumenta a variância das estimativas dos coeficientes."
+  ]
+ },
+ "oferta_demanda": {
+  "title": {
+   "pt": "Oferta e demanda"
+  },
+  "pt": [
+   "A lei da demanda diz que, tudo o mais constante, a quantidade demandada cai quando o preço sobe.",
+   "O preço de equilíbrio é aquele em que a quantidade ofertada é igual à quantidade demandada.",
+   "Um aumento de renda desloca a curva de demanda de um bem normal para a direita.",
+   "Bens complementares têm elasticidade-preço cruzada da demanda negativa.",
+   "A queda no preço de um insumo desloca a curva de oferta para a direita.",
+   "Um preço máximo fixado abaixo do equilíbrio gera escassez.",
+   "Um preço mínimo fixado acima do equilíbrio gera excedente.",
+   "Bens substitutos têm elasticidade-preço cruzada da demanda positiva."
+  ]
+ },
+ "elasticidade": {
+  "title": {
+   "pt": "Elasticidade"
+  },
+  "pt": [
+   "A elasticidade-preço da demanda é a variação percentual da quantidade dividida pela variação percentual do preço.",
+   "A demanda é elástica quando o valor absoluto da elasticidade-preço é maior que um.",
+   "Quando a demanda é inelástica, um aumento de preço aumenta a receita total.",
+   "A receita total é máxima no ponto de elasticidade unitária.",
+   "Bens com muitos substitutos próximos tendem a ter demanda mais elástica.",
+   "A demanda costuma ser mais elástica no longo prazo do que no curto prazo.",
+   "A elasticidade-renda é negativa para bens inferiores.",
+   "Bens de luxo têm elasticidade-renda maior que um."
+  ]
+ },
+ "custos_producao": {
+  "title": {
+   "pt": "Custos de produção"
+  },
+  "pt": [
+   "O custo fixo não varia com a quantidade produzida no curto prazo.",
+   "O custo marginal é o aumento do custo total ao produzir uma unidade a mais.",
+   "O custo médio é o custo total dividido pela quantidade produzida.",
+   "A curva de custo marginal corta a curva de custo médio no ponto mínimo do custo médio.",
+   "Os rendimentos marginais decrescentes fazem o custo marginal subir a partir de certo nível de produção.",
+   "No longo prazo todos os custos são variáveis.",
+   "Há economias de escala quando o custo médio de longo prazo cai à medida que a produção aumenta.",
+   "O custo de oportunidade de um recurso é o valor da melhor alternativa abandonada para usá-lo."
+  ]
+ },
+ "concorrencia_perfeita": {
+  "title": {
+   "pt": "Concorrência perfeita"
+  },
+  "pt": [
+   "Em concorrência perfeita cada empresa é tomadora de preço e enfrenta uma demanda horizontal.",
+   "Uma empresa em concorrência perfeita maximiza o lucro produzindo onde o preço é igual ao custo marginal.",
+   "No curto prazo, a empresa competitiva continua produzindo enquanto o preço cobre o custo variável médio.",
+   "No longo prazo, a livre entrada leva o lucro econômico das empresas competitivas a zero.",
+   "No equilíbrio de longo prazo da concorrência perfeita, o preço é igual ao mínimo do custo médio.",
+   "O equilíbrio competitivo maximiza o excedente total quando não há externalidades.",
+   "Em concorrência perfeita, as empresas vendem produtos homogêneos.",
+   "Lucro econômico zero significa que a empresa cobre todos os custos, inclusive o custo de oportunidade do capital."
+  ]
+ },
+ "monopolio": {
+  "title": {
+   "pt": "Monopólio"
+  },
+  "pt": [
+   "Um monopolista maximiza o lucro produzindo onde a receita marginal é igual ao custo marginal.",
+   "Para um monopolista diante de demanda linear, a receita marginal é menor que o preço.",
+   "O monopólio produz menos e cobra mais que o mercado competitivo com os mesmos custos.",
+   "O peso morto do monopólio é o excedente perdido pelas trocas que deixam de acontecer.",
+   "Um monopolista nunca opera no trecho inelástico da curva de demanda.",
+   "Na discriminação perfeita de preços, o monopolista cobra de cada consumidor sua disposição a pagar e não há peso morto.",
+   "Um monopólio natural surge quando uma única empresa atende o mercado com custo médio menor que várias empresas.",
+   "O índice de Lerner mede o poder de mercado como (P − CMg)/P."
+  ]
+ },
+ "teoria_jogos": {
+  "title": {
+   "pt": "Teoria dos jogos"
+  },
+  "pt": [
+   "Um equilíbrio de Nash é um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia.",
+   "Uma estratégia é estritamente dominante quando rende mais que qualquer outra, seja qual for a escolha dos demais.",
+   "No dilema dos prisioneiros, confessar é estratégia dominante para os dois jogadores, embora ambos ficassem melhor calando.",
+   "Todo jogo finito admite pelo menos um equilíbrio de Nash, possivelmente em estratégias mistas.",
+   "No jogo de par ou ímpar não há equilíbrio de Nash em estratégias puras.",
+   "Em jogos sequenciais, a indução retroativa encontra o equilíbrio perfeito em subjogos.",
+   "Uma ameaça não crível é aquela que o jogador não teria interesse em cumprir chegada a hora.",
+   "A repetição indefinida de um jogo pode sustentar a cooperação que não se sustenta em uma rodada única."
+  ]
+ },
+ "pib": {
+  "title": {
+   "pt": "Produto interno bruto"
+  },
+  "pt": [
+   "O PIB é o valor de mercado de todos os bens e serviços finais produzidos em um país em um período.",
+   "Pela ótica da despesa, o PIB é a soma de consumo, investimento, gastos do governo e exportações líquidas.",
+   "Bens intermediários não entram diretamente no PIB, para não contar a mesma produção duas vezes.",
+   "O PIB nominal usa os preços correntes, enquanto o PIB real usa os preços de um ano base.",
+   "O deflator do PIB é a razão entre o PIB nominal e o PIB real, multiplicada por cem.",
+   "O PIB não inclui a venda de bens usados produzidos em períodos anteriores.",
+   "O PIB conta a produção dentro do território, enquanto o PNB conta a produção dos residentes do país onde quer que ocorra.",
+   "O PIB per capita é o PIB dividido pela população."
+  ]
+ },
+ "inflacao": {
+  "title": {
+   "pt": "Inflação"
+  },
+  "pt": [
+   "Inflação é o aumento persistente e generalizado do nível de preços.",
+   "A taxa de juros real é aproximadamente a taxa nominal menos a inflação esperada.",
+   "A teoria quantitativa da moeda parte da equação MV = PY e supõe a velocidade V estável.",
+   "Inflação inesperada transfere riqueza dos credores para os devedores.",
+   "O IPCA é o índice oficial usado para a meta de inflação no Brasil.",
+   "A inflação de demanda surge quando a demanda agregada cresce mais que a capacidade de produção.",
+   "Um choque de oferta, como a alta do petróleo, pode elevar a inflação e reduzir o produto ao mesmo tempo.",
+   "Deflação é a queda persistente do nível geral de preços."
+  ]
+ },
+ "politica_monetaria": {
+  "title": {
+   "pt": "Política monetária"
+  },
+  "pt": [
+   "No Brasil, a meta da taxa Selic é definida pelo Comitê de Política Monetária do Banco Central.",
+   "Elevar a taxa básica de juros tende a reduzir o consumo e o investimento e a conter a inflação.",
+   "No regime de metas de inflação, o banco central ajusta os juros para levar a inflação esperada à meta.",
+   "Comprar títulos públicos no mercado aberto aumenta a base monetária.",
+   "Aumentar o depósito compulsório reduz o multiplicador monetário.",
+   "Na armadilha da liquidez, com juros perto de zero, a política monetária convencional perde força.",
+   "Uma política monetária expansionista tende a depreciar a moeda doméstica em câmbio flutuante.",
+   "A política monetária afeta a inflação com defasagens de vários meses."
+  ]
+ },
+ "juros_compostos": {
+  "title": {
+   "pt": "Juros compostos"
+  },
+  "pt": [
+   "Nos juros compostos, os juros de cada período são incorporados ao capital e passam a render juros.",
+   "O montante a juros compostos é o capital vezes (1 + i) elevado ao número de períodos.",
+   "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial.",
+   "A taxa anual equivalente a 1% ao mês em juros compostos é cerca de 12,68%.",
+   "Pela regra do 72, o tempo para dobrar o capital é aproximadamente 72 dividido pela taxa percentual por período.",
+   "Na capitalização contínua, o montante é o capital vezes e elevado a taxa vezes tempo.",
+   "Para o mesmo prazo maior que um período e a mesma taxa, os juros compostos rendem mais que os simples.",
+   "A taxa efetiva é maior que a taxa nominal quando a capitalização ocorre mais de uma vez por período."
+  ]
+ },
+ "valor_presente": {
+  "title": {
+   "pt": "Valor presente líquido"
+  },
+  "pt": [
+   "O valor presente de um fluxo futuro é esse fluxo dividido por (1 + i) elevado ao número de períodos.",
+   "O valor presente líquido de um projeto é a soma dos fluxos descontados menos o investimento inicial.",
+   "Um projeto com valor presente líquido positivo cria valor à taxa de desconto usada.",
+   "A taxa interna de retorno é a taxa de desconto que torna o valor presente líquido igual a zero.",
+   "Aumentar a taxa de desconto reduz o valor presente de fluxos futuros positivos.",
+   "O valor presente de uma perpetuidade constante é o fluxo dividido pela taxa de desconto.",
+   "Projetos com fluxos que trocam de sinal mais de uma vez podem ter mais de uma taxa interna de retorno.",
+   "O payback ignora os fluxos que ocorrem depois da recuperação do investimento."
+  ]
+ },
+ "balanco_patrimonial": {
+  "title": {
+   "pt": "Balanço patrimonial"
+  },
+  "pt": [
+   "O balanço patrimonial obedece à equação ativo = passivo + patrimônio líquido.",
+   "O ativo reúne os bens e direitos da empresa.",
+   "O passivo reúne as obrigações da empresa com terceiros.",
+   "Receitas aumentam o patrimônio líquido e despesas o reduzem.",
+   "O ativo circulante inclui itens que devem virar caixa em até doze meses.",
+   "A depreciação distribui o custo de um ativo imobilizado ao longo de sua vida útil.",
+   "O balanço mostra a posição da empresa em uma data, enquanto a demonstração do resultado mostra um período.",
+   "O índice de liquidez corrente é o ativo circulante dividido pelo passivo circulante."
+  ]
+ },
+ "leis_newton": {
+  "title": {
+   "pt": "Leis de Newton"
+  },
+  "pt": [
+   "Pela primeira lei de Newton, um corpo sem força resultante permanece em repouso ou em movimento retilíneo uniforme.",
+   "A segunda lei de Newton diz que a força resultante é igual à massa vezes a aceleração.",
+   "Pela terceira lei de Newton, a toda ação corresponde uma reação de mesmo módulo e sentido oposto, aplicada em outro corpo.",
+   "No Sistema Internacional, a força é medida em newtons, e um newton é um kg·m/s².",
+   "O peso de um corpo é sua massa vezes a aceleração da gravidade local.",
+   "A força de atrito cinético é o coeficiente de atrito vezes a força normal.",
+   "Em um movimento circular uniforme, a força resultante aponta para o centro da trajetória.",
+   "As leis de Newton valem em referenciais inerciais."
+  ]
+ },
+ "trabalho_energia": {
+  "title": {
+   "pt": "Trabalho e energia"
+  },
+  "pt": [
+   "O trabalho de uma força constante é o produto da força pelo deslocamento e pelo cosseno do ângulo entre eles.",
+   "A energia cinética de um corpo é metade da massa vezes o quadrado da velocidade.",
+   "O teorema trabalho-energia diz que o trabalho da força resultante é igual à variação da energia cinética.",
+   "A energia potencial gravitacional perto da superfície é massa vezes gravidade vezes altura.",
+   "Na ausência de forças dissipativas, a energia mecânica total se conserva.",
+   "Potência é a taxa de realização de trabalho, medida em watts.",
+   "Um joule é o trabalho realizado por uma força de um newton ao longo de um metro.",
+   "A energia potencial elástica de uma mola ideal de constante k deformada de x é k·x²/2."
+  ]
+ },
+ "termodinamica": {
+  "title": {
+   "pt": "Termodinâmica"
+  },
+  "pt": [
+   "A primeira lei da termodinâmica diz que a variação da energia interna é o calor recebido menos o trabalho realizado pelo sistema.",
+   "A segunda lei diz que a entropia de um sistema isolado nunca diminui.",
+   "Nenhuma máquina térmica operando entre duas temperaturas tem rendimento maior que o da máquina de Carnot.",
+   "O rendimento de Carnot é 1 menos a razão entre a temperatura fria e a quente, em kelvin.",
+   "Em uma transformação isotérmica de um gás ideal, a energia interna não varia.",
+   "Em uma transformação adiabática não há troca de calor com o ambiente.",
+   "O calor flui espontaneamente do corpo mais quente para o mais frio.",
+   "O zero absoluto corresponde a 0 kelvin, ou −273,15 graus Celsius."
+  ]
+ },
+ "circuitos_eletricos": {
+  "title": {
+   "pt": "Circuitos elétricos"
+  },
+  "pt": [
+   "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente.",
+   "Resistores em série somam suas resistências.",
+   "Em paralelo, o inverso da resistência equivalente é a soma dos inversos das resistências.",
+   "A potência dissipada em um resistor é a tensão vezes a corrente.",
+   "Pela lei dos nós de Kirchhoff, a soma das correntes que chegam a um nó é igual à soma das que saem.",
+   "Pela lei das malhas de Kirchhoff, a soma das tensões ao longo de uma malha fechada é zero.",
+   "Em um circuito em série, a corrente é a mesma em todos os elementos.",
+   "Em um circuito em paralelo, a tensão é a mesma em todos os ramos."
+  ]
+ },
+ "estequiometria": {
+  "title": {
+   "pt": "Estequiometria"
+  },
+  "pt": [
+   "Um mol contém aproximadamente 6,022 × 10²³ entidades, o número de Avogadro.",
+   "A massa molar de uma substância é a massa de um mol dela, em gramas por mol.",
+   "Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos.",
+   "O reagente limitante é o que se esgota primeiro e determina a quantidade máxima de produto.",
+   "O rendimento percentual é o rendimento real dividido pelo teórico, vezes cem.",
+   "Nas condições normais de temperatura e pressão, um mol de gás ideal ocupa cerca de 22,4 litros.",
+   "Pela lei de Lavoisier, a massa total se conserva em uma reação química em sistema fechado.",
+   "A fórmula mínima dá a proporção mais simples entre os átomos de um composto."
+  ]
+ },
+ "equilibrio_quimico": {
+  "title": {
+   "pt": "Equilíbrio químico"
+  },
+  "pt": [
+   "No equilíbrio químico, as velocidades das reações direta e inversa são iguais.",
+   "A constante de equilíbrio da reação inversa é o inverso da constante da reação direta.",
+   "A constante de equilíbrio depende apenas da temperatura.",
+   "Pelo princípio de Le Chatelier, um sistema em equilíbrio perturbado se desloca para reduzir a perturbação.",
+   "Aumentar a concentração de um reagente desloca o equilíbrio no sentido dos produtos.",
+   "Em reações gasosas, aumentar a pressão reduzindo o volume desloca o equilíbrio para o lado com menos mols de gás.",
+   "Um catalisador acelera a chegada ao equilíbrio sem alterar sua posição.",
+   "Em uma reação exotérmica, aumentar a temperatura diminui a constante de equilíbrio."
+  ]
+ },
+ "acidos_bases": {
+  "title": {
+   "pt": "Ácidos e bases"
+  },
+  "pt": [
+   "Segundo Brønsted-Lowry, um ácido é um doador de prótons e uma base é um receptor de prótons.",
+   "O pH é o logaritmo negativo, na base dez, da concentração de íons H⁺.",
+   "A 25 °C, uma solução neutra tem pH 7.",
+   "A 25 °C, a soma do pH e do pOH de uma solução aquosa é 14.",
+   "Um ácido forte se ioniza quase completamente em água.",
+   "Uma solução tampão resiste a variações de pH quando se adiciona um pouco de ácido ou de base.",
+   "A equação de Henderson-Hasselbalch dá o pH de um tampão como pKa mais o logaritmo da razão entre base conjugada e ácido.",
+   "Quanto menor o pKa, mais forte é o ácido."
+  ]
+ },
+ "celula": {
+  "title": {
+   "pt": "A célula"
+  },
+  "pt": [
+   "Células procarióticas não têm núcleo delimitado por membrana.",
+   "Nas células eucarióticas, o ciclo de Krebs e a cadeia respiratória ocorrem nas mitocôndrias.",
+   "Os ribossomos são as estruturas que sintetizam proteínas.",
+   "A membrana plasmática é formada por uma bicamada de fosfolipídios com proteínas inseridas.",
+   "Os cloroplastos, presentes em plantas e algas, realizam a fotossíntese.",
+   "Na mitose, uma célula se divide em duas células filhas com o mesmo número de cromossomos da célula original.",
+   "A meiose produz quatro células com metade do número de cromossomos da célula original.",
+   "Na osmose, a água atravessa uma membrana semipermeável em direção ao meio mais concentrado em soluto."
+  ]
+ },
+ "genetica_mendeliana": {
+  "title": {
+   "pt": "Genética mendeliana"
+  },
+  "pt": [
+   "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas.",
+   "Um alelo dominante se manifesta mesmo em heterozigose.",
+   "No cruzamento de dois heterozigotos Aa, a proporção fenotípica esperada é 3 dominantes para 1 recessivo.",
+   "No cruzamento de dois heterozigotos Aa, a proporção genotípica esperada é 1 AA, 2 Aa e 1 aa.",
+   "Pela segunda lei de Mendel, genes em cromossomos diferentes se distribuem independentemente nos gametas.",
+   "No cruzamento de dois duplo-heterozigotos com genes independentes, a proporção fenotípica é 9:3:3:1.",
+   "O cruzamento-teste com um homozigoto recessivo revela se um indivíduo dominante é homozigoto ou heterozigoto.",
+   "Genes ligados no mesmo cromossomo tendem a ir juntos para os gametas e não se distribuem independentemente, como prevê a segunda lei de Mendel."
+  ]
+ },
+ "fotossintese": {
+  "title": {
+   "pt": "Fotossíntese"
+  },
+  "pt": [
+   "A fotossíntese converte gás carbônico e água em glicose e oxigênio usando a energia da luz.",
+   "O oxigênio liberado na fotossíntese vem da quebra da molécula de água.",
+   "A clorofila absorve principalmente luz azul e vermelha e reflete a verde.",
+   "As reações dependentes de luz ocorrem nos tilacoides do cloroplasto.",
+   "O ciclo de Calvin ocorre no estroma do cloroplasto.",
+   "As reações dependentes de luz produzem ATP e NADPH, que o ciclo de Calvin consome.",
+   "A enzima rubisco fixa o gás carbônico no ciclo de Calvin.",
+   "Plantas C4 concentram gás carbônico para reduzir a fotorrespiração."
+  ]
+ },
+ "complexidade_algoritmos": {
+  "title": {
+   "pt": "Complexidade de algoritmos"
+  },
+  "pt": [
+   "A notação O grande descreve um limite superior assintótico para o crescimento do custo de um algoritmo.",
+   "A busca binária em um vetor ordenado leva tempo O(log n).",
+   "Percorrer uma lista de n elementos uma vez leva tempo O(n).",
+   "Dois laços aninhados sobre n elementos levam tempo O(n²).",
+   "Constantes multiplicativas e termos de menor ordem são ignorados na notação assintótica.",
+   "Um algoritmo O(n log n) é assintoticamente mais rápido que um O(n²).",
+   "Acessar um elemento de um vetor pelo índice leva tempo constante, O(1).",
+   "A complexidade de pior caso considera a entrada mais desfavorável de cada tamanho."
+  ]
+ },
+ "ordenacao": {
+  "title": {
+   "pt": "Algoritmos de ordenação"
+  },
+  "pt": [
+   "Toda ordenação baseada em comparações faz Ω(n log n) comparações no pior caso.",
+   "O merge sort divide o vetor ao meio, ordena cada metade e intercala as duas, em tempo O(n log n).",
+   "O quicksort tem tempo médio O(n log n), mas pior caso O(n²).",
+   "O insertion sort é eficiente para vetores quase ordenados.",
+   "Um algoritmo de ordenação é estável quando preserva a ordem relativa de elementos com chaves iguais.",
+   "O merge sort é estável, enquanto a versão usual do quicksort não é.",
+   "O heapsort ordena em tempo O(n log n) usando memória adicional constante.",
+   "O counting sort ordena inteiros de um intervalo pequeno em tempo linear sem comparar elementos."
+  ]
+ },
+ "grafos": {
+  "title": {
+   "pt": "Grafos"
+  },
+  "pt": [
+   "Um grafo é formado por um conjunto de vértices e um conjunto de arestas que ligam pares de vértices.",
+   "Em qualquer grafo, a soma dos graus dos vértices é o dobro do número de arestas.",
+   "Uma árvore com n vértices tem exatamente n − 1 arestas.",
+   "A busca em largura encontra o caminho com menos arestas em um grafo não ponderado.",
+   "O algoritmo de Dijkstra encontra caminhos mínimos em grafos com pesos não negativos.",
+   "Um grafo tem um circuito euleriano quando é conexo e todos os vértices têm grau par.",
+   "Um grafo bipartido é aquele cujos vértices se dividem em dois grupos sem arestas internas a um grupo.",
+   "Um grafo é bipartido exatamente quando não tem ciclos de comprimento ímpar."
+  ]
+ },
+ "logica_proposicional": {
+  "title": {
+   "pt": "Lógica proposicional"
+  },
+  "pt": [
+   "Uma implicação p → q só é falsa quando p é verdadeira e q é falsa.",
+   "A contrapositiva de p → q é ¬q → ¬p, e as duas são equivalentes.",
+   "A recíproca de p → q é q → p, que não é equivalente à implicação original.",
+   "Pelas leis de De Morgan, ¬(p ∧ q) equivale a ¬p ∨ ¬q.",
+   "Uma tautologia é uma fórmula verdadeira para qualquer valoração de suas variáveis.",
+   "A negação de \"para todo x, P(x)\" é \"existe x tal que não P(x)\".",
+   "O modus ponens deduz q a partir de p e de p → q.",
+   "Uma prova por absurdo supõe a negação da afirmação e chega a uma contradição."
+  ]
+ },
+ "inducao_matematica": {
+  "title": {
+   "pt": "Indução matemática"
+  },
+  "pt": [
+   "Uma prova por indução mostra a base, em geral n = 1, e o passo de n para n + 1.",
+   "No passo indutivo, supõe-se que a afirmação vale para n, a chamada hipótese de indução.",
+   "A soma dos n primeiros inteiros positivos é n(n + 1)/2.",
+   "A soma dos n primeiros números ímpares é n².",
+   "Na indução forte, supõe-se que a afirmação vale para todos os valores até n.",
+   "Sem a base, um passo indutivo correto não prova nada.",
+   "O princípio da boa ordenação diz que todo conjunto não vazio de inteiros positivos tem um menor elemento.",
+   "A indução permite provar que 2 elevado a n é maior que n para todo n natural."
+  ]
+ },
+ "numeros_complexos": {
+  "title": {
+   "pt": "Números complexos"
+  },
+  "pt": [
+   "A unidade imaginária i satisfaz i² = −1.",
+   "O conjugado de a + bi é a − bi.",
+   "O módulo de a + bi é a raiz quadrada de a² + b².",
+   "O produto de um número complexo pelo seu conjugado é o quadrado do seu módulo.",
+   "Na forma polar, multiplicar números complexos multiplica os módulos e soma os argumentos.",
+   "A fórmula de Euler diz que e elevado a iθ é igual a cos θ + i sen θ.",
+   "Pelo teorema fundamental da álgebra, todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa.",
+   "As raízes complexas não reais de um polinômio de coeficientes reais aparecem em pares conjugados."
+  ]
+ }
+}

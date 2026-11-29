@@ -1,0 +1,203 @@
+{
+ "stage": "write",
+ "set": "opcao1",
+ "language": "en",
+ "n": 5,
+ "writer": "llm:cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit[99f3df6a39e8]#af0b205159ff",
+ "role": {
+  "model": "cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+  "revision": "99f3df6a39e89502e8323413d032822ff31e9dc4",
+  "quantization": "compressed-tensors",
+  "family": "mistral",
+  "seed": 20260915,
+  "effort": null,
+  "host": "RTX A4000 16 GB (lab3)"
+ },
+ "role_sha256": "8745205e3e7e4e01489aa040a8f094856beac65e3203460e25ff075882ea4f15",
+ "config_hash": "7051cd8dca89f14228431c9475fe0c678f95fe5f143b3c90cffa9a2acb9d4915",
+ "inputs_sha256": "0d3ac0284582ff19f4b5d9f9479387b97def65bf5af8d3cf4560b88861c6ecfd",
+ "output_sha256": "2cf88010c4b6157338b5362c0c60159f659797eb73a4299483571fb675598bc2",
+ "page_words": 500,
+ "pages": 4,
+ "prompts_sha256": "af0b205159ff618b44b955deb0081a1b6db27cdb6735b50661dd0d3834235d34",
+ "date": "2026-11-28",
+ "report": {
+  "wall_seconds": 485.544,
+  "by_role": {
+   "writer": {
+    "model": "cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit",
+    "revision": "99f3df6a39e89502e8323413d032822ff31e9dc4",
+    "host": "RTX A4000 16 GB (lab3)",
+    "live_calls": 26,
+    "cached_calls": 0,
+    "seconds": 485.468,
+    "prompt_tokens": 13133,
+    "completion_tokens": 21118,
+    "tokens_per_s": 43.5
+   }
+  },
+  "live_calls": 26,
+  "prompt_tokens": 13133,
+  "completion_tokens": 21118,
+  "mean_tokens_per_s": 43.5,
+  "wall_tokens_per_s": 43.49,
+  "calls": [
+   {
+    "role": "writer",
+    "seconds": 11.7451,
+    "prompt_tokens": 288,
+    "completion_tokens": 518
+   },
+   {
+    "role": "writer",
+    "seconds": 10.6222,
+    "prompt_tokens": 840,
+    "completion_tokens": 465
+   },
+   {
+    "role": "writer",
+    "seconds": 24.1157,
+    "prompt_tokens": 313,
+    "completion_tokens": 1052
+   },
+   {
+    "role": "writer",
+    "seconds": 24.4791,
+    "prompt_tokens": 1413,
+    "completion_tokens": 1041
+   },
+   {
+    "role": "writer",
+    "seconds": 21.8797,
+    "prompt_tokens": 295,
+    "completion_tokens": 953
+   },
+   {
+    "role": "writer",
+    "seconds": 18.008,
+    "prompt_tokens": 331,
+    "completion_tokens": 784
+   },
+   {
+    "role": "writer",
+    "seconds": 19.666,
+    "prompt_tokens": 283,
+    "completion_tokens": 830
+   },
+   {
+    "role": "writer",
+    "seconds": 22.6653,
+    "prompt_tokens": 296,
+    "completion_tokens": 973
+   },
+   {
+    "role": "writer",
+    "seconds": 17.8207,
+    "prompt_tokens": 270,
+    "completion_tokens": 781
+   },
+   {
+    "role": "writer",
+    "seconds": 16.5796,
+    "prompt_tokens": 1085,
+    "completion_tokens": 719
+   },
+   {
+    "role": "writer",
+    "seconds": 12.559,
+    "prompt_tokens": 265,
+    "completion_tokens": 551
+   },
+   {
+    "role": "writer",
+    "seconds": 12.2253,
+    "prompt_tokens": 302,
+    "completion_tokens": 533
+   },
+   {
+    "role": "writer",
+    "seconds": 24.8346,
+    "prompt_tokens": 287,
+    "completion_tokens": 1092
+   },
+   {
+    "role": "writer",
+    "seconds": 24.1527,
+    "prompt_tokens": 1413,
+    "completion_tokens": 1040
+   },
+   {
+    "role": "writer",
+    "seconds": 17.5457,
+    "prompt_tokens": 326,
+    "completion_tokens": 769
+   },
+   {
+    "role": "writer",
+    "seconds": 16.8612,
+    "prompt_tokens": 286,
+    "completion_tokens": 741
+   },
+   {
+    "role": "writer",
+    "seconds": 21.3978,
+    "prompt_tokens": 288,
+    "completion_tokens": 921
+   },
+   {
+    "role": "writer",
+    "seconds": 19.8673,
+    "prompt_tokens": 271,
+    "completion_tokens": 864
+   },
+   {
+    "role": "writer",
+    "seconds": 20.5381,
+    "prompt_tokens": 269,
+    "completion_tokens": 903
+   },
+   {
+    "role": "writer",
+    "seconds": 19.717,
+    "prompt_tokens": 1206,
+    "completion_tokens": 854
+   },
+   {
+    "role": "writer",
+    "seconds": 23.9033,
+    "prompt_tokens": 277,
+    "completion_tokens": 1050
+   },
+   {
+    "role": "writer",
+    "seconds": 15.7399,
+    "prompt_tokens": 1361,
+    "completion_tokens": 679
+   },
+   {
+    "role": "writer",
+    "seconds": 12.7106,
+    "prompt_tokens": 282,
+    "completion_tokens": 552
+   },
+   {
+    "role": "writer",
+    "seconds": 20.3618,
+    "prompt_tokens": 294,
+    "completion_tokens": 894
+   },
+   {
+    "role": "writer",
+    "seconds": 21.2362,
+    "prompt_tokens": 297,
+    "completion_tokens": 934
+   },
+   {
+    "role": "writer",
+    "seconds": 14.2365,
+    "prompt_tokens": 295,
+    "completion_tokens": 625
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_011",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202011,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_011:s00",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_011:s00:f0",
+     "topic": "ordenacao",
+     "text": "Um algoritmo de ordenação é estável quando preserva a ordem relativa de elementos com chaves iguais."
+    },
+    {
+     "id": "synth_pt_mixed_202_011:s00:f1",
+     "topic": "ordenacao",
+     "text": "O merge sort é estável, enquanto a versão usual do quicksort não é."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_011:s01",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_011:s01:f0",
+     "topic": "ordenacao",
+     "text": "O merge sort divide o vetor ao meio, ordena cada metade e intercala as duas, em tempo O(n log n)."
+    },
+    {
+     "id": "synth_pt_mixed_202_011:s01:f1",
+     "topic": "ordenacao",
+     "text": "Toda ordenação baseada em comparações faz Ω(n log n) comparações no pior caso."
+    },
+    {
+     "id": "synth_pt_mixed_202_011:s01:f2",
+     "topic": "ordenacao",
+     "text": "O heapsort ordena em tempo O(n log n) usando memória adicional constante."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_011:s02",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_011:s02:f0",
+     "topic": "ordenacao",
+     "text": "O insertion sort é eficiente para vetores quase ordenados."
+    },
+    {
+     "id": "synth_pt_mixed_202_011:s02:f1",
+     "topic": "ordenacao",
+     "text": "O counting sort ordena inteiros de um intervalo pequeno em tempo linear sem comparar elementos."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_011:s03",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_011:s03:f0",
+     "topic": "ordenacao",
+     "text": "O quicksort tem tempo médio O(n log n), mas pior caso O(n²)."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

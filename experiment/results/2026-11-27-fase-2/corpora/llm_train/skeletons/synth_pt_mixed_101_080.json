@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_080",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101080,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_080:s00",
+   "topic": "trabalho_energia",
+   "title": "Trabalho e energia",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_080:s00:f0",
+     "topic": "trabalho_energia",
+     "text": "A energia potencial gravitacional perto da superfície é massa vezes gravidade vezes altura."
+    },
+    {
+     "id": "synth_pt_mixed_101_080:s00:f1",
+     "topic": "trabalho_energia",
+     "text": "Um joule é o trabalho realizado por uma força de um newton ao longo de um metro."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_080:s01",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_080:s01:f0",
+     "topic": "politica_monetaria",
+     "text": "Uma política monetária expansionista tende a depreciar a moeda doméstica em câmbio flutuante."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_080:s02",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_080:s02:f0",
+     "topic": "teste_hipoteses",
+     "text": "Fazer muitos testes ao mesmo nível de 5% aumenta a chance de pelo menos um falso positivo."
+    },
+    {
+     "id": "synth_pt_mixed_101_080:s02:f1",
+     "topic": "teste_hipoteses",
+     "text": "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_080:s03",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_080:s03:f0",
+     "topic": "politica_monetaria",
+     "text": "Elevar a taxa básica de juros tende a reduzir o consumo e o investimento e a conter a inflação."
+    },
+    {
+     "id": "synth_pt_mixed_101_080:s03:f1",
+     "topic": "politica_monetaria",
+     "text": "Comprar títulos públicos no mercado aberto aumenta a base monetária."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

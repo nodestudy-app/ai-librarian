@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_014",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915014,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_014:s00",
+   "topic": "pib",
+   "title": "Produto interno bruto",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_014:s00:f0",
+     "topic": "pib",
+     "text": "O PIB é o valor de mercado de todos os bens e serviços finais produzidos em um país em um período."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_014:s00:f1",
+     "topic": "pib",
+     "text": "O PIB não inclui a venda de bens usados produzidos em períodos anteriores."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_014:s01",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_014:s01:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Em uma reação exotérmica, aumentar a temperatura diminui a constante de equilíbrio."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_014:s02",
+   "topic": "pib",
+   "title": "Produto interno bruto",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_014:s02:f0",
+     "topic": "pib",
+     "text": "O PIB conta a produção dentro do território, enquanto o PNB conta a produção dos residentes do país onde quer que ocorra."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_014:s02:f1",
+     "topic": "pib",
+     "text": "O deflator do PIB é a razão entre o PIB nominal e o PIB real, multiplicada por cem."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_014:s03",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_014:s03:f0",
+     "topic": "equilibrio_quimico",
+     "text": "No equilíbrio químico, as velocidades das reações direta e inversa são iguais."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

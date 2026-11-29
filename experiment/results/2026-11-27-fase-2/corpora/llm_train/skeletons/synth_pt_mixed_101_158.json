@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_158",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101158,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_158:s00",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_158:s00:f0",
+     "topic": "valor_presente",
+     "text": "Aumentar a taxa de desconto reduz o valor presente de fluxos futuros positivos."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_158:s01",
+   "topic": "distribuicao_normal",
+   "title": "Distribuição normal",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_158:s01:f0",
+     "topic": "distribuicao_normal",
+     "text": "Na normal, cerca de 95% da probabilidade fica a menos de 1,96 desvio padrão da média."
+    },
+    {
+     "id": "synth_pt_mixed_101_158:s01:f1",
+     "topic": "distribuicao_normal",
+     "text": "Uma normal fica determinada por dois parâmetros, a média e a variância."
+    },
+    {
+     "id": "synth_pt_mixed_101_158:s01:f2",
+     "topic": "distribuicao_normal",
+     "text": "A normal padrão tem média zero e variância um."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_158:s02",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_158:s02:f0",
+     "topic": "valor_presente",
+     "text": "O payback ignora os fluxos que ocorrem depois da recuperação do investimento."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_158:s03",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_158:s03:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Quando a doença é rara, até um teste com alta sensibilidade e especificidade pode ter a maioria dos positivos falsos."
+    },
+    {
+     "id": "synth_pt_mixed_101_158:s03:f1",
+     "topic": "probabilidade_condicional",
+     "text": "Em geral P(A|B) é diferente de P(B|A), e confundir as duas é a falácia do promotor."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

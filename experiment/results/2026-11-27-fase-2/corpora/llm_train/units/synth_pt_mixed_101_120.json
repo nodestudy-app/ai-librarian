@@ -1,0 +1,49 @@
+{
+"synth_pt_mixed_101_120:s00": [
+"O valor presente líquido é um instrumento fundamental para a análise de investimentos, pois permite comparar valores que ocorrem em momentos distintos do tempo.",
+"Ele é obtido descontando-se os fluxos de caixa de um projeto a uma determinada taxa, o que traduz todos os valores para uma mesma referência temporal e revela se o projeto agrega ou destrói valor.",
+"Entre as taxas que podem ser utilizadas no desconto, uma delas merece destaque especial: a taxa interna de retorno.",
+"A taxa interna de retorno é a taxa de desconto que torna o valor presente líquido igual a zero.",
+"Em outras palavras, ao aplicar essa taxa específica no cálculo, os fluxos de caixa descontados se equilibram exatamente com o investimento realizado, resultando em um valor presente líquido nulo.",
+"Essa relação entre as duas ferramentas é muito útil na prática, pois a taxa interna de retorno pode ser interpretada como a taxa na qual o projeto nem gera nem consome valor."
+],
+"synth_pt_mixed_101_120:s01": [
+"A estequiometria é o ramo da química que permite relacionar as quantidades das substâncias que participam de uma transformação química.",
+"Para fazer essas relações, é fundamental conhecer algumas grandezas básicas que descrevem a composição da matéria.",
+"A fórmula mínima dá a proporção mais simples entre os átomos de um composto.",
+"Isso significa que ela indica, na forma mais reduzida possível, quantos átomos de cada elemento estão presentes em relação aos demais.",
+"Assim, a fórmula mínima é uma informação essencial para compreender a composição de uma substância e para realizar cálculos estequiométricos.",
+"Outra grandeza central é a massa molar.",
+"A massa molar de uma substância é a massa de um mol dela, em gramas por mol.",
+"Conhecendo a massa molar, é possível converter a massa de uma amostra em quantidade de matéria, medida em mols, e vice-versa.",
+"Essa conversão aparece constantemente nos problemas de estequiometria, pois as equações químicas relacionam mols de reagentes e produtos, enquanto as medições em laboratório costumam ser feitas em termos de massa.",
+"Quando as substâncias envolvidas são gases, entra em cena uma relação adicional muito útil.",
+"Nas condições normais de temperatura e pressão, um mol de gás ideal ocupa cerca de 22,4 litros.",
+"Esse volume molar permite transformar diretamente o volume medido de um gás em quantidade de matéria, sem necessidade de conhecer sua massa molar.",
+"Dessa forma, a fórmula mínima, a massa molar e o volume molar dos gases se complementam: juntos, eles fornecem os caminhos necessários para relacionar massas, volumes e quantidades de matéria nos cálculos estequiométricos."
+],
+"synth_pt_mixed_101_120:s02": [
+"Um grafo é uma estrutura matemática formada por um conjunto de vértices e um conjunto de arestas que ligam pares de vértices.",
+"Podemos pensar nos vértices como pontos e nas arestas como ligações entre eles, de modo que cada aresta conecta exatamente dois vértices do conjunto.",
+"Essa representação é muito útil para modelar situações em que há objetos e conexões entre eles.",
+"Um conceito importante associado a grafos é o de circuito euleriano.",
+"Um grafo tem um circuito euleriano quando é conexo e todos os vértices têm grau par.",
+"O critério para a existência de um circuito euleriano pode ser resumido em duas condições:",
+"- o grafo deve ser conexo, ou seja, deve ser possível passar de qualquer vértice a qualquer outro por meio das arestas;",
+"- todos os vértices devem ter grau par, sendo o grau de um vértice o número de arestas incidentes a ele.",
+"Quando um grafo satisfaz essas duas condições ao mesmo tempo, ele possui um circuito euleriano.",
+"Assim, para verificar se um grafo tem circuito euleriano, basta conferir se ele é conexo e se o grafo tem todos os vértices de grau par."
+],
+"synth_pt_mixed_101_120:s03": [
+"A estequiometria é o estudo das relações quantitativas entre as substâncias que participam de uma reação química.",
+"Para compreender essas relações, o ponto de partida é o conceito de mol, que é a unidade de contagem da química.",
+"Um mol contém aproximadamente $6{,}022 \\times 10^{23}$ entidades, e esse valor é conhecido como número de Avogadro.",
+"As entidades podem ser átomos, moléculas, íons ou outras partículas, e o mol permite conectar a escala microscópica, em que as reações ocorrem, à escala macroscópica, em que medimos as massas das substâncias.",
+"A conexão entre o mol e as reações químicas é feita por meio das equações balanceadas.",
+"Os coeficientes de uma equação balanceada dão a proporção em mols entre reagentes e produtos.",
+"Assim, para uma reação genérica, escrevemos",
+"$$aA + bB \\rightarrow cC + dD$$",
+"e, a partir dos coeficientes $a$, $b$, $c$ e $d$, sabemos que $a$ mols de $A$ reagem com $b$ mols de $B$ para formar $c$ mols de $C$ e $d$ mols de $D$.",
+"Essa proporção em mols é a base de todos os cálculos estequiométricos, pois permite converter a quantidade de uma substância na quantidade de qualquer outra participante da mesma reação."
+]
+}

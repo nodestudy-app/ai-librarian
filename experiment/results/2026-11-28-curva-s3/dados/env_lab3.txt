@@ -1,0 +1,5 @@
+d1244fa Write the LLM corpus with Hydrogen and check rule 2 sentence by sentence
+name, memory.used [MiB]
+NVIDIA RTX A4000, 194 MiB
+/dev/mapper/ubuntu--vg-ubuntu--lv  1,9T  1,1T  718G  60% /
+2.15.0+cu132

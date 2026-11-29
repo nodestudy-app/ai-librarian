@@ -1,0 +1,130 @@
+{
+ "model": "chat:accounts/fireworks/models/deepseek-v4p1-flash@none",
+ "model_seed": null,
+ "workload": {
+  "corpus": "runs/tplv2_L2_laya",
+  "seed": 20261121,
+  "n": 40,
+  "writer": "template-1",
+  "bank_sha256": "d3cb41371bfa6e3273fba9c1ff290b601ca37b53b86ec385dfb0c111ac68ca5a",
+  "density": "mixed",
+  "language": "pt"
+ },
+ "code_commit": "5e6c4eda96d946ebf53b5571449bf8b012404f5d",
+ "passages": {
+  "B": "52ddd0530ad10e934a4d9500dee767f4a5fd0a7155b053e537443b854c7b7ab9",
+  "F": "ee15097d0afe7ed45dc5c824b708483b50d371cfc0fb165a7be7a676877e4363",
+  "A": "930cdbc1a9212066b15d938cdd9ae7e5275d9bb1fc295871db9d2b1ab85ceef2",
+  "A+": "afe5f9831fbb8f7b22e1c194ed20c669ec8690d00b02483ad2d84e38bf9bd0b9",
+  "C": "f2de4d9c8c867a7bc54c67bea4aa24d6938a53366e02a451b64e457f2c9885f9",
+  "D": "5b360043d541c07bc02c112b57fc08e6f6db88adaa7b6ff289761f86ac1b5a7a"
+ },
+ "margin": 0.02,
+ "boot_seed": 20260915,
+ "n_boot": 10000,
+ "aggregates": {
+  "B": {
+   "n": 335,
+   "factuality": 0.9015,
+   "mean_sent_words": 366.5,
+   "verdicts": {
+    "ACCEPT": 302,
+    "INSUFFICIENT": 33
+   },
+   "compression_vs_A+": 1.38
+  },
+  "F": {
+   "n": 335,
+   "factuality": 0.9075,
+   "mean_sent_words": 349.5,
+   "verdicts": {
+    "ACCEPT": 304,
+    "INSUFFICIENT": 31
+   }
+  },
+  "A": {
+   "n": 335,
+   "factuality": 0.9134,
+   "mean_sent_words": 249.0,
+   "verdicts": {
+    "ACCEPT": 306,
+    "INSUFFICIENT": 29
+   }
+  },
+  "A+": {
+   "n": 335,
+   "factuality": 0.9134,
+   "mean_sent_words": 505.6,
+   "verdicts": {
+    "ACCEPT": 306,
+    "INSUFFICIENT": 29
+   }
+  },
+  "C": {
+   "n": 335,
+   "factuality": 0.9164,
+   "mean_sent_words": 346.1,
+   "verdicts": {
+    "ACCEPT": 307,
+    "INSUFFICIENT": 28
+   }
+  },
+  "D": {
+   "n": 335,
+   "factuality": 0.9134,
+   "mean_sent_words": 248.8,
+   "verdicts": {
+    "ACCEPT": 306,
+    "INSUFFICIENT": 29
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "a": "B",
+   "b": "A+",
+   "reading": "qualidade tolerada",
+   "n": 335,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.0119,
+   "low": -0.0237,
+   "high": -0.0029,
+   "by_item": {
+    "low": -0.0239,
+    "high": -0.003
+   },
+   "within_margin": false
+  },
+  {
+   "a": "B",
+   "b": "C",
+   "reading": "orçamento fixo",
+   "n": 335,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.0149,
+   "low": -0.0301,
+   "high": -0.003,
+   "by_item": {
+    "low": -0.0299,
+    "high": -0.003
+   }
+  },
+  {
+   "a": "B",
+   "b": "F",
+   "reading": "orçamento fixo",
+   "n": 335,
+   "unit": "document",
+   "documents": 40,
+   "difference": -0.006,
+   "low": -0.0149,
+   "high": 0.0,
+   "by_item": {
+    "low": -0.0149,
+    "high": 0.0
+   }
+  }
+ ]
+}

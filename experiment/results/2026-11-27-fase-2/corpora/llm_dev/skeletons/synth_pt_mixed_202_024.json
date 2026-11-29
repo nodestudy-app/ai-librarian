@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_202_024",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202024,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_024:s00",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_024:s00:f0",
+     "topic": "monopolio",
+     "text": "O peso morto do monopólio é o excedente perdido pelas trocas que deixam de acontecer."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s00:f1",
+     "topic": "monopolio",
+     "text": "Para um monopolista diante de demanda linear, a receita marginal é menor que o preço."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s00:f2",
+     "topic": "monopolio",
+     "text": "Um monopolista nunca opera no trecho inelástico da curva de demanda."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_024:s01",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_024:s01:f0",
+     "topic": "valor_presente",
+     "text": "O valor presente de um fluxo futuro é esse fluxo dividido por (1 + i) elevado ao número de períodos."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s01:f1",
+     "topic": "valor_presente",
+     "text": "Um projeto com valor presente líquido positivo cria valor à taxa de desconto usada."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s01:f2",
+     "topic": "valor_presente",
+     "text": "A taxa interna de retorno é a taxa de desconto que torna o valor presente líquido igual a zero."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_024:s02",
+   "topic": "derivada",
+   "title": "Derivada",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_024:s02:f0",
+     "topic": "derivada",
+     "text": "A regra da cadeia diz que a derivada de f(g(x)) é f′(g(x))·g′(x)."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s02:f1",
+     "topic": "derivada",
+     "text": "Toda função derivável em um ponto é contínua nesse ponto, mas a recíproca é falsa, como mostra |x| em zero."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_024:s03",
+   "topic": "fotossintese",
+   "title": "Fotossíntese",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_024:s03:f0",
+     "topic": "fotossintese",
+     "text": "O oxigênio liberado na fotossíntese vem da quebra da molécula de água."
+    },
+    {
+     "id": "synth_pt_mixed_202_024:s03:f1",
+     "topic": "fotossintese",
+     "text": "Plantas C4 concentram gás carbônico para reduzir a fotorrespiração."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

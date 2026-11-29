@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_008",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915008,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_008:s00",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_008:s00:f0",
+     "topic": "juros_compostos",
+     "text": "O montante a juros compostos é o capital vezes (1 + i) elevado ao número de períodos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_008:s00:f1",
+     "topic": "juros_compostos",
+     "text": "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_008:s01",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_008:s01:f0",
+     "topic": "leis_newton",
+     "text": "Em um movimento circular uniforme, a força resultante aponta para o centro da trajetória."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_008:s01:f1",
+     "topic": "leis_newton",
+     "text": "Pela terceira lei de Newton, a toda ação corresponde uma reação de mesmo módulo e sentido oposto, aplicada em outro corpo."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_008:s02",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_008:s02:f0",
+     "topic": "juros_compostos",
+     "text": "Para o mesmo prazo maior que um período e a mesma taxa, os juros compostos rendem mais que os simples."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_008:s03",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_008:s03:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Pela lei das malhas de Kirchhoff, a soma das tensões ao longo de uma malha fechada é zero."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_008:s03:f1",
+     "topic": "circuitos_eletricos",
+     "text": "A potência dissipada em um resistor é a tensão vezes a corrente."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_008:s03:f2",
+     "topic": "circuitos_eletricos",
+     "text": "A lei de Ohm diz que a tensão em um resistor é a resistência vezes a corrente."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

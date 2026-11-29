@@ -1,0 +1,15 @@
+c44_20261201__g-oracle-lexical
+c44_20261201__g-s0-own-lexical
+c44_20261201__g-s2-own-lexical
+c44_20261202__g-oracle-lexical
+c44_20261202__g-s0-own-lexical
+c44_20261202__g-s2-own-lexical
+c44_20261203__g-oracle-lexical
+c44_20261203__g-s0-own-lexical
+c44_20261203__g-s2-own-lexical
+c44_20261204__g-oracle-lexical
+c44_20261204__g-s0-own-lexical
+c44_20261204__g-s2-own-lexical
+c44_20261205__g-oracle-lexical
+c44_20261205__g-s0-own-lexical
+c44_20261205__g-s2-own-lexical

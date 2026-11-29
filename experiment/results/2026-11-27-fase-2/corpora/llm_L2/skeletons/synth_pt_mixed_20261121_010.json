@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_010",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121010,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_010:s00",
+   "topic": "elasticidade",
+   "title": "Elasticidade",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_010:s00:f0",
+     "topic": "elasticidade",
+     "text": "Bens de luxo têm elasticidade-renda maior que um."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_010:s01",
+   "topic": "autovalores",
+   "title": "Autovalores e autovetores",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_010:s01:f0",
+     "topic": "autovalores",
+     "text": "O produto dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu determinante."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_010:s01:f1",
+     "topic": "autovalores",
+     "text": "A soma dos autovalores de uma matriz, contados com multiplicidade, é igual ao seu traço."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_010:s02",
+   "topic": "elasticidade",
+   "title": "Elasticidade",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_010:s02:f0",
+     "topic": "elasticidade",
+     "text": "A demanda costuma ser mais elástica no longo prazo do que no curto prazo."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_010:s02:f1",
+     "topic": "elasticidade",
+     "text": "A receita total é máxima no ponto de elasticidade unitária."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_010:s02:f2",
+     "topic": "elasticidade",
+     "text": "A elasticidade-preço da demanda é a variação percentual da quantidade dividida pela variação percentual do preço."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_010:s03",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_010:s03:f0",
+     "topic": "integral_definida",
+     "text": "Para f não negativa, a integral definida entre a e b é a área sob o gráfico de f nesse intervalo."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_010:s03:f1",
+     "topic": "integral_definida",
+     "text": "A integração por partes se baseia na regra do produto e diz que a integral de u dv é uv menos a integral de v du."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

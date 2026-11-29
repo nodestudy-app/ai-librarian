@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_015",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202015,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_015:s00",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_015:s00:f0",
+     "topic": "teste_hipoteses",
+     "text": "Fazer muitos testes ao mesmo nível de 5% aumenta a chance de pelo menos um falso positivo."
+    },
+    {
+     "id": "synth_pt_mixed_202_015:s00:f1",
+     "topic": "teste_hipoteses",
+     "text": "Não rejeitar a hipótese nula não prova que ela é verdadeira."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_015:s01",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_015:s01:f0",
+     "topic": "teste_hipoteses",
+     "text": "O erro do tipo I é rejeitar a hipótese nula quando ela é verdadeira."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_015:s02",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_015:s02:f0",
+     "topic": "teste_hipoteses",
+     "text": "Com a amostra fixa, diminuir o nível de significância aumenta a probabilidade de erro do tipo II."
+    },
+    {
+     "id": "synth_pt_mixed_202_015:s02:f1",
+     "topic": "teste_hipoteses",
+     "text": "O nível de significância é a probabilidade máxima de erro do tipo I que o teste admite."
+    },
+    {
+     "id": "synth_pt_mixed_202_015:s02:f2",
+     "topic": "teste_hipoteses",
+     "text": "O poder de um teste é a probabilidade de rejeitar a hipótese nula quando ela é falsa."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_015:s03",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_015:s03:f0",
+     "topic": "teste_hipoteses",
+     "text": "O p-valor é a probabilidade de observar um resultado tão ou mais extremo que o obtido, supondo verdadeira a hipótese nula."
+    },
+    {
+     "id": "synth_pt_mixed_202_015:s03:f1",
+     "topic": "teste_hipoteses",
+     "text": "O erro do tipo II é não rejeitar a hipótese nula quando ela é falsa."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_022",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915022,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_022:s00",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_022:s00:f0",
+     "topic": "balanco_patrimonial",
+     "text": "Receitas aumentam o patrimônio líquido e despesas o reduzem."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_022:s01",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_022:s01:f0",
+     "topic": "juros_compostos",
+     "text": "O montante a juros compostos é o capital vezes (1 + i) elevado ao número de períodos."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_022:s01:f1",
+     "topic": "juros_compostos",
+     "text": "Para o mesmo prazo maior que um período e a mesma taxa, os juros compostos rendem mais que os simples."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_022:s01:f2",
+     "topic": "juros_compostos",
+     "text": "Pela regra do 72, o tempo para dobrar o capital é aproximadamente 72 dividido pela taxa percentual por período."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_022:s02",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_022:s02:f0",
+     "topic": "series_numericas",
+     "text": "A série harmônica, soma de 1/n, diverge."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_022:s02:f1",
+     "topic": "series_numericas",
+     "text": "Se uma série converge, seu termo geral tende a zero, mas o termo geral tender a zero não garante a convergência."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_022:s03",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_022:s03:f0",
+     "topic": "monopolio",
+     "text": "Na discriminação perfeita de preços, o monopolista cobra de cada consumidor sua disposição a pagar e não há peso morto."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_022:s03:f1",
+     "topic": "monopolio",
+     "text": "Um monopolista nunca opera no trecho inelástico da curva de demanda."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

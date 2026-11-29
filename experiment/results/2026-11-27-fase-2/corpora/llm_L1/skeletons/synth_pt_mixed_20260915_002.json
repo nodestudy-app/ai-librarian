@@ -1,0 +1,71 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_002",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915002,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_002:s00",
+   "topic": "teorema_central_limite",
+   "title": "Teorema central do limite",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_002:s00:f0",
+     "topic": "teorema_central_limite",
+     "text": "A distribuição de Cauchy não tem variância finita e por isso não obedece ao teorema central do limite."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s01",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_002:s01:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Genes ligados no mesmo cromossomo tendem a ir juntos para os gametas e não se distribuem independentemente, como prevê a segunda lei de Mendel."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_002:s01:f1",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção fenotípica esperada é 3 dominantes para 1 recessivo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_002:s01:f2",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção genotípica esperada é 1 AA, 2 Aa e 1 aa."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s02",
+   "topic": "complexidade_algoritmos",
+   "title": "Complexidade de algoritmos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_002:s02:f0",
+     "topic": "complexidade_algoritmos",
+     "text": "Dois laços aninhados sobre n elementos levam tempo O(n²)."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_002:s03",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_002:s03:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Em reações gasosas, aumentar a pressão reduzindo o volume desloca o equilíbrio para o lado com menos mols de gás."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

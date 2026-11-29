@@ -1,0 +1,53 @@
+{
+"synth_pt_mixed_202_024:s00": [
+"O monopólio é a estrutura de mercado em que um único vendedor controla a oferta de um bem.",
+"Uma consequência central dessa estrutura é a perda de eficiência conhecida como peso morto, que corresponde ao excedente perdido pelas trocas que deixam de acontecer.",
+"Em outras palavras, quando o monopolista restringe a quantidade vendida, transações mutuamente benéficas entre compradores e vendedor deixam de ocorrer, e o valor que elas gerariam simplesmente desaparece.",
+"Para entender por que isso ocorre, é preciso examinar a decisão de produção do monopolista.",
+"Quando a curva de demanda que ele enfrenta é linear, a receita marginal é menor que o preço.",
+"Isso acontece porque, para vender uma unidade adicional, o monopolista precisa reduzir o preço não apenas dessa unidade, mas de todas as unidades vendidas, o que faz a receita marginal ficar abaixo do preço em cada nível de produção.",
+"Essa relação entre receita marginal e preço tem uma implicação importante sobre onde o monopolista escolhe se posicionar na curva de demanda.",
+"Um monopolista nunca opera no trecho inelástico da curva de demanda.",
+"A razão é que, no trecho inelástico, seria possível aumentar o preço e a receita simultaneamente, reduzindo a quantidade produzida, o que não faz sentido para quem busca maximizar o lucro.",
+"Assim, o monopolista sempre se situa no trecho elástico da demanda.",
+"Esses três elementos se conectam: a diferença entre receita marginal e preço leva o monopolista a produzir menos do que seria socialmente ótimo, e a restrição de operar apenas no trecho elástico da demanda reforça essa limitação da quantidade.",
+"O resultado final é o peso morto, ou seja, o excedente perdido pelas trocas que deixam de acontecer, tornando o monopólio uma estrutura que gera ineficiência do ponto de vista do bem-estar social."
+],
+"synth_pt_mixed_202_024:s01": [
+"O valor presente líquido é uma ferramenta central para avaliar projetos de investimento, pois permite comparar valores que ocorrem em momentos diferentes do tempo.",
+"A base do cálculo está no conceito de valor presente: o valor presente de um fluxo futuro é esse fluxo dividido por $(1 + i)$ elevado ao número de períodos, em que $i$ é a taxa de desconto e o expoente indica quantos períodos separam o momento atual do recebimento do fluxo.",
+"A tabela a seguir organiza os três conceitos fundamentais que estruturam a análise.",
+"| Conceito | Definição | Interpretação |\n| --- | --- | --- |\n| Valor presente | O fluxo futuro dividido por $(1 + i)$ elevado ao número de períodos | Traz o fluxo futuro para termos de hoje |\n| Valor presente líquido positivo | O projeto apresenta VPL maior que zero à taxa de desconto usada | O projeto cria valor à taxa de desconto usada |\n| Taxa interna de retorno | A taxa de desconto que torna o valor presente líquido igual a zero | Taxa que \"zera\" o VPL do projeto |",
+"Observe como os três conceitos se conectam.",
+"O valor presente converte cada fluxo futuro em seu equivalente de hoje por meio da divisão por $(1 + i)$ elevado ao número de períodos.",
+"Com isso, o valor presente líquido de um projeto pode ser avaliado à taxa de desconto escolhida.",
+"Quando o resultado é positivo, o projeto cria valor à taxa de desconto usada, o que o torna atraente do ponto de vista financeiro.",
+"A taxa interna de retorno complementa essa análise, pois é justamente a taxa de desconto que torna o valor presente líquido igual a zero.",
+"Em outras palavras, ela marca a fronteira entre criar e não criar valor à taxa de desconto adotada.",
+"Assim, o valor presente, o valor presente líquido e a taxa interna de retorno formam um conjunto coerente de instrumentos para a decisão de investimento."
+],
+"synth_pt_mixed_202_024:s02": [
+"A derivada mede a variação instantânea de uma função, e entre as ferramentas para calculá-la está a regra da cadeia, que diz que a derivada de $f(g(x))$ é $f'(g(x)) \\cdot g'(x)$.",
+"Essa regra é essencial quando uma função é composta por outra: primeiro deriva-se a função externa avaliada no ponto interno, e depois multiplica-se pela derivada da função interna.",
+"Assim, a estrutura de composição é respeitada na diferenciação.",
+"Um ponto importante sobre derivadas é sua relação com a continuidade.",
+"Toda função derivável em um ponto é contínua nesse ponto, o que significa que a existência da derivada garante que a função não apresenta saltos nem quebras ali.",
+"Entretanto, a recíproca é falsa, como mostra $|x|$ em zero.",
+"A função $|x|$ é contínua em zero, mas não é derivável nesse ponto, pois suas taxas de variação à esquerda e à direita de zero não coincidem.",
+"Portanto, derivabilidade implica continuidade, mas continuidade não implica derivabilidade.",
+"A regra da cadeia, por sua vez, é a ferramenta que permite diferenciar composições de funções, multiplicando as derivadas das funções externa e interna na ordem adequada."
+],
+"synth_pt_mixed_202_024:s03": [
+"A fotossíntese é um processo em que diversos detalhes do funcionamento das plantas merecem atenção especial.",
+"Um desses detalhes diz respeito à origem do oxigênio que é liberado durante o processo.",
+"O oxigênio liberado na fotossíntese vem da quebra da molécula de água, e não do gás carbônico, como muitos imaginam.",
+"Isso significa que a água participa diretamente das reações e tem sua molécula dividida, liberando o $O_2$ como resultado.",
+"Outro aspecto importante envolve as adaptações de algumas plantas a ambientes específicos.",
+"As plantas C4 concentram gás carbônico para reduzir a fotorrespiração, o que torna seu metabolismo mais eficiente em certas condições.",
+"A tabela a seguir organiza esses dois pontos centrais.",
+"| Aspecto | Descrição |\n| --- | --- |\n| Origem do oxigênio | O $O_2$ liberado vem da quebra da molécula de água |\n| Plantas C4 | Concentram gás carbônico para reduzir a fotorrespiração |",
+"Perceba que os dois fatos se conectam pelo papel dos gases e da água no metabolismo vegetal.",
+"Enquanto a quebra da água explica de onde sai o $O_2$, a concentração de $CO_2$ nas plantas C4 mostra como elas lidam com a fotorrespiração.",
+"Compreender esses dois pontos ajuda a evitar confusões comuns no estudo do tema."
+]
+}

@@ -44,14 +44,22 @@ class ProviderError(RuntimeError):
 def _post_json(url: str, payload: dict, *, api_key: str, timeout: float, retries: int = 4) -> dict:
     body = json.dumps(payload).encode("utf-8")
     delay = 1.0
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *_a, **_k):      # a 30x is an error: the key never follows it to another host
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, data=body, method="POST", headers={
             "Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with opener.open(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:300]
+            if 300 <= exc.code < 400:
+                raise ProviderError(f"{url} answered {exc.code}: the redirect was refused on purpose (the key is never sent "
+                                    "to another host); point base_url at the final address") from exc
             if exc.code in (408, 409, 429) or exc.code >= 500:
                 if attempt < retries:
                     time.sleep(delay)
@@ -290,7 +298,9 @@ class CachedReranker:
         self.inner, self.cache, self.name = inner, cache, inner.name
 
     def scores(self, query: str, documents: Sequence[str]) -> dict[int, float]:
-        space, key = f"rerank:{self.inner.name}", cache_key(query, list(documents))
+        limit = getattr(getattr(self.inner, "_model", None), "max_seq_length", None)   # the cut changes the score
+        space = f"rerank:{self.inner.name}" + (f":max{int(limit)}" if limit else "")
+        key = cache_key(query, list(documents))
         hit = self.cache.get_json(space, key)
         if hit is None:
             hit = {str(i): s for i, s in self.inner.scores(query, documents).items()}

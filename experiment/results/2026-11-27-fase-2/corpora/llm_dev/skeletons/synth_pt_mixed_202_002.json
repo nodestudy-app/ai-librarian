@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_202_002",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202002,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_002:s00",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_002:s00:f0",
+     "topic": "leis_newton",
+     "text": "Pela terceira lei de Newton, a toda ação corresponde uma reação de mesmo módulo e sentido oposto, aplicada em outro corpo."
+    },
+    {
+     "id": "synth_pt_mixed_202_002:s00:f1",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_202_002:s00:f2",
+     "topic": "leis_newton",
+     "text": "As leis de Newton valem em referenciais inerciais."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_002:s01",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_002:s01:f0",
+     "topic": "teoria_jogos",
+     "text": "Uma estratégia é estritamente dominante quando rende mais que qualquer outra, seja qual for a escolha dos demais."
+    },
+    {
+     "id": "synth_pt_mixed_202_002:s01:f1",
+     "topic": "teoria_jogos",
+     "text": "Todo jogo finito admite pelo menos um equilíbrio de Nash, possivelmente em estratégias mistas."
+    },
+    {
+     "id": "synth_pt_mixed_202_002:s01:f2",
+     "topic": "teoria_jogos",
+     "text": "No jogo de par ou ímpar não há equilíbrio de Nash em estratégias puras."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_002:s02",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_002:s02:f0",
+     "topic": "monopolio",
+     "text": "Um monopolista maximiza o lucro produzindo onde a receita marginal é igual ao custo marginal."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_002:s03",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_002:s03:f0",
+     "topic": "leis_newton",
+     "text": "Pela primeira lei de Newton, um corpo sem força resultante permanece em repouso ou em movimento retilíneo uniforme."
+    },
+    {
+     "id": "synth_pt_mixed_202_002:s03:f1",
+     "topic": "leis_newton",
+     "text": "No Sistema Internacional, a força é medida em newtons, e um newton é um kg·m/s²."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

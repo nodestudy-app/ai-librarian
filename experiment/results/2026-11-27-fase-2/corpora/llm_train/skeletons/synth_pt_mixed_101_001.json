@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_001",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101001,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_001:s00",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_001:s00:f0",
+     "topic": "teoria_jogos",
+     "text": "No dilema dos prisioneiros, confessar é estratégia dominante para os dois jogadores, embora ambos ficassem melhor calando."
+    },
+    {
+     "id": "synth_pt_mixed_101_001:s00:f1",
+     "topic": "teoria_jogos",
+     "text": "Todo jogo finito admite pelo menos um equilíbrio de Nash, possivelmente em estratégias mistas."
+    },
+    {
+     "id": "synth_pt_mixed_101_001:s00:f2",
+     "topic": "teoria_jogos",
+     "text": "Uma ameaça não crível é aquela que o jogador não teria interesse em cumprir chegada a hora."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_001:s01",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_001:s01:f0",
+     "topic": "teoria_jogos",
+     "text": "Em jogos sequenciais, a indução retroativa encontra o equilíbrio perfeito em subjogos."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_001:s02",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_001:s02:f0",
+     "topic": "teoria_jogos",
+     "text": "No jogo de par ou ímpar não há equilíbrio de Nash em estratégias puras."
+    },
+    {
+     "id": "synth_pt_mixed_101_001:s02:f1",
+     "topic": "teoria_jogos",
+     "text": "Um equilíbrio de Nash é um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_001:s03",
+   "topic": "teoria_jogos",
+   "title": "Teoria dos jogos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_001:s03:f0",
+     "topic": "teoria_jogos",
+     "text": "A repetição indefinida de um jogo pode sustentar a cooperação que não se sustenta em uma rodada única."
+    },
+    {
+     "id": "synth_pt_mixed_101_001:s03:f1",
+     "topic": "teoria_jogos",
+     "text": "Uma estratégia é estritamente dominante quando rende mais que qualquer outra, seja qual for a escolha dos demais."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_083",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101083,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_083:s00",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_083:s00:f0",
+     "topic": "politica_monetaria",
+     "text": "Uma política monetária expansionista tende a depreciar a moeda doméstica em câmbio flutuante."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_083:s01",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_083:s01:f0",
+     "topic": "politica_monetaria",
+     "text": "No regime de metas de inflação, o banco central ajusta os juros para levar a inflação esperada à meta."
+    },
+    {
+     "id": "synth_pt_mixed_101_083:s01:f1",
+     "topic": "politica_monetaria",
+     "text": "Na armadilha da liquidez, com juros perto de zero, a política monetária convencional perde força."
+    },
+    {
+     "id": "synth_pt_mixed_101_083:s01:f2",
+     "topic": "politica_monetaria",
+     "text": "Comprar títulos públicos no mercado aberto aumenta a base monetária."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_083:s02",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_083:s02:f0",
+     "topic": "politica_monetaria",
+     "text": "Aumentar o depósito compulsório reduz o multiplicador monetário."
+    },
+    {
+     "id": "synth_pt_mixed_101_083:s02:f1",
+     "topic": "politica_monetaria",
+     "text": "No Brasil, a meta da taxa Selic é definida pelo Comitê de Política Monetária do Banco Central."
+    },
+    {
+     "id": "synth_pt_mixed_101_083:s02:f2",
+     "topic": "politica_monetaria",
+     "text": "Elevar a taxa básica de juros tende a reduzir o consumo e o investimento e a conter a inflação."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_083:s03",
+   "topic": "politica_monetaria",
+   "title": "Política monetária",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_083:s03:f0",
+     "topic": "politica_monetaria",
+     "text": "A política monetária afeta a inflação com defasagens de vários meses."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "doc_id": "synth_pt_mixed_101_194",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101194,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_194:s00",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_194:s00:f0",
+     "topic": "series_numericas",
+     "text": "A série harmônica, soma de 1/n, diverge."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s00:f1",
+     "topic": "series_numericas",
+     "text": "A série geométrica de razão r converge exatamente quando |r| < 1, e então sua soma é o primeiro termo dividido por 1 − r."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s00:f2",
+     "topic": "series_numericas",
+     "text": "Uma série converge quando a sequência de suas somas parciais tem limite finito."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_194:s01",
+   "topic": "equilibrio_quimico",
+   "title": "Equilíbrio químico",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_194:s01:f0",
+     "topic": "equilibrio_quimico",
+     "text": "Um catalisador acelera a chegada ao equilíbrio sem alterar sua posição."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s01:f1",
+     "topic": "equilibrio_quimico",
+     "text": "No equilíbrio químico, as velocidades das reações direta e inversa são iguais."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s01:f2",
+     "topic": "equilibrio_quimico",
+     "text": "Pelo princípio de Le Chatelier, um sistema em equilíbrio perturbado se desloca para reduzir a perturbação."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_194:s02",
+   "topic": "celula",
+   "title": "A célula",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_194:s02:f0",
+     "topic": "celula",
+     "text": "A meiose produz quatro células com metade do número de cromossomos da célula original."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s02:f1",
+     "topic": "celula",
+     "text": "A membrana plasmática é formada por uma bicamada de fosfolipídios com proteínas inseridas."
+    },
+    {
+     "id": "synth_pt_mixed_101_194:s02:f2",
+     "topic": "celula",
+     "text": "Na mitose, uma célula se divide em duas células filhas com o mesmo número de cromossomos da célula original."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_194:s03",
+   "topic": "series_numericas",
+   "title": "Séries numéricas",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_194:s03:f0",
+     "topic": "series_numericas",
+     "text": "Se uma série converge, seu termo geral tende a zero, mas o termo geral tender a zero não garante a convergência."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

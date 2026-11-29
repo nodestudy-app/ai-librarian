@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_101_088",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101088,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_088:s00",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_088:s00:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Um conjunto de vetores é linearmente independente quando a única combinação linear deles que dá o vetor nulo tem todos os coeficientes nulos."
+    },
+    {
+     "id": "synth_pt_mixed_101_088:s00:f1",
+     "topic": "espacos_vetoriais",
+     "text": "Todas as bases de um espaço vetorial de dimensão finita têm o mesmo número de elementos, chamado dimensão."
+    },
+    {
+     "id": "synth_pt_mixed_101_088:s00:f2",
+     "topic": "espacos_vetoriais",
+     "text": "Uma base de um espaço vetorial é um conjunto linearmente independente que gera o espaço."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_088:s01",
+   "topic": "custos_producao",
+   "title": "Custos de produção",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_088:s01:f0",
+     "topic": "custos_producao",
+     "text": "O custo marginal é o aumento do custo total ao produzir uma unidade a mais."
+    },
+    {
+     "id": "synth_pt_mixed_101_088:s01:f1",
+     "topic": "custos_producao",
+     "text": "A curva de custo marginal corta a curva de custo médio no ponto mínimo do custo médio."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_088:s02",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_088:s02:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Em R³, quatro vetores quaisquer são sempre linearmente dependentes."
+    },
+    {
+     "id": "synth_pt_mixed_101_088:s02:f1",
+     "topic": "espacos_vetoriais",
+     "text": "O posto de uma matriz é o número máximo de colunas linearmente independentes."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_088:s03",
+   "topic": "custos_producao",
+   "title": "Custos de produção",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_088:s03:f0",
+     "topic": "custos_producao",
+     "text": "No longo prazo todos os custos são variáveis."
+    },
+    {
+     "id": "synth_pt_mixed_101_088:s03:f1",
+     "topic": "custos_producao",
+     "text": "O custo de oportunidade de um recurso é o valor da melhor alternativa abandonada para usá-lo."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

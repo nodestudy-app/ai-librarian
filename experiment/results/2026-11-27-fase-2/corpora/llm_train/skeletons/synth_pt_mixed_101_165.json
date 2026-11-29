@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_165",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101165,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_165:s00",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_165:s00:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O passivo reúne as obrigações da empresa com terceiros."
+    },
+    {
+     "id": "synth_pt_mixed_101_165:s00:f1",
+     "topic": "balanco_patrimonial",
+     "text": "O ativo reúne os bens e direitos da empresa."
+    },
+    {
+     "id": "synth_pt_mixed_101_165:s00:f2",
+     "topic": "balanco_patrimonial",
+     "text": "O ativo circulante inclui itens que devem virar caixa em até doze meses."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_165:s01",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_165:s01:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O índice de liquidez corrente é o ativo circulante dividido pelo passivo circulante."
+    },
+    {
+     "id": "synth_pt_mixed_101_165:s01:f1",
+     "topic": "balanco_patrimonial",
+     "text": "Receitas aumentam o patrimônio líquido e despesas o reduzem."
+    },
+    {
+     "id": "synth_pt_mixed_101_165:s01:f2",
+     "topic": "balanco_patrimonial",
+     "text": "A depreciação distribui o custo de um ativo imobilizado ao longo de sua vida útil."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_165:s02",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_165:s02:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O balanço mostra a posição da empresa em uma data, enquanto a demonstração do resultado mostra um período."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_165:s03",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_165:s03:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O balanço patrimonial obedece à equação ativo = passivo + patrimônio líquido."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

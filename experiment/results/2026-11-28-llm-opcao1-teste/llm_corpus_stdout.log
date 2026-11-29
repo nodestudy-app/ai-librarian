@@ -1,0 +1,14 @@
+estimate before the run (local servers: no price, no ceiling)
+  documents: 5 per language x 2 (pt, en); 500 words a page
+  target page, in the canned body the filter reads: 3229-3244 chars (chunk 2000; 2-2 chunks a page)
+  per document (mean):
+    writer  cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit:   12.2 calls      2329 in     3751 out tokens
+    filter  cyankiwi/Qwen3.8-27B-AWQ-INT4:   22.0 calls     24594 in      470 out tokens
+  total:
+    writer  cyankiwi/Ministral-3-14B-Instruct-2512-AWQ-4bit:    122 calls      23289 in     37506 out tokens
+    filter  cyankiwi/Qwen3.8-27B-AWQ-INT4:    220 calls     245942 in      4705 out tokens
+    all     :    342 calls     269231 in     42211 out tokens
+pt: filter 20 of 41 questions kept -> runs/llm/opcao1/20260915/filter/pt
+en: filter 20 of 41 questions kept -> runs/llm/opcao1/20260915/filter/en
+review: runs/llm/opcao1/20260915/review/REVIEW_pt.md
+review: runs/llm/opcao1/20260915/review/REVIEW_en.md

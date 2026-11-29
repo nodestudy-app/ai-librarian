@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_202_004",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 202004,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_004:s00",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_004:s00:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    },
+    {
+     "id": "synth_pt_mixed_202_004:s00:f1",
+     "topic": "genetica_mendeliana",
+     "text": "Genes ligados no mesmo cromossomo tendem a ir juntos para os gametas e não se distribuem independentemente, como prevê a segunda lei de Mendel."
+    },
+    {
+     "id": "synth_pt_mixed_202_004:s00:f2",
+     "topic": "genetica_mendeliana",
+     "text": "No cruzamento de dois heterozigotos Aa, a proporção fenotípica esperada é 3 dominantes para 1 recessivo."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_004:s01",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_004:s01:f0",
+     "topic": "numeros_complexos",
+     "text": "A unidade imaginária i satisfaz i² = −1."
+    },
+    {
+     "id": "synth_pt_mixed_202_004:s01:f1",
+     "topic": "numeros_complexos",
+     "text": "O módulo de a + bi é a raiz quadrada de a² + b²."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_202_004:s02",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_004:s02:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Um alelo dominante se manifesta mesmo em heterozigose."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_202_004:s03",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_004:s03:f0",
+     "topic": "inducao_matematica",
+     "text": "O princípio da boa ordenação diz que todo conjunto não vazio de inteiros positivos tem um menor elemento."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

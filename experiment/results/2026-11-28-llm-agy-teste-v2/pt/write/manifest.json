@@ -1,0 +1,654 @@
+{
+ "stage": "write",
+ "set": "agy-hydrogen-codex",
+ "language": "pt",
+ "n": 5,
+ "writer": "llm:agy:gemini-4-hydrogen-low#0da5626820ad",
+ "role": {
+  "model": "gemini-4-hydrogen-low",
+  "revision": null,
+  "quantization": null,
+  "family": "gemini",
+  "effort": null,
+  "host": "agy CLI (local subscription)",
+  "provider": "agy",
+  "cli_version": "1.5.19",
+  "temperature_controllable": false,
+  "seed_controllable": false,
+  "date": "2026-11-28",
+  "family_declared": true,
+  "family_in_model_name": true
+ },
+ "role_sha256": "c21afe908ad935d36b872330086a4218032c5afecd22dead9f13f71071201d3c",
+ "config_hash": "8bdd1adf01ee9bcc420fff43b65288b437429c05a957929d4c86f714e533c939",
+ "inputs_sha256": "e53d3bd48a6e3d02410a605686d4dd41b8d76992fefffdec8128bfa75e192a40",
+ "output_sha256": "124d78450ffab4eaec55deba89a98fac4da1ed9f70928acc254dc80b81585002",
+ "words_per_fact": 120,
+ "pages": 4,
+ "prompts_sha256": "0da5626820ad3d9dc1ca01c1573643a9dcdbabad16b18fa1cea7f41e4607c306",
+ "facts_per_page": [
+  3,
+  4
+ ],
+ "rule2": {
+  "checker": {
+   "model": "gpt-6-luna",
+   "revision": null,
+   "quantization": null,
+   "family": "openai",
+   "effort": null,
+   "host": "codex CLI (local subscription)",
+   "provider": "codex",
+   "cli_version": "codex-cli 0.172.0",
+   "temperature_controllable": false,
+   "seed_controllable": false,
+   "date": "2026-11-28",
+   "family_declared": true,
+   "family_in_model_name": true
+  },
+  "checker_sha256": "31b89ead31974889292c429f73037e0479442b4981d11f4819fa5d4b9968d18e",
+  "prompts_sha256": "69379f715b48aed3316f6682c91d3cc178835fefa44bbf9ba5236b8fe348dcc7",
+  "repair_prompts_sha256": "53f8afbdc02e5d78916c787fc5a963db2be7e0d5abc0628753d4d25260de7573",
+  "summary": {
+   "pages_checked": 20,
+   "pass_first_time": 10,
+   "failed_first_time": 10,
+   "rewritten": 10,
+   "repaired": 10,
+   "redone": 0,
+   "passed_after_rewrite": 9,
+   "excluded_pages": [
+    "synth_pt_mixed_20260915_004:s02"
+   ],
+   "excluded_documents": [
+    "synth_pt_mixed_20260915_004"
+   ]
+  },
+  "excluded": [
+   {
+    "doc": "synth_pt_mixed_20260915_004",
+    "section": "synth_pt_mixed_20260915_004:s02",
+    "title": "Leis dos gases",
+    "reason": "rule 2: 3 sentence(s) beyond the facts still after 2 repair(s)",
+    "propositions": [
+     "Assim, a validade do modelo ideal restringe-se a cenários que evitam essas condições de alta pressão e baixa temperatura.",
+     "O cálculo dessa grandeza exige, naturalmente, o valor numérico da constante que aparece no numerador.",
+     "Esse valor numérico permite avaliar quantitativamente a velocidade quadrática média a partir da temperatura absoluta e da massa molar."
+    ],
+    "first_propositions": [
+     "Quando a pressão é elevada ou a temperatura é reduzida, o afastamento em relação ao comportamento ideal torna-se evidente."
+    ],
+    "missing_facts": [],
+    "history": [
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       4
+      ],
+      "missing": [],
+      "parsed": true
+     },
+     {
+      "event": "repair",
+      "attempt": 1,
+      "sentences": [
+       {
+        "n": 4,
+        "text": "Quando a pressão é elevada ou a temperatura é reduzida, o afastamento em relação ao comportamento ideal torna-se evidente.",
+        "action": "remove",
+        "replacement": null
+       }
+      ],
+      "raw": "4 | REMOVE"
+     },
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       5,
+       9,
+       15
+      ],
+      "missing": [],
+      "parsed": true
+     },
+     {
+      "event": "repair",
+      "attempt": 2,
+      "sentences": [
+       {
+        "n": 5,
+        "text": "Para compreender a agitação térmica das partículas, recorre-se à descrição microscópica fornecida pela teoria cinética dos gases.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 9,
+        "text": "Essa relação estabelece a base para analisar a rapidez com que as moléculas se deslocam.",
+        "action": "remove",
+        "replacement": null
+       },
+       {
+        "n": 15,
+        "text": "A partir da relação entre temperatura e movimento molecular, obtém-se uma medida característica da velocidade das partículas.",
+        "action": "remove",
+        "replacement": null
+       }
+      ],
+      "raw": "5 | REMOVE\n9 | REMOVE\n15 | REMOVE"
+     },
+     {
+      "event": "check",
+      "verdict": "FAIL",
+      "new": [
+       4,
+       16,
+       19
+      ],
+      "missing": [],
+      "parsed": true
+     }
+    ],
+    "page": "O estudo do comportamento dos gases reúne relações fundamentais entre grandezas macroscópicas e propriedades moleculares. Em condições extremas, contudo, o modelo idealizado deixa de representar com precisão o sistema observado. Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura. Assim, a validade do modelo ideal restringe-se a cenários que evitam essas condições de alta pressão e baixa temperatura. Pela teoria cinética dos gases, a energia cinética média de translação de uma molécula é três meios de $k$ vezes a temperatura absoluta, em que $k$ é a constante de Boltzmann. Em notação formal, essa grandeza é expressa por $\\bar{E}_c = \\frac{3}{2} k T$, sendo $T$ a temperatura absoluta. Nota-se, portanto, que a energia cinética média de translação por molécula depende diretamente da temperatura absoluta e da constante de Boltzmann. Os pontos centrais desta seção podem ser sintetizados na lista a seguir:\n\n- Gases reais desviam do comportamento ideal em alta pressão e baixa temperatura.\n- Pela teoria cinética dos gases, a energia cinética média de translação de uma molécula vale $\\frac{3}{2} k T$, em que $k$ é a constante de Boltzmann e $T$ é a temperatura absoluta.\n- A velocidade quadrática média das moléculas de um gás é dada por $v = \\sqrt{\\frac{3RT}{M}}$, em que $R$ é a constante dos gases, $T$ é a temperatura absoluta e $M$ é a massa molar.\n- A constante dos gases $R$ vale aproximadamente $8,314\\text{ J}/(\\text{mol}\\cdot\\text{K})$.\n\nA velocidade quadrática média das moléculas de um gás é a raiz quadrada de $3RT$ dividido pela massa molar. Simbolicamente, escreve-se $v = \\sqrt{\\frac{3RT}{M}}$, onde $M$ representa a massa molar do gás. Dessa expressão, vê-se que a velocidade quadrática média cresce com a raiz quadrada da temperatura absoluta e varia de forma inversamente proporcional à raiz quadrada da massa molar. O cálculo dessa grandeza exige, naturalmente, o valor numérico da constante que aparece no numerador. A constante dos gases $R$ vale aproximadamente $8,314\\text{ J}$ por mol por kelvin. Em unidades do sistema internacional, registra-se $R \\approx 8,314\\text{ J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$. Esse valor numérico permite avaliar quantitativamente a velocidade quadrática média a partir da temperatura absoluta e da massa molar. Desse modo, os quatro resultados apresentados articulam o limite de validade do comportamento ideal, a energia cinética média de translação, a velocidade quadrática média e o valor da constante dos gases."
+   }
+  ]
+ },
+ "date": "2026-11-28",
+ "report": {
+  "wall_seconds": 1696.808,
+  "by_role": {
+   "writer": {
+    "model": "gemini-4-hydrogen-low",
+    "revision": null,
+    "host": "agy CLI (local subscription)",
+    "live_calls": 33,
+    "cached_calls": 0,
+    "seconds": 377.299,
+    "prompt_tokens": 665682,
+    "completion_tokens": 66326,
+    "tokens_per_s": 175.79
+   },
+   "rule2": {
+    "model": "gpt-6-luna",
+    "revision": null,
+    "host": "codex CLI (local subscription)",
+    "live_calls": 33,
+    "cached_calls": 0,
+    "seconds": 1319.206,
+    "prompt_tokens": 570027,
+    "completion_tokens": 127907,
+    "tokens_per_s": 96.96
+   }
+  },
+  "live_calls": 66,
+  "prompt_tokens": 1235709,
+  "completion_tokens": 194233,
+  "mean_tokens_per_s": 114.49,
+  "wall_tokens_per_s": 114.47,
+  "calls": [
+   {
+    "role": "writer",
+    "seconds": 16.2735,
+    "prompt_tokens": 21055,
+    "completion_tokens": 3448,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.5853,
+    "prompt_tokens": 21784,
+    "completion_tokens": 394,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.8077,
+    "prompt_tokens": 21057,
+    "completion_tokens": 2145,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.0403,
+    "prompt_tokens": 21704,
+    "completion_tokens": 792,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.7839,
+    "prompt_tokens": 21690,
+    "completion_tokens": 617,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.5146,
+    "prompt_tokens": 21026,
+    "completion_tokens": 1861,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 14.9001,
+    "prompt_tokens": 21048,
+    "completion_tokens": 3707,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 15.1296,
+    "prompt_tokens": 21051,
+    "completion_tokens": 3594,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.106,
+    "prompt_tokens": 21690,
+    "completion_tokens": 1032,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 16.217,
+    "prompt_tokens": 21045,
+    "completion_tokens": 3768,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.4563,
+    "prompt_tokens": 21554,
+    "completion_tokens": 822,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.7336,
+    "prompt_tokens": 20984,
+    "completion_tokens": 2613,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.9684,
+    "prompt_tokens": 21029,
+    "completion_tokens": 1571,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.251,
+    "prompt_tokens": 21042,
+    "completion_tokens": 1736,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.2341,
+    "prompt_tokens": 21805,
+    "completion_tokens": 1158,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 15.2093,
+    "prompt_tokens": 21037,
+    "completion_tokens": 3792,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.0136,
+    "prompt_tokens": 21035,
+    "completion_tokens": 1724,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.6777,
+    "prompt_tokens": 21038,
+    "completion_tokens": 2134,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 17.881,
+    "prompt_tokens": 21018,
+    "completion_tokens": 4519,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 9.2922,
+    "prompt_tokens": 21805,
+    "completion_tokens": 1053,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.4278,
+    "prompt_tokens": 21008,
+    "completion_tokens": 1686,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.4165,
+    "prompt_tokens": 21622,
+    "completion_tokens": 1091,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.9143,
+    "prompt_tokens": 21038,
+    "completion_tokens": 1687,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 15.4284,
+    "prompt_tokens": 21006,
+    "completion_tokens": 3897,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 11.201,
+    "prompt_tokens": 21035,
+    "completion_tokens": 1687,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 10.6667,
+    "prompt_tokens": 21784,
+    "completion_tokens": 1626,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.2693,
+    "prompt_tokens": 3073,
+    "completion_tokens": 901,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 14.7374,
+    "prompt_tokens": 21041,
+    "completion_tokens": 3745,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.9195,
+    "prompt_tokens": 21551,
+    "completion_tokens": 837,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 13.2424,
+    "prompt_tokens": 21037,
+    "completion_tokens": 2100,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 7.6999,
+    "prompt_tokens": 21745,
+    "completion_tokens": 747,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 8.9403,
+    "prompt_tokens": 21764,
+    "completion_tokens": 1078,
+    "turns": 1
+   },
+   {
+    "role": "writer",
+    "seconds": 12.3601,
+    "prompt_tokens": 2481,
+    "completion_tokens": 2764,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 63.975,
+    "prompt_tokens": 17411,
+    "completion_tokens": 6270,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 47.3466,
+    "prompt_tokens": 17372,
+    "completion_tokens": 4735,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 39.0275,
+    "prompt_tokens": 17347,
+    "completion_tokens": 3785,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 48.5353,
+    "prompt_tokens": 17343,
+    "completion_tokens": 4851,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 35.1723,
+    "prompt_tokens": 17323,
+    "completion_tokens": 3243,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 12.4394,
+    "prompt_tokens": 17142,
+    "completion_tokens": 901,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 35.8668,
+    "prompt_tokens": 17331,
+    "completion_tokens": 3463,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 36.5323,
+    "prompt_tokens": 17358,
+    "completion_tokens": 3489,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 24.7919,
+    "prompt_tokens": 17306,
+    "completion_tokens": 2165,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 12.7931,
+    "prompt_tokens": 17222,
+    "completion_tokens": 891,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 17.8999,
+    "prompt_tokens": 17226,
+    "completion_tokens": 1505,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 22.4927,
+    "prompt_tokens": 17136,
+    "completion_tokens": 1951,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 16.7802,
+    "prompt_tokens": 17189,
+    "completion_tokens": 1391,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 76.0232,
+    "prompt_tokens": 17425,
+    "completion_tokens": 7750,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 48.8074,
+    "prompt_tokens": 17329,
+    "completion_tokens": 4881,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 13.9865,
+    "prompt_tokens": 17289,
+    "completion_tokens": 1033,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 11.1487,
+    "prompt_tokens": 17182,
+    "completion_tokens": 645,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 21.0271,
+    "prompt_tokens": 17382,
+    "completion_tokens": 1805,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 85.8679,
+    "prompt_tokens": 17389,
+    "completion_tokens": 8965,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 92.8701,
+    "prompt_tokens": 17327,
+    "completion_tokens": 9761,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 46.6603,
+    "prompt_tokens": 17209,
+    "completion_tokens": 4576,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 28.4154,
+    "prompt_tokens": 17135,
+    "completion_tokens": 2629,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 17.6087,
+    "prompt_tokens": 17200,
+    "completion_tokens": 1475,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 14.2591,
+    "prompt_tokens": 17183,
+    "completion_tokens": 1053,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 54.0377,
+    "prompt_tokens": 17300,
+    "completion_tokens": 5330,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 32.5702,
+    "prompt_tokens": 17212,
+    "completion_tokens": 3003,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 16.916,
+    "prompt_tokens": 17144,
+    "completion_tokens": 1385,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 36.1233,
+    "prompt_tokens": 17259,
+    "completion_tokens": 3474,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 18.2531,
+    "prompt_tokens": 17219,
+    "completion_tokens": 1523,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 111.0906,
+    "prompt_tokens": 17376,
+    "completion_tokens": 11746,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 79.8319,
+    "prompt_tokens": 17349,
+    "completion_tokens": 8226,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 78.2492,
+    "prompt_tokens": 17274,
+    "completion_tokens": 8120,
+    "turns": 1
+   },
+   {
+    "role": "rule2",
+    "seconds": 21.8063,
+    "prompt_tokens": 17138,
+    "completion_tokens": 1887,
+    "turns": 1
+   }
+  ]
+ }
+}

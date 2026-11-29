@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_202_001",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 202001,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_202_001:s00",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_001:s00:f0",
+     "topic": "inflacao",
+     "text": "Inflação inesperada transfere riqueza dos credores para os devedores."
+    },
+    {
+     "id": "synth_pt_mixed_202_001:s00:f1",
+     "topic": "inflacao",
+     "text": "Deflação é a queda persistente do nível geral de preços."
+    },
+    {
+     "id": "synth_pt_mixed_202_001:s00:f2",
+     "topic": "inflacao",
+     "text": "Inflação é o aumento persistente e generalizado do nível de preços."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_202_001:s01",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_001:s01:f0",
+     "topic": "inflacao",
+     "text": "A taxa de juros real é aproximadamente a taxa nominal menos a inflação esperada."
+    },
+    {
+     "id": "synth_pt_mixed_202_001:s01:f1",
+     "topic": "inflacao",
+     "text": "O IPCA é o índice oficial usado para a meta de inflação no Brasil."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_001:s02",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_001:s02:f0",
+     "topic": "inflacao",
+     "text": "A inflação de demanda surge quando a demanda agregada cresce mais que a capacidade de produção."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_202_001:s03",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_202_001:s03:f0",
+     "topic": "inflacao",
+     "text": "Um choque de oferta, como a alta do petróleo, pode elevar a inflação e reduzir o produto ao mesmo tempo."
+    },
+    {
+     "id": "synth_pt_mixed_202_001:s03:f1",
+     "topic": "inflacao",
+     "text": "A teoria quantitativa da moeda parte da equação MV = PY e supõe a velocidade V estável."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

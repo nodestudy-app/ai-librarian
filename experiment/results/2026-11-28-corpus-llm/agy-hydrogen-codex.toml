@@ -1,0 +1,34 @@
+# The writer is Gemini 4 Hydrogen through the local `agy` CLI; the filter and the rule 2 check are `gpt-6-luna` (the OpenAI
+# "luna" model) through the local `codex` CLI. Both run on the user's own subscriptions (no key, no price, no ceiling), and
+# the two families differ (decision 0010). Neither CLI controls the temperature or the seed, so a rerun is reproduced from
+# the cache, not from the model; the manifest records provider, model, CLI version and date.
+# Needs `agy` and `codex` on PATH (or AGY_BIN / CODEX_BIN) and a signed-in session in each. Model ids: `agy models`,
+# `codex debug models` (the bare id `luna` is refused by a ChatGPT account; the slug is `gpt-6-luna`).
+name = "agy-hydrogen-codex"
+description = "writer gemini-4-hydrogen-low through agy, filter and rule 2 check gpt-6-luna through codex"
+
+[writer]
+provider = "agy"
+model = "gemini-4-hydrogen-low"
+family = "gemini"
+gpu = "agy CLI (local subscription)"
+
+[filter]
+provider = "codex"
+model = "gpt-6-luna"
+family = "openai"           # declared: a CLI model id may not carry its family, and the manifest says it was declared
+gpu = "codex CLI (local subscription)"
+
+# Factuality (item 2b.5, scripts/run_factuality.py): the generator reads only what an arm sent; the judge is of another family
+# (decision 0010). Proposed, pending the user's decision: the generator is the writer's model and the judge is the filter's.
+[generator]
+provider = "agy"
+model = "gemini-4-hydrogen-low"
+family = "gemini"
+gpu = "agy CLI (local subscription)"
+
+[judge]
+provider = "codex"
+model = "gpt-6-luna"
+family = "openai"
+gpu = "codex CLI (local subscription)"

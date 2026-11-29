@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_164",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101164,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_164:s00",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_164:s00:f0",
+     "topic": "leis_newton",
+     "text": "As leis de Newton valem em referenciais inerciais."
+    },
+    {
+     "id": "synth_pt_mixed_101_164:s00:f1",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_164:s01",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_164:s01:f0",
+     "topic": "valor_presente",
+     "text": "O valor presente líquido de um projeto é a soma dos fluxos descontados menos o investimento inicial."
+    },
+    {
+     "id": "synth_pt_mixed_101_164:s01:f1",
+     "topic": "valor_presente",
+     "text": "Um projeto com valor presente líquido positivo cria valor à taxa de desconto usada."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_164:s02",
+   "topic": "balanco_patrimonial",
+   "title": "Balanço patrimonial",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_164:s02:f0",
+     "topic": "balanco_patrimonial",
+     "text": "O ativo circulante inclui itens que devem virar caixa em até doze meses."
+    },
+    {
+     "id": "synth_pt_mixed_101_164:s02:f1",
+     "topic": "balanco_patrimonial",
+     "text": "O balanço mostra a posição da empresa em uma data, enquanto a demonstração do resultado mostra um período."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_164:s03",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_164:s03:f0",
+     "topic": "valor_presente",
+     "text": "Projetos com fluxos que trocam de sinal mais de uma vez podem ter mais de uma taxa interna de retorno."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# The 2026-09-28 test (experiment/llm_test_2026-09-28): hosted APIs, no seed, effort "none". The ids, endpoints and
+# effort are the manifest's; the key variables and token field are not recorded there and are assumptions (check them
+# before a run: the cache key has neither, so a wrong guess still replays that test's cache). Needs --prices and --max-usd.
+name = "gemini-api"
+description = "writer gemini-3.8-flash, filter qwen3.8-flash (the 2026-09-28 configuration)"
+
+[writer]
+provider = "openai-compat"
+model = "gemini-3.8-flash"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+key_env = "GEMINI_API_KEY"
+family = "gemini"
+effort = "none"
+temperature = 0
+
+[filter]
+provider = "openai-compat"
+model = "qwen3.8-flash"
+base_url = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+key_env = "DASHSCOPE_API_KEY"
+family = "qwen"
+effort = "none"
+temperature = 0

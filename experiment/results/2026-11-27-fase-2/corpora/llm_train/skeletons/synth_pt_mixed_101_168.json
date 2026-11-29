@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_168",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101168,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_168:s00",
+   "topic": "acidos_bases",
+   "title": "Ácidos e bases",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_168:s00:f0",
+     "topic": "acidos_bases",
+     "text": "A 25 °C, uma solução neutra tem pH 7."
+    },
+    {
+     "id": "synth_pt_mixed_101_168:s00:f1",
+     "topic": "acidos_bases",
+     "text": "A 25 °C, a soma do pH e do pOH de uma solução aquosa é 14."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_168:s01",
+   "topic": "valor_presente",
+   "title": "Valor presente líquido",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_168:s01:f0",
+     "topic": "valor_presente",
+     "text": "Um projeto com valor presente líquido positivo cria valor à taxa de desconto usada."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_168:s02",
+   "topic": "logica_proposicional",
+   "title": "Lógica proposicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_168:s02:f0",
+     "topic": "logica_proposicional",
+     "text": "A recíproca de p → q é q → p, que não é equivalente à implicação original."
+    },
+    {
+     "id": "synth_pt_mixed_101_168:s02:f1",
+     "topic": "logica_proposicional",
+     "text": "A negação de \"para todo x, P(x)\" é \"existe x tal que não P(x)\"."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_168:s03",
+   "topic": "teste_hipoteses",
+   "title": "Teste de hipóteses",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_168:s03:f0",
+     "topic": "teste_hipoteses",
+     "text": "Não rejeitar a hipótese nula não prova que ela é verdadeira."
+    },
+    {
+     "id": "synth_pt_mixed_101_168:s03:f1",
+     "topic": "teste_hipoteses",
+     "text": "Fazer muitos testes ao mesmo nível de 5% aumenta a chance de pelo menos um falso positivo."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

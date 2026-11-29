@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_196",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101196,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_196:s00",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_196:s00:f0",
+     "topic": "intervalo_confianca",
+     "text": "A margem de erro de um intervalo de confiança é metade de sua largura."
+    },
+    {
+     "id": "synth_pt_mixed_101_196:s00:f1",
+     "topic": "intervalo_confianca",
+     "text": "Com variância conhecida, o intervalo de 95% para a média é a média amostral mais ou menos 1,96·σ/√n."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_196:s01",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_196:s01:f0",
+     "topic": "numeros_complexos",
+     "text": "O conjugado de a + bi é a − bi."
+    },
+    {
+     "id": "synth_pt_mixed_101_196:s01:f1",
+     "topic": "numeros_complexos",
+     "text": "Pelo teorema fundamental da álgebra, todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_196:s02",
+   "topic": "integral_definida",
+   "title": "Integral definida",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_196:s02:f0",
+     "topic": "integral_definida",
+     "text": "O valor médio de f em [a, b] é a integral de f nesse intervalo dividida por b − a."
+    },
+    {
+     "id": "synth_pt_mixed_101_196:s02:f1",
+     "topic": "integral_definida",
+     "text": "A integral de f entre a e c é a soma das integrais de a a b e de b a c."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_196:s03",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_196:s03:f0",
+     "topic": "intervalo_confianca",
+     "text": "Aumentar o nível de confiança, mantido o tamanho da amostra, alarga o intervalo."
+    },
+    {
+     "id": "synth_pt_mixed_101_196:s03:f1",
+     "topic": "intervalo_confianca",
+     "text": "Um intervalo de 95% para a diferença entre duas médias que não contém zero corresponde a rejeitar a igualdade das médias ao nível de 5%."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

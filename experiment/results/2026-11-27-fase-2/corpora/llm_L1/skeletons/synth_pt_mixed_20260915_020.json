@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20260915_020",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20260915020,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20260915_020:s00",
+   "topic": "probabilidade_condicional",
+   "title": "Probabilidade condicional",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_020:s00:f0",
+     "topic": "probabilidade_condicional",
+     "text": "Em um teste diagnóstico, a sensibilidade é a probabilidade de resultado positivo dado que a pessoa tem a doença."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_020:s00:f1",
+     "topic": "probabilidade_condicional",
+     "text": "Em geral P(A|B) é diferente de P(B|A), e confundir as duas é a falácia do promotor."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_020:s01",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_020:s01:f0",
+     "topic": "intervalo_confianca",
+     "text": "Um intervalo de 95% de confiança é produzido por um procedimento que cobre o parâmetro verdadeiro em 95% das amostras repetidas."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_020:s01:f1",
+     "topic": "intervalo_confianca",
+     "text": "Um intervalo de 95% para a diferença entre duas médias que não contém zero corresponde a rejeitar a igualdade das médias ao nível de 5%."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_020:s01:f2",
+     "topic": "intervalo_confianca",
+     "text": "Aumentar o nível de confiança, mantido o tamanho da amostra, alarga o intervalo."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_020:s02",
+   "topic": "grafos",
+   "title": "Grafos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_020:s02:f0",
+     "topic": "grafos",
+     "text": "Em qualquer grafo, a soma dos graus dos vértices é o dobro do número de arestas."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20260915_020:s03",
+   "topic": "inflacao",
+   "title": "Inflação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20260915_020:s03:f0",
+     "topic": "inflacao",
+     "text": "Um choque de oferta, como a alta do petróleo, pode elevar a inflação e reduzir o produto ao mesmo tempo."
+    },
+    {
+     "id": "synth_pt_mixed_20260915_020:s03:f1",
+     "topic": "inflacao",
+     "text": "Deflação é a queda persistente do nível geral de preços."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

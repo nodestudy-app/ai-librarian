@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_016",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121016,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_016:s00",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_016:s00:f0",
+     "topic": "regressao_linear",
+     "text": "Correlação entre duas variáveis não implica que uma cause a outra."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_016:s01",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_016:s01:f0",
+     "topic": "ordenacao",
+     "text": "Toda ordenação baseada em comparações faz Ω(n log n) comparações no pior caso."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_016:s02",
+   "topic": "circuitos_eletricos",
+   "title": "Circuitos elétricos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_016:s02:f0",
+     "topic": "circuitos_eletricos",
+     "text": "Pela lei das malhas de Kirchhoff, a soma das tensões ao longo de uma malha fechada é zero."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_016:s02:f1",
+     "topic": "circuitos_eletricos",
+     "text": "Resistores em série somam suas resistências."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_016:s02:f2",
+     "topic": "circuitos_eletricos",
+     "text": "Em um circuito em série, a corrente é a mesma em todos os elementos."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_016:s03",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_016:s03:f0",
+     "topic": "ordenacao",
+     "text": "Um algoritmo de ordenação é estável quando preserva a ordem relativa de elementos com chaves iguais."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_016:s03:f1",
+     "topic": "ordenacao",
+     "text": "O counting sort ordena inteiros de um intervalo pequeno em tempo linear sem comparar elementos."
+    }
+   ],
+   "structure": "derivation"
+  }
+ ]
+}

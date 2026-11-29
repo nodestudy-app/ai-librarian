@@ -1,0 +1,76 @@
+{
+ "doc_id": "synth_pt_mixed_101_069",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101069,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_069:s00",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_069:s00:f0",
+     "topic": "regressao_linear",
+     "text": "Na regressão simples, o R² é o quadrado do coeficiente de correlação entre x e y."
+    },
+    {
+     "id": "synth_pt_mixed_101_069:s00:f1",
+     "topic": "regressao_linear",
+     "text": "A omissão de uma variável relevante correlacionada com os regressores causa viés nos coeficientes estimados."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_069:s01",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_069:s01:f0",
+     "topic": "regressao_linear",
+     "text": "Correlação entre duas variáveis não implica que uma cause a outra."
+    },
+    {
+     "id": "synth_pt_mixed_101_069:s01:f1",
+     "topic": "regressao_linear",
+     "text": "Multicolinearidade forte entre regressores aumenta a variância das estimativas dos coeficientes."
+    }
+   ],
+   "structure": "list"
+  },
+  {
+   "id": "synth_pt_mixed_101_069:s02",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_069:s02:f0",
+     "topic": "regressao_linear",
+     "text": "O R² é a fração da variância de y explicada pelo modelo."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_069:s03",
+   "topic": "regressao_linear",
+   "title": "Regressão linear",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_069:s03:f0",
+     "topic": "regressao_linear",
+     "text": "O coeficiente angular da regressão simples é a covariância entre x e y dividida pela variância de x."
+    },
+    {
+     "id": "synth_pt_mixed_101_069:s03:f1",
+     "topic": "regressao_linear",
+     "text": "O método dos mínimos quadrados escolhe os coeficientes que minimizam a soma dos quadrados dos resíduos."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}

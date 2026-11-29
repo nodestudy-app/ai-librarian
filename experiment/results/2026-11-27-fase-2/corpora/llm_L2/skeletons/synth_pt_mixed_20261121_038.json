@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_038",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121038,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_038:s00",
+   "topic": "espacos_vetoriais",
+   "title": "Espaços vetoriais",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_038:s00:f0",
+     "topic": "espacos_vetoriais",
+     "text": "Um subespaço vetorial precisa conter o vetor nulo e ser fechado para soma e para multiplicação por escalar."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_038:s01",
+   "topic": "estequiometria",
+   "title": "Estequiometria",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_038:s01:f0",
+     "topic": "estequiometria",
+     "text": "A fórmula mínima dá a proporção mais simples entre os átomos de um composto."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_038:s01:f1",
+     "topic": "estequiometria",
+     "text": "O rendimento percentual é o rendimento real dividido pelo teórico, vezes cem."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_038:s01:f2",
+     "topic": "estequiometria",
+     "text": "Um mol contém aproximadamente 6,022 × 10²³ entidades, o número de Avogadro."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_038:s02",
+   "topic": "monopolio",
+   "title": "Monopólio",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_038:s02:f0",
+     "topic": "monopolio",
+     "text": "Um monopolista maximiza o lucro produzindo onde a receita marginal é igual ao custo marginal."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_038:s02:f1",
+     "topic": "monopolio",
+     "text": "Um monopólio natural surge quando uma única empresa atende o mercado com custo médio menor que várias empresas."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_038:s03",
+   "topic": "ordenacao",
+   "title": "Algoritmos de ordenação",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_038:s03:f0",
+     "topic": "ordenacao",
+     "text": "O heapsort ordena em tempo O(n log n) usando memória adicional constante."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_038:s03:f1",
+     "topic": "ordenacao",
+     "text": "O merge sort divide o vetor ao meio, ordena cada metade e intercala as duas, em tempo O(n log n)."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

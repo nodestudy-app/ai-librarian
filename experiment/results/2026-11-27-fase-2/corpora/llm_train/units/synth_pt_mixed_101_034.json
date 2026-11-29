@@ -1,0 +1,50 @@
+{
+"synth_pt_mixed_101_034:s00": [
+"O balanço patrimonial é uma das principais demonstrações financeiras de uma empresa, pois permite avaliar sua situação em um instante específico do tempo.",
+"Essa característica o distingue de outras demonstrações contábeis: o balanço mostra a posição da empresa em uma data, enquanto a demonstração do resultado mostra um período.",
+"Em outras palavras, o balanço funciona como uma fotografia da situação financeira, e a demonstração do resultado funciona como um filme das operações ao longo do tempo.",
+"Entre as análises que podem ser feitas a partir do balanço, destaca-se o estudo da liquidez.",
+"O índice de liquidez corrente é o ativo circulante dividido pelo passivo circulante, ou seja, $LC = \\frac{\\text{Ativo Circulante}}{\\text{Passivo Circulante}}$.",
+"- O balanço patrimonial retrata a posição da empresa em uma data.",
+"- A demonstração do resultado retrata o desempenho em um período.",
+"- O índice de liquidez corrente é o ativo circulante dividido pelo passivo circulante.",
+"Compreender essa distinção entre data e período é fundamental para interpretar corretamente as informações contábeis, pois cada demonstração responde a uma pergunta diferente sobre a empresa."
+],
+"synth_pt_mixed_101_034:s01": [
+"A teoria dos jogos estuda situações em que o resultado para cada participante depende não apenas de sua própria decisão, mas também das decisões dos outros.",
+"Nesse contexto, o conceito central é o de equilíbrio de Nash, que corresponde a um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia.",
+"Em outras palavras, dado o perfil, cada jogador, considerando fixas as escolhas dos demais, não tem incentivo para desviarse unilateralmente da estratégia que está adotando.",
+"Outra noção importante é a de estratégia estritamente dominante.",
+"Uma estratégia é estritamente dominante quando rende mais que qualquer outra, seja qual for a escolha dos demais.",
+"Isso significa que, independentemente do comportamento dos outros jogadores, essa estratégia sempre produz um resultado melhor para quem a adota do que qualquer alternativa disponível.",
+"Esses dois conceitos se conectam de maneira natural.",
+"Quando cada jogador possui uma estratégia estritamente dominante, o perfil formado por essas estratégias constitui um equilíbrio de Nash, pois, se todos adotam a estratégia que rende mais que qualquer outra, seja qual for a escolha dos demais, nenhum jogador ganha ao mudar sozinho de estratégia.",
+"Assim, a existência de estratégias dominantes para todos os jogadores garante que o perfil resultante seja estável contra desvios unilaterais."
+],
+"synth_pt_mixed_101_034:s02": [
+"Para compreender a formação dos custos de uma empresa, é fundamental distinguir entre curto prazo e longo prazo.",
+"No curto prazo, alguns insumos não podem ser alterados, e os pagamentos a eles associados constituem o custo fixo.",
+"O custo fixo não varia com a quantidade produzida no curto prazo, permanecendo constante independentemente do nível de produção da empresa.",
+"Já no longo prazo a situação é diferente.",
+"Como a empresa tem tempo suficiente para ajustar todos os seus fatores de produção, não existem elementos que permaneçam imutáveis: no longo prazo todos os custos são variáveis.",
+"Isso significa que a empresa pode modificar livremente o tamanho de suas instalações, a quantidade de máquinas e qualquer outro insumo que, no curto prazo, estaria fixado.",
+"Essa distinção entre os dois horizontes temporais permite analisar o comportamento dos custos médios quando a escala de produção se altera.",
+"Ao expandir sua produção no longo prazo, a empresa pode observar diferentes trajetórias para o custo por unidade produzida.",
+"Há economias de escala quando o custo médio de longo prazo cai à medida que a produção aumenta.",
+"Em outras palavras, se a empresa dobra sua produção e o custo por unidade diminui, dizemos que existem economias de escala naquele intervalo de produção.",
+"Portanto, os três conceitos apresentados se complementam: o custo fixo é um fenômeno característico do curto prazo, no qual alguns fatores não podem ser ajustados; no longo prazo, essa rigidez desaparece, pois todos os custos se tornam variáveis; e é justamente nesse horizonte de planejamento que as economias de escala podem ser identificadas, por meio da queda do custo médio de longo prazo quando a produção se expande."
+],
+"synth_pt_mixed_101_034:s03": [
+"A inflação pode ser afetada por choques que atuam sobre o lado da oferta da economia.",
+"Um choque de oferta, como a alta do petróleo, eleva os custos de produção e, portanto, pode elevar a inflação e reduzir o produto ao mesmo tempo.",
+"Esse movimento simultâneo de alta dos preços e queda do produto é o que caracteriza o efeito de um choque de oferta adverso.",
+"Para entender como a inflação se relaciona com as decisões monetárias, é útil considerar a taxa de juros real.",
+"A taxa de juros real é aproximadamente a taxa nominal menos a inflação esperada.",
+"Em símbolos, escrevemos",
+"$$r \\approx i - \\pi^{e},$$",
+"onde $r$ é a taxa de juros real, $i$ é a taxa de juros nominal e $\\pi^{e}$ é a inflação esperada.",
+"Essa relação mostra que o que importa para as decisões econômicas não é apenas o juro nominal observado, mas o juro corrigido pela inflação que os agentes antecipam.",
+"Assim, quando um choque de oferta eleva a inflação, a inflação esperada também tende a ser revisada, o que altera a taxa de juros real para um mesmo nível de juro nominal.",
+"Dessa forma, choques de oferta e a determinação da taxa de juros real estão conectados no estudo da inflação."
+]
+}

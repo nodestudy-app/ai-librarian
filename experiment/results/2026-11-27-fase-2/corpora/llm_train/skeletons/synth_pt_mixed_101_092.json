@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_101_092",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 101092,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_092:s00",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_092:s00:f0",
+     "topic": "inducao_matematica",
+     "text": "Na indução forte, supõe-se que a afirmação vale para todos os valores até n."
+    },
+    {
+     "id": "synth_pt_mixed_101_092:s00:f1",
+     "topic": "inducao_matematica",
+     "text": "Sem a base, um passo indutivo correto não prova nada."
+    },
+    {
+     "id": "synth_pt_mixed_101_092:s00:f2",
+     "topic": "inducao_matematica",
+     "text": "A soma dos n primeiros números ímpares é n²."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_092:s01",
+   "topic": "intervalo_confianca",
+   "title": "Intervalo de confiança",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_092:s01:f0",
+     "topic": "intervalo_confianca",
+     "text": "Para reduzir pela metade a largura do intervalo é preciso quadruplicar o tamanho da amostra."
+    },
+    {
+     "id": "synth_pt_mixed_101_092:s01:f1",
+     "topic": "intervalo_confianca",
+     "text": "Com variância conhecida, o intervalo de 95% para a média é a média amostral mais ou menos 1,96·σ/√n."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_092:s02",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_092:s02:f0",
+     "topic": "inducao_matematica",
+     "text": "A indução permite provar que 2 elevado a n é maior que n para todo n natural."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_092:s03",
+   "topic": "leis_newton",
+   "title": "Leis de Newton",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_092:s03:f0",
+     "topic": "leis_newton",
+     "text": "Em um movimento circular uniforme, a força resultante aponta para o centro da trajetória."
+    },
+    {
+     "id": "synth_pt_mixed_101_092:s03:f1",
+     "topic": "leis_newton",
+     "text": "O peso de um corpo é sua massa vezes a aceleração da gravidade local."
+    },
+    {
+     "id": "synth_pt_mixed_101_092:s03:f2",
+     "topic": "leis_newton",
+     "text": "As leis de Newton valem em referenciais inerciais."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

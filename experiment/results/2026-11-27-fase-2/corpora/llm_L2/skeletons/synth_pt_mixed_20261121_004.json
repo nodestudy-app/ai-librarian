@@ -1,0 +1,86 @@
+{
+ "doc_id": "synth_pt_mixed_20261121_004",
+ "language": "pt",
+ "density": "dense",
+ "pages": 4,
+ "seed": 20261121004,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_20261121_004:s00",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_004:s00:f0",
+     "topic": "juros_compostos",
+     "text": "Nos juros compostos, os juros de cada período são incorporados ao capital e passam a render juros."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_004:s00:f1",
+     "topic": "juros_compostos",
+     "text": "Nos juros simples, os juros de cada período incidem apenas sobre o capital inicial."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_004:s01",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_004:s01:f0",
+     "topic": "numeros_complexos",
+     "text": "A unidade imaginária i satisfaz i² = −1."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_004:s01:f1",
+     "topic": "numeros_complexos",
+     "text": "A fórmula de Euler diz que e elevado a iθ é igual a cos θ + i sen θ."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_004:s02",
+   "topic": "genetica_mendeliana",
+   "title": "Genética mendeliana",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_004:s02:f0",
+     "topic": "genetica_mendeliana",
+     "text": "Pela primeira lei de Mendel, cada característica é determinada por um par de fatores que se separam na formação dos gametas."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_004:s02:f1",
+     "topic": "genetica_mendeliana",
+     "text": "O cruzamento-teste com um homozigoto recessivo revela se um indivíduo dominante é homozigoto ou heterozigoto."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_004:s02:f2",
+     "topic": "genetica_mendeliana",
+     "text": "Um alelo dominante se manifesta mesmo em heterozigose."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_20261121_004:s03",
+   "topic": "juros_compostos",
+   "title": "Juros compostos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_20261121_004:s03:f0",
+     "topic": "juros_compostos",
+     "text": "Pela regra do 72, o tempo para dobrar o capital é aproximadamente 72 dividido pela taxa percentual por período."
+    },
+    {
+     "id": "synth_pt_mixed_20261121_004:s03:f1",
+     "topic": "juros_compostos",
+     "text": "Na capitalização contínua, o montante é o capital vezes e elevado a taxa vezes tempo."
+    }
+   ],
+   "structure": "prose"
+  }
+ ]
+}

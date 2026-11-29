@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_079",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101079,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_079:s00",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_079:s00:f0",
+     "topic": "numeros_complexos",
+     "text": "Na forma polar, multiplicar números complexos multiplica os módulos e soma os argumentos."
+    }
+   ],
+   "structure": "derivation"
+  },
+  {
+   "id": "synth_pt_mixed_101_079:s01",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_079:s01:f0",
+     "topic": "numeros_complexos",
+     "text": "O produto de um número complexo pelo seu conjugado é o quadrado do seu módulo."
+    },
+    {
+     "id": "synth_pt_mixed_101_079:s01:f1",
+     "topic": "numeros_complexos",
+     "text": "O conjugado de a + bi é a − bi."
+    },
+    {
+     "id": "synth_pt_mixed_101_079:s01:f2",
+     "topic": "numeros_complexos",
+     "text": "A fórmula de Euler diz que e elevado a iθ é igual a cos θ + i sen θ."
+    }
+   ],
+   "structure": "prose"
+  },
+  {
+   "id": "synth_pt_mixed_101_079:s02",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_079:s02:f0",
+     "topic": "numeros_complexos",
+     "text": "As raízes complexas não reais de um polinômio de coeficientes reais aparecem em pares conjugados."
+    },
+    {
+     "id": "synth_pt_mixed_101_079:s02:f1",
+     "topic": "numeros_complexos",
+     "text": "A unidade imaginária i satisfaz i² = −1."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_079:s03",
+   "topic": "numeros_complexos",
+   "title": "Números complexos",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_079:s03:f0",
+     "topic": "numeros_complexos",
+     "text": "Pelo teorema fundamental da álgebra, todo polinômio não constante de coeficientes complexos tem pelo menos uma raiz complexa."
+    },
+    {
+     "id": "synth_pt_mixed_101_079:s03:f1",
+     "topic": "numeros_complexos",
+     "text": "O módulo de a + bi é a raiz quadrada de a² + b²."
+    }
+   ],
+   "structure": "list"
+  }
+ ]
+}

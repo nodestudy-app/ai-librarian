@@ -1,0 +1,81 @@
+{
+ "doc_id": "synth_pt_mixed_101_057",
+ "language": "pt",
+ "density": "shallow",
+ "pages": 4,
+ "seed": 101057,
+ "sections": [
+  {
+   "id": "synth_pt_mixed_101_057:s00",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_057:s00:f0",
+     "topic": "inducao_matematica",
+     "text": "A soma dos n primeiros inteiros positivos é n(n + 1)/2."
+    },
+    {
+     "id": "synth_pt_mixed_101_057:s00:f1",
+     "topic": "inducao_matematica",
+     "text": "A soma dos n primeiros números ímpares é n²."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_057:s01",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_057:s01:f0",
+     "topic": "inducao_matematica",
+     "text": "Na indução forte, supõe-se que a afirmação vale para todos os valores até n."
+    },
+    {
+     "id": "synth_pt_mixed_101_057:s01:f1",
+     "topic": "inducao_matematica",
+     "text": "Sem a base, um passo indutivo correto não prova nada."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_057:s02",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_057:s02:f0",
+     "topic": "inducao_matematica",
+     "text": "Uma prova por indução mostra a base, em geral n = 1, e o passo de n para n + 1."
+    },
+    {
+     "id": "synth_pt_mixed_101_057:s02:f1",
+     "topic": "inducao_matematica",
+     "text": "O princípio da boa ordenação diz que todo conjunto não vazio de inteiros positivos tem um menor elemento."
+    }
+   ],
+   "structure": "table"
+  },
+  {
+   "id": "synth_pt_mixed_101_057:s03",
+   "topic": "inducao_matematica",
+   "title": "Indução matemática",
+   "facts": [
+    {
+     "id": "synth_pt_mixed_101_057:s03:f0",
+     "topic": "inducao_matematica",
+     "text": "No passo indutivo, supõe-se que a afirmação vale para n, a chamada hipótese de indução."
+    },
+    {
+     "id": "synth_pt_mixed_101_057:s03:f1",
+     "topic": "inducao_matematica",
+     "text": "A indução permite provar que 2 elevado a n é maior que n para todo n natural."
+    }
+   ],
+   "structure": "table"
+  }
+ ]
+}
