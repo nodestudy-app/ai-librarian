@@ -549,24 +549,33 @@ que uma das quatro não foi testada, duas só no corpus \emph{template} e a da a
 \section{Limitações e ameaças à validade}
 \label{sec:limits}
 
-A recuperação só foi medida no corpus \emph{template}, não no corpus pelo escritor por modelo de linguagem, e os intervalos são de
-três corpora de 40 documentos, de duas sementes. As métricas de fato comparam texto e só valem para esse escritor: um modelo de
-linguagem parafraseia. As perguntas \emph{multi-hop} do primeiro corpus \emph{template} têm mais de uma resposta certa em 33 das 58. O gerador foi
-corrigido, e E1, o efeito em B sob cada sinal e o seletor do satélite foram refeitos no segundo corpus, com 25 delas, e num terceiro, de
-outra semente: as onze diferenças mantêm o sinal nos três e, em \texttt{fact\_rr}, 32 das 33 células excluem zero (a exceção é B menos C
-sob S2 no primeiro corpus; Tabela~\ref{tab:robusta}), e o poder das linhas \emph{multi-hop} caiu
-com o número de perguntas, que uma segunda semente repõe só em parte (53 juntas). A leitura de entrega (\texttt{fact\_hit}) foi
-escolhida depois de ver estes resultados, e descreve em vez de testar. O texto humano entra só na segmentação, com 40 a 50 artigos por conjunto, S3 com
-8 a 64 artigos de treino numa execução por tamanho, e não há recuperação em texto humano: os itens do MultiHop-RAG e do QASPER não foram rodados pelos braços.
-O satélite lê no máximo 1024 tokens por janela e corta o fim do que passa disso sem aviso; nas amostras medidas isso atinge 13 de 1.728 janelas do QASPER (0,75\%, nenhuma perde o lado direito inteiro) e nenhuma das 2.726 do WIKI-50 nem das 3.032 do Choi (\texttt{scripts/window\_lengths.py}). O limiar de S0, S1 e do Jev vem do corpus sintético e não viaja, e o $P_k$ de cada um tem de ser lido com o piso de nunca
-dividir ao lado. O Choi usa o carregador corrigido, que lê só os 920 arquivos \texttt{.ref}; as medições anteriores do Choi na
-decisão 0012 usaram o anterior e não foram refeitas. O Jev só foi medido sem ajuste e só em texto público. Não há
-medição de factualidade, só de recuperação, de modo que um trecho que contém a página certa pode diluí-la e nenhuma métrica daqui vê isso. O seletor do satélite rodou só sem ajuste
-e sob o oracle: não há seletor treinado, e o código ainda não o suporta. O Jev não foi usado como seletor de B. Os títulos das unidades de B sob os satélites
-vêm do esqueleto (o cabeçalho da seção onde a unidade começa), o mesmo que os braços de chunk fixo leem, então B
-contra F mede o que as fronteiras compram e não o que um resumo gerado compraria. O braço D não recebeu o orçamento
-de B. A paridade ao vivo do pipeline com o produto, com o embedder real, não rodou; vale a verificação por goldens,
-e o próprio produto não reproduz bit a bit as listas quando há empate exato de cosseno. E o oracle é o teto das
+A recuperação só foi medida no corpus \emph{template}, não no corpus gerado por modelo de linguagem, e os intervalos
+vêm de três corpora de 40 documentos, de duas sementes. As métricas de fato comparam texto e só valem para esse
+escritor, porque um modelo de linguagem parafraseia. No primeiro corpus \emph{template}, 33 das 58 perguntas
+\emph{multi-hop} têm mais de uma resposta certa. Corrigimos o gerador e refizemos E1, o efeito em B sob cada sinal e o
+seletor do satélite num segundo corpus, com 25 dessas perguntas, e num terceiro, de outra semente. As onze diferenças
+mantêm o sinal nos três corpora e, em \texttt{fact\_rr}, 32 das 33 células excluem zero; a exceção é B menos C sob S2 no
+primeiro corpus (Tabela~\ref{tab:robusta}). O poder das linhas \emph{multi-hop} caiu com o número de perguntas, e uma
+segunda semente o repõe só em parte (53 juntas). A leitura de entrega (\texttt{fact\_hit}) foi escolhida depois de ver
+estes resultados, então descreve em vez de testar.
+
+O texto humano entra só na segmentação, com 40 a 50 artigos por conjunto e S3 com 8 a 64 artigos de treino, numa
+execução por tamanho. Não há recuperação em texto humano: os braços não rodaram os itens do MultiHop-RAG nem do QASPER.
+O satélite lê no máximo 1024 tokens por janela e corta sem aviso o fim do que passa disso. Nas amostras medidas, isso
+atinge 13 de 1.728 janelas do QASPER (0,75\%, e nenhuma perde o lado direito inteiro) e nenhuma das 2.726 do WIKI-50 nem
+das 3.032 do Choi (\texttt{scripts/window\_lengths.py}). O Choi usa o carregador corrigido, que lê só os 920 arquivos
+\texttt{.ref}; as medições anteriores do Choi na decisão 0012 usaram o carregador antigo e não foram refeitas.
+
+O limiar de S0, S1 e do Jev vem do corpus sintético e não viaja, então o $P_k$ de cada um deve ser lido ao lado do piso
+de nunca dividir. O Jev só foi medido sem ajuste e só em texto público, e não foi usado como seletor de B. O seletor do
+satélite rodou só sem ajuste e sob o oracle; não há seletor treinado, e o código ainda não o suporta. Os títulos das
+unidades de B sob os satélites vêm do esqueleto (o cabeçalho da seção onde a unidade começa), o mesmo que os braços de
+chunk fixo leem. Por isso B contra F mede o que as fronteiras compram, não o que um resumo gerado compraria. O braço D
+não recebeu o orçamento de B.
+
+Não há medição de factualidade, só de recuperação, e nenhuma métrica daqui vê um trecho que contém a página certa mas a
+dilui. A paridade ao vivo do pipeline com o produto, com o embedder real, não rodou; vale a verificação por goldens, e
+o próprio produto não reproduz bit a bit as listas quando há empate exato de cosseno. Por fim, o oracle é o teto das
 fronteiras do esqueleto, não o melhor contexto para cada pergunta: S0 o supera em recuperação ao enviar menos tokens.
 
 \section{Dificuldades e como as tratamos}
